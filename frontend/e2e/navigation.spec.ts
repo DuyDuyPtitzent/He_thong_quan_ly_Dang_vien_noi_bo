@@ -1,9 +1,14 @@
 import { expect, test } from '@playwright/test'
-test('dashboard navigation and not found route', async ({ page }) => {
+test('redirects unauthenticated visits to protected routes to sign in', async ({ page }) => {
   await page.goto('/')
-  await expect(page.getByRole('heading', { name: 'Tổng quan' })).toBeVisible()
-  await page.getByRole('link', { name: 'Cài đặt' }).click()
-  await expect(page.getByRole('heading', { name: 'Cài đặt' })).toBeVisible()
+  await expect(page).toHaveURL(/\/dang-nhap$/)
+  await expect(page.getByRole('region', { name: /ĐĂNG NHẬP HỆ THỐNG/i })).toBeVisible()
+
+  await page.goto('/settings')
+  await expect(page).toHaveURL(/\/dang-nhap$/)
+  await expect(page.getByRole('region', { name: /ĐĂNG NHẬP HỆ THỐNG/i })).toBeVisible()
+
   await page.goto('/missing-page')
-  await expect(page.getByRole('heading', { name: 'Không tìm thấy trang' })).toBeVisible()
+  await expect(page).toHaveURL(/\/dang-nhap$/)
+  await expect(page.getByRole('region', { name: /ĐĂNG NHẬP HỆ THỐNG/i })).toBeVisible()
 })

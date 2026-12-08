@@ -1,6 +1,6 @@
 import { ConflictException, ForbiddenException } from '@nestjs/common'
 import { describe, expect, it, vi } from 'vitest'
-import { VanHanhDiemDanhService } from '../src/modules/resolution-learning/attendance-operations.service'
+import { VanHanhDiemDanhService } from '../src/modules/hoc-tap-nghi-quyet/diem-danh/van-hanh-diem-danh.service'
 
 const actor = { maTaiKhoan: '00000000-0000-4000-8000-000000000001', maPhien: '00000000-0000-4000-8000-000000000002' }
 const sessionId = '00000000-0000-4000-8000-000000000010'

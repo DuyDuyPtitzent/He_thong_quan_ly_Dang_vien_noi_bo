@@ -4,14 +4,14 @@ import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { AppSidebar } from '@/layouts/admin-layout/AppSidebar'
 import { SidebarProvider } from '@/shared/components/ui/sidebar'
-import { StatisticsPlaceholderPage } from '@/features/resolution-learning/pages/StatisticsPlaceholderPage'
-import { SessionsPage } from '@/features/resolution-learning/pages/SessionsPage'
-import { sessionsApi } from '@/features/resolution-learning/api/sessions.api'
+import { ThongKeDangPhatTrienPage } from '@/features/hoc-tap-nghi-quyet/thong-ke/pages/ThongKeDangPhatTrienPage.tsx'
+import { DanhSachBuoiHocPage } from '@/features/hoc-tap-nghi-quyet/buoi-hoc/pages/DanhSachBuoiHocPage.tsx'
+import { buoiHocApi } from '@/features/hoc-tap-nghi-quyet/buoi-hoc/api/buoi-hoc.api.ts'
 
 const auth = vi.hoisted(() => ({ permissions: ['HOC_TAP_NGHI_QUYET_DOT_XEM', 'HOC_TAP_NGHI_QUYET_BUOI_XEM', 'HOC_TAP_NGHI_QUYET_THONG_KE_XEM'] as string[] }))
 vi.mock('@/shared/hooks/use-mobile', () => ({ useIsMobile: () => false }))
 vi.mock('@/core/auth/auth-context', () => ({ useAuth: () => ({ taiKhoan: { quyenDangHoatDong: auth.permissions, maPhanCongVaiTroDangHoatDong: 'assignment-current', phanCongHopLe: [{ maPhanCong: 'assignment-current', tenVaiTro: 'Vai trò kiểm thử', loaiPhamVi: 'CAY_DON_VI', donViChiDinh: [] }] }, chonPhanCong: vi.fn() }) }))
-vi.mock('@/features/resolution-learning/api/sessions.api', () => ({ sessionsApi: { campaigns: vi.fn().mockResolvedValue({ duLieu: [], phanTrang: { trang: 1, gioiHan: 100, tongSo: 0 } }), all: vi.fn().mockResolvedValue({ duLieu: [], phanTrang: { trang: 1, gioiHan: 10, tongSo: 0 } }), sessions: vi.fn().mockResolvedValue({ duLieu: [], phanTrang: { trang: 1, gioiHan: 100, tongSo: 0 } }) } }))
+vi.mock('@/features/hoc-tap-nghi-quyet/buoi-hoc/api/buoi-hoc.api', () => ({ buoiHocApi: { campaigns: vi.fn().mockResolvedValue({ duLieu: [], phanTrang: { trang: 1, gioiHan: 100, tongSo: 0 } }), all: vi.fn().mockResolvedValue({ duLieu: [], phanTrang: { trang: 1, gioiHan: 10, tongSo: 0 } }), sessions: vi.fn().mockResolvedValue({ duLieu: [], phanTrang: { trang: 1, gioiHan: 100, tongSo: 0 } }) } }))
 function CurrentPath() { const location = useLocation(); return <output data-testid="current-path">{location.pathname}</output> }
 
 describe('resolution learning sidebar groups', () => {
@@ -29,7 +29,7 @@ describe('resolution learning sidebar groups', () => {
   })
 
   it('serves the reports placeholder at its real route', () => {
-    render(<MemoryRouter initialEntries={['/hoc-tap-nghi-quyet/thong-ke']}><SidebarProvider><AppSidebar /><Routes><Route path="/hoc-tap-nghi-quyet/thong-ke" element={<StatisticsPlaceholderPage />} /></Routes></SidebarProvider></MemoryRouter>)
+    render(<MemoryRouter initialEntries={['/hoc-tap-nghi-quyet/thong-ke']}><SidebarProvider><AppSidebar /><Routes><Route path="/hoc-tap-nghi-quyet/thong-ke" element={<ThongKeDangPhatTrienPage />} /></Routes></SidebarProvider></MemoryRouter>)
     expect(screen.getByRole('heading', { name: 'Thống kê và báo cáo', level: 1 })).toBeInTheDocument()
     expect(screen.getByText('Đang phát triển')).toBeInTheDocument()
     expect(screen.getByText('Chức năng thống kê và báo cáo học tập nghị quyết sẽ được cập nhật trong thời gian tới.')).toBeInTheDocument()
@@ -37,7 +37,7 @@ describe('resolution learning sidebar groups', () => {
 
   it('opens the sessions workspace and displays the list controls', async () => {
     const client = new QueryClient({ defaultOptions: { queries: { retry: false } } })
-    render(<QueryClientProvider client={client}><MemoryRouter initialEntries={['/hoc-tap-nghi-quyet/buoi']}><SidebarProvider><AppSidebar /><Routes><Route path="/hoc-tap-nghi-quyet/buoi" element={<SessionsPage />} /></Routes></SidebarProvider></MemoryRouter></QueryClientProvider>)
+    render(<QueryClientProvider client={client}><MemoryRouter initialEntries={['/hoc-tap-nghi-quyet/buoi']}><SidebarProvider><AppSidebar /><Routes><Route path="/hoc-tap-nghi-quyet/buoi" element={<DanhSachBuoiHocPage />} /></Routes></SidebarProvider></MemoryRouter></QueryClientProvider>)
     expect(screen.getByRole('heading', { name: 'Quản lý buổi học', level: 1 })).toBeInTheDocument()
     expect(screen.getByText('Tổng số buổi')).toBeInTheDocument()
     expect(await screen.findByText('Chưa có buổi học phù hợp')).toBeInTheDocument()
@@ -46,10 +46,10 @@ describe('resolution learning sidebar groups', () => {
   it('loads the scoped session list when the active assignment has BUOI_XEM without DOT_XEM', async () => {
     auth.permissions = ['HOC_TAP_NGHI_QUYET_BUOI_XEM']
     const client = new QueryClient({ defaultOptions: { queries: { retry: false } } })
-    render(<QueryClientProvider client={client}><MemoryRouter initialEntries={['/hoc-tap-nghi-quyet/buoi']}><SidebarProvider><SessionsPage /></SidebarProvider></MemoryRouter></QueryClientProvider>)
+    render(<QueryClientProvider client={client}><MemoryRouter initialEntries={['/hoc-tap-nghi-quyet/buoi']}><SidebarProvider><DanhSachBuoiHocPage /></SidebarProvider></MemoryRouter></QueryClientProvider>)
     expect(await screen.findByText('Chưa có buổi học phù hợp')).toBeInTheDocument()
     expect(screen.queryByText('Bạn chưa được cấp quyền xem buổi học.')).not.toBeInTheDocument()
-    expect(sessionsApi.all).toHaveBeenCalled()
-    expect(sessionsApi.campaigns).not.toHaveBeenCalled()
+    expect(buoiHocApi.all).toHaveBeenCalled()
+    expect(buoiHocApi.campaigns).not.toHaveBeenCalled()
   })
 })

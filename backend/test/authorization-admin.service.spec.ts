@@ -1,8 +1,8 @@
 import { ForbiddenException } from '@nestjs/common'
 import { describe, expect, it, vi } from 'vitest'
-import { QuanTriPhanQuyenService } from '../src/modules/authorization/authorization-admin.service'
-import { systemAdministratorManuallyManagedPermissionCodes, systemAdministratorPermissionCodes } from '../src/modules/authorization/system-administrator.policy'
-import { permissionCatalog } from '../src/modules/authorization/permission-catalog'
+import { QuanTriPhanQuyenService } from '../src/modules/phan-quyen/quan-tri-phan-quyen.service'
+import { systemAdministratorManuallyManagedPermissionCodes, systemAdministratorPermissionCodes } from '../src/modules/phan-quyen/chinh-sach-quan-tri-he-thong'
+import { permissionCatalog } from '../src/modules/phan-quyen/danh-muc-quyen'
 
 describe('Chính sách Quản trị viên toàn hệ thống', () => {
   it('cấp toàn bộ Permission tự đồng bộ và giữ riêng quyền được quản lý thủ công', () => {
@@ -65,9 +65,13 @@ describe('QuanTriPhanQuyenService', () => {
   })
 
   it('requires the audit-view Permission before returning Assignment audit history', async () => {
-    const phanQuyen = { kiemTra: vi.fn().mockRejectedValue(new ForbiddenException()) }
+    const phanQuyen = {
+      kiemTraQuanTriVienToanHeThong: vi.fn().mockResolvedValue(undefined),
+      kiemTra: vi.fn().mockRejectedValue(new ForbiddenException()),
+    }
     const { service, prisma } = setup([], phanQuyen)
     await expect(service.lichSuPhanCongTaiKhoan(actor(), 'target-1')).rejects.toBeInstanceOf(ForbiddenException)
+    expect(phanQuyen.kiemTraQuanTriVienToanHeThong).toHaveBeenCalledWith('actor-1', 'session-1')
     expect(phanQuyen.kiemTra).toHaveBeenCalledWith('actor-1', 'NHAT_KY_KIEM_TOAN_XEM', {}, 'session-1')
     expect(prisma.taiKhoanNguoiDung.findUnique).not.toHaveBeenCalled()
   })

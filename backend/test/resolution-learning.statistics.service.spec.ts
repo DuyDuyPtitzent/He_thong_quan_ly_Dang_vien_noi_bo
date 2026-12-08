@@ -1,6 +1,6 @@
 import { ForbiddenException, BadRequestException } from '@nestjs/common'
 import { describe, expect, it, vi } from 'vitest'
-import { ThongKeHocTapNghiQuyetService } from '../src/modules/resolution-learning/statistics.service'
+import { ThongKeHocTapNghiQuyetService } from '../src/modules/hoc-tap-nghi-quyet/thong-ke/thong-ke.service'
 
 const actor = { maTaiKhoan: 'account', maPhien: 'session' } as never
 const uuidA = '00000000-0000-4000-8000-000000000001'

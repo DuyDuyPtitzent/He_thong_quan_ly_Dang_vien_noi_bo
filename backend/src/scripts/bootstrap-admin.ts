@@ -4,7 +4,7 @@ import { stdin, stdout } from 'node:process'
 import { StringDecoder } from 'node:string_decoder'
 import { PrismaPg } from '@prisma/adapter-pg'
 import { PrismaClient } from '../infrastructure/database/generated/prisma/client'
-import { BamMatKhauService } from '../modules/auth/password-hasher'
+import { BamMatKhauService } from '../modules/xac-thuc'
 
 const trangThaiTaiKhoanHoatDong = 'DANG_HOAT_DONG'
 

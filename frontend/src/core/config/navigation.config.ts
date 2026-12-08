@@ -58,11 +58,11 @@ export const navigationConfig: { title: string; items: NavigationItem[] }[] = [
       {
         id: 'settings',
         title: 'Cài đặt hệ thống',
-        path: '/settings',
+        path: '/cai-dat',
         icon: Settings,
         children: [
-          { id: 'settings-profile', title: 'Hồ sơ', path: '/settings/profile' },
-          { id: 'settings-appearance', title: 'Giao diện', path: '/settings/appearance' },
+          { id: 'settings-profile', title: 'Hồ sơ', path: '/cai-dat/profile' },
+          { id: 'settings-appearance', title: 'Giao diện', path: '/cai-dat/appearance' },
         ],
       },
       { id: 'system-logs', title: 'Nhật ký hệ thống', path: '/nhat-ky-he-thong', icon: Network, permission: ['NHAT_KY_KIEM_TOAN_XEM', 'NHAT_KY_BAO_MAT_XEM'], systemAdministratorOnly: true },

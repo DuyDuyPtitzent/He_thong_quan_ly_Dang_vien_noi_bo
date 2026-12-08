@@ -3,23 +3,23 @@ import { cleanup, render, screen, waitFor, within } from '@testing-library/react
 import userEvent from '@testing-library/user-event'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { afterAll, afterEach, beforeAll } from 'vitest'
-import { SessionForm } from '@/features/resolution-learning/components/SessionForm'
-import type { AssignmentEntry, SessionDetail } from '@/features/resolution-learning/api/sessions.api'
+import { BieuMauBuoiHoc } from '@/features/hoc-tap-nghi-quyet/buoi-hoc/components/BieuMauBuoiHoc.tsx'
+import type { MucPhanCong, ChiTietBuoiHoc } from '@/features/hoc-tap-nghi-quyet/buoi-hoc/api/buoi-hoc.api.ts'
 import {
   isValidPlannedAttendanceWindow,
   isValidSessionSchedule,
   reconcileResponsibleAssignments,
   toIsoDateTime,
   toLocalDateTime,
-} from '@/features/resolution-learning/services/session-form'
+} from '@/features/hoc-tap-nghi-quyet/buoi-hoc/services/bieu-mau-buoi-hoc.ts'
 
 const mockSearchAccounts = vi.fn()
 const mockAssignments = vi.fn()
 vi.mock('@/core/auth/auth-context', () => ({
   useAuth: () => ({ taiKhoan: { maPhanCongVaiTroDangHoatDong: 'assignment-1', quyenDangHoatDong: ['TAI_KHOAN_XEM', 'HOC_TAP_NGHI_QUYET_PHAN_CONG_QUAN_LY'] } }),
 }))
-vi.mock('@/features/resolution-learning/api/sessions.api', () => ({
-  sessionsApi: { searchAccounts: (...args: unknown[]) => mockSearchAccounts(...args), assignments: (...args: unknown[]) => mockAssignments(...args) },
+vi.mock('@/features/hoc-tap-nghi-quyet/buoi-hoc/api/buoi-hoc.api', () => ({
+  buoiHocApi: { searchAccounts: (...args: unknown[]) => mockSearchAccounts(...args), assignments: (...args: unknown[]) => mockAssignments(...args) },
 }))
 
 afterEach(() => cleanup())
@@ -38,7 +38,7 @@ beforeAll(() => {
 })
 afterAll(() => vi.unstubAllGlobals())
 
-const assignment = (ma: string, maTaiKhoan: string, nhiemVu = 'QUAN_LY_DIEM_DANH', dangHieuLuc = true): AssignmentEntry => ({
+const assignment = (ma: string, maTaiKhoan: string, nhiemVu = 'QUAN_LY_DIEM_DANH', dangHieuLuc = true): MucPhanCong => ({
   ma, maTaiKhoan, nhiemVu, hieuLucTu: '2026-01-01T00:00:00.000Z', hieuLucDen: null, dangHieuLuc,
 })
 
@@ -91,7 +91,7 @@ describe('resolution learning session form', () => {
     const user = userEvent.setup()
     const onSubmit = vi.fn()
     const client = new QueryClient({ defaultOptions: { queries: { retry: false } } })
-    render(<QueryClientProvider client={client}><SessionForm open onOpenChange={vi.fn()} campaign={{
+    render(<QueryClientProvider client={client}><BieuMauBuoiHoc open onOpenChange={vi.fn()} campaign={{
       ma: 'campaign-1', maDot: 'DOT-1', ten: 'Đợt học', moTa: null, maNamHoc: 'year-1', maDonViToChuc: 'unit-1', maNguoiPhuTrach: null,
       ngayBatDau: '2026-01-01T00:00:00.000Z', ngayKetThuc: '2026-12-31T00:00:00.000Z', trangThai: 'DANG_DIEN_RA', ngayTao: '', ngayCapNhat: '', phamVi: [{ maDonVi: 'unit-1' }],
     }} units={[]} catalog={[{ maGiaTri: 'TRUC_TIEP', tenHienThi: 'Trực tiếp', trangThai: 'DANG_SU_DUNG' }]} saving={false} onSubmit={onSubmit} /></QueryClientProvider>)
@@ -110,7 +110,7 @@ describe('resolution learning session form', () => {
       { maTaiKhoan: 'account-b', tenDangNhap: 'b', hoVaTen: 'Cán bộ B', maHoSoNoiBo: null },
       { maTaiKhoan: 'account-c', tenDangNhap: 'c', hoVaTen: 'Cán bộ C', maHoSoNoiBo: null },
     ].filter(account => `${account.hoVaTen} ${account.tenDangNhap}`.toLocaleLowerCase().includes(term.toLocaleLowerCase())))
-    render(<QueryClientProvider client={client}><SessionForm open onOpenChange={vi.fn()} campaign={{
+    render(<QueryClientProvider client={client}><BieuMauBuoiHoc open onOpenChange={vi.fn()} campaign={{
       ma: 'campaign-1', maDot: 'DOT-1', ten: 'Đợt học', moTa: null, maNamHoc: 'year-1', maDonViToChuc: 'unit-1', maNguoiPhuTrach: null,
       ngayBatDau: '2026-01-01T00:00:00.000Z', ngayKetThuc: '2026-12-31T00:00:00.000Z', trangThai: 'DANG_DIEN_RA', ngayTao: '', ngayCapNhat: '', phamVi: [{ maDonVi: 'unit-1' }],
     }} units={[]} catalog={[{ maGiaTri: 'TRUC_TIEP', tenHienThi: 'Trực tiếp', trangThai: 'DANG_SU_DUNG' }]} saving={false} onSubmit={vi.fn()} /></QueryClientProvider>)
@@ -144,12 +144,12 @@ describe('resolution learning session form', () => {
       nguoiPhuTrach: { ma: 'account-a', tenDangNhap: 'a' }, noiDung: null,
       cauHinhDiemDanh: { moTheoKeHoachLuc: toIsoDateTime('2026-11-26T09:15'), dongTheoKeHoachLuc: toIsoDateTime('2026-11-26T11:45') },
       yeuCauPheDuyet: false,
-    } as SessionDetail
+    } as ChiTietBuoiHoc
     mockAssignments.mockResolvedValue([
       { ...assignment('assign-a', 'account-a'), hoVaTen: 'Cán bộ A' },
       { ...assignment('assign-b', 'account-b'), hoVaTen: 'Cán bộ B' },
     ])
-    render(<QueryClientProvider client={client}><SessionForm open onOpenChange={vi.fn()} session={session} catalog={[{ maGiaTri: 'TRUC_TIEP', tenHienThi: 'Trực tiếp', trangThai: 'DANG_SU_DUNG' }]} saving={false} onSubmit={onSubmit} /></QueryClientProvider>)
+    render(<QueryClientProvider client={client}><BieuMauBuoiHoc open onOpenChange={vi.fn()} session={session} catalog={[{ maGiaTri: 'TRUC_TIEP', tenHienThi: 'Trực tiếp', trangThai: 'DANG_SU_DUNG' }]} saving={false} onSubmit={onSubmit} /></QueryClientProvider>)
     await waitFor(() => expect(screen.getByText('Đã chọn 2 cán bộ')).toBeInTheDocument())
     expect(screen.getByRole('combobox', { name: 'Hình thức' })).toHaveTextContent('Trực tiếp')
     expect(screen.getByRole('button', { name: 'Thời gian buổi học' })).toHaveTextContent('26/11/2026')

@@ -3,9 +3,9 @@ import { ValidationPipe, type INestApplication } from '@nestjs/common'
 import { Test } from '@nestjs/testing'
 import request from 'supertest'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { XacThucGuard } from '../src/modules/auth/auth.guard'
-import { DotHocNghiQuyetController } from '../src/modules/resolution-learning/learning.controller'
-import { HocTapNghiQuyetService } from '../src/modules/resolution-learning/learning.service'
+import { XacThucGuard } from '../src/modules/xac-thuc/xac-thuc.guard'
+import { DotHocNghiQuyetController } from '../src/modules/hoc-tap-nghi-quyet/dot-hoc/dot-hoc.controller'
+import { HocTapNghiQuyetService } from '../src/modules/hoc-tap-nghi-quyet/dot-hoc/dot-hoc.service'
 
 describe('Resolution learning API integration', () => {
   let app: INestApplication | undefined

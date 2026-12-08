@@ -11,7 +11,7 @@ Tài liệu này là quy hoạch chính thức để sắp xếp điều hướn
 | Quản lý Đảng viên | Hồ sơ của tôi | Hiện có |
 | Quản lý Đảng viên | Cập nhật hồ sơ | Hiện có; giữ là mục độc lập |
 | Học tập nghị quyết | Quản lý đợt học | Đã triển khai; route `/hoc-tap-nghi-quyet/dot` |
-| Học tập nghị quyết | Quản lý buổi học (Đang phát triển) | Có route placeholder `/hoc-tap-nghi-quyet/buoi`, yêu cầu Permission xem buổi; nghiệp vụ quản lý triển khai ở Prompt 3.4.2 |
+| Học tập nghị quyết | Quản lý buổi học | Đã triển khai; route `/hoc-tap-nghi-quyet/buoi`, Permission xem buổi |
 | Học tập nghị quyết | Thống kê và báo cáo | Có route placeholder `/hoc-tap-nghi-quyet/thong-ke`; không có dashboard trong giai đoạn placeholder |
 | Học tập của tôi | Lịch học (Đang phát triển) | Đã quy hoạch; chưa triển khai Frontend |
 | Học tập của tôi | Lịch sử tham gia (Đang phát triển) | Đã quy hoạch; chưa triển khai Frontend |
@@ -21,10 +21,10 @@ Tài liệu này là quy hoạch chính thức để sắp xếp điều hướn
 | Quản trị hệ thống | Phân quyền tài khoản | Hiện có |
 | Quản trị hệ thống | Ma trận phân quyền | Hiện có |
 | Quản trị hệ thống | Cài đặt hệ thống → Hồ sơ, Giao diện | Hiện có; hai mục con |
-| Quản trị hệ thống | Nhật ký hệ thống (Đang phát triển) | Dự kiến; hiển thị theo yêu cầu, chưa có trang nhật ký |
+| Quản trị hệ thống | Nhật ký hệ thống | Hiện có trang; yêu cầu Permission và Assignment quản trị hệ thống hợp lệ |
 | Thống kê và báo cáo | Báo cáo, thống kê chung | Giữ nguyên menu/module báo cáo hiện có; không nhập vào thống kê học tập nghị quyết |
 
-Học tập nghị quyết và Học tập của tôi là hai nhóm Sidebar độc lập thuộc phân hệ Quản lý Đảng viên. Quản lý buổi học có route placeholder thông báo đang phát triển cho tới Prompt 3.4.2; Thống kê và báo cáo học tập cũng có route placeholder. Cả hai mục kiểm tra Permission tương ứng. Lịch học/lịch sử chưa có route Frontend. Không tự thêm những module tương lai khác vào Sidebar. Không có nhóm hoặc mục Sidebar riêng cho “Nhập / xuất dữ liệu”.
+Học tập nghị quyết và Học tập của tôi là hai nhóm Sidebar độc lập thuộc phân hệ Quản lý Đảng viên. Quản lý buổi học có API/trang và Permission tương ứng; Thống kê và báo cáo học tập hiện vẫn là placeholder, có kiểm tra Permission và không giả lập số liệu. Lịch học/lịch sử chưa có route Frontend. Nhật ký hệ thống có trang thực tế và giới hạn theo Assignment quản trị hệ thống. Không tự thêm những module tương lai khác vào Sidebar. Không có nhóm hoặc mục Sidebar riêng cho “Nhập / xuất dữ liệu”.
 
 ## Mục đích các nhóm
 

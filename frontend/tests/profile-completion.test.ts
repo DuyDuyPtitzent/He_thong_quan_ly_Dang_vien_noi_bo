@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { tinhTienDoHoSo } from '@/features/member-profiles/services/profile-completion.service'
+import { tinhTienDoHoSo } from '@/features/ho-so-dang-vien/quan-ly-ho-so/services/hoan-thien-ho-so.service'
 
 const completeProbationaryProfile = () => ({
   maHoSoNoiBo: '002', hoVaTen: 'Nguyễn Ngọc Duy', trangThaiDangVien: 'DU_BI',

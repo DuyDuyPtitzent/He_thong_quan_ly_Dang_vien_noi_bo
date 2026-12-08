@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import { GioiHanDiemDanhCongKhaiMiddleware } from '../src/modules/resolution-learning/attendance-rate-limit.middleware'
+import { GioiHanDiemDanhCongKhaiMiddleware } from '../src/modules/hoc-tap-nghi-quyet/diem-danh/gioi-han-tan-suat-diem-danh.middleware'
 
 function create(allowed: boolean | Error) {
   const prisma = { $transaction: vi.fn(async (work: (tx: object) => Promise<boolean>) => { if (allowed instanceof Error) throw allowed; return work({}) }) }

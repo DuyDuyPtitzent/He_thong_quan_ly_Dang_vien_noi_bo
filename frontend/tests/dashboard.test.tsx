@@ -1,13 +1,13 @@
 import { describe, expect, it } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
-import { DashboardPage } from '@/features/dashboard/DashboardPage'
+import { BangDieuKhienPage } from '@/features/bang-dieu-khien/BangDieuKhienPage'
 
-describe('DashboardPage', () => {
+describe('BangDieuKhienPage', () => {
   it('renders summary metrics and recent activity', () => {
     render(
       <MemoryRouter>
-        <DashboardPage />
+        <BangDieuKhienPage />
       </MemoryRouter>,
     )
     expect(screen.getByRole('heading', { name: 'Tổng quan' })).toBeInTheDocument()

@@ -6,7 +6,7 @@ import { join } from 'node:path'
 import { createHash } from 'node:crypto'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { PrivateFileStorageService } from '../src/common/private-storage/private-file-storage.service'
-import { TepDinhKemHocTapService } from '../src/modules/resolution-learning/learning-files.service'
+import { TepDinhKemHocTapService } from '../src/modules/hoc-tap-nghi-quyet/tai-lieu/tai-lieu-hoc-tap.service'
 
 const actor = { maTaiKhoan: '00000000-0000-4000-8000-000000000001', maPhien: '00000000-0000-4000-8000-000000000002' }
 const dotId = '00000000-0000-4000-8000-000000000010'

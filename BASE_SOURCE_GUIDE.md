@@ -49,14 +49,14 @@ frontend/src/
   app/router/router.tsx        # Route và title metadata
   app/styles/globals.css      # Theme tokens, CSS
   core/api/client.ts           # Axios và chuẩn hóa lỗi
-  core/auth/auth.types.ts      # Hợp đồng auth (chưa có auth production)
+  core/xac-thuc/auth.types.ts      # Hợp đồng auth (chưa có auth production)
   core/config/                 # Cấu hình app và navigation
   layouts/admin-layout/       # AdminLayout, AppSidebar, UserDropdown
   shared/components/ui/       # shadcn/ui source components
   shared/components/          # UI dùng chung ở mức ứng dụng
   shared/hooks/; shared/lib/   # Hook, tiện ích
-  features/dashboard/         # Trang Dashboard mẫu
-  features/settings/          # Trang Settings mẫu
+  features/bang-dieu-khien/         # Trang Dashboard mẫu
+  features/cai-dat/          # Trang Settings mẫu
 tests/; e2e/                  # Unit/component và E2E tests
 docs/architecture.md          # Ghi chú kiến trúc
 ```
@@ -68,7 +68,7 @@ docs/architecture.md          # Ghi chú kiến trúc
 - **`AdminLayout`**: sử dụng shadcn `SidebarProvider`, `SidebarInset`, `SidebarTrigger`, `PageContainer`, React Router `Outlet`, chuyển theme và `UserDropdown`. Header hiện được viết **ngay trong `AdminLayout.tsx`**, chưa có file `AppHeader.tsx` riêng.
 - **`AppSidebar`**: dùng shadcn Sidebar + Collapsible; menu nhóm, item con, active state theo URL, thu gọn dạng icon. Logo hiện là ký tự `A` mẫu.
 - **`navigation.config.ts`**: menu hiện có `Tổng quan`, `Cài đặt`, `Hồ sơ`, `Giao diện`; type có trường `permission` và `hidden`, nhưng không suy ra đã có hệ thống phân quyền hoàn chỉnh.
-- **Router**: `createBrowserRouter`, các route `/`, `/settings`, `/settings/profile`, `/settings/appearance`, fallback 404, error element, lazy loading.
+- **Router**: `createBrowserRouter`, các route `/`, `/cai-dat`, `/cai-dat/profile`, `/cai-dat/appearance`, fallback 404, error element, lazy loading.
 - **Shared components**: `ConfirmDialog`, `DataTable`, `EmptyState`, `LoadingState`, `NotFoundPage`, `PageContainer`, `PageHeader`, `RouteErrorPage`, `theme-provider`.
 - **shadcn UI đã đưa vào source**: AlertDialog, Avatar, Badge, Breadcrumb, Button, Card, Checkbox, Collapsible, DropdownMenu, Input, Label, Select, Separator, Sheet, Sidebar, Skeleton, Sonner, Switch, Table, Tabs, Tooltip.
 
@@ -151,7 +151,7 @@ Khi nhận nhiệm vụ mới:
 
 ## Hiện trạng Nhật ký hệ thống (2026-11-06)
 
-- Nguồn dữ liệu là bảng append-only `nhat_ky_kiem_toan`; không tạo bảng mới. API tra cứu nằm trong `backend/src/modules/system-logs/`, UI trong `frontend/src/features/system-logs/`.
+- Nguồn dữ liệu là bảng append-only `nhat_ky_kiem_toan`; không tạo bảng mới. API tra cứu nằm trong `backend/src/modules/nhat-ky-he-thong/`, UI trong `frontend/src/features/nhat-ky-he-thong/`.
 - API lọc loại sự kiện, kết quả, tài khoản, từ khóa, khoảng ngày và đơn vị được cấp; phân trang phía PostgreSQL; có thống kê, danh mục hành động/đơn vị thực có và chi tiết. Mỗi loại nhật ký kiểm tra Permission + Assignment + Scope riêng. Scope đơn vị giới hạn theo hồ sơ/tài khoản/đơn vị được giao; Scope cá nhân chỉ xem sự kiện của tài khoản hiện tại; không mặc định toàn hệ thống.
 - Auth đã ghi nhận đăng nhập thành công/thất bại, đăng xuất, đổi mật khẩu, đổi trạng thái tài khoản và khóa tài khoản liên quan xóa hồ sơ. Audit thao tác đã có ở hồ sơ, tài khoản, tổ chức, Role/Assignment, năm học, nhập/xuất và yêu cầu cập nhật hồ sơ. Chưa có bản ghi từ chối API do thiếu Permission/Scope.
 - API chi tiết không trả JSON trước/sau do chưa có kiểm tra quyền dữ liệu bên trong; quyền xuất nhật ký vẫn chưa có API. Các module không nằm trong danh sách đã xác minh không được xem là có audit.

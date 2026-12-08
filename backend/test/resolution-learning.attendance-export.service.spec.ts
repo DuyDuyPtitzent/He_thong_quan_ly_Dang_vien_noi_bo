@@ -2,8 +2,8 @@ import { BadRequestException, ConflictException, ForbiddenException } from '@nes
 import ExcelJS from 'exceljs'
 import { describe, expect, it, vi } from 'vitest'
 import { DataTransferService } from '../src/modules/data-transfer/data-transfer.service'
-import { XuatKetQuaDiemDanhService } from '../src/modules/resolution-learning/attendance-export.service'
-import { ATTENDANCE_EXPORT_FIELDS, ATTENDANCE_EXPORT_PERMISSION } from '../src/modules/resolution-learning/attendance-export.fields'
+import { XuatKetQuaDiemDanhService } from '../src/modules/hoc-tap-nghi-quyet/diem-danh/xuat-du-lieu-diem-danh.service'
+import { ATTENDANCE_EXPORT_FIELDS, ATTENDANCE_EXPORT_PERMISSION } from '../src/modules/hoc-tap-nghi-quyet/diem-danh/truong-xuat-du-lieu-diem-danh'
 
 const actor = { maTaiKhoan: 'actor-id', maPhien: 'session-id' }
 const buoiId = '00000000-0000-4000-8000-000000000030'

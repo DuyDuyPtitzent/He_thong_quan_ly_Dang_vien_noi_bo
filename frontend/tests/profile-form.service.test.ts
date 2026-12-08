@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import type { HoSoInput } from '../src/features/member-profiles/types/member-profiles.types'
-import { profileDetailToForm, profileFormToCreatePayload, profileFormToUpdatePayload } from '../src/features/member-profiles/services/profile-form.service'
+import type { HoSoInput } from '../src/features/ho-so-dang-vien/quan-ly-ho-so/types/ho-so-dang-vien.types'
+import { profileDetailToForm, profileFormToCreatePayload, profileFormToUpdatePayload } from '../src/features/ho-so-dang-vien/quan-ly-ho-so/services/bieu-mau-ho-so.service'
 
 const form: HoSoInput = {
   maHoSoNoiBo: 'HS-01', hoVaTen: 'Nguyễn An', trangThai: 'DANG_HOAT_DONG',

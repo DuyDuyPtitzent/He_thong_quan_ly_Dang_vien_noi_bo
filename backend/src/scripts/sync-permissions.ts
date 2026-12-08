@@ -1,7 +1,7 @@
 import { NestFactory } from '@nestjs/core'
 import { UngDungModule } from '../app.module'
 import { DichVuPrisma } from '../infrastructure/database/prisma.service'
-import { permissionCatalog, permissionMetadata } from '../modules/authorization/permission-catalog'
+import { permissionCatalog, permissionMetadata } from '../modules/phan-quyen'
 
 async function main() {
   const app = await NestFactory.createApplicationContext(UngDungModule, { logger: false })

@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import { demQuanTriVienToanHeThongHopLe, khoaKiemTraQuanTriVienCuoi, yeuCauConQuanTriVienHopLe } from '../src/modules/authorization/system-administrator.policy'
+import { demQuanTriVienToanHeThongHopLe, khoaKiemTraQuanTriVienCuoi, yeuCauConQuanTriVienHopLe } from '../src/modules/phan-quyen/chinh-sach-quan-tri-he-thong'
 
 function setup(rows: Array<{ maTaiKhoan: string }> = []) {
   return {

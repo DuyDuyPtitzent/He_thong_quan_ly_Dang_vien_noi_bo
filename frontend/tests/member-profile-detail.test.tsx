@@ -3,7 +3,7 @@ import { act, cleanup, render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { MemberProfileDetailPage } from '@/features/member-profiles/pages/MemberProfileDetailPage'
+import { ChiTietHoSoDangVienPage } from '@/features/ho-so-dang-vien/quan-ly-ho-so/chi-tiet/pages/ChiTietHoSoDangVienPage'
 
 const mocks = vi.hoisted(() => ({
   detail: vi.fn(), membershipHistory: vi.fn(), partyProcess: vi.fn(), positionAssignments: vi.fn(), changeHistory: vi.fn(),
@@ -11,12 +11,12 @@ const mocks = vi.hoisted(() => ({
 }))
 
 vi.mock('@/core/auth/auth-context', () => ({ useAuth: () => ({ taiKhoan: { quyenDangHoatDong: mocks.permissions } }) }))
-vi.mock('@/features/member-profiles/api/member-profiles.api', () => ({ memberProfilesApi: {
+vi.mock('@/features/ho-so-dang-vien/quan-ly-ho-so/api/ho-so-dang-vien.api', () => ({ hoSoDangVienApi: {
   detail: mocks.detail, membershipHistory: mocks.membershipHistory, partyProcess: mocks.partyProcess,
   positionAssignments: mocks.positionAssignments, changeHistory: mocks.changeHistory,
 } }))
 
-describe('MemberProfileDetailPage', () => {
+describe('ChiTietHoSoDangVienPage', () => {
   afterEach(cleanup)
 
   beforeEach(() => {
@@ -42,7 +42,7 @@ describe('MemberProfileDetailPage', () => {
 
   const renderPage = () => {
     const client = new QueryClient({ defaultOptions: { queries: { retry: false } } })
-    return render(<QueryClientProvider client={client}><MemoryRouter initialEntries={['/profile-id']}><Routes><Route path="/:profileId" element={<MemberProfileDetailPage />} /></Routes></MemoryRouter></QueryClientProvider>)
+    return render(<QueryClientProvider client={client}><MemoryRouter initialEntries={['/profile-id']}><Routes><Route path="/:profileId" element={<ChiTietHoSoDangVienPage />} /></Routes></MemoryRouter></QueryClientProvider>)
   }
 
   it('shows the shared required-field completion measure and loads membership history when opened', async () => {

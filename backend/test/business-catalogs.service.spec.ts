@@ -1,6 +1,6 @@
 import { BadRequestException, ForbiddenException } from '@nestjs/common'
 import { describe, expect, it, vi } from 'vitest'
-import { DanhMucNghiepVuService } from '../src/modules/system-settings/business-catalogs.service'
+import { DanhMucNghiepVuService } from '../src/modules/cau-hinh-he-thong/danh-muc-nghiep-vu.service'
 
 const actor = { maTaiKhoan: '00000000-0000-4000-8000-000000000001', maPhien: '00000000-0000-4000-8000-000000000002' } as never
 function setup() {

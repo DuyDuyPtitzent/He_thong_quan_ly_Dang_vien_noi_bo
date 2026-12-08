@@ -4,11 +4,11 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { PrivateFileStorageService } from '../src/common/private-storage/private-file-storage.service'
-import { MemberProfileDocumentsService } from '../src/modules/member-profiles/member-profile-documents.service'
+import { TaiLieuHoSoService } from '../src/modules/ho-so-dang-vien/tai-lieu-ho-so.service'
 
 describe('member profile document shared-storage regression', () => {
   let root = ''
-  let service: MemberProfileDocumentsService
+  let service: TaiLieuHoSoService
   let storageKey = ''
   const bytes = Buffer.from('%PDF-1.7\nprofile fixture')
   const actor = { maTaiKhoan: '00000000-0000-4000-8000-000000000001', maPhien: '00000000-0000-4000-8000-000000000002' }
@@ -22,7 +22,7 @@ describe('member profile document shared-storage regression', () => {
     const tx = { taiLieuHoSoDangVien: { create: vi.fn().mockImplementation(({ data }: { data: { khoaLuuTru: string } }) => { storageKey = data.khoaLuuTru; return doc }) }, nhatKyKiemToan: { create: vi.fn().mockResolvedValue({}) } }
     const prisma = { $transaction: vi.fn((callback: (tx: any) => unknown) => callback(tx)), taiLieuHoSoDangVien: { findFirst: vi.fn().mockImplementation(() => ({ khoaLuuTru: storageKey, tenTepGoc: 'giay-to.pdf', kieuNoiDung: 'application/pdf' })) } }
     const permissions = { kiemTra: vi.fn().mockResolvedValue(undefined) }
-    service = new MemberProfileDocumentsService(prisma as never, permissions as never, storage)
+    service = new TaiLieuHoSoService(prisma as never, permissions as never, storage)
   })
   afterEach(async () => { await rm(root, { recursive: true, force: true }) })
 

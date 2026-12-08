@@ -1,6 +1,6 @@
 import 'reflect-metadata'
 import { describe, expect, it, vi } from 'vitest'
-import { ChotDiemDanhService } from '../src/modules/resolution-learning/attendance-finalization.service'
+import { ChotDiemDanhService } from '../src/modules/hoc-tap-nghi-quyet/diem-danh/chot-diem-danh.service'
 
 const actor = { maTaiKhoan: 'actor', maPhien: 'session' } as never
 const roster = [

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { toLocalDateInput, toLocalDateTimeIso } from '@/features/resolution-learning/services/campaign-format'
+import { toLocalDateInput, toLocalDateTimeIso } from '@/features/hoc-tap-nghi-quyet/dot-hoc/services/dinh-dang-dot-hoc.ts'
 
 describe('resolution learning campaign date contract', () => {
   it('adds the browser local offset to a calendar date without shifting its day', () => {

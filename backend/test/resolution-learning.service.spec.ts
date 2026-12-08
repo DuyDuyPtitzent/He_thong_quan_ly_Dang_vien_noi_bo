@@ -2,8 +2,8 @@ import { BadRequestException, ConflictException, ForbiddenException } from '@nes
 import { plainToInstance } from 'class-transformer'
 import { validateSync } from 'class-validator'
 import { describe, expect, it, vi } from 'vitest'
-import { HocTapNghiQuyetService } from '../src/modules/resolution-learning/learning.service'
-import { TaoBuoiHocDto } from '../src/modules/resolution-learning/learning.dto'
+import { HocTapNghiQuyetService } from '../src/modules/hoc-tap-nghi-quyet/dot-hoc/dot-hoc.service'
+import { TaoBuoiHocDto } from '../src/modules/hoc-tap-nghi-quyet/dot-hoc/dot-hoc.dto'
 
 const actor = { maTaiKhoan: '00000000-0000-4000-8000-000000000001', maPhien: '00000000-0000-4000-8000-000000000002' } as never
 const unit = '00000000-0000-4000-8000-000000000011'

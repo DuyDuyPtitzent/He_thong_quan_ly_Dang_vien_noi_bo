@@ -2,19 +2,19 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { MyMemberProfileUpdatePage } from '@/features/my-profile/pages/MyMemberProfileUpdatePage'
+import { MyDeNghiCapNhatHoSoPage } from '@/features/ho-so-dang-vien/ho-so-ca-nhan/pages/DeNghiCapNhatHoSoCaNhanPage'
 
 const mocks = vi.hoisted(() => ({ permissions: ['HO_SO_CA_NHAN_TU_CAP_NHAT', 'HO_SO_CA_NHAN_XEM'] as string[], profile: vi.fn(), updateWindow: vi.fn(), updateRequests: vi.fn(), submitUpdateRequest: vi.fn(), cancelUpdateRequest: vi.fn() }))
 vi.mock('@/core/auth/auth-context', () => ({ useAuth: () => ({ taiKhoan: { quyenDangHoatDong: mocks.permissions } }) }))
-vi.mock('@/features/my-profile/api/my-profile.api', () => ({ myProfileApi: { profile: mocks.profile, updateWindow: mocks.updateWindow, updateRequests: mocks.updateRequests, submitUpdateRequest: mocks.submitUpdateRequest, cancelUpdateRequest: mocks.cancelUpdateRequest } }))
-vi.mock('@/shared/components/MyProfileAvatar', () => ({ MyProfileAvatar: () => <div aria-label="Ảnh đại diện" /> }))
+vi.mock('@/features/ho-so-dang-vien/ho-so-ca-nhan/api/ho-so-ca-nhan.api', () => ({ hoSoCaNhanApi: { profile: mocks.profile, updateWindow: mocks.updateWindow, updateRequests: mocks.updateRequests, submitUpdateRequest: mocks.submitUpdateRequest, cancelUpdateRequest: mocks.cancelUpdateRequest } }))
+vi.mock('@/features/ho-so-dang-vien/ho-so-ca-nhan/components/AnhDaiDienCaNhan', () => ({ AnhDaiDienCaNhan: () => <div aria-label="Ảnh đại diện" /> }))
 
 function renderPage() {
   const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } })
-  return render(<MemoryRouter><QueryClientProvider client={queryClient}><MyMemberProfileUpdatePage /></QueryClientProvider></MemoryRouter>)
+  return render(<MemoryRouter><QueryClientProvider client={queryClient}><MyDeNghiCapNhatHoSoPage /></QueryClientProvider></MemoryRouter>)
 }
 
-describe('MyMemberProfileUpdatePage date fields', () => {
+describe('MyDeNghiCapNhatHoSoPage date fields', () => {
   afterEach(() => { cleanup(); vi.clearAllMocks() })
 
   it('saves a selected date-only value from the shared picker', async () => {

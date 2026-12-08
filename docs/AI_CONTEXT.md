@@ -2,7 +2,7 @@
 
 ## Trạng thái thực tế
 
-Repository tách riêng `frontend/` (React/Vite) và `backend/` (NestJS/Prisma/PostgreSQL). Database phát triển đã áp dụng Prisma migration tạo 20 bảng theo `docs/THIET_KE_CSDL_TONG_THE.md`; có cấu hình, logging request, exception filter, endpoint sức khỏe, API xác thực và bootstrap tài khoản đầu tiên bằng CLI thủ công. Backend đã có nền RBAC Permission + Assignment + Scope, API quản trị Role/Assignment và API cây tổ chức. Frontend hiện tích hợp một số API hồ sơ Đảng viên/cập nhật hồ sơ; cần kiểm tra module Backend và hợp đồng hiện tại trước khi kết luận phạm vi nghiệp vụ đã có phía máy chủ. Chưa có dữ liệu tổ chức/PTIT được tạo theo đặc tả. Không mô tả mục tiêu chưa triển khai là đã hoàn thành.
+Repository tách riêng `frontend/` (React/Vite) và `backend/` (NestJS/Prisma/PostgreSQL). Database phát triển đã áp dụng Prisma migration tạo 20 bảng theo `docs/THIET_KE_CSDL_TONG_THE.md`; có cấu hình, logging request, exception filter, endpoint sức khỏe, API xác thực và bootstrap tài khoản đầu tiên bằng CLI thủ công. Backend hiện có RBAC Permission + Assignment + Scope, API quản trị Role/Assignment, tổ chức, năm học, danh mục nghiệp vụ, tài khoản, hồ sơ/cập nhật hồ sơ, học tập nghị quyết/điểm danh/tài liệu và nhật ký hệ thống. Trước khi nhận định một nghiệp vụ đã triển khai đầy đủ, cần đối chiếu route, service, Permission/Scope, test và tài liệu của chính luồng đó. Chưa có dữ liệu tổ chức/PTIT được tạo theo đặc tả. Không mô tả mục tiêu chưa triển khai là đã hoàn thành.
 
 ## Quyết định đã duyệt
 
@@ -24,15 +24,15 @@ Repository tách riêng `frontend/` (React/Vite) và `backend/` (NestJS/Prisma/P
 - Quy trình bootstrap tài khoản đầu tiên đã duyệt và triển khai: chạy thủ công `npm run bootstrap:admin` trong backend, chỉ khi bảng tài khoản rỗng; mật khẩu nhập kín, không ghi log, tài khoản buộc đổi mật khẩu lần đầu. Bootstrap không tự gán Role/Permission.
 - Ưu tiên phiên bản tối thiểu: quản lý tổ chức và phân quyền, sau đó hồ sơ Đảng viên cơ bản.
 - Đường dẫn giao diện lập trình, tên trường dữ liệu JSON, tên bảng/cột và mã nghiệp vụ do dự án định nghĩa dùng tiếng Việt không dấu. Giao diện và tài liệu dùng tiếng Việt có dấu. Tên chuẩn thư viện/giao thức giữ nguyên.
-- Tên thư mục và file mã nguồn dùng tiếng Anh theo quy ước phổ biến của TypeScript/NestJS; xem `AGENTS.md` và `docs/architecture.md`.
-- Tên model, enum, trường và quan hệ Prisma phải là tiếng Việt không dấu (model/enum PascalCase, trường/quan hệ camelCase) để đồng bộ với tên CSDL; giữ tên file/thư mục mã nguồn bằng tiếng Anh.
+- Tên thư mục/file nghiệp vụ và identifier nghiệp vụ dùng tiếng Việt không dấu theo `AGENTS.md`, `docs/architecture.md` và ADR-0001. Giữ tên chuẩn của thư mục kỹ thuật, framework/thư viện, shadcn/ui và các định danh có ảnh hưởng hợp đồng.
+- Tên model, enum, trường và quan hệ Prisma phải là tiếng Việt không dấu (model/enum PascalCase, trường/quan hệ camelCase) để đồng bộ với tên CSDL. File/thư mục nghiệp vụ dùng tiếng Việt không dấu theo ADR-0001; thư mục kỹ thuật, framework/thư viện giữ tên chuẩn.
 - Giai đoạn thiết kế A–F và roadmap đã được duyệt. Các mặc định về đăng nhập, khởi tạo quản trị, hiệu lực thay đổi, backup và audit được ghi trong ADR.
 
 ## Hướng dẫn khôi phục ngữ cảnh
 
 ### Cấu trúc frontend hiện tại
 
-Frontend được tổ chức theo feature nghiệp vụ. Các feature hiện có gồm `accounts/`, `member-profiles/`, `my-profile/`, `profile-updates/`, `authorization/`, `organizations/`, `dashboard/`, `settings/`, `auth/` và `developer/`. Trong từng feature, dùng `pages/`, `components/`, `api/`, `types/`, `validation/`, `constants/`, `services/`, `hooks/` khi cần; không bắt buộc tạo đủ các lớp. Router ở `app/` chỉ lắp ghép trang. `shared/`, `core/`, `layouts/` không phụ thuộc feature và các feature không tạo chu trình phụ thuộc. Tham chiếu `docs/architecture.md` để biết ranh giới lớp và `docs/sidebar-module-conventions.md` để biết quy hoạch menu. Trước khi tạo feature/chức năng mới, phải đọc tài liệu quy hoạch Sidebar và xác định nhóm phù hợp.
+Frontend được tổ chức theo feature nghiệp vụ: `tai-khoan/`, `ho-so-dang-vien/` (gồm `quan-ly-ho-so/`, `ho-so-ca-nhan/`, `cap-nhat-ho-so/`), `phan-quyen/`, `to-chuc/`, `nam-hoc/`, `hoc-tap-nghi-quyet/` (gồm `dot-hoc/`, `buoi-hoc/`, `diem-danh/`, `thong-ke/`), `nhat-ky-he-thong/`, `bang-dieu-khien/`, `cai-dat/`, `xac-thuc/`, `phat-trien/`. Trong từng chức năng, dùng các thư mục kỹ thuật `pages/`, `components/`, `api/`, `types/`, `validation/`, `constants/`, `services/`, `hooks/` khi cần; không bắt buộc tạo đủ lớp. Router ở `app/` chỉ lắp ghép trang. `shared/`, `core/`, `layouts/` không phụ thuộc feature và các feature không tạo chu trình phụ thuộc. Tham chiếu `docs/architecture.md` và `docs/sidebar-module-conventions.md`.
 
 1. Đọc `AGENTS.md` và `docs/SESSION_HANDOFF.md`.
 2. Đọc ADR `docs/adr/0001-kien-truc-nen-tang.md` khi thay đổi kiến trúc, mô hình dữ liệu, auth hoặc phân quyền.
@@ -46,7 +46,7 @@ Frontend được tổ chức theo feature nghiệp vụ. Các feature hiện c�
 ## Việc cần chốt trước khi triển khai nghiệp vụ
 
 - Xác nhận danh mục trạng thái tài khoản hoạt động (hiện mã triển khai dùng `DANG_HOAT_DONG`) và phân công Role/Permission ban đầu sau khi ma trận quyền được duyệt.
-- Permission quản trị cấu hình/vận hành và phạm vi nhật ký đã được đưa vào thiết kế/Role cao nhất; các module cấu hình/ops chưa triển khai. Thời lượng/cách mở cửa sổ tự cập nhật và một số bước chuyển sinh hoạt vẫn cần chốt trước khi triển khai các phần nghiệp vụ tương ứng.
+- Module danh mục nghiệp vụ, nhật ký hệ thống và các luồng vận hành hiện hữu đã có code; trước thay đổi tiếp theo phải xác minh từng endpoint. Thời lượng/cách mở cửa sổ tự cập nhật và một số bước chuyển sinh hoạt vẫn cần chốt trước khi triển khai các phần nghiệp vụ tương ứng.
 - SSO được hoãn tới khi nhà trường cung cấp phương thức và quyền tích hợp; không chặn thiết kế tài khoản nội bộ.
 - Danh mục quyền ban đầu cần được rà soát theo chức năng; vai trò chứa nhiều quyền theo ma trận, không mặc định theo chức danh.
 - Rà soát trường hồ sơ cơ bản với đơn vị nghiệp vụ trước giai đoạn hồ sơ; không tự thêm trường nhạy cảm.

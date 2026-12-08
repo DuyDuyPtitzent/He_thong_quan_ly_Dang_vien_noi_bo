@@ -13,6 +13,7 @@ export default tseslint.config(
       '**/node_modules/**',
       'playwright-report',
       'test-results',
+      'public/tinymce/**',
     ],
   },
   js.configs.recommended,
@@ -29,6 +30,10 @@ export default tseslint.config(
   },
   {
     files: ['**/*.ts'],
+    languageOptions: { globals: { ...globals.node } },
+  },
+  {
+    files: ['**/*.mjs'],
     languageOptions: { globals: { ...globals.node } },
   },
 )

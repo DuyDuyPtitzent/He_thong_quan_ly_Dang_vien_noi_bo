@@ -3,8 +3,8 @@ import { ForbiddenException } from '@nestjs/common'
 import { plainToInstance } from 'class-transformer'
 import { validate } from 'class-validator'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { DiemDanhThuCongService } from '../src/modules/resolution-learning/attendance-manual.service'
-import { GuiYeuCauCongKhaiDto } from '../src/modules/resolution-learning/attendance.dto'
+import { DiemDanhThuCongService } from '../src/modules/hoc-tap-nghi-quyet/diem-danh/diem-danh-thu-cong.service'
+import { GuiYeuCauCongKhaiDto } from '../src/modules/hoc-tap-nghi-quyet/diem-danh/diem-danh.dto'
 
 const actor = { maTaiKhoan: 'actor', maPhien: 'session' } as never
 const buoi = { ma: 'buoi', trangThai: 'DANG_DIEN_RA', yeuCauPheDuyet: false, phamVi: [{ maDonVi: 'unit' }] }

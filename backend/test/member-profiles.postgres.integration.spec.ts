@@ -1,3 +1,7 @@
+import { ConfigService } from '@nestjs/config'
+import { PrivateFileStorageService } from '../src/common/private-storage'
+import { TaiLieuHoSoService } from '../src/modules/ho-so-dang-vien/tai-lieu-ho-so.service'
+import { DataTransferService } from '../src/modules/data-transfer'
 import 'dotenv/config'
 import { randomUUID } from 'node:crypto'
 import type { INestApplication } from '@nestjs/common'
@@ -5,15 +9,15 @@ import { ForbiddenException } from '@nestjs/common'
 import { Test } from '@nestjs/testing'
 import request from 'supertest'
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest'
-import { PrismaPg } from '@prisma/adapter-pg'
+import { moCoSoDuLieuKiemThu } from './disposable-db'
 import { PrismaClient } from '../src/infrastructure/database/generated/prisma/client'
 import { cauHinhUngDung } from '../src/app.config'
-import { XacThucGuard } from '../src/modules/auth/auth.guard'
-import { PhanQuyenGuard } from '../src/modules/authorization/authorization.guard'
-import { BamMatKhauService } from '../src/modules/auth/password-hasher'
-import { HoSoDangVienController } from '../src/modules/member-profiles/member-profiles.controller'
-import { HoSoDangVienService } from '../src/modules/member-profiles/member-profiles.service'
-import { YeuCauCapNhatHoSoService } from '../src/modules/member-profiles/member-profile-updates.service'
+import { XacThucGuard } from '../src/modules/xac-thuc/xac-thuc.guard'
+import { PhanQuyenGuard } from '../src/modules/phan-quyen/phan-quyen.guard'
+import { BamMatKhauService } from '../src/modules/xac-thuc/bam-mat-khau'
+import { HoSoDangVienController } from '../src/modules/ho-so-dang-vien/ho-so-dang-vien.controller'
+import { HoSoDangVienService } from '../src/modules/ho-so-dang-vien/ho-so-dang-vien.service'
+import { YeuCauCapNhatHoSoService } from '../src/modules/ho-so-dang-vien/cap-nhat-ho-so.service'
 
 const integrationEnabled = process.env.CHAY_KIEM_THU_POSTGRES === '1'
 const integration = integrationEnabled ? describe : describe.skip
@@ -65,9 +69,7 @@ integration('HoSoDangVienService với PostgreSQL phát triển', () => {
   let rejectionRequesterId: string | undefined
 
   beforeAll(async () => {
-    const connectionString = process.env.KET_NOI_CO_SO_DU_LIEU
-    if (!connectionString) throw new Error('Thiếu KET_NOI_CO_SO_DU_LIEU cho kiểm thử tích hợp.')
-    prisma = new PrismaClient({ adapter: new PrismaPg(connectionString) })
+    prisma = await moCoSoDuLieuKiemThu()
     const priorFixtures = await prisma.taiKhoanNguoiDung.findMany({ where: { matKhauBam: 'chi-dung-trong-kiem-thu' }, select: { ma: true } })
     await donDuLieuThuNghiem(prisma, priorFixtures.map(({ ma }) => ma))
     actorId = priorFixtures[0]?.ma ?? (await prisma.taiKhoanNguoiDung.create({ data: {
@@ -81,11 +83,13 @@ integration('HoSoDangVienService với PostgreSQL phát triển', () => {
       kiemTra: permissionCheck,
       layDonViTrongPhamVi: async () => ({ coQuyen: true, toanHeThong: true, maDonVi: [] }),
     }
-    service = new HoSoDangVienService(prisma as never, permissions as never, new BamMatKhauService())
+    service = new HoSoDangVienService(prisma as never, permissions as never, new BamMatKhauService(), new DataTransferService())
     updateService = new YeuCauCapNhatHoSoService(prisma as never, permissions as never, { get: () => './storage/private' } as never)
     const testingModule = await Test.createTestingModule({
       controllers: [HoSoDangVienController],
       providers: [
+        { provide: ConfigService, useValue: new ConfigService(process.env) },
+        { provide: TaiLieuHoSoService, useValue: new TaiLieuHoSoService(prisma as never, permissions as never, new PrivateFileStorageService(new ConfigService(process.env))) },
         { provide: HoSoDangVienService, useValue: service },
         { provide: YeuCauCapNhatHoSoService, useValue: updateService },
       ],

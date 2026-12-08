@@ -1,9 +1,9 @@
 import 'reflect-metadata'
 import { describe, expect, it } from 'vitest'
 import { GUARDS_METADATA } from '@nestjs/common/constants'
-import { XacThucGuard } from '../src/modules/auth/auth.guard'
-import { PERMISSION_METADATA } from '../src/modules/authorization/authorization.types'
-import { HoSoDangVienController } from '../src/modules/member-profiles/member-profiles.controller'
+import { XacThucGuard } from '../src/modules/xac-thuc/xac-thuc.guard'
+import { PERMISSION_METADATA } from '../src/modules/phan-quyen/phan-quyen.types'
+import { HoSoDangVienController } from '../src/modules/ho-so-dang-vien/ho-so-dang-vien.controller'
 
 describe('HoSoDangVienController', () => {
   it('keeps authentication on list routes and lets their services enforce the requested unit scopes', () => {

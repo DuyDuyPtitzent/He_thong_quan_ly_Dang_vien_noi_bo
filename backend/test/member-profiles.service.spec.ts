@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest'
 import { BadRequestException, ForbiddenException } from '@nestjs/common'
 import { DataTransferService } from '../src/modules/data-transfer/data-transfer.service'
-import { HoSoDangVienService } from '../src/modules/member-profiles/member-profiles.service'
+import { HoSoDangVienService } from '../src/modules/ho-so-dang-vien/ho-so-dang-vien.service'
 
 describe('HoSoDangVienService', () => {
   it('exports only requested fields without calling the list-view service', async () => {

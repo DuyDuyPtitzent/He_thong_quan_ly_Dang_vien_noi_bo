@@ -23,7 +23,7 @@ const attachmentVariants = cva(
   }
 )
 
-function Attachment({
+function TepDinhKem({
   className,
   state = "done",
   size = "default",
@@ -61,7 +61,7 @@ const attachmentMediaVariants = cva(
   }
 )
 
-function AttachmentMedia({
+function TepDinhKemMedia({
   className,
   variant = "icon",
   ...props
@@ -76,7 +76,7 @@ function AttachmentMedia({
   )
 }
 
-function AttachmentContent({
+function TepDinhKemContent({
   className,
   ...props
 }: React.ComponentProps<"div">) {
@@ -92,7 +92,7 @@ function AttachmentContent({
   )
 }
 
-function AttachmentTitle({
+function TepDinhKemTitle({
   className,
   ...props
 }: React.ComponentProps<"span">) {
@@ -108,7 +108,7 @@ function AttachmentTitle({
   )
 }
 
-function AttachmentDescription({
+function TepDinhKemDescription({
   className,
   ...props
 }: React.ComponentProps<"span">) {
@@ -125,7 +125,7 @@ function AttachmentDescription({
   )
 }
 
-function AttachmentActions({
+function TepDinhKemActions({
   className,
   ...props
 }: React.ComponentProps<"div">) {
@@ -141,7 +141,7 @@ function AttachmentActions({
   )
 }
 
-function AttachmentAction({
+function TepDinhKemAction({
   className,
   variant,
   size = "icon-xs",
@@ -158,7 +158,7 @@ function AttachmentAction({
   )
 }
 
-function AttachmentTrigger({
+function TepDinhKemTrigger({
   className,
   asChild = false,
   type,
@@ -178,7 +178,7 @@ function AttachmentTrigger({
   )
 }
 
-function AttachmentGroup({ className, ...props }: React.ComponentProps<"div">) {
+function TepDinhKemGroup({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="attachment-group"
@@ -192,13 +192,13 @@ function AttachmentGroup({ className, ...props }: React.ComponentProps<"div">) {
 }
 
 export {
-  Attachment,
-  AttachmentGroup,
-  AttachmentMedia,
-  AttachmentContent,
-  AttachmentTitle,
-  AttachmentDescription,
-  AttachmentActions,
-  AttachmentAction,
-  AttachmentTrigger,
+  TepDinhKem,
+  TepDinhKemGroup,
+  TepDinhKemMedia,
+  TepDinhKemContent,
+  TepDinhKemTitle,
+  TepDinhKemDescription,
+  TepDinhKemActions,
+  TepDinhKemAction,
+  TepDinhKemTrigger,
 }

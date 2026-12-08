@@ -6,7 +6,7 @@ import { createInterface } from 'node:readline/promises'
 import { userInfo } from 'node:os'
 import { PrismaPg } from '@prisma/adapter-pg'
 import { Prisma, PrismaClient } from '../infrastructure/database/generated/prisma/client'
-import { BamMatKhauService } from '../modules/auth/password-hasher'
+import { BamMatKhauService } from '../modules/xac-thuc'
 import {
   demQuanTriVienToanHeThongHopLe,
   khoaKiemTraQuanTriVienCuoi,
@@ -15,7 +15,7 @@ import {
   systemAdministratorRoleDescription,
   systemAdministratorRoleCode,
   yeuCauConQuanTriVienHopLe,
-} from '../modules/authorization/system-administrator.policy'
+} from '../modules/phan-quyen'
 
 const active = 'DANG_HOAT_DONG'
 

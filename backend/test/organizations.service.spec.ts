@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest'
-import { ToChucService } from '../src/modules/organizations/organizations.service'
-import { TaoDonViDto } from '../src/modules/organizations/organizations.dto'
+import { ToChucService } from '../src/modules/to-chuc/to-chuc.service'
+import { TaoDonViDto } from '../src/modules/to-chuc/to-chuc.dto'
 
 const actor = { maTaiKhoan: 'admin-1', tenDangNhap: 'admin', doiMatKhauLanDau: false, maPhien: 'session-1' }
 

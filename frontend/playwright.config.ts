@@ -1,10 +1,12 @@
 import { defineConfig, devices } from '@playwright/test'
+const port = Number(process.env.E2E_FRONTEND_PORT ?? 4173)
 export default defineConfig({
   testDir: './e2e',
-  use: { baseURL: 'http://127.0.0.1:4173', ...devices['Desktop Chrome'] },
+  globalTimeout: 180_000,
+  use: { baseURL: `http://127.0.0.1:${port}`, ...devices['Desktop Chrome'] },
   webServer: {
-    command: 'npm run dev -- --host 127.0.0.1 --port 4173',
-    port: 4173,
-    reuseExistingServer: !process.env.CI,
+    command: `node node_modules/vite/bin/vite.js --host 127.0.0.1 --port ${port} --strictPort`,
+    port,
+    reuseExistingServer: false,
   },
 })

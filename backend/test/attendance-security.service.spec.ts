@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import { BaoMatDiemDanhService } from '../src/modules/resolution-learning/attendance-security.service'
+import { BaoMatDiemDanhService } from '../src/modules/hoc-tap-nghi-quyet/diem-danh/bao-mat-diem-danh.service'
 
 const secret = Buffer.alloc(32, 41).toString('base64url')
 function createSecurity() {

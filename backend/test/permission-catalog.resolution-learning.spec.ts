@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { permissionCatalog, permissionMetadata } from '../src/modules/authorization/permission-catalog'
+import { permissionCatalog, permissionMetadata } from '../src/modules/phan-quyen/danh-muc-quyen'
 
 describe('Permission Catalog học tập nghị quyết', () => {
   it('uses the existing scoped personal-information Permission without a CCCD-specific Permission', () => {

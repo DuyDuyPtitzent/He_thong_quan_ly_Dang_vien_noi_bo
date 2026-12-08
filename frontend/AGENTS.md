@@ -1,0 +1,13 @@
+# Frontend architecture rules
+
+- Follow the root `AGENTS.md` and `docs/architecture.md`; this file adds feature-boundary rules.
+- `app` composes routes/providers; `core` owns HTTP/session/application infrastructure; `layouts` owns application frames; `shared` contains business-neutral UI; each feature owns its API and business presentation.
+- Do not import a feature from `core` or `shared`. Features may use another feature only through its documented `index.ts` public API. Keep route composition in `app`.
+- Do not create barrel files at every folder. Publish only stable contracts needed by real consumers; avoid internal imports through a barrel.
+- Keep APIs independent of UI components. Keep pure mapping/formatting in services and page components focused on orchestration.
+- Place new code by business domain, then independent function, then technical layer. A domain with several workflows must not collect unrelated pages, forms and adapters in one domain-level components/pages directory. Create a layer only when it contains code. Shared domain types/adapters may live at the lowest common domain ancestor when several workflows really consume the same contract.
+- A new page should identify its workflow, existing sidebar group, API owner, Permission and supported Assignment Scopes before implementation. Reuse the current query client, HTTP client, page primitives and theme tokens. Extract a component for an independent interaction or state lifecycle; keep tightly coupled orchestration together. Apply SOLID, DRY, KISS and YAGNI through explicit responsibilities and real consumers.
+- Check static imports, re-exports, relative/alias paths and literal dynamic imports with architecture fixtures. Review computed dynamic imports and cache invalidation on Assignment changes manually. Keep an explicit dependency reason for each cross-feature public API consumer.
+- Preserve URL routes, API contracts, Permission/Scope checks, visual layout and interaction during structural changes.
+- Business directories use Vietnamese without diacritics in `kebab-case`; React component filenames use Vietnamese without diacritics in `PascalCase`. Business identifiers use Vietnamese without diacritics; React hooks retain the `use` prefix. Keep technical directories, framework/library APIs, and shadcn/ui primitive names unchanged. Preserve identifiers that affect contracts, serialization, reflection, injection, OpenAPI or framework lifecycle.
+- Run `npm run architecture:check` for feature-boundary changes, then targeted typecheck/tests/build. Playwright UI review is required only when the rendered interface or interaction changes.

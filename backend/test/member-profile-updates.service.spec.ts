@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest'
-import { YeuCauCapNhatHoSoService } from '../src/modules/member-profiles/member-profile-updates.service'
-import { editableProfileFields } from '../src/modules/member-profiles/member-profile-updates.dto'
+import { YeuCauCapNhatHoSoService } from '../src/modules/ho-so-dang-vien/cap-nhat-ho-so.service'
+import { editableProfileFields } from '../src/modules/ho-so-dang-vien/cap-nhat-ho-so.dto'
 
 describe('YeuCauCapNhatHoSoService', () => {
   it('includes the independently managed party cohort among approvable profile fields', async () => {

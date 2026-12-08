@@ -3,12 +3,12 @@ import { ValidationPipe, type INestApplication } from '@nestjs/common'
 import { Test } from '@nestjs/testing'
 import request from 'supertest'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { CongKhaiDiemDanhController, VanHanhDiemDanhController } from '../src/modules/resolution-learning/attendance.controller'
-import { VanHanhDiemDanhService } from '../src/modules/resolution-learning/attendance-operations.service'
-import { XuLyYeuCauDiemDanhService } from '../src/modules/resolution-learning/attendance-requests.service'
-import { DiemDanhThuCongService } from '../src/modules/resolution-learning/attendance-manual.service'
-import { ChotDiemDanhService } from '../src/modules/resolution-learning/attendance-finalization.service'
-import { XacThucService } from '../src/modules/auth/auth.service'
+import { CongKhaiDiemDanhController, VanHanhDiemDanhController } from '../src/modules/hoc-tap-nghi-quyet/diem-danh/diem-danh.controller'
+import { VanHanhDiemDanhService } from '../src/modules/hoc-tap-nghi-quyet/diem-danh/van-hanh-diem-danh.service'
+import { XuLyYeuCauDiemDanhService } from '../src/modules/hoc-tap-nghi-quyet/diem-danh/yeu-cau-diem-danh.service'
+import { DiemDanhThuCongService } from '../src/modules/hoc-tap-nghi-quyet/diem-danh/diem-danh-thu-cong.service'
+import { ChotDiemDanhService } from '../src/modules/hoc-tap-nghi-quyet/diem-danh/chot-diem-danh.service'
+import { XacThucService } from '../src/modules/xac-thuc/xac-thuc.service'
 
 describe('Public attendance API HTTP contract', () => {
   let app: INestApplication | undefined
@@ -49,7 +49,7 @@ describe('Public attendance API HTTP contract', () => {
     const actor = { maTaiKhoan: '00000000-0000-4000-8000-000000000001', maPhien: '00000000-0000-4000-8000-000000000002' }
     const service = { qr: vi.fn().mockResolvedValue({ token: 'short-lived-token' }), tuDiemDanh: vi.fn().mockResolvedValue({ ketQua: 'CO_MAT' }) }
     const module = await Test.createTestingModule({ controllers: [VanHanhDiemDanhController], providers: [{ provide: VanHanhDiemDanhService, useValue: service }, { provide: XuLyYeuCauDiemDanhService, useValue: {} }, { provide: DiemDanhThuCongService, useValue: {} }, { provide: ChotDiemDanhService, useValue: {} }] })
-      .overrideGuard((await import('../src/modules/auth/auth.guard')).XacThucGuard).useValue({ canActivate: (context: { switchToHttp: () => { getRequest: () => { taiKhoanDaXacThuc?: unknown } } }) => { context.switchToHttp().getRequest().taiKhoanDaXacThuc = actor; return true } })
+      .overrideGuard((await import('../src/modules/xac-thuc/xac-thuc.guard')).XacThucGuard).useValue({ canActivate: (context: { switchToHttp: () => { getRequest: () => { taiKhoanDaXacThuc?: unknown } } }) => { context.switchToHttp().getRequest().taiKhoanDaXacThuc = actor; return true } })
       .compile()
     app = module.createNestApplication(); app.setGlobalPrefix('api/v1'); await app.init()
     const response = await request(app.getHttpServer()).get('/api/v1/buoi/00000000-0000-4000-8000-000000000010/qr').expect(200)
@@ -62,7 +62,7 @@ describe('Public attendance API HTTP contract', () => {
     const actor = { maTaiKhoan: '00000000-0000-4000-8000-000000000001', maPhien: '00000000-0000-4000-8000-000000000002' }
     const service = { tuDiemDanh: vi.fn().mockResolvedValue({ ketQua: 'CO_MAT', choPheDuyet: false }) }
     const module = await Test.createTestingModule({ controllers: [VanHanhDiemDanhController], providers: [{ provide: VanHanhDiemDanhService, useValue: service }, { provide: XuLyYeuCauDiemDanhService, useValue: {} }, { provide: DiemDanhThuCongService, useValue: {} }, { provide: ChotDiemDanhService, useValue: {} }] })
-      .overrideGuard((await import('../src/modules/auth/auth.guard')).XacThucGuard).useValue({ canActivate: (context: { switchToHttp: () => { getRequest: () => { taiKhoanDaXacThuc?: unknown } } }) => { context.switchToHttp().getRequest().taiKhoanDaXacThuc = actor; return true } }).compile()
+      .overrideGuard((await import('../src/modules/xac-thuc/xac-thuc.guard')).XacThucGuard).useValue({ canActivate: (context: { switchToHttp: () => { getRequest: () => { taiKhoanDaXacThuc?: unknown } } }) => { context.switchToHttp().getRequest().taiKhoanDaXacThuc = actor; return true } }).compile()
     app = module.createNestApplication(); app.setGlobalPrefix('api/v1'); app.useGlobalPipes(new ValidationPipe({ transform: true, whitelist: true, forbidNonWhitelisted: true })); await app.init()
     const path = '/api/v1/buoi/00000000-0000-4000-8000-000000000010/tu-diem-danh'
     await request(app.getHttpServer()).post(path).send({ token: 'signed-qr-token' }).expect(200)
@@ -88,7 +88,7 @@ describe('Public attendance API HTTP contract', () => {
     const actor = { maTaiKhoan: '00000000-0000-4000-8000-000000000001', maPhien: '00000000-0000-4000-8000-000000000002' }
     const requestService = { danhSach: vi.fn().mockResolvedValue({ duLieu: [], phanTrang: { trang: 1, gioiHan: 5, tongSo: 0 } }), chiTiet: vi.fn().mockResolvedValue({ ma: 'request-1' }), xoa: vi.fn().mockResolvedValue({ ma: 'request-1', daXoa: true }), xacMinh: vi.fn().mockResolvedValue({ ma: 'request-1', trangThai: 'CHO_PHE_DUYET' }) }
     const module = await Test.createTestingModule({ controllers: [VanHanhDiemDanhController], providers: [{ provide: VanHanhDiemDanhService, useValue: {} }, { provide: XuLyYeuCauDiemDanhService, useValue: requestService }, { provide: DiemDanhThuCongService, useValue: {} }, { provide: ChotDiemDanhService, useValue: {} }] })
-      .overrideGuard((await import('../src/modules/auth/auth.guard')).XacThucGuard).useValue({ canActivate: (context: { switchToHttp: () => { getRequest: () => { taiKhoanDaXacThuc?: unknown } } }) => { context.switchToHttp().getRequest().taiKhoanDaXacThuc = actor; return true } })
+      .overrideGuard((await import('../src/modules/xac-thuc/xac-thuc.guard')).XacThucGuard).useValue({ canActivate: (context: { switchToHttp: () => { getRequest: () => { taiKhoanDaXacThuc?: unknown } } }) => { context.switchToHttp().getRequest().taiKhoanDaXacThuc = actor; return true } })
       .compile()
     app = module.createNestApplication(); app.setGlobalPrefix('api/v1')
     app.useGlobalPipes(new ValidationPipe({ transform: true, whitelist: true, forbidNonWhitelisted: true }))
@@ -112,7 +112,7 @@ describe('Public attendance API HTTP contract', () => {
     const manualService = { danhSach: vi.fn().mockResolvedValue({ duLieu: [], phanTrang: { trang: 1, gioiHan: 50, tongSo: 0 } }), capNhat: vi.fn().mockResolvedValue({ ketQua: 'CO_MAT' }), capNhatLo: vi.fn().mockResolvedValue([]), capNhatSauChot: vi.fn().mockResolvedValue({ ketQua: 'VANG_CO_PHEP' }) }
     const finalizationService = { kiemTra: vi.fn().mockResolvedValue({ duDieuKienChot: true }), chot: vi.fn().mockResolvedValue({ ma: 'chot' }), xemChot: vi.fn().mockResolvedValue({ ma: 'chot' }), lichSu: vi.fn().mockResolvedValue({ duLieu: [] }) }
     const module = await Test.createTestingModule({ controllers: [VanHanhDiemDanhController], providers: [{ provide: VanHanhDiemDanhService, useValue: {} }, { provide: XuLyYeuCauDiemDanhService, useValue: {} }, { provide: DiemDanhThuCongService, useValue: manualService }, { provide: ChotDiemDanhService, useValue: finalizationService }] })
-      .overrideGuard((await import('../src/modules/auth/auth.guard')).XacThucGuard).useValue({ canActivate: (context: { switchToHttp: () => { getRequest: () => { taiKhoanDaXacThuc?: unknown } } }) => { context.switchToHttp().getRequest().taiKhoanDaXacThuc = actor; return true } }).compile()
+      .overrideGuard((await import('../src/modules/xac-thuc/xac-thuc.guard')).XacThucGuard).useValue({ canActivate: (context: { switchToHttp: () => { getRequest: () => { taiKhoanDaXacThuc?: unknown } } }) => { context.switchToHttp().getRequest().taiKhoanDaXacThuc = actor; return true } }).compile()
     app = module.createNestApplication(); app.setGlobalPrefix('api/v1'); app.useGlobalPipes(new ValidationPipe({ transform: true, whitelist: true, forbidNonWhitelisted: true })); await app.init()
     const buoiId = '00000000-0000-4000-8000-000000000010'; const profileId = '00000000-0000-4000-8000-000000000011'
     await request(app.getHttpServer()).get(`/api/v1/buoi/${buoiId}/ket-qua`).expect(200)

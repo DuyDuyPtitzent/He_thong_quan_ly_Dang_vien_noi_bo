@@ -1,6 +1,6 @@
 import { ConflictException, ForbiddenException, NotFoundException } from '@nestjs/common'
 import { describe, expect, it, vi } from 'vitest'
-import { HoSoDangVienService } from '../src/modules/member-profiles/member-profiles.service'
+import { HoSoDangVienService } from '../src/modules/ho-so-dang-vien/ho-so-dang-vien.service'
 
 const profileId = '00000000-0000-4000-8000-000000000001'
 const actorId = '00000000-0000-4000-8000-000000000002'

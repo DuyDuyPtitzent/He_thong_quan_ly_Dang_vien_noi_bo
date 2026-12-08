@@ -1,7 +1,7 @@
 import { ConflictException } from '@nestjs/common'
 import { describe, expect, it, vi } from 'vitest'
 import { Prisma } from '../src/infrastructure/database/generated/prisma/client'
-import { NamHocService } from '../src/modules/school-years/school-years.service'
+import { NamHocService } from '../src/modules/nam-hoc/nam-hoc.service'
 
 const actor = { maTaiKhoan: '00000000-0000-4000-8000-000000000001', maPhien: '00000000-0000-4000-8000-000000000002' } as never
 const input = { maNamHoc: '2026-2027', tenNamHoc: '2026–2027', ngayBatDau: '2026-09-01', ngayKetThuc: '2027-08-31', trangThai: 'DANG_HOAT_DONG' }

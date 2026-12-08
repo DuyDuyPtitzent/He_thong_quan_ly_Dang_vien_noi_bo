@@ -11,6 +11,8 @@
     "build": "npm run prisma:generate && tsc -p tsconfig.build.json",
     "start": "node dist/main.js",
     "test": "vitest run",
+    "architecture:check": "node ./scripts/check-module-boundaries.mjs && node ./scripts/test-module-boundaries.mjs && node ./scripts/check-data-ownership.mjs && node ./scripts/test-data-ownership.mjs",
+    "api:inventory": "node ./scripts/generate-api-inventory.mjs",
     "typecheck": "npm run prisma:generate && tsc --noEmit",
     "prisma:generate": "prisma generate",
     "prisma:validate": "prisma validate",

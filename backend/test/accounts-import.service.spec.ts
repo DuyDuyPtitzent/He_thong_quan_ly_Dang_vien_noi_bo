@@ -2,7 +2,7 @@ import ExcelJS from 'exceljs'
 import { ForbiddenException } from '@nestjs/common'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { DataTransferService } from '../src/modules/data-transfer/data-transfer.service'
-import { TaiKhoanService } from '../src/modules/accounts/accounts.service'
+import { TaiKhoanService } from '../src/modules/tai-khoan/tai-khoan.service'
 
 const actor = { maTaiKhoan: 'actor-id', maPhien: 'session-id' } as never
 

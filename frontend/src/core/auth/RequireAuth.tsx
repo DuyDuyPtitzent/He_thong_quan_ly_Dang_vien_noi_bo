@@ -1,15 +1,16 @@
 import { AlertCircle, RotateCw } from 'lucide-react'
 import { Navigate, Outlet, useLocation } from 'react-router-dom'
+import type { ReactNode } from 'react'
 import { useAuth } from './auth-context'
 import { Button } from '@/shared/components/ui/button'
 import { LoadingState } from '@/shared/components/LoadingState'
-import { ChangePasswordDialog } from '@/features/auth/ChangePasswordDialog'
 
 type RequireAuthProps = {
-  children?: React.ReactNode
+  children?: ReactNode
+  passwordChangePrompt?: ReactNode
 }
 
-export function RequireAuth({ children }: RequireAuthProps) {
+export function RequireAuth({ children, passwordChangePrompt }: RequireAuthProps) {
   const { taiKhoan, dangTaiPhien, loiTaiPhien, taiLaiPhien } = useAuth()
   const location = useLocation()
 
@@ -48,7 +49,7 @@ export function RequireAuth({ children }: RequireAuthProps) {
   return (
     <>
       {children ?? <Outlet />}
-      {taiKhoan.doiMatKhauLanDau ? <ChangePasswordDialog /> : null}
+      {taiKhoan.doiMatKhauLanDau ? passwordChangePrompt : null}
     </>
   )
 }

@@ -42,7 +42,7 @@ describe('Sidebar collapsible parent rows', () => {
   afterEach(() => cleanup())
 
   it.each(['', 'dark'] as const)('toggles the full parent row by icon, label and arrow (%s theme)', async (theme) => {
-    renderSidebar('/settings/appearance', theme)
+    renderSidebar('/cai-dat/appearance', theme)
     const parent = screen.getByRole('button', { name: 'Cài đặt hệ thống' })
 
     await waitFor(() => expect(parent).toHaveAttribute('aria-expanded', 'true'))
@@ -65,7 +65,7 @@ describe('Sidebar collapsible parent rows', () => {
 
   it('supports keyboard activation, preserves child navigation, and opens the parent on a direct child route', async () => {
     const user = userEvent.setup()
-    renderSidebar('/settings/profile')
+    renderSidebar('/cai-dat/profile')
     const parent = screen.getByRole('button', { name: 'Cài đặt hệ thống' })
     await waitFor(() => expect(parent).toHaveAttribute('aria-expanded', 'true'))
 
@@ -75,7 +75,7 @@ describe('Sidebar collapsible parent rows', () => {
 
     await user.click(parent)
     await user.click(screen.getByRole('link', { name: 'Hồ sơ' }))
-    expect(screen.getByTestId('current-path')).toHaveTextContent('/settings/profile')
+    expect(screen.getByTestId('current-path')).toHaveTextContent('/cai-dat/profile')
     expect(screen.getByRole('link', { name: 'Hồ sơ' })).toHaveAttribute('data-active', 'true')
   })
 })

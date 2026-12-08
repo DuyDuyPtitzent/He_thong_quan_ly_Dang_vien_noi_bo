@@ -6,7 +6,7 @@
 
 - 20 bảng trong catalog dưới đây bao phủ tài khoản/phiên, tổ chức, hồ sơ/sinh viên, chức vụ/nhiệm kỳ, RBAC và audit.
 - Không có bảng/mô-đun cấp ủy hoặc chi ủy.
-- Tên bảng/cột tiếng Việt không dấu, `snake_case`; tên thư mục/file mã nguồn tiếng Anh theo TypeScript/NestJS.
+- Tên bảng/cột tiếng Việt không dấu, `snake_case`; tên thư mục/file nghiệp vụ và identifier nghiệp vụ tiếng Việt không dấu theo `AGENTS.md` và ADR-0001. Giữ quy ước chuẩn cho thư mục kỹ thuật, framework/thư viện và NestJS suffix.
 - Prisma Client dùng model/enum tiếng Việt không dấu PascalCase và trường/quan hệ tiếng Việt không dấu camelCase; tên vật lý PostgreSQL vẫn là bảng/cột snake_case qua @@map/@map.
 - PK dùng UUID. FK tham chiếu UUID. Thời điểm dùng `timestamptz`; ngày nghiệp vụ dùng `date`; trường mô tả dài dùng `text`; các mã/nhãn có giới hạn dùng `varchar(n)`.
 - Các enum nghiệp vụ chưa có danh mục được xác nhận thì ghi `enum (giá trị cần chốt)`; không tạo danh sách Chi bộ, Tổ, chức vụ hay trạng thái sinh viên thực tế.

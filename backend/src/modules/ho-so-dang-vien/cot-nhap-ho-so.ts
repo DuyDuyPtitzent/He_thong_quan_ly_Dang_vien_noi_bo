@@ -1,0 +1,48 @@
+type YeuCauNhapTruong = 'required' | 'conditional' | 'optional'
+type TruongNhapHoSo = { key: string; label: string; column: number; requirement: YeuCauNhapTruong; format: string; validValues: string; example: string; condition?: string; text?: boolean; date?: boolean; choices?: readonly string[]; excelChoices?: readonly string[]; validate?: (value: string) => string | undefined }
+
+export const cacTruongNhapHoSo: TruongNhapHoSo[] = [
+  { key:'maHoSoNoiBo', label:'Mã hồ sơ nội bộ', column:1, requirement:'required', format:'Văn bản, tối đa 50 ký tự', validValues:'Không trùng mã hồ sơ đã có', example:'HS-001', text:true },
+  { key:'hoVaTen', label:'Họ và tên', column:2, requirement:'required', format:'Văn bản, tối đa 200 ký tự', validValues:'Không để trống', example:'Nguyễn Văn An' },
+  { key:'trangThai', label:'Trạng thái hồ sơ', column:3, requirement:'optional', format:'Mã trạng thái', validValues:'DANG_HOAT_DONG; TAM_NGUNG; NGUNG_HOAT_DONG', example:'DANG_HOAT_DONG', choices:['DANG_HOAT_DONG','TAM_NGUNG','NGUNG_HOAT_DONG'] },
+  { key:'trangThaiDangVien', label:'Trạng thái Đảng viên', column:4, requirement:'required', format:'Tên trạng thái hoặc mã hệ thống', validValues:'Dự bị; Chính thức; Đã ra khỏi Đảng; Từ trần (cũng chấp nhận mã DU_BI, CHINH_THUC, DA_RA_KHOI_DANG, TU_TRAN)', example:'Chính thức', choices:['DU_BI','CHINH_THUC','DA_RA_KHOI_DANG','TU_TRAN'], excelChoices:['Dự bị','Chính thức','Đã ra khỏi Đảng','Từ trần'] },
+  { key:'maChiBo', label:'Mã Chi bộ sinh hoạt', column:5, requirement:'required', format:'Mã định danh dạng văn bản, không nhập tên Chi bộ', validValues:'Mã Chi bộ đang hoạt động trong phạm vi được cấp; tra trong sheet Danh mục tham chiếu', example:'CB-01', text:true },
+  { key:'maTo', label:'Mã Tổ (nếu có)', column:6, requirement:'optional', format:'Mã định danh Tổ dạng văn bản', validValues:'Tổ đang hoạt động thuộc Chi bộ đã chọn', example:'T01', text:true },
+  { key:'ngaySinhHoatTu', label:'Ngày bắt đầu sinh hoạt', column:7, requirement:'conditional', format:'Ngày dd/mm/yyyy; có thể để trống trong Excel', validValues:'Ngày thực tế; bắt buộc bổ sung trước khi xác nhận nhập', example:'01/09/2024', condition:'Không bắt buộc trong tệp; bắt buộc hợp lệ trước khi lưu lịch sử sinh hoạt', date:true },
+  { key:'ngayVaoDang', label:'Ngày vào Đảng', column:8, requirement:'required', format:'Ngày dd/mm/yyyy', validValues:'Ngày hợp lệ', example:'01/09/2023', date:true },
+  { key:'ngayChinhThuc', label:'Ngày chính thức', column:9, requirement:'optional', format:'Ngày dd/mm/yyyy', validValues:'Ngày hợp lệ nếu nhập', example:'01/09/2024', date:true },
+  { key:'soPhieuLyLich', label:'Số phiếu lý lịch', column:10, requirement:'optional', format:'Văn bản, tối đa 50 ký tự', validValues:'Không trùng nếu nhập', example:'PL-001', text:true },
+  { key:'soTheDangVien', label:'Số thẻ Đảng viên', column:11, requirement:'optional', format:'Văn bản, tối đa 50 ký tự', validValues:'Không trùng nếu nhập', example:'00123456', text:true },
+  { key:'khoaDangVien', label:'Khóa Đảng viên', column:12, requirement:'required', format:'Mã Dxx', validValues:'Chữ D theo sau bởi hai chữ số; không tự suy luận', example:'D23', validate:(value) => /^D\d{2}$/.test(value) ? undefined : 'Khóa Đảng viên phải theo dạng Dxx, ví dụ D23.' },
+  { key:'soQuyetDinhKetNap', label:'Số quyết định kết nạp', column:13, requirement:'optional', format:'Văn bản, tối đa 100 ký tự', validValues:'Tự do', example:'12-QĐ/ĐU' },
+  { key:'ngayQuyetDinhKetNap', label:'Ngày quyết định kết nạp', column:14, requirement:'optional', format:'Ngày dd/mm/yyyy', validValues:'Ngày hợp lệ nếu nhập', example:'01/08/2023', date:true },
+  { key:'donViBanHanhQuyetDinh', label:'Đơn vị ban hành quyết định', column:15, requirement:'optional', format:'Văn bản, tối đa 200 ký tự', validValues:'Tự do', example:'Đảng ủy Học viện' },
+  { key:'nguoiGioiThieuThuNhat', label:'Người giới thiệu thứ nhất', column:16, requirement:'optional', format:'Văn bản, tối đa 200 ký tự', validValues:'Tự do', example:'Nguyễn Văn B' },
+  { key:'nguoiGioiThieuThuHai', label:'Người giới thiệu thứ hai', column:17, requirement:'optional', format:'Văn bản, tối đa 200 ký tự', validValues:'Tự do', example:'Trần Thị C' },
+  { key:'ngaySinh', label:'Ngày sinh', column:18, requirement:'required', format:'Ngày dd/mm/yyyy', validValues:'Ngày hợp lệ', example:'15/04/2000', date:true },
+  { key:'gioiTinh', label:'Giới tính', column:19, requirement:'optional', format:'Danh mục lựa chọn nếu nhập', validValues:'NAM; NU; có thể để trống', example:'NAM hoặc để trống', choices:['NAM','NU'] },
+  { key:'soCccd', label:'Số CCCD', column:20, requirement:'required', format:'Văn bản gồm đúng 12 chữ số', validValues:'12 chữ số; giữ số 0 đầu tiên', example:'012345678901', text:true, validate:(value) => /^\d{12}$/.test(value) ? undefined : 'CCCD phải gồm đúng 12 chữ số; nhập ô dưới dạng văn bản để giữ số 0 đầu.' },
+  { key:'ngayCapCccd', label:'Ngày cấp CCCD', column:21, requirement:'optional', format:'Ngày dd/mm/yyyy', validValues:'Ngày hợp lệ nếu nhập', example:'15/04/2020', date:true },
+  { key:'noiCapCccd', label:'Nơi cấp CCCD', column:22, requirement:'optional', format:'Văn bản, tối đa 250 ký tự', validValues:'Tự do', example:'Cục Cảnh sát QLHC về TTXH' },
+  { key:'quocTich', label:'Quốc tịch', column:23, requirement:'optional', format:'Văn bản, tối đa 100 ký tự', validValues:'Tự do', example:'Việt Nam' },
+  { key:'danToc', label:'Dân tộc', column:24, requirement:'optional', format:'Văn bản, tối đa 100 ký tự', validValues:'Tự do', example:'Kinh' },
+  { key:'tonGiao', label:'Tôn giáo', column:25, requirement:'optional', format:'Văn bản, tối đa 100 ký tự', validValues:'Tự do', example:'Không' },
+  { key:'soDienThoai', label:'Số điện thoại', column:26, requirement:'optional', format:'Văn bản, tối đa 30 ký tự', validValues:'Tự do', example:'0912345678', text:true },
+  { key:'emailLienHe', label:'Email liên hệ', column:27, requirement:'optional', format:'Địa chỉ email', validValues:'Email hợp lệ nếu nhập', example:'an@example.edu.vn' },
+  { key:'taoTaiKhoan', label:'Tạo tài khoản', column:28, requirement:'optional', format:'Danh mục lựa chọn', validValues:'Có; Không (mặc định Không)', example:'Không', choices:['Có','Không'] },
+  { key:'tenDangNhap', label:'Tên đăng nhập', column:29, requirement:'conditional', format:'Văn bản, 3–100 ký tự', validValues:'Không trùng tên đăng nhập đã có', example:'nguyenvana', condition:'Bắt buộc khi chọn Tạo tài khoản = Có', text:true },
+  { key:'emailTaiKhoan', label:'Email đăng nhập', column:30, requirement:'optional', format:'Địa chỉ email', validValues:'Email hợp lệ nếu nhập', example:'an.login@example.edu.vn' },
+  { key:'maSinhVien', label:'Mã sinh viên', column:31, requirement:'conditional', format:'Văn bản, tối đa 50 ký tự', validValues:'Không trùng mã sinh viên đã có', example:'20240001', condition:'Bắt buộc khi nhập thông tin sinh viên', text:true },
+  { key:'khoaHoc', label:'Khóa học', column:32, requirement:'optional', format:'Văn bản, tối đa 50 ký tự', validValues:'Tự do', example:'K2024' },
+  { key:'donViPhuTrach', label:'Đơn vị phụ trách', column:33, requirement:'optional', format:'Văn bản, tối đa 200 ký tự', validValues:'Tự do', example:'Khoa Công nghệ thông tin' },
+  { key:'chuongTrinhDaoTao', label:'Chương trình đào tạo', column:34, requirement:'optional', format:'Văn bản, tối đa 250 ký tự', validValues:'Tự do', example:'Chính quy' },
+  { key:'nganh', label:'Ngành', column:35, requirement:'optional', format:'Văn bản, tối đa 200 ký tự', validValues:'Tự do', example:'Công nghệ thông tin' },
+  { key:'chuyenNganh', label:'Chuyên ngành', column:36, requirement:'optional', format:'Văn bản, tối đa 200 ký tự', validValues:'Tự do', example:'Hệ thống thông tin' },
+  { key:'lopHanhChinh', label:'Lớp hành chính', column:37, requirement:'optional', format:'Văn bản, tối đa 100 ký tự', validValues:'Tự do', example:'D24CQCN01-B' },
+  { key:'trangThaiHocTap', label:'Trạng thái học tập', column:38, requirement:'optional', format:'Văn bản, tối đa 50 ký tự', validValues:'Tự do', example:'DANG_HOC' },
+  { key:'soDienThoaiBoNguoiNuoiDuong', label:'Số điện thoại bố/người nuôi dưỡng', column:39, requirement:'optional', format:'Văn bản, tối đa 30 ký tự', validValues:'Số điện thoại hợp lệ nếu nhập; không yêu cầu duy nhất', example:'0912345678', text:true },
+  { key:'soDienThoaiMeNguoiNuoiDuong', label:'Số điện thoại mẹ/người nuôi dưỡng', column:40, requirement:'optional', format:'Văn bản, tối đa 30 ký tự', validValues:'Số điện thoại hợp lệ nếu nhập; không yêu cầu duy nhất', example:'0987654321', text:true },
+]
+
+export const tieuDeCotNhap = (field: TruongNhapHoSo) => `${field.label}${field.requirement === 'required' ? ' (*)' : ''}`
+export const cacTruongNhapBatBuoc = cacTruongNhapHoSo.filter((field) => field.requirement === 'required')

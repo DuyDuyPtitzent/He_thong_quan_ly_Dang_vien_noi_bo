@@ -1,8 +1,8 @@
 import 'dotenv/config'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
-import { PrismaPg } from '@prisma/adapter-pg'
+import { moCoSoDuLieuKiemThu } from './disposable-db'
 import { PrismaClient } from '../src/infrastructure/database/generated/prisma/client'
-import { ThongKeHocTapNghiQuyetService } from '../src/modules/resolution-learning/statistics.service'
+import { ThongKeHocTapNghiQuyetService } from '../src/modules/hoc-tap-nghi-quyet/thong-ke/thong-ke.service'
 
 const enabled = process.env['CHAY_KIEM_THU_POSTGRES'] === '1'
 const integration = enabled ? describe : describe.skip
@@ -11,11 +11,7 @@ integration('API thống kê học tập với PostgreSQL phát triển (chỉ �
   let prisma: PrismaClient
   let service: ThongKeHocTapNghiQuyetService
   beforeAll(async () => {
-    const connection = process.env['KET_NOI_CO_SO_DU_LIEU']
-    if (!connection) throw new Error('Thiếu KET_NOI_CO_SO_DU_LIEU.')
-    prisma = new PrismaClient({ adapter: new PrismaPg(connection) })
-    const identity = await prisma.$queryRaw<{ database: string }[]>`SELECT current_database() AS database`
-    if (identity[0]?.database !== 'quan_ly_dang_vien_dev') throw new Error('Kiểm thử dừng vì không trỏ đến DB phát triển đã xác minh.')
+    prisma = await moCoSoDuLieuKiemThu()
     const permissions = { layDonViTrongPhamVi: async () => ({ coQuyen: true, toanHeThong: true, maDonVi: [] }) }
     service = new ThongKeHocTapNghiQuyetService(prisma as never, permissions as never)
   })

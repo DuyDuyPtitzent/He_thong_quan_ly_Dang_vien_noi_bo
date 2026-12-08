@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import type { HoSoInput } from '../src/features/member-profiles/types/member-profiles.types'
-import { kiemTraSuaHoSo, kiemTraTaoHoSo } from '../src/features/member-profiles/validation/member-profiles.validation'
+import type { HoSoInput } from '../src/features/ho-so-dang-vien/quan-ly-ho-so/types/ho-so-dang-vien.types'
+import { kiemTraSuaHoSo, kiemTraTaoHoSo } from '../src/features/ho-so-dang-vien/quan-ly-ho-so/validation/ho-so-dang-vien.validation'
 
 const hopLe: HoSoInput = {
   maHoSoNoiBo: 'HS-001', hoVaTen: 'Nguyễn An', trangThai: 'DANG_HOAT_DONG',

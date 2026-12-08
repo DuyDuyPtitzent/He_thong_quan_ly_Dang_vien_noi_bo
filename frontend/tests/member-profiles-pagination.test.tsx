@@ -3,15 +3,15 @@ import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/re
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router-dom'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { MemberProfilesPage } from '@/features/member-profiles/pages/MemberProfilesPage'
+import { DanhSachHoSoDangVienPage } from '@/features/ho-so-dang-vien/quan-ly-ho-so/danh-sach/pages/DanhSachHoSoDangVienPage'
 
 const mocks = vi.hoisted(() => ({ total: 179, list: vi.fn(), units: vi.fn() }))
 
 vi.mock('@/core/auth/auth-context', () => ({
   useAuth: () => ({ taiKhoan: { quyenDangHoatDong: ['HO_SO_DANG_VIEN_XEM_DANH_SACH', 'HO_SO_DANG_VIEN_XEM_TONG_QUAN', 'HO_SO_CA_NHAN_XEM'], maPhanCongVaiTroDangHoatDong: 'assignment-1', phanCongHopLe: [] } }),
 }))
-vi.mock('@/features/member-profiles/api/member-profiles.api', () => ({
-  memberProfilesApi: { list: mocks.list, units: mocks.units },
+vi.mock('@/features/ho-so-dang-vien/quan-ly-ho-so/api/ho-so-dang-vien.api', () => ({
+  hoSoDangVienApi: { list: mocks.list, units: mocks.units },
 }))
 
 function response(trang: number, gioiHan: number) {
@@ -24,7 +24,7 @@ function response(trang: number, gioiHan: number) {
 
 function renderPage() {
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } })
-  return render(<MemoryRouter><QueryClientProvider client={client}><MemberProfilesPage /></QueryClientProvider></MemoryRouter>)
+  return render(<MemoryRouter><QueryClientProvider client={client}><DanhSachHoSoDangVienPage /></QueryClientProvider></MemoryRouter>)
 }
 
 async function choosePageSize(user: ReturnType<typeof userEvent.setup>, size: number) {
@@ -35,7 +35,7 @@ async function choosePageSize(user: ReturnType<typeof userEvent.setup>, size: nu
   await waitFor(() => expect(screen.getByText(`Trang 1 / ${Math.max(1, Math.ceil(mocks.total / size))}`)).toBeInTheDocument())
 }
 
-describe('MemberProfilesPage pagination', () => {
+describe('DanhSachHoSoDangVienPage pagination', () => {
   beforeEach(() => {
     HTMLElement.prototype.scrollIntoView = vi.fn()
     mocks.total = 179

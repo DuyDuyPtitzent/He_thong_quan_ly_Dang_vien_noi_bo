@@ -1,21 +1,27 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
-import { afterEach, describe, expect, it, vi } from 'vitest'
-import { MyMemberProfilePage } from '@/features/my-profile/pages/MyMemberProfilePage'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { HoSoCaNhanPage } from '@/features/ho-so-dang-vien/ho-so-ca-nhan/pages/HoSoCaNhanPage'
 
 const mocks = vi.hoisted(() => ({ permissions: ['SINH_HOAT_XEM_HIEN_TAI'] as string[], myProfile: vi.fn(), myUpdateWindow: vi.fn(), myUpdateRequests: vi.fn(), submitUpdateRequest: vi.fn(), myAvatar: vi.fn(), membershipHistory: vi.fn(), partyProcess: vi.fn(), positionAssignments: vi.fn() }))
 vi.mock('@/core/auth/auth-context', () => ({ useAuth: () => ({ taiKhoan: { maTaiKhoan: 'account-a', quyenDangHoatDong: mocks.permissions } }) }))
-vi.mock('@/features/member-profiles/api/member-profiles.api', () => ({ memberProfilesApi: mocks }))
-vi.mock('@/features/my-profile/api/my-profile.api', () => ({ myProfileApi: { profile: mocks.myProfile, updateWindow: mocks.myUpdateWindow, updateRequests: mocks.myUpdateRequests, submitUpdateRequest: mocks.submitUpdateRequest, avatar: mocks.myAvatar } }))
-vi.mock('@/features/my-profile/components/MyProfileAvatar', () => ({ MyProfileAvatar: () => <div aria-label="Ảnh đại diện"/> }))
+vi.mock('@/features/ho-so-dang-vien/quan-ly-ho-so/api/ho-so-dang-vien.api', () => ({ hoSoDangVienApi: mocks }))
+vi.mock('@/features/ho-so-dang-vien/ho-so-ca-nhan/api/ho-so-ca-nhan.api', () => ({ hoSoCaNhanApi: { profile: mocks.myProfile, updateWindow: mocks.myUpdateWindow, updateRequests: mocks.myUpdateRequests, submitUpdateRequest: mocks.submitUpdateRequest, avatar: mocks.myAvatar } }))
+vi.mock('@/features/ho-so-dang-vien/ho-so-ca-nhan/components/AnhDaiDienCaNhan', () => ({ AnhDaiDienCaNhan: () => <div aria-label="Ảnh đại diện"/> }))
 
 const renderPage = () => {
   const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } })
-  return render(<MemoryRouter><QueryClientProvider client={queryClient}><MyMemberProfilePage/></QueryClientProvider></MemoryRouter>)
+  return render(<MemoryRouter><QueryClientProvider client={queryClient}><HoSoCaNhanPage/></QueryClientProvider></MemoryRouter>)
 }
 
-describe('MyMemberProfilePage', () => {
+beforeEach(() => {
+  vi.useFakeTimers({ toFake: ['Date'] })
+  vi.setSystemTime(new Date(2026, 10, 6, 12))
+})
+afterEach(() => vi.useRealTimers())
+
+describe('HoSoCaNhanPage', () => {
   afterEach(() => { cleanup(); vi.clearAllMocks() })
 
   it('shows the explicit unlinked-account state without asking the user to choose a profile', async () => {

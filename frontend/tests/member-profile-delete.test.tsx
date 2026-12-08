@@ -1,11 +1,11 @@
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { MemberProfileDeleteDialog } from '@/features/member-profiles/components/MemberProfileDeleteDialog'
-import type { HoSoRow } from '@/features/member-profiles/types/member-profiles.types'
+import { XacNhanXoaHoSoDialog } from '@/features/ho-so-dang-vien/quan-ly-ho-so/xoa/components/XacNhanXoaHoSoDialog'
+import type { HoSoRow } from '@/features/ho-so-dang-vien/quan-ly-ho-so/types/ho-so-dang-vien.types'
 
 const mocks = vi.hoisted(() => ({ deleteProfile: vi.fn(), toastError: vi.fn(), toastSuccess: vi.fn() }))
-vi.mock('@/features/member-profiles/api/member-profiles.api', () => ({ memberProfilesApi: { deleteProfile: mocks.deleteProfile } }))
+vi.mock('@/features/ho-so-dang-vien/quan-ly-ho-so/api/ho-so-dang-vien.api', () => ({ hoSoDangVienApi: { deleteProfile: mocks.deleteProfile } }))
 vi.mock('@/core/api/client', () => ({ normalizeApiError: () => ({ message: 'Hồ sơ có lịch sử cần được bảo lưu.' }) }))
 vi.mock('sonner', () => ({ toast: { error: mocks.toastError, success: mocks.toastSuccess } }))
 
@@ -18,11 +18,11 @@ const profile: HoSoRow = {
 function renderDialog(onDeleted = vi.fn(), onOpenChange = vi.fn()) {
   const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false }, mutations: { retry: false } } })
   const invalidateQueries = vi.spyOn(queryClient, 'invalidateQueries')
-  render(<QueryClientProvider client={queryClient}><MemberProfileDeleteDialog profile={profile} onDeleted={onDeleted} onOpenChange={onOpenChange} /></QueryClientProvider>)
+  render(<QueryClientProvider client={queryClient}><XacNhanXoaHoSoDialog profile={profile} onDeleted={onDeleted} onOpenChange={onOpenChange} /></QueryClientProvider>)
   return { onDeleted, onOpenChange, invalidateQueries }
 }
 
-describe('MemberProfileDeleteDialog', () => {
+describe('XacNhanXoaHoSoDialog', () => {
   afterEach(() => { cleanup(); vi.clearAllMocks() })
 
   it('requires confirmation, identifies the profile and only closes after backend success', async () => {

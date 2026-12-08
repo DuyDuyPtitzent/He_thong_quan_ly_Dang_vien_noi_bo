@@ -1,8 +1,8 @@
 import { describe, expect, it, vi } from 'vitest'
 import ExcelJS from 'exceljs'
 import { DataTransferService } from '../src/modules/data-transfer/data-transfer.service'
-import { HoSoDangVienService } from '../src/modules/member-profiles/member-profiles.service'
-import { normalizeExcelDate, normalizeMemberStatus } from '../src/modules/member-profiles/member-profile-import-normalization'
+import { HoSoDangVienService } from '../src/modules/ho-so-dang-vien/ho-so-dang-vien.service'
+import { chuanHoaNgayExcel, chuanHoaTrangThaiDangVien } from '../src/modules/ho-so-dang-vien/chuan-hoa-nhap-ho-so'
 
 describe('Member profile Excel import template', () => {
   const actor = { maTaiKhoan: 'actor-1', maPhien: 'session-1' }
@@ -91,14 +91,14 @@ describe('Member profile Excel import template', () => {
   })
 
   it('normalizes Vietnamese statuses and strict date-only formats', () => {
-    expect(normalizeMemberStatus('  đÃ   ra KHỎI ĐẢNG ')).toBe('DA_RA_KHOI_DANG')
-    expect(normalizeMemberStatus(' Dự bị ')).toBe('DU_BI')
-    expect(normalizeMemberStatus('trạng thái lạ')).toBeUndefined()
-    expect(normalizeExcelDate('15/08/2003')).toBe('2003-08-15')
-    expect(normalizeExcelDate('19/05/2023')).toBe('2023-05-19')
-    expect(normalizeExcelDate('31/02/2023')).toBeUndefined()
-    expect(normalizeExcelDate(45153, true)).toBe('2023-08-15')
-    expect(normalizeExcelDate(new Date('2023-05-19T00:00:00.000Z'))).toBe('2023-05-19')
+    expect(chuanHoaTrangThaiDangVien('  đÃ   ra KHỎI ĐẢNG ')).toBe('DA_RA_KHOI_DANG')
+    expect(chuanHoaTrangThaiDangVien(' Dự bị ')).toBe('DU_BI')
+    expect(chuanHoaTrangThaiDangVien('trạng thái lạ')).toBeUndefined()
+    expect(chuanHoaNgayExcel('15/08/2003')).toBe('2003-08-15')
+    expect(chuanHoaNgayExcel('19/05/2023')).toBe('2023-05-19')
+    expect(chuanHoaNgayExcel('31/02/2023')).toBeUndefined()
+    expect(chuanHoaNgayExcel(45153, true)).toBe('2023-08-15')
+    expect(chuanHoaNgayExcel(new Date('2023-05-19T00:00:00.000Z'))).toBe('2023-05-19')
   })
 
   it('maps branch identifiers and spreadsheet labels before DTO and permission checks', async () => {

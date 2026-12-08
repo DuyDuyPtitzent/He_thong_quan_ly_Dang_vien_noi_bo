@@ -115,9 +115,9 @@ export function UserDropdown() {
           </DropdownMenuItem>)}
         </>}
         <DropdownMenuSeparator />
-        <DropdownMenuItem onSelect={() => navigate('/settings/profile')}><UserRound />Tài khoản</DropdownMenuItem>
-        <DropdownMenuItem onSelect={() => navigate('/settings/security/change-password')}><KeyRound />Đổi mật khẩu</DropdownMenuItem>
-        <DropdownMenuItem onSelect={() => navigate('/settings')}><Settings />Cài đặt</DropdownMenuItem>
+        <DropdownMenuItem onSelect={() => navigate('/cai-dat/profile')}><UserRound />Tài khoản</DropdownMenuItem>
+        <DropdownMenuItem onSelect={() => navigate('/cai-dat/security/change-password')}><KeyRound />Đổi mật khẩu</DropdownMenuItem>
+        <DropdownMenuItem onSelect={() => navigate('/cai-dat')}><Settings />Cài đặt</DropdownMenuItem>
         <DropdownMenuSeparator />
         <DropdownMenuItem onSelect={() => void xuLyDangXuat()}><LogOut />Đăng xuất</DropdownMenuItem>
       </DropdownMenuContent>

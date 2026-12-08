@@ -1,6 +1,6 @@
 import { ConflictException, ForbiddenException, NotFoundException } from '@nestjs/common'
 import { describe, expect, it, vi } from 'vitest'
-import { XuLyYeuCauDiemDanhService } from '../src/modules/resolution-learning/attendance-requests.service'
+import { XuLyYeuCauDiemDanhService } from '../src/modules/hoc-tap-nghi-quyet/diem-danh/yeu-cau-diem-danh.service'
 
 const actor = { maTaiKhoan: 'actor-1', maPhien: 'session-1' } as never
 const request = (overrides: Record<string, unknown> = {}) => ({

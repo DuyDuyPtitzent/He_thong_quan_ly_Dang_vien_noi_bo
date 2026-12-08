@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import { CampaignLifecycleScheduler } from '../src/modules/resolution-learning/campaign-lifecycle.scheduler'
+import { CampaignLifecycleScheduler } from '../src/modules/hoc-tap-nghi-quyet/dot-hoc/lich-trinh-vong-doi-dot-hoc'
 
 describe('CampaignLifecycleScheduler', () => {
   it('advances due activated campaigns atomically and records the system actor', async () => {

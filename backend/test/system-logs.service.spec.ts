@@ -1,6 +1,6 @@
 import { BadRequestException, ForbiddenException } from '@nestjs/common'
 import { describe, expect, it, vi } from 'vitest'
-import { NhatKyHeThongService } from '../src/modules/system-logs/system-logs.service'
+import { NhatKyHeThongService } from '../src/modules/nhat-ky-he-thong/nhat-ky-he-thong.service'
 
 const actor = { maTaiKhoan: 'actor', maPhien: 'session' } as never
 function setup(scope = { coQuyen: true, toanHeThong: true, maDonVi: [] as string[] }) {

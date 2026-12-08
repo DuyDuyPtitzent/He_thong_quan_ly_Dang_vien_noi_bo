@@ -3,9 +3,9 @@ import { ValidationPipe, type INestApplication } from '@nestjs/common'
 import { Test } from '@nestjs/testing'
 import request from 'supertest'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { XacThucGuard } from '../src/modules/auth/auth.guard'
-import { XuatKetQuaDiemDanhController } from '../src/modules/resolution-learning/attendance-export.controller'
-import { XuatKetQuaDiemDanhService } from '../src/modules/resolution-learning/attendance-export.service'
+import { XacThucGuard } from '../src/modules/xac-thuc/xac-thuc.guard'
+import { XuatKetQuaDiemDanhController } from '../src/modules/hoc-tap-nghi-quyet/diem-danh/xuat-du-lieu-diem-danh.controller'
+import { XuatKetQuaDiemDanhService } from '../src/modules/hoc-tap-nghi-quyet/diem-danh/xuat-du-lieu-diem-danh.service'
 
 describe('Attendance export HTTP contract', () => {
   let app: INestApplication | undefined

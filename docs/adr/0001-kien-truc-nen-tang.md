@@ -2,7 +2,7 @@
 
 - **Trạng thái:** Các quyết định kiến trúc đã duyệt; nền kỹ thuật và Prisma schema 20 bảng đã triển khai ở database phát triển. API nghiệp vụ chưa triển khai.
 - **Phạm vi:** Nền tảng, mô hình tổ chức, phân quyền, hợp đồng API, vận hành và lộ trình MVP.
-- **Ngôn ngữ:** Tên thư mục và file mã nguồn dùng tiếng Anh theo quy ước phổ biến TypeScript/NestJS. Tên API, JSON, bảng/cột và mã nghiệp vụ theo quy ước ngôn ngữ được duyệt; nội dung giao diện/tài liệu dùng tiếng Việt có dấu.
+- **Ngôn ngữ (quyết định ban đầu, đã thay thế):** Tên thư mục và file nghiệp vụ dùng tiếng Anh. Quy tắc này được thay thế bằng [ADR-0001 về Việt hóa tên mã nguồn nghiệp vụ](../architecture/adr/0001-viet-hoa-ten-ma-nguon-nghiep-vu.md); các quy ước kỹ thuật và bảo toàn hợp đồng vẫn có hiệu lực.
 
 ## Bối cảnh
 

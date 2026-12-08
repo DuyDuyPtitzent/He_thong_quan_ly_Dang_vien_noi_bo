@@ -1,14 +1,14 @@
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { MemberProfilesImportExport } from '@/features/member-profiles/components/import-export/MemberProfilesImportExport'
+import { NhapXuatHoSoDangVien } from '@/features/ho-so-dang-vien/quan-ly-ho-so/nhap-xuat/components/NhapXuatHoSoDangVien'
 
 const mocks = vi.hoisted(() => ({ validateImport: vi.fn(), configureImportDates: vi.fn(), confirmImport: vi.fn(), template: vi.fn(), exportExcel: vi.fn(), exportConfiguration: vi.fn(), importErrorReport: vi.fn() }))
 
-vi.mock('@/features/member-profiles/api/member-profiles.api', () => ({ memberProfilesApi: mocks }))
+vi.mock('@/features/ho-so-dang-vien/quan-ly-ho-so/api/ho-so-dang-vien.api', () => ({ hoSoDangVienApi: mocks }))
 vi.mock('@/core/api/client', () => ({ normalizeApiError: () => ({ message: 'Lỗi' }) }))
 
-describe('MemberProfilesImportExport', () => {
+describe('NhapXuatHoSoDangVien', () => {
   afterEach(() => { cleanup(); vi.restoreAllMocks(); vi.unstubAllGlobals() })
 
   it('requires an explicit membership start date before import confirmation', async () => {
@@ -19,7 +19,7 @@ describe('MemberProfilesImportExport', () => {
     })
     mocks.configureImportDates.mockResolvedValue({ ngaySinhHoat: [{ dong: 3, ngaySinhHoatTu: '2020-02-01' }], chuaCoNgay: 0, canXacNhan: true })
     mocks.confirmImport.mockResolvedValue({ tongSo: 1, matKhauBanDau: [], duLieu: [] })
-    render(<MemberProfilesImportExport canImport canExport={false} filters={{}} />)
+    render(<NhapXuatHoSoDangVien canImport canExport={false} filters={{}} />)
 
     await user.click(screen.getByRole('button', { name: 'Nhập dữ liệu' }))
     const file = new File(['excel'], 'members.xlsx', { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' })
@@ -45,7 +45,7 @@ describe('MemberProfilesImportExport', () => {
     mocks.exportConfiguration.mockResolvedValue({ truong: [{ key: 'maHoSoNoiBo', label: 'Mã hồ sơ nội bộ', group: 'Thông tin hồ sơ' }], donVi: [] })
     vi.stubGlobal('URL', { createObjectURL: vi.fn(() => 'blob:export'), revokeObjectURL: vi.fn() })
     vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => undefined)
-    render(<MemberProfilesImportExport canImport={false} canExport filters={{ tuKhoa: 'Nguyễn' }} />)
+    render(<NhapXuatHoSoDangVien canImport={false} canExport filters={{ tuKhoa: 'Nguyễn' }} />)
 
     await user.click(screen.getByRole('button', { name: 'Xuất dữ liệu' }))
     await user.click(screen.getByRole('radio', { name: /Tất cả Đảng viên trong phạm vi quản lý/ }))
@@ -64,7 +64,7 @@ describe('MemberProfilesImportExport', () => {
         { dong: 5, maHoSoNoiBo: 'HS-03', hoVaTen: 'Lê Chi', ngaySinh: '2000-05-01', soCccd: '012345678903', gioiTinh: 'NU', ngayVaoDang: '2020-06-01', khoaDangVien: 'D25', ngaySinhHoatTu: '2020-07-01', maChiBo: 'CB-02', maTo: null, trangThaiDangVien: 'CHINH_THUC', taoTaiKhoan: false, hopLe: true },
       ],
     })
-    render(<MemberProfilesImportExport canImport canExport={false} filters={{}} />)
+    render(<NhapXuatHoSoDangVien canImport canExport={false} filters={{}} />)
     await user.click(screen.getByRole('button', { name: 'Nhập dữ liệu' }))
     const file = new File(['excel'], 'members.xlsx', { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' })
     await user.upload(document.querySelector('input[type="file"]') as HTMLInputElement, file)

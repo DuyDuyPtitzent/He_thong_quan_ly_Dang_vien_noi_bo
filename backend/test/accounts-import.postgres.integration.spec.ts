@@ -1,10 +1,10 @@
 import 'dotenv/config'
 import { randomUUID } from 'node:crypto'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
-import { PrismaPg } from '@prisma/adapter-pg'
+import { moCoSoDuLieuKiemThu } from './disposable-db'
 import { PrismaClient } from '../src/infrastructure/database/generated/prisma/client'
-import { BamMatKhauService } from '../src/modules/auth/password-hasher'
-import { TaiKhoanService } from '../src/modules/accounts/accounts.service'
+import { BamMatKhauService } from '../src/modules/xac-thuc/bam-mat-khau'
+import { TaiKhoanService } from '../src/modules/tai-khoan/tai-khoan.service'
 import { DataTransferService } from '../src/modules/data-transfer/data-transfer.service'
 
 const enabled = process.env['CHAY_KIEM_THU_POSTGRES'] === '1'
@@ -19,15 +19,13 @@ integration('TaiKhoanService Excel import với PostgreSQL', () => {
   const login = `rollback-${testId}`
 
   beforeAll(async () => {
-    const connection = process.env['KET_NOI_CO_SO_DU_LIEU']
-    if (!connection) throw new Error('Thiếu KET_NOI_CO_SO_DU_LIEU cho kiểm thử PostgreSQL.')
-    prisma = new PrismaClient({ adapter: new PrismaPg(connection) })
-    const identity = await prisma.$queryRaw<{ database: string }[]>`SELECT current_database() AS database`
-    if (identity[0]?.database !== 'quan_ly_dang_vien_dev') throw new Error('Kiểm thử bị dừng: kết nối không trỏ đến PostgreSQL phát triển quan_ly_dang_vien_dev.')
-    actorId = (await prisma.taiKhoanNguoiDung.findFirst({ select: { ma: true } }))?.ma ?? ''
-    if (!actorId) throw new Error('Cần có tài khoản sẵn có để kiểm tra quan hệ audit; kiểm thử không tạo actor bền vững.')
+    prisma = await moCoSoDuLieuKiemThu()
+    actorId = (await prisma.taiKhoanNguoiDung.create({ data: {
+      tenDangNhap: randomUUID(), matKhauBam: await new BamMatKhauService().tao(randomUUID()),
+      trangThai: 'DANG_HOAT_DONG', doiMatKhauLanDau: false,
+    }, select: { ma: true } })).ma
 
-    const permissions = { kiemTra: async () => undefined }
+    const permissions = { kiemTra: async () => undefined, kiemTraQuyenDuocPhanCong: async () => ({ coQuyen: true, toanHeThong: true, maDonVi: [] }) }
     const transactionalRollback = new Error('ROLLBACK_IMPORT_INTEGRATION_TEST')
     const prismaWithRollback = new Proxy(prisma, {
       get(target, property, receiver) {

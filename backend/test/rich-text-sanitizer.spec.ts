@@ -1,8 +1,9 @@
 import { plainToInstance } from 'class-transformer'
 import { validate } from 'class-validator'
+import 'reflect-metadata'
 import { describe, expect, it } from 'vitest'
-import { TuChoiYeuCauDto } from '../src/modules/member-profiles/member-profile-updates.dto'
-import { sanitizeRejectionHtml } from '../src/modules/member-profiles/rich-text-sanitizer'
+import { TuChoiYeuCauDto } from '../src/modules/ho-so-dang-vien/cap-nhat-ho-so.dto'
+import { sanitizeRejectionHtml } from '../src/modules/ho-so-dang-vien/lam-sach-van-ban-giau-dinh-dang'
 
 describe('lọc HTML lý do từ chối', () => {
   it('giữ định dạng hợp lệ và loại script, ảnh, event handler cùng URL nguy hiểm', () => {

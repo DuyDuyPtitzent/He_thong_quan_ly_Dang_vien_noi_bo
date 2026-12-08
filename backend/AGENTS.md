@@ -1,0 +1,16 @@
+# Backend architecture rules
+
+- Follow the root `AGENTS.md` and `docs/architecture.md`; this file adds backend-specific module boundaries.
+- Keep the NestJS modular monolith feature-first. A module owns its business writes and transaction orchestration; shared Prisma access does not transfer ownership.
+- Keep controllers at the HTTP boundary. Controllers validate/dispatch and must not access Prisma directly or call another controller.
+- Place a new operation in the module that owns the invariant and writes. Controller/DTO handle HTTP validation, application service coordinates policy and transaction, pure mapping belongs beside its owning workflow. Before adding a module, identify real consumers and public exports; add only providers they need. Apply SOLID, DRY, KISS and YAGNI without adding an interface or service for every method.
+- Review direct Prisma calls, nested relation writes, raw SQL, injected transaction clients, scripts, scheduled jobs and filesystem effects. Record transaction entry/exit and compensation for file promotion. A checker passing cannot replace review of dynamic access or SQL. Cross-owner writes require a documented business invariant and rollback/concurrency evidence.
+- Keep API inventory keyed by method/path. Record actual DTO validation, success/error serialization, Permission combinations, active Assignment and each supported Scope through the query/transaction path. Distinguish public operations and technical authenticated operations explicitly.
+- Integration tests that write must call the disposable identity guard before setup/cleanup. Use the disposable runner, migrations already in the repository and run-owned fixtures. Browser acceptance logs in normally. Classify mocked service tests by the responsibility they prove. Quality gate must collect failures and return a failing exit code for timeout or skipped mandatory integration coverage.
+- Export only providers required by an explicit consumer. Use service contracts for cross-module behavior; do not import another module's implementation file by deep path.
+- Keep `common/`, `infrastructure/`, database, storage, config and data-transfer independent from business modules.
+- Preserve route, DTO, OpenAPI metadata, Permission, Assignment, Scope, transactions, scheduler behavior, audit, schema and migrations during structural refactors.
+- For permission-bearing endpoints, trace controller to service and recheck `danh-muc-quyen.ts` in the same change. Validate all applicable Scope types.
+- Before changing a module, inspect its module metadata, provider graph, Prisma models touched, relevant tests and scripts. Record cross-module read/write exceptions in `docs/architecture/module-boundaries.md`.
+- Business directories and Backend business source filenames use Vietnamese without diacritics; keep NestJS suffixes such as `.module.ts`, `.controller.ts`, `.service.ts` and `.dto.ts`. Business identifiers use Vietnamese without diacritics. Keep technical directories, framework/library APIs and lifecycle identifiers unchanged. Database identifiers follow the root convention; preserve Prisma schema and physical names during source-only refactors.
+- Run the targeted test/typecheck/build after each structural slice; run full checks at integration points. Never describe an unrun check as passing.

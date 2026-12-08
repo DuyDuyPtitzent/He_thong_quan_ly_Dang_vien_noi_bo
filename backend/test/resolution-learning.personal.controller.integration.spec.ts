@@ -3,9 +3,9 @@ import { ValidationPipe, type INestApplication } from '@nestjs/common'
 import { Test } from '@nestjs/testing'
 import request from 'supertest'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { XacThucGuard } from '../src/modules/auth/auth.guard'
-import { HocTapCaNhanController } from '../src/modules/resolution-learning/personal-learning.controller'
-import { HocTapCaNhanService } from '../src/modules/resolution-learning/personal-learning.service'
+import { XacThucGuard } from '../src/modules/xac-thuc/xac-thuc.guard'
+import { HocTapCaNhanController } from '../src/modules/hoc-tap-nghi-quyet/hoc-tap-ca-nhan/hoc-tap-ca-nhan.controller'
+import { HocTapCaNhanService } from '../src/modules/hoc-tap-nghi-quyet/hoc-tap-ca-nhan/hoc-tap-ca-nhan.service'
 
 describe('Personal learning API HTTP contract', () => {
   let app: INestApplication | undefined

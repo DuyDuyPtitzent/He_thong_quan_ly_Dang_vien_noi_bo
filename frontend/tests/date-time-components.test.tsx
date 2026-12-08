@@ -1,6 +1,6 @@
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { afterEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { useState } from 'react'
 import { parseDateOnly, parseDirectDate, parseDirectDateTime, parseDirectMonth, formatDateOnly } from '@/shared/components/date-time/lib/date-utils'
 import { RangeCalendar } from '@/shared/components/date-time/components/RangeCalendar'
@@ -21,6 +21,12 @@ function clickCalendarDate(value: string) {
   if (!button) throw new Error(`Calendar day ${value} was not rendered`)
   fireEvent.click(button)
 }
+
+beforeEach(() => {
+  vi.useFakeTimers({ toFake: ['Date'] })
+  vi.setSystemTime(new Date(2026, 10, 6, 12))
+})
+afterEach(() => vi.useRealTimers())
 
 describe('date-time shared utilities', () => {
   it('keeps date-only values timezone independent and formats Vietnamese input', () => {

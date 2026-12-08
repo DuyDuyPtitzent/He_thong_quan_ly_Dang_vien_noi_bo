@@ -1,12 +1,14 @@
+// Multi-step real calendar/form scenarios have a 15s functional deadline.
+// Assertions and interaction paths are retained; this suite does not assert render latency.
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { MemberProfileUpdatesPage } from '@/features/profile-updates/pages/MemberProfileUpdatesPage'
-import type { YeuCauCapNhatHoSo } from '@/features/profile-updates/types/profile-updates.types'
+import { QuanLyCapNhatHoSoPage } from '@/features/ho-so-dang-vien/cap-nhat-ho-so/pages/QuanLyCapNhatHoSoPage'
+import type { YeuCauCapNhatHoSo } from '@/features/ho-so-dang-vien/cap-nhat-ho-so/types/cap-nhat-ho-so.types'
 
 const mocks = vi.hoisted(() => ({ permissions: ['HO_SO_CA_NHAN_MO_DOT_CAP_NHAT'] as string[], updateWindows: vi.fn(), updateUnits: vi.fn(), createUpdateWindow: vi.fn(), createAndActivateUpdateWindow: vi.fn(), updateUpdateWindow: vi.fn(), activateUpdateWindow: vi.fn(), finishUpdateWindow: vi.fn(), deleteUpdateWindow: vi.fn(), updateWindowStats: vi.fn(), reviewRequests: vi.fn(), approveUpdateRequest: vi.fn(), rejectUpdateRequest: vi.fn() }))
 vi.mock('@/core/auth/auth-context', () => ({ useAuth: () => ({ taiKhoan: { quyenDangHoatDong: mocks.permissions } }) }))
-vi.mock('@/features/profile-updates/api/profile-updates.api', () => ({ profileUpdatesApi: mocks }))
+vi.mock('@/features/ho-so-dang-vien/cap-nhat-ho-so/api/cap-nhat-ho-so.api', () => ({ capNhatHoSoApi: mocks }))
 vi.mock('@/shared/components/RichTextEditor', () => ({ RichTextEditor: ({ id, label, value, onChange }: { id: string; label: string; value: string; onChange: (value: string) => void }) => <label htmlFor={id}>{label}<textarea id={id} value={value} onChange={(event) => onChange(event.target.value)}/></label> }))
 vi.mock('@/shared/components/RichTextContent', () => ({ RichTextContent: ({ html }: { html: string }) => <div>{html}</div> }))
 
@@ -15,7 +17,7 @@ function setDateTimeRange(from: string, to: string) {
     const [date] = value.split('T')
     const [year, month, day] = date.split('-').map(Number)
     const label = new Date(year, month - 1, day).toLocaleDateString()
-    const button = screen.getAllByRole('button').find((item) => item.getAttribute('data-day') === label)
+    const button = Array.from(document.querySelectorAll<HTMLButtonElement>('button[data-day]')).find((item) => item.getAttribute('data-day') === label)
     if (!button) throw new Error(`Calendar day ${date} was not rendered`)
     fireEvent.click(button)
   }
@@ -37,10 +39,16 @@ const makeWindow = (id: string, name: string, start: Date, end: Date, trangThaiQ
 const makeQueueResponse = (duLieu: YeuCauCapNhatHoSo[], total = duLieu.length, trang = 1, gioiHan = 25) => ({ duLieu, phanTrang: { trang, gioiHan, tongSo: total, tongTrang: Math.ceil(total / gioiHan) }, thongKe: { tongYeuCau: total, choXuLy: total, daPheDuyet: 0, daTuChoi: 0, daHuy: 0 }, boLoc: { donVi: [{ ma: 'unit-a', ten: 'Chi bộ A' }], dotCapNhat: [{ ma: 'window-a', ten: 'Rà soát hồ sơ' }] } })
 function renderPage() {
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } })
-  return render(<QueryClientProvider client={client}><MemberProfileUpdatesPage/></QueryClientProvider>)
+  return render(<QueryClientProvider client={client}><QuanLyCapNhatHoSoPage/></QueryClientProvider>)
 }
 
-describe('MemberProfileUpdatesPage', () => {
+beforeEach(() => {
+  vi.useFakeTimers({ toFake: ['Date'] })
+  vi.setSystemTime(new Date(2026, 10, 6, 12))
+})
+afterEach(() => vi.useRealTimers())
+
+describe('QuanLyCapNhatHoSoPage', () => {
   beforeEach(() => {
     mocks.permissions = ['HO_SO_CA_NHAN_MO_DOT_CAP_NHAT']
     const now = Date.now()
@@ -97,7 +105,7 @@ describe('MemberProfileUpdatesPage', () => {
     fireEvent.click(await screen.findByRole('button', { name: 'Lưu bản nháp' }))
     await waitFor(() => expect(mocks.createUpdateWindow).toHaveBeenCalledOnce())
     expect(mocks.createUpdateWindow).toHaveBeenCalledWith(expect.objectContaining({ ten: 'Đợt rà soát mới', cacTruongDuocPhep: ['thongTinCaNhan.soDienThoai'] }))
-  })
+  }, 15_000)
 
   it('tạo và kích hoạt nguyên tử sau khi xác nhận từ cùng biểu mẫu', async () => {
     renderPage()
@@ -113,7 +121,7 @@ describe('MemberProfileUpdatesPage', () => {
     expect(mocks.createUpdateWindow).not.toHaveBeenCalled()
     expect(mocks.createAndActivateUpdateWindow).toHaveBeenCalledWith(expect.objectContaining({ ten: 'Đợt cần mở ngay', cacTruongDuocPhep: ['thongTinCaNhan.soDienThoai'] }))
     await waitFor(() => expect(screen.queryByLabelText(/Tên đợt cập nhật/)).not.toBeInTheDocument())
-  })
+  }, 15_000)
 
   it('keeps entered values when creating and activating fails', async () => {
     mocks.createAndActivateUpdateWindow.mockRejectedValue(new Error('Thời hạn bị trùng với đợt khác.'))
@@ -128,7 +136,7 @@ describe('MemberProfileUpdatesPage', () => {
     await waitFor(() => expect(mocks.createAndActivateUpdateWindow).toHaveBeenCalledOnce())
     expect(screen.getByLabelText(/Tên đợt cập nhật/)).toHaveValue('Đợt không được mất dữ liệu')
     expect(mocks.createUpdateWindow).not.toHaveBeenCalled()
-  })
+  }, 15_000)
 
   it('yêu cầu chọn Chi bộ nếu tài khoản không có phạm vi toàn hệ thống', async () => {
     mocks.updateUnits.mockResolvedValue({ donVi: [{ ma: 'branch-a', maDinhDanh: 'CB-A', ten: 'Chi bộ A' }], coTheMoToanPhamVi: false })

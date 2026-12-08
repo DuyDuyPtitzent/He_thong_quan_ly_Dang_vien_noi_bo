@@ -3,9 +3,9 @@ import { INestApplication, ValidationPipe } from '@nestjs/common'
 import { Test } from '@nestjs/testing'
 import request from 'supertest'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { XacThucGuard } from '../src/modules/auth/auth.guard'
-import { ThongKeHocTapNghiQuyetController } from '../src/modules/resolution-learning/statistics.controller'
-import { ThongKeHocTapNghiQuyetService } from '../src/modules/resolution-learning/statistics.service'
+import { XacThucGuard } from '../src/modules/xac-thuc/xac-thuc.guard'
+import { ThongKeHocTapNghiQuyetController } from '../src/modules/hoc-tap-nghi-quyet/thong-ke/thong-ke.controller'
+import { ThongKeHocTapNghiQuyetService } from '../src/modules/hoc-tap-nghi-quyet/thong-ke/thong-ke.service'
 
 describe('Resolution learning statistics API HTTP contract', () => {
   let app: INestApplication | undefined

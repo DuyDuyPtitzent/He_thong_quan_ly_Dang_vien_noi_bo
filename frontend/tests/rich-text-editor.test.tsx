@@ -4,10 +4,20 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { RichTextEditor } from '@/shared/components/RichTextEditor'
 
 const tinyMce = vi.hoisted(() => ({ props: null as Record<string, unknown> | null }))
+
+type TinyMceEditorProps = Record<string, unknown> & {
+  init: Record<string, unknown>
+  value: string
+  readonly?: boolean
+  disabled?: boolean
+  onInit?: (...args: unknown[]) => void
+  onBlur?: () => void
+  onEditorChange?: (value: string, editor: unknown) => void
+}
 afterEach(() => cleanup())
 
 vi.mock('@tinymce/tinymce-react', () => ({
-  Editor: (props: Record<string, any>) => {
+  Editor: (props: TinyMceEditorProps) => {
     tinyMce.props = props
     useEffect(() => { props.onInit?.({}, {}) }, [props.onInit])
     return createElement('textarea', {
@@ -17,7 +27,7 @@ vi.mock('@tinymce/tinymce-react', () => ({
       readOnly: props.readonly,
       disabled: props.disabled,
       onBlur: props.onBlur,
-      onChange: (event: React.ChangeEvent<HTMLTextAreaElement>) => props.onEditorChange(event.target.value, { undoManager: { ignore: (callback: () => void) => callback() }, setContent: vi.fn() }),
+      onChange: (event: React.ChangeEvent<HTMLTextAreaElement>) => props.onEditorChange?.(event.target.value, { undoManager: { ignore: (callback: () => void) => callback() }, setContent: vi.fn() }),
     })
   },
 }))
@@ -39,7 +49,7 @@ describe('RichTextEditor', () => {
     const view = render(<RichTextEditor label="Lý do" value="" onChange={vi.fn()} required readOnly/>)
     fireEvent.blur(screen.getByTestId('tiny-editor'))
     expect(screen.getByRole('alert')).toHaveTextContent('Trường này là bắt buộc.')
-    expect(screen.getByTestId('tiny-editor')).toHaveAttribute('readonly')
+    expect(screen.getByTestId('tiny-editor')).toBeDisabled()
     expect((tinyMce.props?.init as { toolbar: false }).toolbar).toBe(false)
     view.rerender(<RichTextEditor label="Lý do" value="Nội dung" onChange={vi.fn()} readOnly/>)
     expect(screen.queryByRole('alert')).not.toBeInTheDocument()

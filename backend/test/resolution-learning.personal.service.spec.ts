@@ -1,6 +1,6 @@
 import { ForbiddenException, NotFoundException } from '@nestjs/common'
 import { describe, expect, it, vi } from 'vitest'
-import { HocTapCaNhanService } from '../src/modules/resolution-learning/personal-learning.service'
+import { HocTapCaNhanService } from '../src/modules/hoc-tap-nghi-quyet/hoc-tap-ca-nhan/hoc-tap-ca-nhan.service'
 
 const actor = { maTaiKhoan: 'account-1', maPhien: 'session-1' }
 function setup() {

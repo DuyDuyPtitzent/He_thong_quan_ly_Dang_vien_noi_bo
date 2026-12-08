@@ -1,0 +1,8 @@
+truoc	sau	tham_chieu
+AccountFormSheet	BieuMauTaiKhoanSheet	3
+AccountDetailSheet	ChiTietTaiKhoanSheet	3
+AccountHistorySheet	LichSuTaiKhoanSheet	3
+AccountConfirmDialog	XacNhanTaiKhoanDialog	3
+ProfileChoiceLabel	NhanChonHoSo	1
+PartyProcessRecordsSection	MucQuaTrinhDang	4
+PositionAssignmentsSection	MucPhanCongChucVu	4

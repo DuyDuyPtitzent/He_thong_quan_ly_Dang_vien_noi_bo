@@ -1,6 +1,6 @@
 import { ForbiddenException } from '@nestjs/common'
 import { describe, expect, it, vi } from 'vitest'
-import { PhanQuyenService } from '../src/modules/authorization/authorization.service'
+import { PhanQuyenService } from '../src/modules/phan-quyen/phan-quyen.service'
 
 function setup(assignments: any[] = []) {
   const prisma = {

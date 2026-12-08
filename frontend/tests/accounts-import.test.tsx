@@ -1,16 +1,16 @@
 import { render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { AccountImportDialog } from '../src/features/accounts/components/AccountImportDialog'
-import { AccountImportRowsTable } from '../src/features/accounts/components/AccountImportRowsTable'
-import type { AccountImportRow } from '../src/features/accounts/api/accounts.api'
+import { NhapTaiKhoanDialog } from '../src/features/tai-khoan/nhap-du-lieu/components/NhapTaiKhoanDialog'
+import { BangDongNhapTaiKhoan } from '../src/features/tai-khoan/nhap-du-lieu/components/BangDongNhapTaiKhoan'
+import type { DongNhapTaiKhoan } from '../src/features/tai-khoan/api/tai-khoan.api'
 
 const api = vi.hoisted(() => ({ importTemplate: vi.fn(), validateImport: vi.fn(), confirmImport: vi.fn(), importErrorReport: vi.fn() }))
-vi.mock('../src/features/accounts/api/accounts.api', () => ({ accountsApi: api }))
+vi.mock('../src/features/tai-khoan/api/tai-khoan.api', () => ({ taiKhoanApi: api }))
 vi.mock('../src/core/api/client', () => ({ normalizeApiError: (cause: unknown) => ({ message: cause instanceof Error ? cause.message : 'Lỗi', correlationId: null }) }))
 vi.mock('sonner', () => ({ toast: { success: vi.fn(), error: vi.fn(), warning: vi.fn() } }))
 
-describe('AccountImportDialog', () => {
+describe('NhapTaiKhoanDialog', () => {
   beforeEach(() => { vi.clearAllMocks() })
 
   it('validates a workbook, confirms creation and uses result cards as list filters', async () => {
@@ -21,7 +21,7 @@ describe('AccountImportDialog', () => {
       { dong: 2, tenDangNhap: 'account01', email: null, trangThai: 'DANG_HOAT_DONG', lienKetHoSo: true, hopLe: true, daTonTai: true, trangThaiTonTai: 'DA_TON_TAI', trangThaiKiemTra: 'HOP_LE', loi: [] },
       { dong: 3, tenDangNhap: 'account02', email: null, trangThai: 'DANG_HOAT_DONG', lienKetHoSo: false, hopLe: true, daTonTai: true, trangThaiTonTai: 'DA_TON_TAI', trangThaiKiemTra: 'HOP_LE', loi: [] },
     ] })
-    render(<AccountImportDialog open onOpenChange={onOpenChange} canLinkProfiles onImported={onImported} onFilter={onFilter} />)
+    render(<NhapTaiKhoanDialog open onOpenChange={onOpenChange} canLinkProfiles onImported={onImported} onFilter={onFilter} />)
     const dialog = screen.getByRole('dialog')
     const file = new File(['xlsx'], 'accounts.xlsx', { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' })
     await user.upload(within(dialog).getByLabelText(/Chọn tệp Excel để tải lên/), file)
@@ -53,7 +53,7 @@ describe('AccountImportDialog', () => {
         { dong: 4, tenDangNhap: 'valid-three', email: null, trangThai: 'DANG_HOAT_DONG', lienKetHoSo: false, hopLe: true, daTonTai: false, trangThaiTonTai: 'CHUA_TON_TAI', trangThaiKiemTra: 'HOP_LE', loi: [] },
       ],
     })
-    render(<AccountImportDialog open onOpenChange={vi.fn()} canLinkProfiles onImported={vi.fn()} onFilter={vi.fn()} />)
+    render(<NhapTaiKhoanDialog open onOpenChange={vi.fn()} canLinkProfiles onImported={vi.fn()} onFilter={vi.fn()} />)
     const dialog = screen.getByRole('dialog')
     const file = new File(['xlsx'], 'accounts.xlsx', { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' })
     await user.upload(within(dialog).getByLabelText('Tệp Excel cần nhập'), file)
@@ -94,8 +94,8 @@ describe('AccountImportDialog', () => {
   })
 
   it('shows an explicit unverified existence status when Backend has not completed that check', () => {
-    const row: AccountImportRow = { dong: 2, tenDangNhap: 'pending-account', email: null, trangThai: 'DANG_HOAT_DONG', lienKetHoSo: false, hopLe: false, daTonTai: false, trangThaiTonTai: 'CHUA_KIEM_TRA', trangThaiKiemTra: 'CHUA_KIEM_TRA_DUOC', loi: [] }
-    render(<AccountImportRowsTable rows={[row]} label="Bản xem trước" />)
+    const row: DongNhapTaiKhoan = { dong: 2, tenDangNhap: 'pending-account', email: null, trangThai: 'DANG_HOAT_DONG', lienKetHoSo: false, hopLe: false, daTonTai: false, trangThaiTonTai: 'CHUA_KIEM_TRA', trangThaiKiemTra: 'CHUA_KIEM_TRA_DUOC', loi: [] }
+    render(<BangDongNhapTaiKhoan rows={[row]} label="Bản xem trước" />)
 
     const table = within(screen.getByRole('region', { name: 'Bản xem trước' }))
     expect(table.getByText('Chưa kiểm tra')).toBeInTheDocument()

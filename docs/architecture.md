@@ -2,6 +2,8 @@
 
 Quy hoạch nhóm Sidebar, vị trí module và quy tắc bổ sung chức năng được duy trì tại [`sidebar-module-conventions.md`](sidebar-module-conventions.md). Trước khi tạo module hoặc chức năng mới, cần đọc tài liệu này và xác định nhóm nghiệp vụ phù hợp.
 
+Cây source thực tế nằm tại [`architecture/source-tree.md`](architecture/source-tree.md); inventory route Backend được sinh tại [`architecture/api-contract-inventory.md`](architecture/api-contract-inventory.md) bằng `npm run api:inventory`. Chạy local Quality Gate theo [`architecture/quality-gate.md`](architecture/quality-gate.md) qua `scripts/quality-check.ps1`. Inventory HTTP hiện chưa thay thế review response, Permission service-side và Scope từng route.
+
 ## Trạng thái và mục tiêu
 
 ### Hiện có
@@ -18,7 +20,7 @@ Tiếp tục mở rộng Backend NestJS + Prisma + PostgreSQL hiện có theo Mo
 - Quy ước: bảng/cột `snake_case`; trường JSON `camelCase`; lớp `PascalCase`; endpoint chữ thường, từ nối bằng dấu gạch ngang; mã enum viết hoa và phân tách bằng `_`.
 - Ví dụ: bảng `don_vi_to_chuc`, JSON `maDonVi`, endpoint `/api/v1/to-chuc`, mã phạm vi `CAY_DON_VI`.
 - Giao diện và tài liệu nghiệp vụ viết tiếng Việt có dấu. Tên chuẩn NestJS, Prisma, PostgreSQL, React, HTTP, UUID và tên giao thức không dịch.
-- Tên thư mục và file mã nguồn dùng tiếng Anh theo quy ước TypeScript/NestJS; thư mục dùng `kebab-case`, file NestJS dùng hậu tố quen thuộc như `.module.ts`, `.controller.ts`, `.service.ts`. Tên API, JSON và database theo quy ước đã được duyệt riêng.
+- Tên thư mục nghiệp vụ dùng tiếng Việt không dấu `kebab-case`; file Backend nghiệp vụ dùng tiếng Việt không dấu và giữ hậu tố kỹ thuật NestJS; file React Component dùng tiếng Việt không dấu `PascalCase`. Identifier nghiệp vụ dùng tiếng Việt không dấu, riêng React Hook giữ tiền tố `use`. Thư mục kỹ thuật, API framework/thư viện và component nền tảng shadcn/ui giữ tên chuẩn. Quyết định này thay thế quy tắc cũ theo [ADR-0001](architecture/adr/0001-viet-hoa-ten-ma-nguon-nghiep-vu.md); bảo toàn hợp đồng API, Prisma, serialization, reflection và lifecycle framework.
 - Prisma Client cũng dùng định danh tiếng Việt không dấu đồng bộ với CSDL: model/enum PascalCase, trường/quan hệ camelCase; @map/@@map giữ tên bảng/cột vật lý snake_case. Đổi tên định danh Prisma không đổi bảng/cột khi các map được giữ nguyên.
 
 ## Phân tầng và ranh giới module
@@ -37,7 +39,7 @@ Mỗi feature được tổ chức theo nghiệp vụ trong `frontend/src/featur
 
 Các feature không được tạo chu trình phụ thuộc. Cho phép phụ thuộc một chiều có chủ đích khi một feature tổng hợp dữ liệu từ API feature khác; ưu tiên chia sẻ presentation component không chứa nghiệp vụ qua `shared/` khi thật sự dùng chung. `shared/`, `core/` và `layouts/` không phụ thuộc vào feature. Route URL và hợp đồng API hiện hữu phải được giữ ổn định khi chỉ tái cấu trúc thư mục.
 
-Feature nghiệp vụ hiện tại gồm `accounts/` (quản lý tài khoản), `member-profiles/` (hồ sơ Đảng viên), `my-profile/` (hồ sơ cá nhân), `profile-updates/` (đợt và yêu cầu cập nhật), `authorization/` (Role, Permission, Assignment), `organizations/` (cơ cấu tổ chức), `school-years/` (năm học), cùng `dashboard/`, `settings/`, `auth/` và `developer/`. Phân nhóm và trạng thái hiển thị Sidebar theo quy hoạch tại [`sidebar-module-conventions.md`](sidebar-module-conventions.md). Trước khi tạo feature/module mới phải đọc quy hoạch Sidebar và xác định nhóm phù hợp; đề xuất và chờ duyệt nếu không phù hợp nhóm hiện có.
+Feature nghiệp vụ hiện tại gồm `tai-khoan/`, `ho-so-dang-vien/` (gồm `quan-ly-ho-so/`, `ho-so-ca-nhan/` và `cap-nhat-ho-so/`), `phan-quyen/`, `to-chuc/`, `nam-hoc/`, `hoc-tap-nghi-quyet/` (gồm `dot-hoc/`, `buoi-hoc/`, `diem-danh/` và `thong-ke/`), `nhat-ky-he-thong/`, `bang-dieu-khien/`, `cai-dat/`, `xac-thuc/` và `phat-trien/`. Hồ sơ và học tập nghị quyết có feature con theo thứ tự miền → chức năng → lớp. `ho-so-dang-vien/index.ts` là hợp đồng công khai miền hồ sơ; URL vẫn là `/ho-so-dang-vien`, `/ho-so-cua-toi` và `/cap-nhat-ho-so`. Phân nhóm Sidebar theo [`sidebar-module-conventions.md`](sidebar-module-conventions.md).
 
 Không để `shared`, `core` hoặc `layouts` phụ thuộc feature. Component trình bày không gọi API trực tiếp. Dùng Axios client và TanStack Query hiện có; chỉ mở rộng khi có nhu cầu cụ thể.
 
@@ -53,15 +55,20 @@ backend/src/
   common/                # cấu hình dùng chung, lọc lỗi, logging
   infrastructure/        # Prisma và tích hợp hạ tầng
   modules/
-    auth/                 # xác thực tài khoản hiện có
-    accounts/             # quản trị tài khoản, chưa triển khai
-    organizations/       # cây tổ chức và lịch sử (API đã triển khai)
-    authorization/       # Permission/Scope và API quản lý Role/Assignment
-    audit/                # kiểm toán nghiệp vụ
-    party-members/        # triển khai sau MVP tổ chức/phân quyền
+    xac-thuc/             # xác thực tài khoản và phiên
+    phan-quyen/            # Permission/Assignment/Scope và quản trị Role
+    tai-khoan/             # quản lý tài khoản
+    to-chuc/               # cây tổ chức và lịch sử
+    nam-hoc/               # danh mục năm học
+    cau-hinh-he-thong/     # danh mục nghiệp vụ
+    ho-so-dang-vien/       # hồ sơ và cập nhật hồ sơ
+    hoc-tap-nghi-quyet/    # đợt, buổi, điểm danh, tệp và thống kê
+    nhat-ky-he-thong/      # đọc nhật ký kiểm toán có kiểm soát
+    health/                # readiness kỹ thuật
+    data-transfer/         # kỹ thuật workbook dùng chung
 ```
 
-Các module `auth`, `authorization`, `organizations`, `health` đã được tạo; `accounts`, `audit` và `party-members` trong sơ đồ vẫn là mục tiêu chưa triển khai. Bộ điều khiển xử lý HTTP và dữ liệu vào/ra; dịch vụ điều phối nghiệp vụ và transaction; quy tắc thuần kiểm tra điều kiện; Prisma truy cập cơ sở dữ liệu. Mô-đun không truy cập trực tiếp bảng nội bộ của mô-đun khác; dùng dịch vụ/hợp đồng nội bộ công khai. Chỉ thêm tầng/lớp khi có nhu cầu thực tế.
+Các module trong cây trên phản ánh source hiện tại. Bộ điều khiển xử lý HTTP và dữ liệu vào/ra; dịch vụ điều phối nghiệp vụ và transaction; quy tắc thuần kiểm tra điều kiện; Prisma truy cập cơ sở dữ liệu. `PrismaService` được chia sẻ; quyền sở hữu model, các ngoại lệ đọc/ghi và allowlist được ghi tại [`module-boundaries.md`](architecture/module-boundaries.md). Chỉ thêm tầng/lớp khi có nhu cầu thực tế.
 
 ## Domain và database mục tiêu
 
@@ -111,9 +118,9 @@ API ngoài PTIT dùng `SINH_HOAT_XEM_LICH_SU`/`SINH_HOAT_SUA_LICH_SU`; lớp b�
 
 Nhập Excel Đảng viên bắt buộc mã hồ sơ nội bộ, họ tên, ngày sinh, CCCD đủ 12 chữ số, trạng thái Đảng viên (hỗ trợ nhãn tiếng Việt và mã enum), ngày vào Đảng, mã Chi bộ tra cứu từ danh mục, và khóa do người dùng khai báo theo dạng `Dxx`. Giới tính là tùy chọn trong luồng Excel; nếu nhập phải thuộc `NAM`/`NU`. Mẫu không hiển thị mã phiên bản; Backend kiểm tra tên/thứ tự header và chấp nhận vị trí header cũ để hỗ trợ tệp đã điền. Dấu `(*)` nhận diện trường bắt buộc; không phân biệt mức bắt buộc bằng màu. Bộ chuẩn hóa chuyển ngày dd/mm/yyyy hoặc ô ngày Excel sang date-only ISO, kiểm tra ngày thực có thật và không phụ thuộc timezone; mã Chi bộ/Tổ được phân giải trước khi Permission + Scope. Cột ghi rõ `Mã Chi bộ sinh hoạt`; cần nhập mã định danh trong sheet tham chiếu, không nhập tên đơn vị. `DataTransferService.readCell` là bộ đọc dùng chung: **mọi cột/field trong mọi tệp Excel nhập đều có thể dùng kết quả công thức đã được lưu trong workbook, không phụ thuộc tên trường hoặc nghiệp vụ**. Bộ đọc chỉ trả scalar cache (chuỗi, số, ngày, boolean hoặc rỗng), không thực thi/tính công thức; cache thiếu/lỗi, công thức tham chiếu workbook ngoài, hàm truy cập/liên kết không an toàn, named range dẫn nguồn ngoài và hyperlink bị từ chối. XML workbook được kiểm tra để giữ khả năng phân biệt cache chuỗi rỗng với cache không có kết quả mà ExcelJS tự chuẩn hóa thành null. Feature sở hữu chuẩn hóa, validation, danh mục, trùng lặp, Permission + Scope và thông báo lỗi theo dòng/cột. Không ép đối tượng Excel thành chuỗi; CCCD và mã định danh qua validation để phát hiện số 0 đầu bị mất. Ngày bắt đầu sinh hoạt được phép trống trong workbook, nhưng người quản trị phải bổ sung ngày hợp lệ ở bước xem trước trước khi xác nhận; không suy ra ngày mặc định. Ràng buộc `ngay_hieu_luc_tu` và các truy vấn lịch sử/Scope được giữ nguyên. Giao diện nhập/xuất dùng Dialog shadcn/ui; thao tác nhập có xác nhận khi đóng bản nháp và chặn đóng trong lúc ghi.
 
-Frontend đặt phần điều phối luồng trong `features/member-profiles/hooks/` và các Dialog/step trong `features/member-profiles/components/import-export/`; thanh bước, thẻ tổng hợp và thành phần chọn nhóm trường dùng chung đặt tại `shared/components/data-transfer/`. Hợp đồng preview nhập trả về thông tin hồ sơ cơ bản và cờ tạo tài khoản; mật khẩu ban đầu được tạo ngẫu nhiên và chỉ trả một lần sau khi xác nhận thành công. Xuất dữ liệu hỗ trợ hồ sơ đã chọn, toàn bộ kết quả bộ lọc (không giới hạn trang), một đơn vị tổ chức và toàn bộ phạm vi được cấp. Cấu hình xuất trả về các trường/đơn vị người thao tác được phép lựa chọn; Backend xác minh lại quyền xuất, phạm vi tổ chức, từng trường và phạm vi xem dữ liệu từng hồ sơ, không phụ thuộc quyền xem danh sách. Chỉ các trường được chọn được ghi thành cột, theo thứ tự đã chọn; địa chỉ được trải thành cột cố định theo loại để mỗi hồ sơ chỉ có một dòng. Dữ liệu nhiều quan hệ khác không làm nhân bản hồ sơ. Tệp `.xlsx` dùng nhãn tiếng Việt, ngày `dd/mm/yyyy`, mã định danh dạng văn bản, chuyển các trạng thái hỗ trợ sang nhãn nghiệp vụ và trung hòa chuỗi có thể bị Excel hiểu là công thức. Không có số lượng ước tính trước. Preview nhập hiện lưu tạm trong bộ nhớ một tiến trình; triển khai nhiều instance cần kho phiên dùng chung có TTL.
+Frontend đặt phần điều phối luồng trong `features/ho-so-dang-vien/quan-ly-ho-so/hooks/` và các Dialog/step trong `features/ho-so-dang-vien/quan-ly-ho-so/components/import-export/`; thanh bước, thẻ tổng hợp và thành phần chọn nhóm trường dùng chung đặt tại `shared/components/data-transfer/`. Hợp đồng preview nhập trả về thông tin hồ sơ cơ bản và cờ tạo tài khoản; mật khẩu ban đầu được tạo ngẫu nhiên và chỉ trả một lần sau khi xác nhận thành công. Xuất dữ liệu hỗ trợ hồ sơ đã chọn, toàn bộ kết quả bộ lọc (không giới hạn trang), một đơn vị tổ chức và toàn bộ phạm vi được cấp. Cấu hình xuất trả về các trường/đơn vị người thao tác được phép lựa chọn; Backend xác minh lại quyền xuất, phạm vi tổ chức, từng trường và phạm vi xem dữ liệu từng hồ sơ, không phụ thuộc quyền xem danh sách. Chỉ các trường được chọn được ghi thành cột, theo thứ tự đã chọn; địa chỉ được trải thành cột cố định theo loại để mỗi hồ sơ chỉ có một dòng. Dữ liệu nhiều quan hệ khác không làm nhân bản hồ sơ. Tệp `.xlsx` dùng nhãn tiếng Việt, ngày `dd/mm/yyyy`, mã định danh dạng văn bản, chuyển các trạng thái hỗ trợ sang nhãn nghiệp vụ và trung hòa chuỗi có thể bị Excel hiểu là công thức. Không có số lượng ước tính trước. Preview nhập hiện lưu tạm trong bộ nhớ một tiến trình; triển khai nhiều instance cần kho phiên dùng chung có TTL.
 
-Nhập tài khoản hàng loạt thuộc `features/accounts/` và tái sử dụng `DataTransferService.readCell` cho mọi cột, bao gồm kết quả công thức cache; module tài khoản sở hữu ánh xạ, kiểm tra DTO, trùng lặp, Permission và Scope hồ sơ. API là `/tai-khoan/nhap-xuat/{mau,kiem-tra,xac-nhan,bao-cao-loi}` và dùng Permission `TAI_KHOAN_TAO`; chế độ liên kết còn yêu cầu `TAI_KHOAN_LIEN_KET_HO_SO`, còn trạng thái không hoạt động yêu cầu `TAI_KHOAN_KHOA_MO_KHOA`. Preview gắn với người thao tác, TTL 10 phút, giới hạn 5 MB/200 dòng, giữ password hash thay vì mật khẩu thuần văn bản, kiểm tra lại quyền/dữ liệu trước xác nhận và tạo tài khoản cùng audit trong một transaction. Chế độ liên kết chỉ tra cứu hồ sơ nội bộ đã có, chưa liên kết, trong Scope; không tạo hồ sơ, Role, Permission hay Assignment. Không đổi schema hoặc migration. UI tài khoản đặt luồng bốn bước trong Dialog, thẻ kết quả có thể lọc lại danh sách; trạng thái “Tạm khóa hoặc ngừng hoạt động” được lọc như một nhóm mà vẫn thực hiện phân trang và Scope phía Backend.
+Nhập tài khoản hàng loạt thuộc `features/tai-khoan/` và tái sử dụng `DataTransferService.readCell` cho mọi cột, bao gồm kết quả công thức cache; module tài khoản sở hữu ánh xạ, kiểm tra DTO, trùng lặp, Permission và Scope hồ sơ. API là `/tai-khoan/nhap-xuat/{mau,kiem-tra,xac-nhan,bao-cao-loi}` và dùng Permission `TAI_KHOAN_TAO`; chế độ liên kết còn yêu cầu `TAI_KHOAN_LIEN_KET_HO_SO`, còn trạng thái không hoạt động yêu cầu `TAI_KHOAN_KHOA_MO_KHOA`. Preview gắn với người thao tác, TTL 10 phút, giới hạn 5 MB/200 dòng, giữ password hash thay vì mật khẩu thuần văn bản, kiểm tra lại quyền/dữ liệu trước xác nhận và tạo tài khoản cùng audit trong một transaction. Chế độ liên kết chỉ tra cứu hồ sơ nội bộ đã có, chưa liên kết, trong Scope; không tạo hồ sơ, Role, Permission hay Assignment. Không đổi schema hoặc migration. UI tài khoản đặt luồng bốn bước trong Dialog, thẻ kết quả có thể lọc lại danh sách; trạng thái “Tạm khóa hoặc ngừng hoạt động” được lọc như một nhóm mà vẫn thực hiện phân trang và Scope phía Backend.
 
 ## Bộ chọn ngày và thời gian dùng chung
 

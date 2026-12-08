@@ -4,9 +4,9 @@ import { Test } from '@nestjs/testing'
 import request from 'supertest'
 import { Readable } from 'node:stream'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { XacThucGuard } from '../src/modules/auth/auth.guard'
-import { TepDinhKemHocTapController } from '../src/modules/resolution-learning/learning-files.controller'
-import { TepDinhKemHocTapService } from '../src/modules/resolution-learning/learning-files.service'
+import { XacThucGuard } from '../src/modules/xac-thuc/xac-thuc.guard'
+import { TepDinhKemHocTapController } from '../src/modules/hoc-tap-nghi-quyet/tai-lieu/tai-lieu-hoc-tap.controller'
+import { TepDinhKemHocTapService } from '../src/modules/hoc-tap-nghi-quyet/tai-lieu/tai-lieu-hoc-tap.service'
 
 describe('Resolution learning attachment API HTTP contract', () => {
   let app: INestApplication | undefined

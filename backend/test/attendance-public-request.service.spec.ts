@@ -1,8 +1,8 @@
 import { describe, expect, it, vi } from 'vitest'
 import { DichVuPrisma } from '../src/infrastructure/database/prisma.service'
-import { PhanQuyenService } from '../src/modules/authorization/authorization.service'
-import { VanHanhDiemDanhService } from '../src/modules/resolution-learning/attendance-operations.service'
-import { BaoMatDiemDanhService } from '../src/modules/resolution-learning/attendance-security.service'
+import { PhanQuyenService } from '../src/modules/phan-quyen/phan-quyen.service'
+import { VanHanhDiemDanhService } from '../src/modules/hoc-tap-nghi-quyet/diem-danh/van-hanh-diem-danh.service'
+import { BaoMatDiemDanhService } from '../src/modules/hoc-tap-nghi-quyet/diem-danh/bao-mat-diem-danh.service'
 
 const key = Buffer.alloc(32, 55).toString('base64url')
 const buoiId = '00000000-0000-4000-8000-000000000010'
