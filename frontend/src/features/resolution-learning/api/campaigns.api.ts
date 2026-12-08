@@ -1,11 +1,12 @@
 import { apiClient } from '@/core/api/client'
 import axios from 'axios'
-import type { Attachment, Campaign, CampaignInput, PageResult, SchoolYear, SessionSummary, UnitNode } from '../types/campaign'
+import type { Attachment, Campaign, CampaignCreateIntent, CampaignInput, PageResult, SchoolYear, SessionSummary, UnitNode } from '../types/campaign'
 
 export const campaignsApi = {
   async list(params: Record<string, unknown>) { return (await apiClient.get<PageResult<Campaign>>('/dot', { params })).data },
   async detail(id: string) { return (await apiClient.get<Campaign>(`/dot/${id}`)).data },
-  async create(input: CampaignInput) { return (await apiClient.post<Campaign>('/dot', input)).data },
+  async create(input: CampaignInput, yDinh: CampaignCreateIntent) { return (await apiClient.post<Campaign>('/dot', { ...input, yDinh })).data },
+  async activate(id: string) { return (await apiClient.post<Campaign>(`/dot/${id}/kich-hoat`)).data },
   async update(id: string, input: CampaignInput) { return (await apiClient.patch<Campaign>(`/dot/${id}`, input)).data },
   async end(id: string) { return (await apiClient.post<Campaign>(`/dot/${id}/ket-thuc`)).data },
   async cancel(id: string) { return (await apiClient.post<Campaign>(`/dot/${id}/huy`)).data },

@@ -13,7 +13,7 @@ describe('Permission Catalog học tập nghị quyết', () => {
 
   it('đăng ký đầy đủ mã quyền, không trùng và có metadata', () => {
     const hocTap = permissionCatalog.filter((code) => code.startsWith('HOC_TAP_') || code === 'TAO_LIEN_KET_BIEU_MAU')
-    expect(hocTap).toHaveLength(28)
+    expect(hocTap).toHaveLength(29)
     expect(new Set(permissionCatalog).size).toBe(permissionCatalog.length)
 
     for (const code of hocTap) {

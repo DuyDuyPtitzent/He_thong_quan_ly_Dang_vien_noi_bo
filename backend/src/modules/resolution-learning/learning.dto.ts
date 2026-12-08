@@ -13,6 +13,13 @@ export class DanhSachHocTapDto {
   @IsOptional() @IsIn(['asc', 'desc']) thuTu = 'desc'
 }
 
+export class DanhSachBuoiHocDto extends DanhSachHocTapDto {
+  @IsOptional() @IsUUID() maDot?: string
+  @IsOptional() @IsDateString({ strict: true }) tuLuc?: string
+  @IsOptional() @IsDateString({ strict: true }) denLuc?: string
+  @IsOptional() @Transform(trim) @IsString() @MaxLength(50) hinhThuc?: string
+}
+
 export class DanhSachThamGiaDto {
   @IsOptional() @Transform(trim) @IsString() @MaxLength(100) tuKhoa?: string
   @IsOptional() @IsIn(['TRONG_DANH_SACH', 'DA_LOAI']) trangThai?: string
@@ -43,6 +50,7 @@ export class SuaPhanCongNhiemVuDto {
 }
 
 export class TaoDotHocDto {
+  @IsOptional() @IsIn(['LUU_BAN_NHAP', 'XAC_NHAN_TAO']) yDinh: 'LUU_BAN_NHAP' | 'XAC_NHAN_TAO' = 'LUU_BAN_NHAP'
   @Transform(trim) @IsString() @MinLength(1) @MaxLength(200) ten!: string
   @IsOptional() @Transform(trim) @IsString() @MaxLength(2000) moTa?: string
   @IsUUID() maNamHoc!: string

@@ -20,8 +20,9 @@ import { XuatKetQuaDiemDanhService } from './attendance-export.service'
 import { TepDinhKemHocTapController } from './learning-files.controller'
 import { TepDinhKemHocTapService } from './learning-files.service'
 import { PrivateStorageModule } from '../../common/private-storage/private-storage.module'
+import { CampaignLifecycleScheduler } from './campaign-lifecycle.scheduler'
 
-@Module({ imports: [PhanQuyenModule, DanhMucNghiepVuModule, DataTransferModule, PrivateStorageModule], controllers: [DotHocNghiQuyetController, VanHanhDiemDanhController, CongKhaiDiemDanhController, ThongKeHocTapNghiQuyetController, HocTapCaNhanController, XuatKetQuaDiemDanhController, TepDinhKemHocTapController], providers: [HocTapNghiQuyetService, VanHanhDiemDanhService, XuLyYeuCauDiemDanhService, DiemDanhThuCongService, ChotDiemDanhService, ThongKeHocTapNghiQuyetService, HocTapCaNhanService, XuatKetQuaDiemDanhService, TepDinhKemHocTapService, BaoMatDiemDanhService, GioiHanDiemDanhCongKhaiMiddleware] })
+@Module({ imports: [PhanQuyenModule, DanhMucNghiepVuModule, DataTransferModule, PrivateStorageModule], controllers: [DotHocNghiQuyetController, VanHanhDiemDanhController, CongKhaiDiemDanhController, ThongKeHocTapNghiQuyetController, HocTapCaNhanController, XuatKetQuaDiemDanhController, TepDinhKemHocTapController], providers: [HocTapNghiQuyetService, CampaignLifecycleScheduler, VanHanhDiemDanhService, XuLyYeuCauDiemDanhService, DiemDanhThuCongService, ChotDiemDanhService, ThongKeHocTapNghiQuyetService, HocTapCaNhanService, XuatKetQuaDiemDanhService, TepDinhKemHocTapService, BaoMatDiemDanhService, GioiHanDiemDanhCongKhaiMiddleware] })
 export class HocTapNghiQuyetModule implements NestModule {
   configure(consumer: MiddlewareConsumer) {
     consumer.apply(GioiHanDiemDanhCongKhaiMiddleware).forRoutes(CongKhaiDiemDanhController)

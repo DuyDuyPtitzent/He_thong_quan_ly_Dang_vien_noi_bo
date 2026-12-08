@@ -1,14 +1,14 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
-import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { CampaignsPage } from '@/features/resolution-learning/pages/CampaignsPage'
 import { CampaignDetailPage } from '@/features/resolution-learning/pages/CampaignDetailPage'
 
-const mocks = vi.hoisted(() => ({ permissions: ['HOC_TAP_NGHI_QUYET_DOT_XEM'] as string[], list: vi.fn(), years: vi.fn(), units: vi.fn(), detail: vi.fn(), sessions: vi.fn(), statistics: vi.fn(), sessionTypeCatalog: vi.fn(), upload: vi.fn(), download: vi.fn(), remove: vi.fn() }))
+const mocks = vi.hoisted(() => ({ permissions: ['HOC_TAP_NGHI_QUYET_DOT_XEM'] as string[], list: vi.fn(), years: vi.fn(), units: vi.fn(), detail: vi.fn(), sessions: vi.fn(), statistics: vi.fn(), sessionTypeCatalog: vi.fn(), upload: vi.fn(), download: vi.fn(), remove: vi.fn(), activate: vi.fn() }))
 vi.mock('@/core/auth/auth-context', () => ({ useAuth: () => ({ taiKhoan: { quyenDangHoatDong: mocks.permissions, maPhanCongVaiTroDangHoatDong: 'assignment-current', phanCongHopLe: [] } }) }))
-vi.mock('@/features/resolution-learning/api/campaigns.api', () => ({ campaignsApi: { list: mocks.list, years: mocks.years, units: mocks.units, detail: mocks.detail, sessions: mocks.sessions, statistics: mocks.statistics, sessionTypeCatalog: mocks.sessionTypeCatalog, upload: mocks.upload, download: mocks.download, removeAttachment: mocks.remove, update: vi.fn(), end: vi.fn(), cancel: vi.fn() } }))
+vi.mock('@/features/resolution-learning/api/campaigns.api', () => ({ campaignsApi: { list: mocks.list, years: mocks.years, units: mocks.units, detail: mocks.detail, sessions: mocks.sessions, statistics: mocks.statistics, sessionTypeCatalog: mocks.sessionTypeCatalog, upload: mocks.upload, download: mocks.download, removeAttachment: mocks.remove, update: vi.fn(), end: vi.fn(), cancel: vi.fn(), activate: mocks.activate } }))
 
 const campaign = { ma: 'campaign-id', maDot: 'ND-1234', ten: 'Học tập nghị quyết năm 2026', moTa: null, maNamHoc: 'year-id', maDonViToChuc: 'org-id', maNguoiPhuTrach: null, ngayBatDau: '2026-11-01T00:00:00.000Z', ngayKetThuc: '2026-12-01T00:00:00.000Z', trangThai: 'SAP_DIEN_RA' as const, ngayTao: '2026-10-01T00:00:00.000Z', ngayCapNhat: '2026-10-01T00:00:00.000Z', namHoc: { ma: 'year-id', maNamHoc: '2026-2027', tenNamHoc: 'Năm học 2026–2027' }, phamVi: [{ maDonVi: 'org-id' }] }
 const response = { duLieu: [campaign], phanTrang: { trang: 1, gioiHan: 10, tongSo: 21 } }
@@ -16,7 +16,7 @@ function renderPage() { const client = new QueryClient({ defaultOptions: { queri
 function renderDetail() { const client = new QueryClient({ defaultOptions: { queries: { retry: false } } }); return render(<QueryClientProvider client={client}><MemoryRouter initialEntries={['/hoc-tap-nghi-quyet/dot/campaign-id']}><Routes><Route path="/hoc-tap-nghi-quyet/dot/:id" element={<CampaignDetailPage />} /></Routes></MemoryRouter></QueryClientProvider>) }
 
 describe('Resolution learning campaign page', () => {
-  beforeEach(() => { mocks.permissions = ['HOC_TAP_NGHI_QUYET_DOT_XEM']; for (const mock of [mocks.list, mocks.years, mocks.units, mocks.detail, mocks.sessions, mocks.statistics, mocks.sessionTypeCatalog, mocks.upload, mocks.download, mocks.remove]) mock.mockReset(); mocks.list.mockImplementation(async () => response); mocks.years.mockResolvedValue({ duLieu: [], phanTrang: { trang: 1, gioiHan: 10, tongSo: 0 } }); mocks.units.mockResolvedValue([]) })
+  beforeEach(() => { mocks.permissions = ['HOC_TAP_NGHI_QUYET_DOT_XEM']; for (const mock of [mocks.list, mocks.years, mocks.units, mocks.detail, mocks.sessions, mocks.statistics, mocks.sessionTypeCatalog, mocks.upload, mocks.download, mocks.remove, mocks.activate]) mock.mockReset(); mocks.list.mockImplementation(async () => response); mocks.years.mockResolvedValue({ duLieu: [], phanTrang: { trang: 1, gioiHan: 10, tongSo: 0 } }); mocks.units.mockResolvedValue([]) })
   afterEach(() => cleanup())
 
   it('shows the server-backed list and moves between server pages', async () => {
@@ -24,6 +24,7 @@ describe('Resolution learning campaign page', () => {
     expect(await screen.findByRole('button', { name: 'Học tập nghị quyết năm 2026' })).toBeInTheDocument()
     expect(screen.queryByText('ND-1234')).not.toBeInTheDocument()
     expect(screen.getByText('Năm học 2026–2027')).toBeInTheDocument()
+    expect(screen.getAllByText('Sắp diễn ra').length).toBeGreaterThan(0)
     expect(screen.getByText('Đang xem 1–10 trong 21 đợt học')).toBeInTheDocument()
     fireEvent.click(screen.getByRole('button', { name: 'Sau' }))
     await waitFor(() => expect(mocks.list).toHaveBeenCalledWith(expect.objectContaining({ trang: 2, gioiHan: 10, sapXep: 'ngayTao' })))
@@ -51,6 +52,23 @@ describe('Resolution learning campaign page', () => {
     expect(mocks.list).not.toHaveBeenCalled()
   })
 
+  it('shows draft and confirmed-create choices only when the current assignment has each Permission', async () => {
+    mocks.permissions = ['HOC_TAP_NGHI_QUYET_DOT_XEM', 'HOC_TAP_NGHI_QUYET_DOT_TAO', 'HOC_TAP_NGHI_QUYET_DOT_KICH_HOAT']
+    renderPage()
+    await userEvent.setup().click(await screen.findByRole('button', { name: 'Tạo đợt học' }))
+    expect(screen.getByRole('button', { name: 'Lưu bản nháp' })).toBeDisabled()
+    expect(screen.getByRole('button', { name: 'Xác nhận tạo đợt' })).toBeDisabled()
+    expect(screen.getByText(/Xác nhận tạo yêu cầu thêm quyền kích hoạt/)).toBeInTheDocument()
+  })
+
+  it('lets a create-only assignment save a draft without exposing confirmed creation', async () => {
+    mocks.permissions = ['HOC_TAP_NGHI_QUYET_DOT_XEM', 'HOC_TAP_NGHI_QUYET_DOT_TAO']
+    renderPage()
+    await userEvent.setup().click(await screen.findByRole('button', { name: 'Tạo đợt học' }))
+    expect(screen.getByRole('button', { name: 'Lưu bản nháp' })).toBeDisabled()
+    expect(screen.queryByRole('button', { name: 'Xác nhận tạo đợt' })).not.toBeInTheDocument()
+  })
+
   it('loads the detail summary and file list, with mutations gated by the active Permissions', async () => {
     mocks.permissions = ['HOC_TAP_NGHI_QUYET_DOT_XEM', 'HOC_TAP_NGHI_QUYET_BUOI_XEM', 'CAU_HINH_DANH_MUC_XEM', 'HOC_TAP_TEP_TAI_LEN', 'HOC_TAP_TEP_TAI_XUONG', 'HOC_TAP_TEP_XOA']
     mocks.detail.mockResolvedValue({ ...campaign, tepDinhKem: [{ ma: 'file-id', tenTepGoc: 'tai-lieu.pdf', kieuNoiDung: 'application/pdf', kichThuoc: 2048, ngayTao: '2026-10-01T00:00:00.000Z' }] })
@@ -61,10 +79,13 @@ describe('Resolution learning campaign page', () => {
     mocks.remove.mockResolvedValue({ daXoa: true })
     renderDetail()
     expect(await screen.findByRole('heading', { name: 'Học tập nghị quyết năm 2026' })).toBeInTheDocument()
+    expect(screen.getByText('Bắt đầu đợt học').className).toContain('text-primary')
+    expect(screen.getByText('Kết thúc đợt học').className).not.toContain('text-primary')
     await userEvent.setup().click(screen.getByRole('tab', { name: 'Buổi học' }))
     expect(await screen.findByText('Buổi khai mạc')).toBeInTheDocument()
     expect(await screen.findByText('Trực tiếp')).toBeInTheDocument()
     expect(screen.queryByText('TRUC_TIEP')).not.toBeInTheDocument()
+    expect(screen.getAllByText('Sắp diễn ra').length).toBeGreaterThan(0)
     await userEvent.setup().click(screen.getByRole('tab', { name: 'Tệp đính kèm' }))
     expect(await screen.findByText('PDF, JPG/JPEG hoặc PNG; tối đa 10 MB mỗi tệp.')).toBeInTheDocument()
     expect(await screen.findByText('tai-lieu.pdf')).toBeInTheDocument()
@@ -88,5 +109,27 @@ describe('Resolution learning campaign page', () => {
     await screen.findByText('PDF, JPG/JPEG hoặc PNG; tối đa 10 MB mỗi tệp.')
     expect(await screen.findByText('Danh sách tệp chỉ hiển thị khi Permission tải xuống được cấp.')).toBeInTheDocument()
     expect(screen.queryByRole('button', { name: 'Tải tệp lên' })).not.toBeInTheDocument()
+  })
+
+  it('keeps a new draft label and prevents ending it from the detail page', async () => {
+    mocks.permissions = ['HOC_TAP_NGHI_QUYET_DOT_XEM', 'HOC_TAP_NGHI_QUYET_DOT_KET_THUC']
+    mocks.detail.mockResolvedValue({ ...campaign, trangThai: 'NHAP' })
+    renderDetail()
+    expect(await screen.findByRole('heading', { name: campaign.ten })).toBeInTheDocument()
+    expect(screen.getAllByText('Bản nháp').length).toBeGreaterThan(0)
+    expect(screen.getByRole('button', { name: 'Kết thúc đợt' })).toBeDisabled()
+    expect(screen.getByRole('button', { name: 'Hủy đợt' })).toBeEnabled()
+  })
+
+  it('shows activation only with its dedicated Permission and calls the existing scoped API', async () => {
+    mocks.permissions = ['HOC_TAP_NGHI_QUYET_DOT_XEM', 'HOC_TAP_NGHI_QUYET_DOT_KICH_HOAT']
+    mocks.detail.mockResolvedValue({ ...campaign, trangThai: 'NHAP' })
+    mocks.activate.mockResolvedValue({ ...campaign, trangThai: 'SAP_DIEN_RA' })
+    renderDetail()
+    expect(await screen.findByRole('heading', { name: campaign.ten })).toBeInTheDocument()
+    await userEvent.setup().click(screen.getByRole('button', { name: 'Kích hoạt đợt' }))
+    const dialog = await screen.findByRole('alertdialog')
+    await userEvent.setup().click(within(dialog).getByRole('button', { name: 'Kích hoạt đợt', exact: true }))
+    await waitFor(() => expect(mocks.activate).toHaveBeenCalledWith('campaign-id'))
   })
 })

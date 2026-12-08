@@ -1,4 +1,5 @@
 import { CalendarDays } from 'lucide-react'
+import { Link } from 'react-router-dom'
 import { DataTable, type DataColumn } from '@/shared/components/DataTable'
 import { Badge } from '@/shared/components/ui/badge'
 import { EmptyState } from '@/shared/components/EmptyState'
@@ -35,7 +36,7 @@ export function CampaignSessionTable({
   const indexedRows = rows.map((row, index) => ({ ...row, stt: index + 1 + (page - 1) * pageSize }))
   const columns: DataColumn<(typeof indexedRows)[number]>[] = [
     { id: 'index', header: 'STT', className: 'w-14', cell: row => row.stt },
-    { id: 'ten', header: 'Tên buổi học', className: 'min-w-52 whitespace-normal', cell: row => <span className="font-medium">{row.ten}</span> },
+    { id: 'ten', header: 'Tên buổi học', className: 'min-w-52 whitespace-normal', cell: row => <Link to={`/hoc-tap-nghi-quyet/buoi/${row.ma}?dotId=${row.maDot}`} className="font-medium text-primary hover:underline">{row.ten}</Link> },
     { id: 'thoi-gian', header: 'Thời gian', className: 'min-w-52', cell: row => <span className="inline-flex items-start gap-2"><CalendarDays className="mt-0.5 size-4 shrink-0 text-muted-foreground" /><span>{formatDateTime(row.batDauLuc)}<br /><span className="text-muted-foreground">đến {formatDateTime(row.ketThucLuc)}</span></span></span> },
     { id: 'hinh-thuc', header: 'Hình thức', className: 'min-w-32', cell: row => formNames.get(row.hinhThuc) ?? 'Chưa có tên danh mục' },
     { id: 'dia-diem', header: 'Địa điểm', className: 'min-w-32 whitespace-normal', cell: row => row.diaDiem || 'Chưa cập nhật' },

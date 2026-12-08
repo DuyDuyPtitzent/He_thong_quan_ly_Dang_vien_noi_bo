@@ -71,10 +71,13 @@ export function AppSidebar() {
     <Sidebar collapsible="icon">
       <SidebarHeader>
         <div className="flex min-h-10 items-center gap-3 px-2 py-2">
-          <div className="grid size-8 shrink-0 place-items-center rounded-md bg-sidebar-primary text-sm font-bold text-sidebar-primary-foreground">
-            A
-          </div>
-          <span className="font-semibold leading-tight group-data-[collapsible=icon]:hidden">
+          <img
+            src="/LOGO_CO_DANG.png"
+            alt=""
+            aria-hidden="true"
+            className="size-[45px] shrink-0 object-contain"
+          />
+          <span className="min-w-0 font-semibold text-[15px] leading-tight text-primary group-data-[collapsible=icon]:hidden">
             {appConfig.name}
           </span>
         </div>
@@ -153,14 +156,13 @@ export function AppSidebar() {
           </SidebarGroup>
         ))}
       </SidebarContent>
-      <SidebarFooter className="gap-2">
+      <SidebarFooter className="flex-row items-center gap-1 group-data-[collapsible=icon]:flex-col">
         <Tooltip>
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <TooltipTrigger asChild><button type="button" aria-label={activeAssignment ? `Vai trò đang dùng: ${activeAssignment.tenVaiTro}. ${activeScope}` : 'Chưa chọn vai trò'} disabled={!taiKhoan?.phanCongHopLe.length || switching} className="flex min-h-11 w-full min-w-0 items-center gap-2 rounded-md border bg-sidebar-accent/40 px-2 py-1.5 text-left outline-none hover:bg-sidebar-accent focus-visible:ring-2 focus-visible:ring-sidebar-ring disabled:cursor-default disabled:opacity-70 group-data-[collapsible=icon]:justify-center">
+            <TooltipTrigger asChild><button type="button" aria-label={activeAssignment ? `Vai trò đang dùng: ${activeAssignment.tenVaiTro}. ${activeScope}` : 'Chưa chọn vai trò'} disabled={!taiKhoan?.phanCongHopLe.length || switching} className="flex min-h-11 min-w-0 flex-1 items-center gap-2 rounded-md px-2 py-1.5 text-left outline-none hover:bg-sidebar-accent focus-visible:ring-2 focus-visible:ring-sidebar-ring disabled:cursor-default disabled:opacity-70 group-data-[collapsible=icon]:justify-center">
               <ShieldCheck aria-hidden="true" className="size-4 shrink-0 text-sidebar-foreground/70" />
               <span className="min-w-0 flex-1 group-data-[collapsible=icon]:hidden">
-                <span className="block text-[11px] leading-4 text-muted-foreground">Vai trò đang dùng</span>
                 <span className="block truncate text-xs font-medium">{activeAssignment?.tenVaiTro ?? 'Chưa chọn vai trò'}</span>
                 {activeAssignment && <span className="block truncate text-[11px] text-muted-foreground">{activeScope}</span>}
               </span>
@@ -187,7 +189,7 @@ export function AppSidebar() {
           </DropdownMenuContent>
         </DropdownMenu>
         </Tooltip>
-        <SidebarTrigger className="w-full justify-start" />
+        <SidebarTrigger className="shrink-0" />
       </SidebarFooter>
       <SidebarRail />
     </Sidebar>

@@ -1,4 +1,4 @@
-# Hệ thống Quản lý Đảng viên nội bộ PTIT
+# Hệ thống Quản lý Công tác Đảng Nội bộ
 
 Ứng dụng phục vụ công tác quản lý nội bộ PTIT miền Bắc. Kiến trúc mục tiêu kết hợp giao diện React hiện có với máy chủ NestJS theo mô hình nguyên khối chia mô-đun, Prisma và PostgreSQL.
 

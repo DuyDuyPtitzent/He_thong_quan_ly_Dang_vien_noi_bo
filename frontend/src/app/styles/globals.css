@@ -1,8 +1,8 @@
 @import 'tailwindcss';
 @custom-variant dark (&:is(.dark *));
 :root {
-  --brand-red: #760009;
-  --brand-red-strong: #991b1b;
+  --brand-red: #c62828;
+  --brand-red-strong: #a61b1b;
   --brand-gold: #565e74;
   --outline: #64748b;
   --outline-variant: #e2e8f0;

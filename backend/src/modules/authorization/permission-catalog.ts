@@ -27,7 +27,7 @@ export const permissionCatalog = [
   'NAM_HOC_XEM', 'NAM_HOC_TAO', 'NAM_HOC_SUA', 'NAM_HOC_XOA',
   'CAU_HINH_DANH_MUC_XEM', 'CAU_HINH_DANH_MUC_TAO', 'CAU_HINH_DANH_MUC_SUA',
   'HOC_TAP_NGHI_QUYET_DOT_XEM', 'HOC_TAP_NGHI_QUYET_DOT_TAO',
-  'HOC_TAP_NGHI_QUYET_DOT_SUA', 'HOC_TAP_NGHI_QUYET_DOT_KET_THUC',
+  'HOC_TAP_NGHI_QUYET_DOT_SUA', 'HOC_TAP_NGHI_QUYET_DOT_KET_THUC', 'HOC_TAP_NGHI_QUYET_DOT_KICH_HOAT',
   'HOC_TAP_NGHI_QUYET_BUOI_XEM', 'HOC_TAP_NGHI_QUYET_BUOI_TAO',
   'HOC_TAP_NGHI_QUYET_BUOI_SUA', 'HOC_TAP_NGHI_QUYET_BUOI_QUAN_LY',
   'HOC_TAP_NGHI_QUYET_DANH_SACH_XEM', 'HOC_TAP_NGHI_QUYET_DANH_SACH_QUAN_LY',
@@ -192,6 +192,7 @@ export const permissionMetadata = ({
     ['HOC_TAP_NGHI_QUYET_DOT_TAO', 'Tạo đợt học', 'Tạo đợt học trong phạm vi tổ chức được cấp; không mặc nhiên cấp quyền cho người tạo.'],
     ['HOC_TAP_NGHI_QUYET_DOT_SUA', 'Chỉnh sửa đợt học', 'Sửa thông tin đợt học khi trạng thái và phạm vi cho phép.'],
     ['HOC_TAP_NGHI_QUYET_DOT_KET_THUC', 'Kết thúc hoặc hủy đợt học', 'Kết thúc hoặc hủy đợt theo điều kiện nghiệp vụ và phạm vi được cấp.'],
+    ['HOC_TAP_NGHI_QUYET_DOT_KICH_HOAT', 'Kích hoạt đợt học', 'Kích hoạt đợt bản nháp sau khi kiểm tra lại dữ liệu và toàn bộ Scope; trạng thái đầu được xác định theo thời điểm máy chủ.'],
   ]),
   ...nhom('HOC_TAP_NGHI_QUYET_BUOI', 'Học tập nghị quyết — Quản lý buổi học', 'DA_CO_API', [
     ['HOC_TAP_NGHI_QUYET_BUOI_XEM', 'Xem buổi học', 'Xem buổi thuộc các đợt nằm trong phạm vi được cấp.'],

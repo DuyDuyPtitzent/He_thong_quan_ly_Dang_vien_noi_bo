@@ -35,7 +35,9 @@ const MemberProfileUpdatesPage = lazy(() => import('@/features/profile-updates/p
 const SchoolYearsPage = lazy(() => import('@/features/school-years/SchoolYearsPage').then((module) => ({ default: module.SchoolYearsPage })))
 const ResolutionLearningCampaignsPage = lazy(() => import('@/features/resolution-learning/pages/CampaignsPage').then((module) => ({ default: module.CampaignsPage })))
 const ResolutionLearningCampaignDetailPage = lazy(() => import('@/features/resolution-learning/pages/CampaignDetailPage').then((module) => ({ default: module.CampaignDetailPage })))
-const ResolutionLearningSessionsPlaceholderPage = lazy(() => import('@/features/resolution-learning/pages/SessionsPlaceholderPage').then((module) => ({ default: module.SessionsPlaceholderPage })))
+const ResolutionLearningSessionsPage = lazy(() => import('@/features/resolution-learning/pages/SessionsPage').then((module) => ({ default: module.SessionsPage })))
+const ResolutionLearningSessionDetailPage = lazy(() => import('@/features/resolution-learning/pages/SessionDetailPage').then((module) => ({ default: module.SessionDetailPage })))
+const ResolutionLearningPublicAttendancePage = lazy(() => import('@/features/resolution-learning/pages/PublicAttendancePage').then((module) => ({ default: module.PublicAttendancePage })))
 const ResolutionLearningStatisticsPlaceholderPage = lazy(() => import('@/features/resolution-learning/pages/StatisticsPlaceholderPage').then((module) => ({ default: module.StatisticsPlaceholderPage })))
 const SystemLogsPage = lazy(() => import('@/features/system-logs/pages/SystemLogsPage').then((module) => ({ default: module.SystemLogsPage })))
 const ComponentLibraryPage = import.meta.env.DEV
@@ -49,6 +51,8 @@ function RedirectLegacyAssignmentsPage() {
 }
 
 export const router = createBrowserRouter([
+  { path: '/diem-danh', element: loadPage(<ResolutionLearningPublicAttendancePage />), errorElement: <RouteErrorPage /> },
+  { path: '/diem-danh/cong-khai', element: loadPage(<ResolutionLearningPublicAttendancePage />), errorElement: <RouteErrorPage /> },
   {
     path: '/dang-nhap',
     element: loadPage(<LoginPage />),
@@ -72,7 +76,8 @@ export const router = createBrowserRouter([
       { path: 'nam-hoc', element: loadPage(<SchoolYearsPage />), handle: { title: 'Quản lý năm học' } },
       { path: 'hoc-tap-nghi-quyet/dot', element: loadPage(<ResolutionLearningCampaignsPage />), handle: { title: 'Quản lý đợt học nghị quyết' } },
       { path: 'hoc-tap-nghi-quyet/dot/:id', element: loadPage(<ResolutionLearningCampaignDetailPage />), handle: { title: 'Chi tiết đợt học nghị quyết' } },
-      { path: 'hoc-tap-nghi-quyet/buoi', element: loadPage(<ResolutionLearningSessionsPlaceholderPage />), handle: { title: 'Quản lý buổi học' } },
+      { path: 'hoc-tap-nghi-quyet/buoi', element: loadPage(<ResolutionLearningSessionsPage />), handle: { title: 'Quản lý buổi học' } },
+      { path: 'hoc-tap-nghi-quyet/buoi/:id', element: loadPage(<ResolutionLearningSessionDetailPage />), handle: { title: 'Chi tiết buổi học' } },
       { path: 'hoc-tap-nghi-quyet/thong-ke', element: loadPage(<ResolutionLearningStatisticsPlaceholderPage />), handle: { title: 'Thống kê và báo cáo học tập nghị quyết' } },
       { path: 'nhat-ky-he-thong', element: loadPage(<SystemLogsPage />), handle: { title: 'Nhật ký hệ thống' } },
       { path: 'ho-so-dang-vien', element: loadPage(<MemberProfilesPage />), handle: { title: 'Hồ sơ Đảng viên' } },

@@ -20,11 +20,13 @@ export function DataTable<Row>({
   rows,
   getRowId,
   emptyTitle,
+  onRowClick,
 }: {
   columns: DataColumn<Row>[]
   rows: Row[]
   getRowId: (row: Row) => string
   emptyTitle?: string
+  onRowClick?: (row: Row) => void
 }) {
   if (!rows.length) return <EmptyState title={emptyTitle ?? 'Chưa có dữ liệu'} />
   return (
@@ -41,7 +43,7 @@ export function DataTable<Row>({
         </TableHeader>
         <TableBody>
           {rows.map((row) => (
-            <TableRow key={getRowId(row)}>
+            <TableRow key={getRowId(row)} onClick={onRowClick ? () => onRowClick(row) : undefined} className={onRowClick ? 'cursor-pointer' : undefined}>
               {columns.map((column) => (
                 <TableCell key={column.id} className={column.className}>
                   {column.cell(row)}

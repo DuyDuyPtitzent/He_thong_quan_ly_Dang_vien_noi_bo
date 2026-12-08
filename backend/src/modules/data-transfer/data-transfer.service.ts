@@ -121,7 +121,7 @@ export class DataTransferService {
 
   createWorkbook() {
     const workbook = new ExcelJS.Workbook()
-    workbook.creator = 'Hệ thống quản lý Đảng viên PTIT'
+    workbook.creator = 'Hệ thống Quản lý Công tác Đảng Nội bộ'
     workbook.created = new Date()
     return workbook
   }

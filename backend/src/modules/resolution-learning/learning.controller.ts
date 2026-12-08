@@ -1,7 +1,7 @@
 import { Body, Controller, Delete, Get, Inject, Param, ParseUUIDPipe, Patch, Post, Query, Req, UseGuards } from '@nestjs/common'
 import { XacThucGuard } from '../auth/auth.guard'
 import type { YeuCauDaXacThuc } from '../auth/auth.types'
-import { ChuyenTrangThaiHocTapDto, DanhSachHocTapDto, DanhSachThamGiaDto, HoSoNgoaiLeDto, SuaBuoiHocDto, SuaDotHocDto, SuaPhanCongNhiemVuDto, TaoBuoiHocDto, TaoDotHocDto, TaoPhanCongNhiemVuDto, XacNhanDanhSachDuKienDto } from './learning.dto'
+import { ChuyenTrangThaiHocTapDto, DanhSachBuoiHocDto, DanhSachHocTapDto, DanhSachThamGiaDto, HoSoNgoaiLeDto, SuaBuoiHocDto, SuaDotHocDto, SuaPhanCongNhiemVuDto, TaoBuoiHocDto, TaoDotHocDto, TaoPhanCongNhiemVuDto, XacNhanDanhSachDuKienDto } from './learning.dto'
 import { HocTapNghiQuyetService } from './learning.service'
 
 @Controller()
@@ -9,7 +9,9 @@ import { HocTapNghiQuyetService } from './learning.service'
 export class DotHocNghiQuyetController {
   constructor(@Inject(HocTapNghiQuyetService) private readonly service: HocTapNghiQuyetService) {}
   @Get('dot') danhSachDot(@Req() req: YeuCauDaXacThuc, @Query() query: DanhSachHocTapDto) { return this.service.danhSachDot(req.taiKhoanDaXacThuc, query) }
+  @Get('buoi') danhSachTatCaBuoi(@Req() req: YeuCauDaXacThuc, @Query() query: DanhSachBuoiHocDto) { return this.service.danhSachTatCaBuoi(req.taiKhoanDaXacThuc, query) }
   @Post('dot') taoDot(@Req() req: YeuCauDaXacThuc, @Body() dto: TaoDotHocDto) { return this.service.taoDot(req.taiKhoanDaXacThuc, dto, req.ip ?? null) }
+  @Post('dot/:id/kich-hoat') kichHoatDot(@Req() req: YeuCauDaXacThuc, @Param('id', ParseUUIDPipe) id: string) { return this.service.kichHoatDot(req.taiKhoanDaXacThuc, id, req.ip ?? null) }
   @Get('dot/:id') chiTietDot(@Req() req: YeuCauDaXacThuc, @Param('id', ParseUUIDPipe) id: string) { return this.service.chiTietDot(req.taiKhoanDaXacThuc, id) }
   @Patch('dot/:id') suaDot(@Req() req: YeuCauDaXacThuc, @Param('id', ParseUUIDPipe) id: string, @Body() dto: SuaDotHocDto) { return this.service.suaDot(req.taiKhoanDaXacThuc, id, dto, req.ip ?? null) }
   @Post('dot/:id/ket-thuc') ketThucDot(@Req() req: YeuCauDaXacThuc, @Param('id', ParseUUIDPipe) id: string) { return this.service.chuyenDot(req.taiKhoanDaXacThuc, id, 'DA_KET_THUC', req.ip ?? null) }

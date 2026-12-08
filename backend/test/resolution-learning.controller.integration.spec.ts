@@ -25,6 +25,31 @@ describe('Resolution learning API integration', () => {
     expect(service.danhSachDot).toHaveBeenCalledWith(actor, expect.objectContaining({ trang: 2, gioiHan: 20 }))
   })
 
+  it('routes draft activation only through the authenticated campaign service', async () => {
+    const actor = { maTaiKhoan: '00000000-0000-4000-8000-000000000001', maPhien: '00000000-0000-4000-8000-000000000002' }
+    const service = { kichHoatDot: vi.fn().mockResolvedValue({ ma: '00000000-0000-4000-8000-000000000012', trangThai: 'SAP_DIEN_RA' }) }
+    const module = await Test.createTestingModule({ controllers: [DotHocNghiQuyetController], providers: [{ provide: HocTapNghiQuyetService, useValue: service }] })
+      .overrideGuard(XacThucGuard).useValue({ canActivate: (context: { switchToHttp: () => { getRequest: () => { taiKhoanDaXacThuc?: unknown } } }) => { context.switchToHttp().getRequest().taiKhoanDaXacThuc = actor; return true } })
+      .compile()
+    app = module.createNestApplication(); app.setGlobalPrefix('api/v1')
+    await app.init()
+    await request(app.getHttpServer()).post('/api/v1/dot/00000000-0000-4000-8000-000000000012/kich-hoat').expect(201)
+    expect(service.kichHoatDot).toHaveBeenCalledWith(actor, '00000000-0000-4000-8000-000000000012', expect.stringMatching(/127\.0\.0\.1/))
+  })
+
+  it('routes the global session list with filters and pagination using only the active authenticated actor', async () => {
+    const actor = { maTaiKhoan: '00000000-0000-4000-8000-000000000001', maPhien: '00000000-0000-4000-8000-000000000002' }
+    const service = { danhSachTatCaBuoi: vi.fn().mockResolvedValue({ duLieu: [], phanTrang: { trang: 1, gioiHan: 20, tongSo: 0 } }) }
+    const module = await Test.createTestingModule({ controllers: [DotHocNghiQuyetController], providers: [{ provide: HocTapNghiQuyetService, useValue: service }] })
+      .overrideGuard(XacThucGuard).useValue({ canActivate: (context: { switchToHttp: () => { getRequest: () => { taiKhoanDaXacThuc?: unknown } } }) => { context.switchToHttp().getRequest().taiKhoanDaXacThuc = actor; return true } })
+      .compile()
+    app = module.createNestApplication(); app.setGlobalPrefix('api/v1')
+    app.useGlobalPipes(new ValidationPipe({ transform: true, whitelist: true, forbidNonWhitelisted: true }))
+    await app.init()
+    await request(app.getHttpServer()).get('/api/v1/buoi?trang=1&gioiHan=20&trangThai=DANG_DIEN_RA&tuKhoa=nghi%20quyet').expect(200)
+    expect(service.danhSachTatCaBuoi).toHaveBeenCalledWith(actor, expect.objectContaining({ trang: 1, gioiHan: 20, trangThai: 'DANG_DIEN_RA', tuKhoa: 'nghi quyet' }))
+  })
+
   it('rejects malformed UUIDs at the HTTP boundary without calling business services', async () => {
     const service = { chiTietDot: vi.fn() }
     const module = await Test.createTestingModule({ controllers: [DotHocNghiQuyetController], providers: [{ provide: HocTapNghiQuyetService, useValue: service }] })

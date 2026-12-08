@@ -84,21 +84,13 @@ export function LoginPage() {
       <main className="flex flex-1 items-center px-4 py-5 sm:px-6 lg:px-8 xl:px-8">
         <div className="mx-auto grid w-full max-w-[1200px] grid-cols-1 items-center gap-6 xl:grid-cols-12 xl:gap-10">
           <section className="flex flex-col gap-4 sm:gap-5 xl:col-span-6" aria-labelledby="brand-title">
-            <Badge
-              variant="outline"
-              className="w-fit gap-2 rounded-full border-outline-variant/50 bg-card/90 px-3 py-1.5 text-primary shadow-sm hover:bg-card/90"
-            >
-              <span className="text-xs font-bold uppercase tracking-[0.08em] sm:text-sm">
-                HỆ THỐNG NỘI BỘ HỌC VIỆN
-              </span> 
-            </Badge>
 
             <div className="space-y-3">
               <h1
                 id="brand-title"
                 className="max-w-2xl text-2xl font-extrabold leading-tight tracking-tight text-primary sm:text-3xl xl:text-3xl"
               >
-                HỆ THỐNG QUẢN LÝ ĐẢNG VIÊN NỘI BỘ
+               Hệ thống Quản lý Công tác Đảng Nội bộ
               </h1>
               
             </div>
@@ -161,7 +153,7 @@ export function LoginPage() {
                     <div className="flex items-center justify-between">
                       <Label htmlFor="ten-dang-nhap" className="gap-1 text-xs font-semibold text-foreground sm:text-sm">
                         <UserRound className="size-4 text-primary" aria-hidden="true" />
-                        Tài khoản PTIT (Mã SV / Mã Cán bộ / Email)
+                        Tài khoản 
                       </Label>
                       <span className="text-destructive" aria-hidden="true">*</span>
                     </div>
@@ -244,7 +236,7 @@ export function LoginPage() {
                       htmlFor="ghi-nho-thiet-bi"
                       className="cursor-pointer select-none text-xs font-normal leading-5 text-muted-foreground sm:text-sm"
                     >
-                      Ghi nhớ thiết bị cá nhân (Không tích chọn trên máy tính phòng máy/công cộng).
+                      Ghi nhớ mật khẩu.
                     </Label>
                   </div>
 
@@ -272,8 +264,7 @@ export function LoginPage() {
                     <ShieldCheck className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
                     <p>
                       <strong>Lưu ý nội bộ:</strong> Cổng thông tin giới hạn cho Đảng viên thuộc
-                      Đảng bộ Học viện Công nghệ Bưu chính Viễn thông. Mọi hoạt động đăng nhập được
-                      ghi nhận nhật ký an toàn thông tin theo quy chế của Học viện.
+                      Đảng bộ Học viện Công nghệ Bưu chính Viễn thông.
                     </p>
                   </CardContent>
                 </Card>

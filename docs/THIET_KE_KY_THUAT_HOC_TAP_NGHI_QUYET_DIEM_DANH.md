@@ -176,7 +176,7 @@ Bật/tắt theo buổi; khi bật, yêu cầu mới, thủ công và điều ch
 
 | Đối tượng | Trạng thái và quy tắc |
 |---|---|
-| Đợt | NHAP → SAP_DIEN_RA → DANG_DIEN_RA → DA_KET_THUC; có thể DA_HUY theo quyền. Các trạng thái theo ngày có thể là dẫn xuất; kết thúc/hủy tường minh và không tự đảo. Đề xuất chỉ kết thúc khi mọi buổi xong/hủy. |
+| Đợt | Lưu nháp tạo `NHAP` và không tự chuyển theo ngày. Xác nhận tạo hoặc kích hoạt tường minh chuyển `NHAP` sang `SAP_DIEN_RA` nếu thời điểm bắt đầu còn ở tương lai, nếu không thì `DANG_DIEN_RA`; từ chối nếu thời điểm kết thúc đã qua. Scheduler Backend chuyển đợt đã kích hoạt `SAP_DIEN_RA → DANG_DIEN_RA` tại mốc bắt đầu và `SAP_DIEN_RA/DANG_DIEN_RA → DA_KET_THUC` tại mốc kết thúc. So sánh `Timestamptz` theo thời điểm tuyệt đối. `DA_HUY` và `DA_KET_THUC` là trạng thái cuối; không tự mở lại. Chỉ kết thúc sớm thủ công khi mọi buổi đã kết thúc/hủy. |
 | Buổi | NHAP → DA_LEN_LICH → DANG_DIEN_RA → DA_KET_THUC; DA_HUY riêng. Kết thúc không đồng nghĩa cửa sổ đóng/chốt. |
 | Cửa sổ | CHUA_MO → DANG_MO → DA_DONG. Đóng theo giờ hoặc thủ công; đề xuất không mở lại nếu chưa có policy. |
 | Kết quả chính thức | Chưa điểm danh, Có mặt, Vắng có phép, Vắng không phép. Không tự đánh dấu vắng. |
@@ -329,7 +329,7 @@ Ký hiệu: **NN** bắt buộc, **NULL** tùy chọn; `—` không có mặc đ
 | `moTa (mo_ta)` | `String? @db.VarChar(2000)` / NULL / null | Mô tả. |
 | `maNamHoc (ma_nam_hoc)` | `String @db.Uuid` / NN / — | FK `NamHoc.ma`, Restrict. Bắt buộc chọn năm học đã tồn tại; không suy năm học từ ngày. Index cùng trạng thái/thời gian. |
 | `ngayBatDau (ngay_bat_dau)` / `ngayKetThuc (ngay_ket_thuc)` | `DateTime @db.Timestamptz(6)` / NN / — | Thời gian hiệu lực; bắt đầu < kết thúc. |
-| `trangThai (trang_thai)` | enum / NN / `NHAP` | `NHAP`, `SAP_DIEN_RA`, `DANG_DIEN_RA`, `DA_KET_THUC`, `DA_HUY`; mốc ngày không tự chuyển kết thúc/hủy. Không xóa vật lý. |
+| `trangThai (trang_thai)` | enum / NN / `NHAP` | `NHAP`, `SAP_DIEN_RA`, `DANG_DIEN_RA`, `DA_KET_THUC`, `DA_HUY`; chỉ trạng thái được kích hoạt tường minh mới được scheduler chuyển theo `ngayBatDau/ngayKetThuc`. Draft cũ không tự kích hoạt; trạng thái kết thúc/hủy không tự đảo. Không xóa vật lý. |
 | `maNguoiTao (ma_nguoi_tao)` / `maNguoiCapNhat (ma_nguoi_cap_nhat)` | UUID / NN, NULL / — | FK tài khoản; actor tạo bắt buộc, cập nhật có thể NULL nếu chưa có thay đổi. |
 | `ngayTao`, `ngayCapNhat` | `Timestamptz(6)` / NN / now | `ngayCapNhat @updatedAt`. Audit mọi tạo/sửa/kết thúc/hủy. |
 
@@ -516,6 +516,7 @@ Danh mục gồm 43 API nền, 7 API bổ sung từ Prompt 2.1 và 2 API cho bi�
 | # mới | Method và path | Mục đích |
 |---:|---|---|
 | 44 | `POST /dot/:dotId/ket-thuc` | Kết thúc đợt, kiểm tra buổi chưa kết thúc/chưa có trạng thái cấm theo policy. |
+| 45 | `POST /dot/:id/kich-hoat` | Kích hoạt bản nháp sau khi kiểm tra Permission + Assignment/Scope và dữ liệu hiện hành. |
 | 45 | `POST /buoi/:buoiId/trang-thai` với `trangThai=DA_KET_THUC` | Kết thúc buổi; đóng cửa sổ/vô hiệu link biểu mẫu; không đồng nghĩa chốt. |
 | 46 | `GET /buoi/:buoiId/danh-sach/lich-su` | Xem lịch sử thêm/loại/khôi phục/snapshot theo Scope. |
 | 47 | `GET /buoi/:buoiId/ket-qua/lich-su` | Xem lịch sử điều chỉnh theo Scope. |
@@ -542,10 +543,11 @@ Catalog và giao diện Ma trận hiện chỉ hỗ trợ một cấp `maNhom/te
 | # / API | Permission | Scope và điều kiện phân công | Dữ liệu trả về | Audit |
 |---|---|---|---|---|
 | 1 `GET /dot` | `XEM_DOT` | Scope trên phạm vi đợt/đơn vị; chỉ đợt có ít nhất một đơn vị được phép. | Đợt đã lọc. | Không mutation; access logging không PII. |
-| 2 `POST /dot` | `TAO_DOT` | Scope bao phủ mọi đơn vị gán cho đợt; không cần nhiệm vụ buổi. | Đợt vừa tạo. | Có, create. |
+| 2 `POST /dot` | `TAO_DOT` | Scope bao phủ mọi đơn vị gán cho đợt; `yDinh` chọn `LUU_BAN_NHAP` hoặc `XAC_NHAN_TAO`, không nhận trạng thái từ client. | Draft `NHAP` hoặc đợt đã kích hoạt với trạng thái đầu do Backend xác định. | Có, create; xác nhận tạo ghi thêm sự kiện kích hoạt cùng transaction. |
 | 3 `GET /dot/:id` | `XEM_DOT`; `TAI_TEP` nếu trả metadata tệp | Kiểm mọi `PhamViDot`; không rò tên/số đơn vị ngoài Scope. Chỉ include metadata attachment khi Permission và Scope tệp cũng hợp lệ. | Chi tiết đã lọc hoặc 404; tệp ẩn nếu thiếu quyền tải tệp. | Không mutation. |
 | 4 `PATCH /dot/:id` | `SUA_DOT` | Scope bao phủ toàn bộ đơn vị đợt. | Bản mới. | Có, before/after. |
 | 5 `POST /dot/:id/huy` | `HUY_DOT` | Scope phủ toàn đợt; điều kiện trạng thái. | Trạng thái hủy. | Có. |
+| 5a `POST /dot/:id/kich-hoat` | `HOC_TAP_NGHI_QUYET_DOT_KICH_HOAT` | Assignment hiện hành phải có quyền và bao phủ toàn bộ Scope đợt; chỉ `NHAP`, lịch còn hiệu lực, năm học/đơn vị/phạm vi/người phụ trách hợp lệ. | `SAP_DIEN_RA` hoặc `DANG_DIEN_RA`; expired/đã chuyển trạng thái trả Conflict. | Có, before/after và thời điểm kích hoạt. |
 | 6 `GET /dot/:id/buoi` | `XEM_BUOI` | Chỉ trả buổi trong phạm vi đơn vị được cấp. | Trang buổi đã lọc. | Không mutation. |
 | 7 `POST /dot/:id/buoi` | `TAO_BUOI` | Scope phủ mọi đơn vị buổi. | Buổi tạo. | Có. |
 | 8 `GET /buoi/:id` | `XEM_BUOI`; `TAI_TEP` nếu trả metadata tệp | Scope của buổi; metadata tệp chỉ kèm nếu Permission/Scope owner hợp lệ; không đủ quyền trả 404/403 theo chính sách chống dò UUID. | Chi tiết trong Scope; ẩn metadata tệp khi thiếu quyền. | Không mutation. |
@@ -712,7 +714,14 @@ Không đưa `CCCD`, token QR, idempotency secret, tên/năm sinh từ form côn
 ### Kết quả triển khai Prompt 3.3.1 — Backend quản lý đợt/buổi
 
 - Backend có module REST xác thực, kiểm tra Permission + Assignment + Scope ở Service, giới hạn dữ liệu theo phạm vi, giao dịch tạo/sửa phạm vi và audit đợt/buổi.
-- API: `GET/POST /dot`, `GET/PATCH /dot/:id`, `POST /dot/:id/ket-thuc`, `POST /dot/:id/huy`, `GET/POST /dot/:id/buoi`, `GET/PATCH /buoi/:id`, `POST /buoi/:id/trang-thai`. Danh sách có phân trang, tìm kiếm, lọc trạng thái/năm học (đợt), sắp xếp.
+- API: `GET/POST /dot`, `GET/PATCH /dot/:id`, `POST /dot/:id/kich-hoat`, `POST /dot/:id/ket-thuc`, `POST /dot/:id/huy`, `GET/POST /dot/:id/buoi`, `GET/PATCH /buoi/:id`, `POST /buoi/:id/trang-thai`. Danh sách có phân trang, tìm kiếm, lọc trạng thái/năm học (đợt), sắp xếp.
+
+### Vòng đời thời gian đợt học (đã chốt)
+
+- `POST /dot` nhận `yDinh` là `LUU_BAN_NHAP` hoặc `XAC_NHAN_TAO`; nếu client bỏ trường này thì tương thích API cũ bằng cách lưu draft. Client không thể truyền trạng thái. `LUU_BAN_NHAP` cần `DOT_TAO`; `XAC_NHAN_TAO` cần cả `DOT_TAO` và `DOT_KICH_HOAT` trên toàn bộ phạm vi. Xác nhận tạo và audit tạo/kích hoạt diễn ra trong cùng transaction. Thời gian kết thúc `<= now` bị từ chối.
+- `POST /dot/:id/kich-hoat` chỉ nhận draft; Backend kiểm Permission `HOC_TAP_NGHI_QUYET_DOT_KICH_HOAT`, một Assignment hiện hành bao phủ toàn phạm vi, rồi khóa đợt và kiểm tra lại dữ liệu/lịch trong transaction. Không cộng Scope từ nhiều Assignment.
+- Scheduler trong module Học tập nghị quyết chạy ngay khi khởi động để bắt kịp các mốc đã qua và kiểm tra mỗi 30 giây. Truy vấn khóa các đợt đến hạn với `FOR UPDATE SKIP LOCKED`, nên nhiều replica không ghi trùng; nhật ký tự động có actor `NULL` và ghi rõ `thoiDiemHeThong`. Draft bị loại khỏi truy vấn; không có lịch sử kích hoạt trong schema riêng nên thời điểm người dùng kích hoạt nằm trong audit.
+- Scheduler chỉ đổi trạng thái đợt; không kết thúc buổi học, đóng cửa sổ điểm danh, chốt roster/kết quả hoặc chỉnh dữ liệu attendance. End/cancel thủ công khóa cùng row và kiểm tra trạng thái hiện hành để không ghi đè terminal state. Không cần schema/migration hoặc dependency mới.
 - Tám Permission nhóm đợt/buổi được đánh dấu `DA_CO_API`; không gán Permission cho Role hoặc thay Assignment.
 - Bảng `cau_hinh_diem_danh_buoi_hoc` lưu cấu hình dự kiến độc lập: online, QR, biểu mẫu, khách chưa đăng nhập, chu kỳ QR và giờ mở/đóng dự kiến. Tạo buổi không tạo `CuaSoDiemDanhTrucTuyen`, thời điểm thực tế, nonce QR hay liên kết biểu mẫu. API vận hành QR/form và biểu mẫu công khai bốn trường cố định thuộc Prompt sau.
 - Đã bổ sung năng lực danh mục nghiệp vụ dùng chung trong Backend Cấu hình hệ thống: `NhomDanhMucNghiepVu` và `GiaTriDanhMucNghiepVu`; nhóm `HINH_THUC_BUOI_HOC_NGHI_QUYET` được tạo trong migration. Ba giá trị khởi tạo có kiểm soát: `TRUC_TIEP` (Trực tiếp, thứ tự 10), `TRUC_TUYEN` (Trực tuyến, thứ tự 20), `KET_HOP` (Kết hợp, thứ tự 30), đều hoạt động. Script chỉ thêm mã còn thiếu, chạy lại không trùng và không ghi đè nội dung người quản trị đã sửa.

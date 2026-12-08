@@ -1,4 +1,4 @@
-import { BadRequestException, ConflictException } from '@nestjs/common'
+import { BadRequestException, ConflictException, ForbiddenException } from '@nestjs/common'
 import { plainToInstance } from 'class-transformer'
 import { validateSync } from 'class-validator'
 import { describe, expect, it, vi } from 'vitest'
@@ -12,14 +12,17 @@ const dotId = '00000000-0000-4000-8000-000000000012'
 function setup() {
   const tx = {
     $queryRaw: vi.fn().mockResolvedValue([]),
-    buoiHocNghiQuyet: { findUnique: vi.fn().mockResolvedValue({ trangThai: 'NHAP', phamVi: [{ maDonVi: unit }] }), create: vi.fn().mockResolvedValue({ ma: 'session' }), update: vi.fn().mockResolvedValue({ ma: 'session' }) },
-    dotHocNghiQuyet: { create: vi.fn(), update: vi.fn() },
+    buoiHocNghiQuyet: { findUnique: vi.fn().mockResolvedValue(sessionWithHistoricalType()), findMany: vi.fn().mockResolvedValue([]), create: vi.fn().mockResolvedValue({ ma: 'session' }), update: vi.fn().mockResolvedValue({ ma: 'session' }) },
+    dotHocNghiQuyet: { findUnique: vi.fn().mockResolvedValue({ trangThai: 'NHAP', phamVi: [{ maDonVi: unit }] }), create: vi.fn(), update: vi.fn().mockResolvedValue({ ma: dotId, trangThai: 'SAP_DIEN_RA' }) },
     nhatKyKiemToan: { create: vi.fn().mockResolvedValue({}) },
+    namHoc: { findUnique: vi.fn().mockResolvedValue({ ma: 'year-id', trangThai: 'DANG_HOAT_DONG' }) },
+    donViToChuc: { findUnique: vi.fn().mockResolvedValue({ ma: unit, trangThai: 'DANG_HOAT_DONG' }), count: vi.fn().mockResolvedValue(1) },
+    taiKhoanNguoiDung: { findFirst: vi.fn() },
   }
   const prisma = {
     dotHocNghiQuyet: { findUnique: vi.fn().mockResolvedValue({ ma: dotId, trangThai: 'NHAP', phamVi: [{ maDonVi: unit }] }) },
     buoiHocNghiQuyet: { findUnique: vi.fn(), findMany: vi.fn().mockResolvedValue([]) },
-    namHoc: { findUnique: vi.fn() }, donViToChuc: { count: vi.fn().mockResolvedValue(1) },
+    namHoc: { findUnique: vi.fn() }, donViToChuc: { findUnique: vi.fn(), count: vi.fn().mockResolvedValue(1) },
     taiKhoanNguoiDung: { findFirst: vi.fn() }, yeuCauDiemDanh: { count: vi.fn() },
     $transaction: vi.fn(async (cb: (client: unknown) => Promise<unknown>) => cb(tx)),
   }
@@ -34,6 +37,82 @@ const valid = {
 } as never
 
 describe('HocTapNghiQuyetService', () => {
+  it.each([
+    ['not started', '2026-11-27T00:00:00+07:00', '2026-12-05T23:59:00+07:00'],
+    ['inside the scheduled period', '2026-11-20T00:00:00+07:00', '2026-12-10T23:59:00+07:00'],
+    ['past the scheduled period', '2026-11-01T00:00:00+07:00', '2026-11-25T23:59:00+07:00'],
+  ])('creates a draft campaign when its date range is %s without deriving a status', async (_case, ngayBatDau, ngayKetThuc) => {
+    const { service, prisma, tx } = setup()
+    prisma.namHoc.findUnique.mockResolvedValue({ ma: 'year-id', trangThai: 'DANG_HOAT_DONG' })
+    prisma.donViToChuc.findUnique.mockResolvedValue({ ma: unit, trangThai: 'DANG_HOAT_DONG' })
+    tx.dotHocNghiQuyet.create.mockResolvedValue({ ma: dotId, trangThai: 'NHAP' })
+    const created = await service.taoDot(actor, {
+      ten: 'Đợt thử nghiệm trạng thái', maNamHoc: 'year-id', maDonViToChuc: unit, phamViDonVi: [unit],
+      ngayBatDau, ngayKetThuc,
+    }, null)
+    const createArg = tx.dotHocNghiQuyet.create.mock.calls[0][0] as { data: Record<string, unknown> }
+    expect(created).toMatchObject({ trangThai: 'NHAP' })
+    expect(createArg.data).toHaveProperty('trangThai', 'NHAP')
+    expect(createArg.data).toMatchObject({ ngayBatDau: new Date(ngayBatDau), ngayKetThuc: new Date(ngayKetThuc) })
+  })
+
+  it('creates a confirmed campaign as scheduled when its start is in the future', async () => {
+    const { service, prisma, tx } = setup()
+    prisma.namHoc.findUnique.mockResolvedValue({ ma: 'year-id', trangThai: 'DANG_HOAT_DONG' })
+    prisma.donViToChuc.findUnique.mockResolvedValue({ ma: unit, trangThai: 'DANG_HOAT_DONG' })
+    tx.dotHocNghiQuyet.create.mockResolvedValue({ ma: dotId, trangThai: 'SAP_DIEN_RA' })
+    const created = await service.taoDot(actor, { ten: 'Đợt xác nhận', maNamHoc: 'year-id', maDonViToChuc: unit, phamViDonVi: [unit], ngayBatDau: '2100-01-01T00:00:00+07:00', ngayKetThuc: '2100-01-02T00:00:00+07:00', yDinh: 'XAC_NHAN_TAO' }, null)
+    expect(created).toMatchObject({ trangThai: 'SAP_DIEN_RA' })
+    expect(tx.dotHocNghiQuyet.create.mock.calls[0][0].data).toHaveProperty('trangThai', 'SAP_DIEN_RA')
+    expect(tx.nhatKyKiemToan.create).toHaveBeenCalledTimes(2)
+  })
+
+  it('creates a confirmed campaign as ongoing when the start has arrived', async () => {
+    const { service, prisma, tx } = setup()
+    const now = new Date()
+    const start = new Date(now.getTime() - 60_000).toISOString()
+    const end = new Date(now.getTime() + 24 * 60 * 60_000).toISOString()
+    prisma.namHoc.findUnique.mockResolvedValue({ ma: 'year-id', trangThai: 'DANG_HOAT_DONG' })
+    prisma.donViToChuc.findUnique.mockResolvedValue({ ma: unit, trangThai: 'DANG_HOAT_DONG' })
+    tx.dotHocNghiQuyet.create.mockResolvedValue({ ma: dotId, trangThai: 'DANG_DIEN_RA' })
+    const created = await service.taoDot(actor, { ten: 'Đợt đang diễn ra', maNamHoc: 'year-id', maDonViToChuc: unit, phamViDonVi: [unit], ngayBatDau: start, ngayKetThuc: end, yDinh: 'XAC_NHAN_TAO' }, null)
+    expect(created).toMatchObject({ trangThai: 'DANG_DIEN_RA' })
+  })
+
+  it('requires the activation Permission on the full scope for confirmed creation', async () => {
+    const { service, prisma, tx, authorization } = setup()
+    prisma.namHoc.findUnique.mockResolvedValue({ ma: 'year-id', trangThai: 'DANG_HOAT_DONG' })
+    prisma.donViToChuc.findUnique.mockResolvedValue({ ma: unit, trangThai: 'DANG_HOAT_DONG' })
+    authorization.layDonViTrongPhamVi.mockResolvedValueOnce({ coQuyen: true, toanHeThong: false, maDonVi: [unit] }).mockResolvedValueOnce({ coQuyen: true, toanHeThong: false, maDonVi: [] })
+    await expect(service.taoDot(actor, { ten: 'Đợt xác nhận', maNamHoc: 'year-id', maDonViToChuc: unit, phamViDonVi: [unit], ngayBatDau: '2100-01-01T00:00:00+07:00', ngayKetThuc: '2100-01-02T00:00:00+07:00', yDinh: 'XAC_NHAN_TAO' }, null)).rejects.toBeInstanceOf(ForbiddenException)
+    expect(authorization.layDonViTrongPhamVi).toHaveBeenNthCalledWith(2, actor.maTaiKhoan, 'HOC_TAP_NGHI_QUYET_DOT_KICH_HOAT', actor.maPhien)
+    expect(tx.dotHocNghiQuyet.create).not.toHaveBeenCalled()
+  })
+
+  it('rejects confirmed creation after the scheduled end without writing data', async () => {
+    const { service, prisma, tx } = setup()
+    prisma.namHoc.findUnique.mockResolvedValue({ ma: 'year-id', trangThai: 'DANG_HOAT_DONG' })
+    prisma.donViToChuc.findUnique.mockResolvedValue({ ma: unit, trangThai: 'DANG_HOAT_DONG' })
+    await expect(service.taoDot(actor, { ten: 'Đợt quá hạn', maNamHoc: 'year-id', maDonViToChuc: unit, phamViDonVi: [unit], ngayBatDau: '2000-01-01T00:00:00+07:00', ngayKetThuc: '2000-01-02T00:00:00+07:00', yDinh: 'XAC_NHAN_TAO' }, null)).rejects.toMatchObject({ response: { maLoi: 'DOT_DA_QUA_THOI_GIAN' } })
+    expect(tx.dotHocNghiQuyet.create).not.toHaveBeenCalled()
+  })
+
+  it('activates only a valid draft after checking Permission over its full scope', async () => {
+    const { service, prisma, tx, authorization } = setup()
+    const now = new Date()
+    const campaign = { ma: dotId, trangThai: 'NHAP', maNamHoc: 'year-id', maDonViToChuc: unit, maNguoiPhuTrach: null, ngayBatDau: new Date(now.getTime() - 60_000), ngayKetThuc: new Date(now.getTime() + 60_000), phamVi: [{ maDonVi: unit }] }
+    prisma.dotHocNghiQuyet.findUnique.mockResolvedValue(campaign)
+    tx.dotHocNghiQuyet.findUnique.mockResolvedValue(campaign)
+    tx.dotHocNghiQuyet.update.mockImplementation(async ({ data }: { data: { trangThai: string } }) => ({ ...campaign, ...data }))
+    prisma.namHoc.findUnique.mockResolvedValue({ ma: 'year-id', trangThai: 'DANG_HOAT_DONG' })
+    prisma.donViToChuc.findUnique.mockResolvedValue({ ma: unit, trangThai: 'DANG_HOAT_DONG' })
+    const result = await service.kichHoatDot(actor, dotId, null)
+    expect(authorization.layDonViTrongPhamVi).toHaveBeenCalledWith(actor.maTaiKhoan, 'HOC_TAP_NGHI_QUYET_DOT_KICH_HOAT', actor.maPhien)
+    expect(tx.dotHocNghiQuyet.update).toHaveBeenCalledWith(expect.objectContaining({ data: expect.objectContaining({ trangThai: 'DANG_DIEN_RA' }) }))
+    expect(tx.nhatKyKiemToan.create).toHaveBeenCalledWith(expect.objectContaining({ data: expect.objectContaining({ hanhDong: 'HOC_TAP_DOT_KICH_HOAT' }) }))
+    expect(result).toMatchObject({ trangThai: 'DANG_DIEN_RA' })
+  })
+
   it('marks hinhThuc as required in the request DTO', () => {
     const dto = plainToInstance(TaoBuoiHocDto, { ...valid, hinhThuc: undefined })
     expect(validateSync(dto).some(error => error.property === 'hinhThuc')).toBe(true)
@@ -104,8 +183,16 @@ describe('HocTapNghiQuyetService', () => {
 
   it('rejects ending a campaign while a session is still active', async () => {
     const { service, prisma } = setup()
+    prisma.dotHocNghiQuyet.findUnique.mockResolvedValue({ ma: dotId, trangThai: 'DANG_DIEN_RA', phamVi: [{ maDonVi: unit }] })
     prisma.buoiHocNghiQuyet.findMany = vi.fn().mockResolvedValue([{ ma: 'session', trangThai: 'DANG_DIEN_RA' }])
     await expect(service.chuyenDot(actor, dotId, 'DA_KET_THUC', null)).rejects.toBeInstanceOf(ConflictException)
+  })
+
+  it('rejects ending a draft campaign before checking or changing sessions', async () => {
+    const { service, prisma, tx } = setup()
+    await expect(service.chuyenDot(actor, dotId, 'DA_KET_THUC', null)).rejects.toMatchObject({ response: { maLoi: 'CHUYEN_TRANG_THAI_DOT_KHONG_HOP_LE' } })
+    expect(prisma.buoiHocNghiQuyet.findMany).not.toHaveBeenCalled()
+    expect(tx.dotHocNghiQuyet.update).not.toHaveBeenCalled()
   })
 })
 

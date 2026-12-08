@@ -1,4 +1,4 @@
-# ADR 0001: Kiến trúc nền tảng Hệ thống Quản lý Đảng viên nội bộ PTIT
+# ADR 0001: Kiến trúc nền tảngHệ thống Quản lý Công tác Đảng Nội bộ
 
 - **Trạng thái:** Các quyết định kiến trúc đã duyệt; nền kỹ thuật và Prisma schema 20 bảng đã triển khai ở database phát triển. API nghiệp vụ chưa triển khai.
 - **Phạm vi:** Nền tảng, mô hình tổ chức, phân quyền, hợp đồng API, vận hành và lộ trình MVP.

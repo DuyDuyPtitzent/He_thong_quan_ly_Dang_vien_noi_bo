@@ -16,25 +16,29 @@ function setup() {
   }
   const findMany = vi.fn().mockResolvedValue([row])
   const count = vi.fn().mockResolvedValue(21)
+  const resultFindMany = vi.fn().mockResolvedValue([{ maHoSo: profile, trangThai: 'CO_MAT', version: 2 }])
   const prisma = {
     buoiHocNghiQuyet: { findUnique: vi.fn().mockResolvedValue({ ma: session }) },
     danhSachThamGiaBuoiHoc: { findMany, count },
+    ketQuaDiemDanh: { findMany: resultFindMany },
     $transaction: vi.fn(async (operations: Promise<unknown>[]) => Promise.all(operations)),
   }
-  const authorization = { layDonViTrongPhamVi: vi.fn().mockResolvedValue({ coQuyen: true, toanHeThong: false, maDonVi: [team] }) }
+  const authorization = { layDonViTrongPhamVi: vi.fn(async (_account: string, permission: string) => permission === 'HOC_TAP_NGHI_QUYET_DIEM_DANH_XEM' ? { coQuyen: true, toanHeThong: false, maDonVi: [branch] } : { coQuyen: true, toanHeThong: false, maDonVi: [team] }) }
   const service = new HocTapNghiQuyetService(prisma as never, authorization as never, {} as never)
-  return { service, prisma, authorization, findMany, count }
+  return { service, prisma, authorization, findMany, count, resultFindMany }
 }
 
 describe('resolution learning roster read API', () => {
   it('requires the list-view Permission and filters by roster organization snapshots before pagination', async () => {
-    const { service, prisma, findMany, count } = setup()
+    const { service, prisma, findMany, count, resultFindMany } = setup()
     const response = await service.danhSachThamGia(actor, session, { trang: 2, gioiHan: 10, tuKhoa: 'Nguyễn', trangThai: 'TRONG_DANH_SACH', sapXep: 'hoVaTen', thuTu: 'asc' })
     expect(prisma.buoiHocNghiQuyet.findUnique).toHaveBeenCalledWith({ where: { ma: session }, select: { ma: true, trangThai: true, phamVi: { select: { maDonVi: true } }, phienBanDanhSach: true, phienBanDanhSachDaXacNhan: true, maNguoiXacNhanDanhSach: true, xacNhanDanhSachLuc: true } })
     expect(findMany.mock.calls[0][0]).toMatchObject({ where: { maBuoi: session, trangThai: 'TRONG_DANH_SACH', AND: [{ OR: [{ maChiBoSnapshot: { in: [team] } }, { maToSnapshot: { in: [team] } }] }, { hoSo: { is: { OR: [{ hoVaTen: expect.any(Object) }, { maHoSoNoiBo: expect.any(Object) }] } } }] }, skip: 10, take: 10 })
     expect(count.mock.calls[0][0].where).toEqual(findMany.mock.calls[0][0].where)
     expect(response.phanTrang).toEqual({ trang: 2, gioiHan: 10, tongSo: 21, tongTrang: 3 })
     expect(response.duLieu[0]).toEqual(expect.objectContaining({ maHoSoNoiBo: 'HS-001', hoVaTen: 'Nguyễn An', tenChiBoSnapshot: 'Chi bộ A', tenToSnapshot: 'Tổ 1' }))
+    expect(resultFindMany).toHaveBeenCalledWith({ where: { maBuoi: session, maHoSo: { in: [profile] } }, select: { maHoSo: true, trangThai: true, version: true } })
+    expect(response.duLieu[0]).toEqual(expect.objectContaining({ ketQua: 'CO_MAT', ketQuaVersion: 2 }))
     expect(response.duLieu[0]).not.toHaveProperty('soCccd')
   })
 
@@ -49,5 +53,16 @@ describe('resolution learning roster read API', () => {
     authorization.layDonViTrongPhamVi.mockResolvedValueOnce({ coQuyen: false, toanHeThong: false, maDonVi: [] })
     await expect(service.danhSachThamGia(actor, session, {})).rejects.toBeInstanceOf(ForbiddenException)
     expect(findMany).not.toHaveBeenCalled()
+  })
+
+  it('does not expose or query attendance results outside the attendance-view Scope', async () => {
+    const { service, authorization, resultFindMany } = setup()
+    authorization.layDonViTrongPhamVi.mockImplementation(async (_account: string, permission: string) => permission === 'HOC_TAP_NGHI_QUYET_DANH_SACH_XEM' ? { coQuyen: true, toanHeThong: false, maDonVi: [team] } : { coQuyen: false, toanHeThong: false, maDonVi: [] })
+
+    const response = await service.danhSachThamGia(actor, session, { trang: 1, gioiHan: 10 })
+
+    expect(resultFindMany).not.toHaveBeenCalled()
+    expect(response.duLieu[0]).not.toHaveProperty('ketQua')
+    expect(response.duLieu[0]).not.toHaveProperty('ketQuaVersion')
   })
 })

@@ -1,4 +1,4 @@
-# Tổng hợp thiết kế CSDL — Hệ thống Quản lý Đảng viên PTIT
+# Tổng hợp thiết kế CSDL — Hệ thống Quản lý Công tác Đảng Nội bộ
 
 **Trạng thái:** Đã tạo Prisma schema và áp dụng migration nền, bảo vệ audit, cùng `20261101000000_hieu_luc_ngay_gio_va_sua_loai_don_vi` cho database phát triển. Nhật ký kiểm toán có trigger chặn UPDATE/DELETE. Tài liệu này là data dictionary tương ứng. Database chưa có dữ liệu PTIT; các danh mục/nghiệp vụ còn chờ chốt không được seed tự suy đoán.
 

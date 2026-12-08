@@ -30,7 +30,7 @@ export const navigationConfig: { title: string; items: NavigationItem[] }[] = [
     items: [
       { id: 'resolution-learning', title: 'Học tập nghị quyết', icon: BookOpenCheck, children: [
         { id: 'resolution-learning-campaigns', title: 'Quản lý đợt học', path: '/hoc-tap-nghi-quyet/dot', icon: BookOpenCheck, permission: 'HOC_TAP_NGHI_QUYET_DOT_XEM' },
-        { id: 'resolution-learning-sessions', title: 'Quản lý buổi học (Đang phát triển)', path: '/hoc-tap-nghi-quyet/buoi', icon: CalendarDays, permission: 'HOC_TAP_NGHI_QUYET_BUOI_XEM' },
+        { id: 'resolution-learning-sessions', title: 'Quản lý buổi học', path: '/hoc-tap-nghi-quyet/buoi', icon: CalendarDays, permission: 'HOC_TAP_NGHI_QUYET_BUOI_XEM' },
         { id: 'resolution-learning-reports', title: 'Thống kê và báo cáo', path: '/hoc-tap-nghi-quyet/thong-ke', icon: BarChart3, permission: 'HOC_TAP_NGHI_QUYET_THONG_KE_XEM' },
       ] },
     ],

@@ -58,7 +58,7 @@ function StatusBadge({ item }: { item: DotCapNhatHoSo }) {
 }
 
 function StatButton({ label, value, icon, active, onClick, disabled = false }: { label: string; value: number | string; icon: React.ReactNode; active: boolean; onClick: () => void; disabled?: boolean }) {
-  return <button type="button" aria-pressed={active} onClick={onClick} disabled={disabled} className={`rounded-lg text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-60 ${active ? 'ring-2 ring-primary' : 'hover:ring-1 hover:ring-border'}`}><StatisticCard label={label} value={value} icon={icon}/></button>
+  return <button type="button" aria-pressed={active} onClick={onClick} disabled={disabled} className={`group rounded-lg text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-60 [&>div]:transition-colors group-hover:[&>div]:border-primary/40 group-hover:[&>div]:bg-accent/30 ${active ? '[&>div]:border-primary/50 [&>div]:bg-accent/20' : ''}`}><StatisticCard label={label} value={value} icon={icon}/></button>
 }
 
 const toDateTimeLocal = (value?: string | null) => {
