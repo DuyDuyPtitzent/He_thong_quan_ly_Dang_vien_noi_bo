@@ -47,7 +47,7 @@ import {
 import { hoSoDangVienApi } from '../../api/ho-so-dang-vien.api'
 import type { HoSoInput, HoSoRow } from '../../types/ho-so-dang-vien.types'
 import { kiemTraTaoHoSo, type LoiTruong } from '../../validation/ho-so-dang-vien.validation'
-import { profileDetailToForm, profileFormToCreatePayload, profileFormToUpdatePayload } from '../../services/bieu-mau-ho-so.service'
+import { chuyenChiTietHoSoSangBieuMau, chuyenBieuMauSangDuLieuTaoHoSo, chuyenBieuMauSangDuLieuSuaHoSo } from '../../services/bieu-mau-ho-so.service'
 import { BieuMauHoSoSheet } from '../../bieu-mau/components/BieuMauHoSoSheet'
 import { XacNhanXoaHoSoDialog } from '../../xoa/components/XacNhanXoaHoSoDialog'
 import { NhapXuatHoSoDangVien } from '../../nhap-xuat/components/NhapXuatHoSoDangVien'
@@ -60,11 +60,11 @@ const trangThaiText: Record<string, string> = {
   DA_RA_KHOI_DANG: 'Đã ra khỏi Đảng',
   TU_TRAN: 'Đã từ trần',
 }
-const trangThaiBadgeClass: Record<string, string> = {
-  DU_BI: 'border-transparent bg-secondary text-secondary-foreground',
-  CHINH_THUC: 'border-transparent bg-success text-success-foreground',
-  DA_RA_KHOI_DANG: 'border-transparent bg-destructive text-background',
-  TU_TRAN: 'border-border bg-muted text-muted-foreground',
+const trangThaiBadgeClass: Record<string, 'success' | 'info' | 'warning' | 'danger' | 'neutral' | 'inactive'> = {
+  DU_BI: 'warning',
+  CHINH_THUC: 'success',
+  DA_RA_KHOI_DANG: 'inactive',
+  TU_TRAN: 'inactive',
 }
 const ngay = (value?: string | null) => (value ? new Date(value).toLocaleDateString('vi-VN') : '—')
 const homNay = () => {
@@ -112,13 +112,13 @@ export function DanhSachHoSoDangVienPage() {
   const navigate = useNavigate()
   const auth = useAuth()
   const qc = useQueryClient()
-  const permissions = auth.taiKhoan?.quyenDangHoatDong ?? []
-  const can = (p: string) => permissions.includes(p)
-  const activeRoleName = auth.taiKhoan?.phanCongHopLe.find((assignment) => assignment.maPhanCong === auth.taiKhoan?.maPhanCongVaiTroDangHoatDong)?.tenVaiTro ?? 'chưa chọn vai trò'
+  const cacQuyen = auth.taiKhoan?.quyenDangHoatDong ?? []
+  const can = (p: string) => cacQuyen.includes(p)
+  const tenVaiTroDangHoatDong = auth.taiKhoan?.phanCongHopLe.find((phanCong) => phanCong.maPhanCong === auth.taiKhoan?.maPhanCongVaiTroDangHoatDong)?.tenVaiTro ?? 'chưa chọn vai trò'
   const [page, setPage] = useState(1),
     [pageSize, setPageSize] = useState(10),
     [keyword, setKeyword] = useState(''),
-    [branch, setBranch] = useState('all'),
+    [maChiBoDangLoc, datMaChiBoDangLoc] = useState('all'),
     [unit, setUnit] = useState('all'),
     [status, setStatus] = useState('all')
   const [open, setOpen] = useState(false),
@@ -126,18 +126,18 @@ export function DanhSachHoSoDangVienPage() {
     [editing, setEditing] = useState<string | null>(null),
     [form, setForm] = useState<HoSoInput>(blank),
     [formErrors, setFormErrors] = useState<LoiTruong>({}),
-    [createAccount, setCreateAccount] = useState(false),
+    [taoTaiKhoan, datTaoTaiKhoan] = useState(false),
     [withStudent, setWithStudent] = useState(false)
-  const [selectedProfileIds, setSelectedProfileIds] = useState<string[]>([])
+  const [cacMaHoSoDaChon, datCacMaHoSoDaChon] = useState<string[]>([])
   const [deleteTarget, setDeleteTarget] = useState<HoSoRow | null>(null)
   const list = useQuery({
-    queryKey: ['member-profiles', page, pageSize, keyword, branch, unit, status],
+    queryKey: ['member-profiles', page, pageSize, keyword, maChiBoDangLoc, unit, status],
     queryFn: () =>
       hoSoDangVienApi.list({
         trang: page,
         gioiHan: pageSize,
         ...(keyword ? { tuKhoa: keyword } : {}),
-        ...(branch !== 'all' ? { maChiBo: branch } : {}),
+        ...(maChiBoDangLoc !== 'all' ? { maChiBo: maChiBoDangLoc } : {}),
         ...(unit !== 'all' ? { maTo: unit } : {}),
         ...(status !== 'all' ? { trangThaiDangVien: status } : {}),
       }),
@@ -153,8 +153,8 @@ export function DanhSachHoSoDangVienPage() {
   const save = useMutation({
     mutationFn: () =>
       editing
-        ? hoSoDangVienApi.update(editing, profileFormToUpdatePayload(form, can))
-        : hoSoDangVienApi.create(profileFormToCreatePayload(form, withStudent, createAccount)),
+        ? hoSoDangVienApi.update(editing, chuyenBieuMauSangDuLieuSuaHoSo(form, can))
+        : hoSoDangVienApi.create(chuyenBieuMauSangDuLieuTaoHoSo(form, withStudent, taoTaiKhoan)),
     onSuccess: async () => {
       if (editing) {
         await qc.invalidateQueries({ queryKey: ['member-profile-detail', editing] })
@@ -193,7 +193,7 @@ export function DanhSachHoSoDangVienPage() {
   const choices = useMemo(() => units.data ?? [], [units.data])
   const start = useCallback((id?: string) => {
     setEditing(id ?? null)
-    setCreateAccount(false)
+    datTaoTaiKhoan(false)
     setWithStudent(false)
     setFormErrors({})
     setForm({ ...blank })
@@ -206,14 +206,14 @@ export function DanhSachHoSoDangVienPage() {
         })
         .then((row) => {
           setWithStudent(Boolean(row.thongTinSinhVien))
-          setForm(profileDetailToForm(row, blank))
+          setForm(chuyenChiTietHoSoSangBieuMau(row, blank))
         })
   }, [qc])
   useEffect(() => {
-    const editProfileId = (location.state as { editProfileId?: string } | null)?.editProfileId
-    if (!editProfileId) return
+    const maHoSoDangSua = (location.state as { maHoSoDangSua?: string } | null)?.maHoSoDangSua
+    if (!maHoSoDangSua) return
     navigate(location.pathname, { replace: true, state: null })
-    start(editProfileId)
+    start(maHoSoDangSua)
   }, [location.pathname, location.state, navigate, start])
   const field = (key: keyof HoSoInput, label: string, type = 'text', required = false) => (
     <div className="space-y-1.5">
@@ -225,7 +225,7 @@ export function DanhSachHoSoDangVienPage() {
         aria-label={label}
         required={required}
         clearable={!required}
-        className="h-10 bg-muted"
+        className="h-10 [&>button:first-child]:h-full"
         aria-invalid={Boolean(formErrors[String(key)])}
         aria-describedby={formErrors[String(key)] ? `${String(key)}-error` : undefined}
         value={(form[key] as string | undefined) || undefined}
@@ -253,7 +253,7 @@ export function DanhSachHoSoDangVienPage() {
   const submitCreate = () => {
     const errors = kiemTraTaoHoSo(form, {
       coThongTinSinhVien: withStudent,
-      taoTaiKhoan: createAccount,
+      taoTaiKhoan: taoTaiKhoan,
       maChiBoHopLe: chiBo.some((item) => item.ma === form.maChiBo),
       maToHopLe: !form.maTo || to.some((item) => item.ma === form.maTo),
     })
@@ -296,7 +296,7 @@ export function DanhSachHoSoDangVienPage() {
                 Thêm Đảng viên
               </Button>
             )}
-            <NhapXuatHoSoDangVien canImport={can('HO_SO_DANG_VIEN_TAO')} canExport={can('HO_SO_XUAT_DU_LIEU')} selectedIds={selectedProfileIds} onImported={() => void qc.invalidateQueries({ queryKey: ['member-profiles'] })} filters={{ ...(keyword ? { tuKhoa: keyword } : {}), ...(branch !== 'all' ? { maChiBo: branch } : {}), ...(unit !== 'all' ? { maTo: unit } : {}), ...(status !== 'all' ? { trangThaiDangVien: status } : {}) }} />
+            <NhapXuatHoSoDangVien canImport={can('HO_SO_DANG_VIEN_TAO')} canExport={can('HO_SO_XUAT_DU_LIEU')} selectedIds={cacMaHoSoDaChon} onImported={() => void qc.invalidateQueries({ queryKey: ['member-profiles'] })} filters={{ ...(keyword ? { tuKhoa: keyword } : {}), ...(maChiBoDangLoc !== 'all' ? { maChiBo: maChiBoDangLoc } : {}), ...(unit !== 'all' ? { maTo: unit } : {}), ...(status !== 'all' ? { trangThaiDangVien: status } : {}) }} />
           </div>
         }
       />
@@ -337,8 +337,8 @@ export function DanhSachHoSoDangVienPage() {
                 }}
               />
             </div>
-            <OrganizationUnitPicker label="Chi bộ" value={branch} onValueChange={(value) => { setBranch(value); setUnit('all'); setPage(1) }} allOption={{ value: 'all', label: 'Tất cả Chi bộ' }} options={chiBo.map((x) => ({ value: x.ma, label: x.ten ?? x.maDinhDanh ?? x.ma }))} placeholder="Tất cả Chi bộ" />
-            <OrganizationUnitPicker label="Tổ" value={unit} onValueChange={(value) => { setUnit(value); setPage(1) }} allOption={{ value: 'all', label: 'Tất cả Tổ' }} options={choices.filter((x) => x.loaiDonVi === 'TO' && (branch === 'all' || x.maChiBo === branch)).map((x) => ({ value: x.ma, label: x.ten ?? x.maDinhDanh ?? x.ma }))} placeholder="Tất cả Tổ" />
+            <OrganizationUnitPicker label="Chi bộ" value={maChiBoDangLoc} onValueChange={(value) => { datMaChiBoDangLoc(value); setUnit('all'); setPage(1) }} allOption={{ value: 'all', label: 'Tất cả Chi bộ' }} options={chiBo.map((x) => ({ value: x.ma, label: x.ten ?? x.maDinhDanh ?? x.ma }))} placeholder="Tất cả Chi bộ" />
+            <OrganizationUnitPicker label="Tổ" value={unit} onValueChange={(value) => { setUnit(value); setPage(1) }} allOption={{ value: 'all', label: 'Tất cả Tổ' }} options={choices.filter((x) => x.loaiDonVi === 'TO' && (maChiBoDangLoc === 'all' || x.maChiBo === maChiBoDangLoc)).map((x) => ({ value: x.ma, label: x.ten ?? x.maDinhDanh ?? x.ma }))} placeholder="Tất cả Tổ" />
             <Select
               value={status}
               onValueChange={(v) => {
@@ -359,13 +359,13 @@ export function DanhSachHoSoDangVienPage() {
               </SelectContent>
             </Select>
           </div>
-          {(keyword || branch !== 'all' || unit !== 'all' || status !== 'all') && (
+          {(keyword || maChiBoDangLoc !== 'all' || unit !== 'all' || status !== 'all') && (
             <Button
               variant="ghost"
               size="sm"
               onClick={() => {
                 setKeyword('')
-                setBranch('all')
+                datMaChiBoDangLoc('all')
                 setUnit('all')
                 setStatus('all')
                 setPage(1)
@@ -377,7 +377,7 @@ export function DanhSachHoSoDangVienPage() {
           {list.isError && (
             <p role="alert" className="text-sm text-destructive">
               {normalizeApiError(list.error).status === 403
-                ? `Vai trò đang dùng “${activeRoleName}” chưa được cấp quyền Xem danh sách hồ sơ trong phạm vi phù hợp.`
+                ? `Vai trò đang dùng “${tenVaiTroDangHoatDong}” chưa được cấp quyền Xem danh sách hồ sơ trong phạm vi phù hợp.`
                 : normalizeApiError(list.error).message}
             </p>
           )}
@@ -386,7 +386,7 @@ export function DanhSachHoSoDangVienPage() {
               <TableHeader>
                 <TableRow>
                   <TableHead>STT</TableHead>
-                  {can('HO_SO_XUAT_DU_LIEU') && <TableHead><Checkbox aria-label="Chọn toàn bộ hồ sơ trên trang" checked={Boolean(list.data?.duLieu.length) && (list.data?.duLieu.every((row) => selectedProfileIds.includes(row.maHoSo)) ?? false)} onCheckedChange={(checked) => setSelectedProfileIds((current) => checked ? [...new Set([...current, ...(list.data?.duLieu.map((row) => row.maHoSo) ?? [])])] : current.filter((id) => !(list.data?.duLieu.some((row) => row.maHoSo === id) ?? false)))} /></TableHead>}
+                  {can('HO_SO_XUAT_DU_LIEU') && <TableHead><Checkbox aria-label="Chọn toàn bộ hồ sơ trên trang" checked={Boolean(list.data?.duLieu.length) && (list.data?.duLieu.every((row) => cacMaHoSoDaChon.includes(row.maHoSo)) ?? false)} onCheckedChange={(checked) => datCacMaHoSoDaChon((current) => checked ? [...new Set([...current, ...(list.data?.duLieu.map((row) => row.maHoSo) ?? [])])] : current.filter((id) => !(list.data?.duLieu.some((row) => row.maHoSo === id) ?? false)))} /></TableHead>}
                   <TableHead>Mã hồ sơ</TableHead>
                   <TableHead>Họ và tên</TableHead>
                   <TableHead>Ngày sinh</TableHead>
@@ -416,7 +416,7 @@ export function DanhSachHoSoDangVienPage() {
                   list.data.duLieu.map((row) => (
                     <TableRow key={row.maHoSo}>
                       <TableCell>{row.stt}</TableCell>
-                      {can('HO_SO_XUAT_DU_LIEU') && <TableCell><Checkbox aria-label={`Chọn ${row.hoVaTen}`} checked={selectedProfileIds.includes(row.maHoSo)} onCheckedChange={(checked) => setSelectedProfileIds((current) => checked ? [...new Set([...current, row.maHoSo])] : current.filter((id) => id !== row.maHoSo))} /></TableCell>}
+                      {can('HO_SO_XUAT_DU_LIEU') && <TableCell><Checkbox aria-label={`Chọn ${row.hoVaTen}`} checked={cacMaHoSoDaChon.includes(row.maHoSo)} onCheckedChange={(checked) => datCacMaHoSoDaChon((current) => checked ? [...new Set([...current, row.maHoSo])] : current.filter((id) => id !== row.maHoSo))} /></TableCell>}
                       <TableCell>{row.maHoSoNoiBo}</TableCell>
                       <TableCell className="font-medium">{row.hoVaTen}</TableCell>
                       <TableCell>{ngay(row.ngaySinh)}</TableCell>
@@ -424,7 +424,7 @@ export function DanhSachHoSoDangVienPage() {
                       <TableCell>{row.chiBo ?? '—'}</TableCell>
                       <TableCell>{row.to ?? '—'}</TableCell>
                       <TableCell>
-                        <Badge variant="outline" className={trangThaiBadgeClass[row.trangThaiDangVien] ?? 'border-border bg-muted text-muted-foreground'}>
+                        <Badge variant={trangThaiBadgeClass[row.trangThaiDangVien] ?? 'neutral'}>
                           {trangThaiText[row.trangThaiDangVien] ?? 'Chưa cập nhật'}
                         </Badge>
                       </TableCell>
@@ -503,8 +503,8 @@ export function DanhSachHoSoDangVienPage() {
           </div>
         </CardContent>
       </Card>
-      <BieuMauHoSoSheet open={open} onOpenChange={setOpen} confirmOpen={confirmOpen} onConfirmOpenChange={setConfirmOpen} editing={editing} save={save} can={can} form={form} setForm={setForm} formErrors={formErrors} setFormErrors={setFormErrors} createAccount={createAccount} setCreateAccount={setCreateAccount} withStudent={withStudent} setWithStudent={setWithStudent} chiBo={chiBo} to={to} field={field} submitCreate={submitCreate} />
-      <XacNhanXoaHoSoDialog profile={deleteTarget} onOpenChange={(nextOpen) => { if (!nextOpen) setDeleteTarget(null) }} onDeleted={(id) => setSelectedProfileIds((current) => current.filter((selected) => selected !== id))} />
+      <BieuMauHoSoSheet open={open} onOpenChange={setOpen} confirmOpen={confirmOpen} onConfirmOpenChange={setConfirmOpen} editing={editing} save={save} can={can} form={form} setForm={setForm} formErrors={formErrors} setFormErrors={setFormErrors} taoTaiKhoan={taoTaiKhoan} datTaoTaiKhoan={datTaoTaiKhoan} withStudent={withStudent} setWithStudent={setWithStudent} chiBo={chiBo} to={to} field={field} submitCreate={submitCreate} />
+      <XacNhanXoaHoSoDialog hoSo={deleteTarget} onOpenChange={(nextOpen) => { if (!nextOpen) setDeleteTarget(null) }} onDeleted={(id) => datCacMaHoSoDaChon((current) => current.filter((selected) => selected !== id))} />
     </main>
   )
 }

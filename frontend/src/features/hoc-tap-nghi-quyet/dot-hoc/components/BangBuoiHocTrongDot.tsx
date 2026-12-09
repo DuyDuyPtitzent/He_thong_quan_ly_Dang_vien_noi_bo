@@ -7,12 +7,12 @@ import { Pagination, PaginationContent, PaginationItem, PaginationNext, Paginati
 import { formatDateTime } from '../services/dinh-dang-dot-hoc.ts'
 import type { TomTatBuoiHoc } from '../types/dot-hoc.ts'
 
-const sessionStatus: Record<string, { label: string; variant: 'outline' | 'success' | 'secondary' | 'destructive' }> = {
-  NHAP: { label: 'Bản nháp', variant: 'outline' },
-  DA_LEN_LICH: { label: 'Sắp diễn ra', variant: 'secondary' },
-  DANG_DIEN_RA: { label: 'Đang diễn ra', variant: 'success' },
-  DA_KET_THUC: { label: 'Đã kết thúc', variant: 'secondary' },
-  DA_HUY: { label: 'Đã hủy', variant: 'destructive' },
+const trangThaiBuoiHoc: Record<string, { label: string; variant: 'neutral' | 'warning' | 'info' | 'success' | 'inactive' }> = {
+  NHAP: { label: 'Bản nháp', variant: 'neutral' },
+  DA_LEN_LICH: { label: 'Sắp diễn ra', variant: 'warning' },
+  DANG_DIEN_RA: { label: 'Đang diễn ra', variant: 'info' },
+  DA_KET_THUC: { label: 'Đã kết thúc', variant: 'success' },
+  DA_HUY: { label: 'Đã hủy', variant: 'inactive' },
 }
 
 export function BangBuoiHocTrongDot({
@@ -40,7 +40,7 @@ export function BangBuoiHocTrongDot({
     { id: 'thoi-gian', header: 'Thời gian', className: 'min-w-52', cell: row => <span className="inline-flex items-start gap-2"><CalendarDays className="mt-0.5 size-4 shrink-0 text-muted-foreground" /><span>{formatDateTime(row.batDauLuc)}<br /><span className="text-muted-foreground">đến {formatDateTime(row.ketThucLuc)}</span></span></span> },
     { id: 'hinh-thuc', header: 'Hình thức', className: 'min-w-32', cell: row => formNames.get(row.hinhThuc) ?? 'Chưa có tên danh mục' },
     { id: 'dia-diem', header: 'Địa điểm', className: 'min-w-32 whitespace-normal', cell: row => row.diaDiem || 'Chưa cập nhật' },
-    { id: 'trang-thai', header: 'Trạng thái', className: 'min-w-32', cell: row => { const status = sessionStatus[row.trangThai]; return <Badge variant={status?.variant ?? 'outline'}>{status?.label ?? 'Chưa xác định'}</Badge> } },
+    { id: 'trang-thai', header: 'Trạng thái', className: 'min-w-32', cell: row => { const status = trangThaiBuoiHoc[row.trangThai]; return <Badge variant={status?.variant ?? 'outline'}>{status?.label ?? 'Chưa xác định'}</Badge> } },
   ]
 
   if (loading) return <div className="p-5" role="status">Đang tải danh sách buổi học…</div>

@@ -35,27 +35,27 @@ function paginationNumber(value: unknown, field: string, fallback: number, max?:
 export class NhatKyHeThongService {
   constructor(
     @Inject(DichVuPrisma) private readonly prisma: DichVuPrisma,
-    @Inject(PhanQuyenService) private readonly permissions: PhanQuyenService,
+    @Inject(PhanQuyenService) private readonly phanQuyen: PhanQuyenService,
   ) {}
 
   private async context(actor: TaiKhoanDaXacThuc, type: string, selectedUnit?: string) {
     if (type !== 'thao-tac' && type !== 'bao-mat') throw new NotFoundException()
-    await this.permissions.kiemTraQuanTriVienToanHeThong(actor.maTaiKhoan, actor.maPhien)
-    const permission = type === 'thao-tac' ? 'NHAT_KY_KIEM_TOAN_XEM' : 'NHAT_KY_BAO_MAT_XEM'
-    const scope = await this.permissions.layDonViTrongPhamVi(actor.maTaiKhoan, permission, actor.maPhien)
+    await this.phanQuyen.kiemTraQuanTriVienToanHeThong(actor.maTaiKhoan, actor.maPhien)
+    const quyen = type === 'thao-tac' ? 'NHAT_KY_KIEM_TOAN_XEM' : 'NHAT_KY_BAO_MAT_XEM'
+    const scope = await this.phanQuyen.layDonViTrongPhamVi(actor.maTaiKhoan, quyen, actor.maPhien)
     if (!scope.coQuyen) throw new ForbiddenException({ maLoi: 'KHONG_DU_QUYEN', thongBao: 'Không đủ quyền xem loại nhật ký này.' })
     if (scope.toanHeThong && !selectedUnit) return { security: type === 'bao-mat', where: {} as Prisma.NhatKyKiemToanWhereInput }
     if (selectedUnit && !scope.toanHeThong && !scope.maDonVi.includes(selectedUnit)) throw new ForbiddenException({ maLoi: 'KHONG_DU_QUYEN', thongBao: 'Đơn vị lọc nằm ngoài phạm vi nhật ký được giao.' })
     if (selectedUnit && scope.toanHeThong && !await this.prisma.donViToChuc.findUnique({ where: { ma: selectedUnit }, select: { ma: true } })) throw new NotFoundException({ maLoi: 'KHONG_TIM_THAY_DON_VI', thongBao: 'Không tìm thấy đơn vị.' })
     const unitIds = selectedUnit ? [selectedUnit] : scope.maDonVi
-    const profiles = unitIds.length ? await this.prisma.hoSoDangVien.findMany({
+    const cacHoSo = unitIds.length ? await this.prisma.hoSoDangVien.findMany({
       where: { lichSuDonVi: { some: { AND: [{ ngayHieuLucTu: { lte: new Date() } }, { OR: [{ ngayHieuLucDen: null }, { ngayHieuLucDen: { gt: new Date() } }] }, { OR: [{ maChiBo: { in: unitIds } }, { maTo: { in: unitIds } }] }] } } },
       select: { ma: true, maTaiKhoan: true },
     }) : []
-    const accountIds = [...new Set(profiles.map((p) => p.maTaiKhoan).filter((id): id is string => Boolean(id)))]; if (!unitIds.length) accountIds.push(actor.maTaiKhoan)
-    const targetIds = [...new Set([...unitIds, ...profiles.map((p) => p.ma), ...(!unitIds.length ? [actor.maTaiKhoan] : [])])]
+    const cacMaTaiKhoan = [...new Set(cacHoSo.map((p) => p.maTaiKhoan).filter((id): id is string => Boolean(id)))]; if (!unitIds.length) cacMaTaiKhoan.push(actor.maTaiKhoan)
+    const targetIds = [...new Set([...unitIds, ...cacHoSo.map((p) => p.ma), ...(!unitIds.length ? [actor.maTaiKhoan] : [])])]
     const access: Prisma.NhatKyKiemToanWhereInput = { OR: [
-      ...(accountIds.length ? [{ maNguoiThucHien: { in: accountIds } }, { maDoiTuong: { in: accountIds } }] : []),
+      ...(cacMaTaiKhoan.length ? [{ maNguoiThucHien: { in: cacMaTaiKhoan } }, { maDoiTuong: { in: cacMaTaiKhoan } }] : []),
       ...(targetIds.length ? [{ maDoiTuong: { in: targetIds } }] : []),
     ] }
     return { security: type === 'bao-mat', where: access }
@@ -114,7 +114,7 @@ export class NhatKyHeThongService {
 
   async xemTruocXoa(actor: TaiKhoanDaXacThuc, type: string, dto: XemTruocXoaNhatKyDto) {
     if (type !== 'thao-tac' && type !== 'bao-mat') throw new NotFoundException()
-    await this.permissions.kiemTraQuanTriVienToanHeThong(actor.maTaiKhoan, actor.maPhien)
+    await this.phanQuyen.kiemTraQuanTriVienToanHeThong(actor.maTaiKhoan, actor.maPhien)
     if (typeof dto.lyDo !== 'string' || dto.lyDo.trim().length < 3) throw new BadRequestException({ maLoi: 'LY_DO_KHONG_HOP_LE', thongBao: 'Lý do cần có ít nhất 3 ký tự.' })
     const ids = dto.maNhatKy
     const hasIds = Boolean(ids?.length)
@@ -122,7 +122,7 @@ export class NhatKyHeThongService {
     if (hasIds === hasRange || (hasRange && (!dto.tuNgay || !dto.denNgay))) throw new BadRequestException({ maLoi: 'PHAM_VI_XOA_KHONG_HOP_LE', thongBao: 'Chọn một nhóm bản ghi hoặc nhập đầy đủ khoảng ngày.' })
     if (dto.tuNgay && dto.denNgay && new Date(dto.tuNgay) > new Date(dto.denNgay)) throw new BadRequestException({ maLoi: 'KHOANG_NGAY_KHONG_HOP_LE', thongBao: 'Ngày bắt đầu phải trước ngày kết thúc.' })
 
-    const deletionScope = await this.permissions.layDonViTrongPhamVi(actor.maTaiKhoan, 'NHAT_KY_XOA', actor.maPhien)
+    const deletionScope = await this.phanQuyen.layDonViTrongPhamVi(actor.maTaiKhoan, 'NHAT_KY_XOA', actor.maPhien)
     if (!deletionScope.coQuyen) throw new ForbiddenException({ maLoi: 'KHONG_DU_QUYEN', thongBao: 'Cần Permission NHAT_KY_XOA riêng để xem trước yêu cầu này.' })
     if (!deletionScope.toanHeThong && (!dto.maDonVi || !deletionScope.maDonVi.includes(dto.maDonVi))) throw new ForbiddenException({ maLoi: 'KHONG_DU_QUYEN', thongBao: 'Phải chọn một đơn vị nằm trong Scope xóa nhật ký được giao.' })
     const ctx = await this.context(actor, type, dto.maDonVi)
@@ -146,8 +146,8 @@ export class NhatKyHeThongService {
 
   async donVi(actor: TaiKhoanDaXacThuc, type: string) {
     if (type !== 'thao-tac' && type !== 'bao-mat') throw new NotFoundException()
-    await this.permissions.kiemTraQuanTriVienToanHeThong(actor.maTaiKhoan, actor.maPhien)
-    const scope = await this.permissions.layDonViTrongPhamVi(actor.maTaiKhoan, type === 'thao-tac' ? 'NHAT_KY_KIEM_TOAN_XEM' : 'NHAT_KY_BAO_MAT_XEM', actor.maPhien)
+    await this.phanQuyen.kiemTraQuanTriVienToanHeThong(actor.maTaiKhoan, actor.maPhien)
+    const scope = await this.phanQuyen.layDonViTrongPhamVi(actor.maTaiKhoan, type === 'thao-tac' ? 'NHAT_KY_KIEM_TOAN_XEM' : 'NHAT_KY_BAO_MAT_XEM', actor.maPhien)
     if (!scope.coQuyen) throw new ForbiddenException({ maLoi: 'KHONG_DU_QUYEN', thongBao: 'Không đủ quyền xem loại nhật ký này.' })
     if (!scope.toanHeThong && !scope.maDonVi.length) return []
     const now = new Date()

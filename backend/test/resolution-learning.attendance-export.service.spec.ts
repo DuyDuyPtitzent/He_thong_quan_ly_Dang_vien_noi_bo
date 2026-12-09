@@ -3,7 +3,7 @@ import ExcelJS from 'exceljs'
 import { describe, expect, it, vi } from 'vitest'
 import { DataTransferService } from '../src/modules/data-transfer/data-transfer.service'
 import { XuatKetQuaDiemDanhService } from '../src/modules/hoc-tap-nghi-quyet/diem-danh/xuat-du-lieu-diem-danh.service'
-import { ATTENDANCE_EXPORT_FIELDS, ATTENDANCE_EXPORT_PERMISSION } from '../src/modules/hoc-tap-nghi-quyet/diem-danh/truong-xuat-du-lieu-diem-danh'
+import { CAC_TRUONG_XUAT_DIEM_DANH, QUYEN_XUAT_DIEM_DANH } from '../src/modules/hoc-tap-nghi-quyet/diem-danh/truong-xuat-du-lieu-diem-danh'
 
 const actor = { maTaiKhoan: 'actor-id', maPhien: 'session-id' }
 const buoiId = '00000000-0000-4000-8000-000000000030'
@@ -14,8 +14,8 @@ const rosterRows = [
 function setup(options: { scope?: { coQuyen: boolean; toanHeThong: boolean; maDonVi: string[] }; personalScope?: { coQuyen: boolean; toanHeThong: boolean; maDonVi: string[] }; state?: string; roster?: typeof rosterRows; fieldGrants?: string[] } = {}) {
   const scope = options.scope ?? { coQuyen: true, toanHeThong: true, maDonVi: [] }
   const personalScope = options.personalScope ?? scope
-  const fieldGrants = options.fieldGrants ?? [...new Set(ATTENDANCE_EXPORT_FIELDS.map(field => field.permission))]
-  const permissions = { layDonViTrongPhamVi: vi.fn(async (_account: string, permission: string) => permission === ATTENDANCE_EXPORT_PERMISSION || fieldGrants.includes(permission) ? permission === 'HO_SO_CA_NHAN_XEM' ? personalScope : scope : { coQuyen: false, toanHeThong: false, maDonVi: [] }) }
+  const fieldGrants = options.fieldGrants ?? [...new Set(CAC_TRUONG_XUAT_DIEM_DANH.map(field => field.permission))]
+  const permissions = { layDonViTrongPhamVi: vi.fn(async (_account: string, permission: string) => permission === QUYEN_XUAT_DIEM_DANH || fieldGrants.includes(permission) ? permission === 'HO_SO_CA_NHAN_XEM' ? personalScope : scope : { coQuyen: false, toanHeThong: false, maDonVi: [] }) }
   const prisma = {
     buoiHocNghiQuyet: { findUnique: vi.fn().mockResolvedValue({ ma: buoiId, maBuoi: 'BQ-001', ten: 'Buổi một', hinhThuc: 'TRUC_TIEP', batDauLuc: new Date('2026-11-12T01:00:00Z'), ketThucLuc: new Date('2026-11-12T03:00:00Z'), diaDiem: 'Hội trường', trangThai: options.state ?? 'DA_KET_THUC', giaTriHinhThuc: { tenHienThi: 'Trực tiếp' }, phamVi: [{ maDonVi: 'unit-branch' }], dotHoc: { ten: 'Đợt 1', maNamHoc: 'year-id', namHoc: { tenNamHoc: '2026-2027' }, phamVi: [{ maDonVi: 'unit-branch' }] } }) },
     danhSachThamGiaBuoiHoc: { findMany: vi.fn().mockResolvedValue(options.roster ?? rosterRows) },
@@ -30,7 +30,7 @@ function setup(options: { scope?: { coQuyen: boolean; toanHeThong: boolean; maDo
 
 describe('XuatKetQuaDiemDanhService', () => {
   it('exposes only allowed fields in config and denies personal-only Scope for management export', async () => {
-    const { service } = setup({ fieldGrants: [ATTENDANCE_EXPORT_PERMISSION, 'HOC_TAP_NGHI_QUYET_DANH_SACH_XEM'] })
+    const { service } = setup({ fieldGrants: [QUYEN_XUAT_DIEM_DANH, 'HOC_TAP_NGHI_QUYET_DANH_SACH_XEM'] })
     const config = await service.cauHinh(actor as never)
     expect(config.truong.map(field => field.key)).toEqual(expect.arrayContaining(['stt', 'maHoSoNoiBo', 'hoVaTen', 'chiBoSnapshot']))
     expect(config.truong.map(field => field.key)).not.toContain('soCccd')
@@ -60,7 +60,7 @@ describe('XuatKetQuaDiemDanhService', () => {
     const workbook = new ExcelJS.Workbook(); await workbook.xlsx.load(workbookBytes as never)
     expect(workbook.getWorksheet('Kết quả điểm danh')?.rowCount).toBe(2)
     expect(prisma.danhSachThamGiaBuoiHoc.findMany.mock.calls[0]?.[0]).toMatchObject({ where: { maBuoi: buoiId, OR: [{ maChiBoSnapshot: { in: units } }, { maToSnapshot: { in: units } }] } })
-    expect(permissions.layDonViTrongPhamVi).toHaveBeenCalledWith(actor.maTaiKhoan, ATTENDANCE_EXPORT_PERMISSION, actor.maPhien)
+    expect(permissions.layDonViTrongPhamVi).toHaveBeenCalledWith(actor.maTaiKhoan, QUYEN_XUAT_DIEM_DANH, actor.maPhien)
   })
 
   it('exports full CCCD under an organizational personal-information Scope that covers the active membership', async () => {
@@ -96,7 +96,7 @@ describe('XuatKetQuaDiemDanhService', () => {
   it('rejects unknown/unauthorized fields and does not fetch the session', async () => {
     const unknown = setup()
     await expect(unknown.service.xuat(actor as never, { maBuoi: buoiId, truong: ['cccd'] } as never)).rejects.toBeInstanceOf(BadRequestException)
-    const noPermission = setup({ fieldGrants: [ATTENDANCE_EXPORT_PERMISSION] })
+    const noPermission = setup({ fieldGrants: [QUYEN_XUAT_DIEM_DANH] })
     await expect(noPermission.service.xuat(actor as never, { maBuoi: buoiId, truong: ['soCccd'] } as never)).rejects.toBeInstanceOf(ForbiddenException)
     expect(noPermission.prisma.buoiHocNghiQuyet.findUnique).not.toHaveBeenCalled()
   })

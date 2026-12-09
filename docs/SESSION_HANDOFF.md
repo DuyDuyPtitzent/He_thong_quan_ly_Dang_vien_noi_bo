@@ -1,4 +1,253 @@
-# Refactor kiến trúc toàn hệ thống V1.0 — G4–G7 — 2026-12-08 (đang triển khai)
+# Bỏ viền Sonner dùng chung — 2026-12-10
+
+- globals.css: selector .toaster [data-sonner-toast] border0 áp dụng chung, bỏ override border semantic. Giữ nền trắng/chữ/icon. Luật semantic-status-colors.md cập nhật.
+- Playwright bấmSSO: border computed0px, nền255,255,255, chữ/icon40,103,156 giữ nguyên. git diff --check đạt. ChỉCSS/tài liệu, không đổi auth/API.
+
+# Cờ nhỏ hơn, nút SSO hiện Sonner nền trắng — 2026-12-10
+
+- DangNhapPage: cờ w-3/5 max-w-72 (288px desktop); SSO type=button, click toast.info sắp triển khai, bỏ dòng ngoài nút/aria-describedby; chỉ disabled lúc đang submit. Không gọi auth/endpoint SSO.
+- globals.css thêm --toast-background trắng tập trung và dùng cho Sonner mặc định/success/info/warning/error/loading; ui/sonner.tsx dùng token này. Giữ nguyên màu chữ/icon/border semantic, không đổi Alert/Badge/theme khác. Luật UI-LOGIN và semantic-status-colors.md đã đồng bộ.
+- Browser1440/390: nút bấm hiện toast thật; computed nền255,255,255, chữ/icon info40,103,156; không mô tả ngoài nút, không tràn trang. Ảnh .playwright-mcp/login-sso-white-toast.png. Lint file sửa và diffcheck đạt. Không ghi dữ liệu.
+# Thu nhỏ cờ, thêm SSO dự kiến và tăng tương phản icon — 2026-12-10
+
+- DangNhapPage.tsx: ảnh w-2/3 max-w-xs (desktop320px/mobile228.66px); icon tài khoản/mật khẩu text-primary, nút eye text-foreground. Thêm Button outline Đăng nhập bằng SSO dưới nút login, disabled + aria-describedby thông báo sắp triển khai. Không có nguồn SSO trong auth/.env.example hiện hành; không tạo URL/endpoint/config giả, không thay luồng login.
+- docs/ui-rules/dang-nhap.md cập nhật UI-LOGIN-001–003 và mục lục luật UI.
+- Playwright context không đăng nhập1440/390: không tràn, ảnh đúng kích thước, icon computed rgb198,40,40, SSO disabled, hiện/ẩn mật khẩu đổi password→text→password. Ảnh login-sso-icons-1440.png/login-sso-icons-390.png. Typecheck/lint file sửa/diffcheck đạt. Chưa tích hợp SSO thật; không kiểm thử login mạng vì không đổi auth.
+# Giảm nhẹ ảnh cờ đăng nhập — 2026-12-10
+
+- DangNhapPage.tsx dùng w-4/5 max-w-sm: desktop giảm448→384px, mobile343→274.4px; giữ tỷ lệ/căn giữa. Luật UI-LOGIN-001 đồng bộ kích thước mới.
+- Playwright1440/390: ảnh tải đúng, lệch tâm dưới0.01px, không tràn ngang; ảnh login-flag-smaller-1440.png và login-flag-smaller-390.png. git diff --check đạt. Chỉ sửa class kích thước và tài liệu.
+
+# Ảnh cờ trên trang đăng nhập — 2026-12-10
+
+- DangNhapPage.tsx thêm /Co_Dang_To_Quoc.png ngay trên brand-title, mx-auto/max-w-md/w-full, tỷ lệ tự nhiên1802x872 và alt tiếng Việt. Không đổi form/auth/trống đồng.
+- Luật UI-LOGIN-001 tại docs/ui-rules/dang-nhap.md, được dẫn trong mục lục luật UI.
+- Playwright context riêng không đăng nhập:1440/390 ảnh tải thành công, tâm ảnh trùng tâm khối tiêu đề (0px), ảnh nằm phía trên tiêu đề, không tràn ngang. Ảnh .playwright-mcp/login-flag-1440.png và login-flag-390.png. Typecheck, lint file sửa và git diff --check đạt. Không thay dữ liệu.
+# Bố cục KPI toàn chiều rộng và luật UI — 2026-12-10
+
+- Quyết định mới thay thế vị trí panel ngang Tabs: Tabs/KPI toàn chiều rộng; chỉ vùng bộ lọc+bảng và ba panel chia2cột từ xl. Tổng quan điểm danh ngang mép trên Card bộ lọc; dưới xl panel xuống dưới. Năm KPI dùng StatisticCard.tone mặc định/info/warning/success/success, cùng semantic colors của Quản lý đợt học; không đổi shared/theme/Backend/API/quyền/công thức.
+- File code: frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/DanhSachBuoiHocPage.tsx. Chỉ thay phân vùng JSX và tone KPI.
+- Luật hiện hành: docs/ui-rules/README.md là mục lục và quy trình mở rộng; docs/ui-rules/quan-ly-buoi-hoc.md sở hữu UI-LEARNING-001–006, mapping, responsive,8cột,panel,file chịu trách nhiệm và tiêu chí nghiệm thu. docs/design-system.md sở hữu UI-KPI-001–003. AGENTS.md + frontend/AGENTS.md trỏ tới mục lục. Handoff là evidence/lịch sử, không là nguồn luật. Không nhân bản luật vào nhiều vị trí.
+- Playwright dữ liệu thật Light/Dark desktop1672/1440, tablet768, mobile390. Desktop độ lệch top filter/panel=0px;1672 KPI width1352px bao trọn trái+panel,1440 KPI width1105px bằng vùng nội dung. Không tràn trang ở cả4viewport. Computed màu số campaign/session trùng RGB: neutral38,38,38;info40,103,156;warning148,99,19;success40,122,80. CardLight nền255,255,255. Ảnh .playwright-mcp/session-layout-rules-light-1672.png, session-layout-rules-dark-1672.png, session-layout-rules-dark-390.png.
+- Frontend typecheck (trong build), lint/architecture, build,8test panel/navigation và git diff --check đạt. Lint19warning cũ; build cảnh báo bundle lớn. Không testBackend vì không sửaBackend. Lỗi GET yêu cầu500 đã ghi ở lượt trước còn ngoài phạm vi thay đổi bố cục; lượt này không giả dữ liệu yêu cầu, không ghi DB.
+# Chỉnh panel Quản lý buổi học theo ảnh — 2026-12-10
+
+- Gate: Frontend typecheck/build đạt; lint/architecture đạt (19 cảnh báo cũ, không lỗi); 8/8 test panel/navigation đạt; git diff --check đạt. Build còn cảnh báo chunk >500kB.
+
+- Frontend-only: bỏ cột Phạm vi/Chi bộ và Thời gian khỏi bảng, còn 8 cột. Giữ đầy đủ hai thông tin trong panel buổi được chọn. Điều chỉnh độ rộng cột trong trang để số liệu/trạng thái dễ đọc; bảng vẫn cuộn nội bộ trên màn nhỏ.
+- TongQuanBuoiHoc dùng Card/Chart/Button/Badge/Dialog/Select/Pagination chung: donut và tỷ lệ ở giữa, chú giải hai nhóm cạnh bên, tổng lượt điểm danh bên dưới chú giải. Màu dùng primary/muted hiện hữu, không mã màu riêng. Không có roster thì vòng rỗng/tỷ lệ —, không giả tỷ lệ.
+- Panel yêu cầu dùng icon tài liệu, tên/ngày/đơn vị và Badge trạng thái; giữ xử lý qua dialog/confirmation cũ. Xem tất cả mở dialog phân trang theo trạng thái từ API hiện hữu, query key chứa Assignment/buổi/đơn vị, không tải nếu thiếu DIEM_DANH_XEM. Đổi buổi/Assignment/filter đơn vị đóng dialog cũ. Không lấy dữ liệu mẫu để hiện lên browser.
+- Panel thông tin có tiêu đề nền primary nhạt, dòng nhãn/icon/giá trị chia hàng. Giữ phạm vi, lịch buổi, QR, hạn điểm danh, phê duyệt, đợt, phụ trách và trạng thái. QR chỉ xem khi được phép và cửa sổ đang mở; Chốt buổi dẫn tới khu vực kiểm tra/chốt sẵn có, không tự chốt. Chỉ bật khi buổi đã kết thúc và có quyền CHOT. ChiTietBuoiHocPage thêm anchor/action=finalize để cuộn tới khu vực hiện hữu, không đổi nghiệp vụ.
+- Layout panel bên phải bắt đầu ngang hàng Tabs như ảnh; mobile xuống dưới nội dung. Không sửa Sidebar/Header/typography/theme/API/Backend/Permission/Scope.
+- File: frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/components/TongQuanBuoiHoc.tsx; pages/DanhSachBuoiHocPage.tsx; pages/ChiTietBuoiHocPage.tsx. Tests: frontend/tests/resolution-learning-navigation.test.tsx và session-panels.test.tsx.
+- Kiểm tra Playwright dữ liệu thật: desktop 1440/1672, mobile390, Light/Dark; bảng đúng8 cột, panel giữ phạm vi/thời gian, QR/chốt disabled ở buổi nháp, dialog Xem tất cả mở/đóng bằng Escape, trang không tràn ngang. Ảnh .playwright-mcp/session-panels-light-1672.png, session-panels-dark-1672.png, session-panels-light-390.png, session-panels-dark-390.png.
+- Giới hạn thật: GET /api/v1/buoi/:id/yeu-cau trả500 với cả CHO_XAC_MINH/CHO_PHE_DUYET (cả query cũ5 và dialog10); browser chỉ xác minh error/retry state, chưa thấy danh sách yêu cầu thành công hoặc donut có lượt dự kiến thật. Các dữ liệu/trạng thái này kiểm bằng unit tests. Không sửa Backend ngoài phạm vi UI, không thao tác ghi lên DB. Console còn React script/avatar404 có sẵn.
+# Ràng buộc thời gian đợt → buổi → điểm danh — 2026-12-09
+
+- Giữ nguyên Permission/Assignment/Scope, vòng đời, schema và các endpoint hiện hành. Không migration hoặc ghi thử lên CSDL phát triển.
+- Backend dot-hoc.service.ts: Create/Update kiểm tra D.start <= B.start < B.end <= D.end theo instant; giữ validation B.start <= P.start < P.end <= B.end. Khóa đợt trước buổi, kiểm tra lại giới hạn trong transaction; phát hiện cập nhật đồng thời để tránh dùng thời gian đã cũ. Sửa lịch đợt bị từ chối nếu có bất kỳ buổi con vượt khoảng mới; không tự dịch lịch con.
+- API chi tiết buổi bổ sung ngayBatDau/ngayKetThuc trong metadata đợt chỉ ở nhánh đã có DOT_XEM + Scope. Không mở dữ liệu đợt ở nhánh không đủ quyền. DTO tạo/sửa không đổi.
+- Form BieuMauBuoiHoc: chưa có giới hạn đợt thì khóa cả hai picker; có hướng dẫn chọn đợt. B dùng giới hạn đợt, P dùng giới hạn B. Đổi đợt giữ lịch hợp lệ, xóa B/P không hợp lệ và thông báo. Đổi B chỉ xóa P nếu không còn nằm trong B. Edit giữ dữ liệu cũ sai để hiển thị lỗi, không cho lưu. Không truncate giây/offset của lịch đã lưu nếu chưa chỉnh; picker có độ chính xác phút và làm tròn giới hạn vào phía trong.
+- Shared DateTimeRangePicker/TimeSelector khóa ngày, giờ, phút; keyboard bỏ qua lựa chọn disabled; start=end không xác nhận được. Props thời gian là tùy chọn, giữ hành vi form không có giới hạn. RangeCalendar và Calendar dùng component DayButton/Root có identity ổn định, sửa lỗi click ngày kết thúc bị mất khi hover làm remount DOM, phát hiện bằng Playwright.
+- File nghiệp vụ: backend/src/modules/hoc-tap-nghi-quyet/dot-hoc/dot-hoc.service.ts; frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/api/buoi-hoc.api.ts; components/BieuMauBuoiHoc.tsx; services/bieu-mau-buoi-hoc.ts. File shared: date-time/DateTimeRangePicker.tsx; date-time/components/TimeSelector.tsx; date-time/components/RangeCalendar.tsx; ui/calendar.tsx. Test: backend/test/resolution-learning.service.spec.ts; frontend/tests/date-time-components.test.tsx; frontend/tests/resolution-learning-session-form.test.tsx.
+- Kiểm tra: BE/FE typecheck/build đạt; FE lint và architecture boundaries, BE architecture/data ownership đạt. Có 19 cảnh báo lint cũ và cảnh báo bundle >500kB. BE 41 test liên quan đạt; FE 30 test liên quan đạt, gồm giới hạn giờ/phút, keyboard, start=end, lịch cũ sai, chưa có đợt, giữ giây/offset và DOM không remount. git diff --check đạt, còn cảnh báo LF/CRLF.
+- Playwright trên dữ liệu thật, viewport desktop, Light/Dark: chưa chọn đợt bị khóa; ngày ngoài đợt và giờ/phút ở ranh giới bị disabled; P bị giới hạn trong B; đổi đợt không hợp lệ xóa lịch có thông báo; đổi sang đợt vẫn bao phủ giữ nguyên B/P; Edit tải đúng lịch đã lưu; thu hẹp B xóa P ngoài B và khóa lưu. Đã hủy toàn bộ thay đổi thử trong form, không submit mutation. Ảnh: .playwright-mcp/attendance-time-limits-dark.png, session-edit-change-clears-plan.png, session-parent-switch-preserves-times.png.
+- Giới hạn: chưa chạy E2E ghi Create/Update qua HTTP trên PostgreSQL disposable, kiểm tra từ chối request dùng service unit tests; chưa có dữ liệu thật ở múi giờ DST để kiểm trực quan. Offset khác nhau được kiểm bằng test instant; thời điểm cục bộ không tồn tại bị từ chối bởi round-trip. Màn chi tiết có lỗi tải lịch sử kết quả cùng cảnh báo React script/avatar404 ngoài phạm vi thời gian; không báo console sạch.
+# Khắc phục Hình thức buổi học — 2026-12-09
+
+- Đã gọi API thật GET /api/v1/cau-hinh/danh-muc/HINH_THUC_BUOI_HOC_NGHI_QUYET:200, nhóm DANG_HOAT_DONG,3 giá trị TRUC_TIEP/Trực tiếp, TRUC_TUYEN/Trực tuyến, KET_HOP/Kết hợp đều DANG_HOAT_DONG. Không thiếu dữ liệu, không seed/migration/ghi CSDL.
+- Nguyên nhân: BieuMauBuoiHoc lọc DANG_SU_DUNG (trạng thái sai danh mục); tests cũng dùng fixture sai đó. Sửa sang DANG_HOAT_DONG, type union DANG_HOAT_DONG/NGUNG_HOAT_DONG, Select thường cho3 lựa chọn. Hiển thị nhãn lịch sử ngừng hoạt động khi edit, không cho chọn làm giá trị hoạt động. API adapter báo lỗi nếu nhóm bị ngừng.
+- Backend danh-muc-nghiep-vu.service.ts: đọc riêng danh mục active bằng BUOI_SUA nếu không có CAU_HINH_DANH_MUC_XEM/BUOI_TAO; scope giữ CAY_DON_VI/DON_VI_CHI_DINH/TOAN_HE_THONG cùng Assignment. Không cho đọc danh mục khác/inactive qua quyền buổi; không cấp quyền cấu hình.
+- Bảng nhom_danh_muc_nghiep_vu/gia_tri_danh_muc_nghiep_vu (không enum). DTO gửi hinhThuc=maGiaTri, server validate active group/value rồi lưu maGiaTriHinhThuc=UUID. Script initialize:resolution-learning-catalogs có guard loopback/dev và createMany skipDuplicates; không cần chạy vì3 giá trị đã có.
+- Quản trị hiện qua POST /cau-hinh/danh-muc/:maNhom/gia-tri; PATCH /cau-hinh/danh-muc/:maNhom/gia-tri/:maGiaTri (đổi nhãn/thứ tự/trạng thái). CAU_HINH_DANH_MUC_TAO/SUA yêu cầu TOAN_HE_THONG theo policy hiện hành. Chưa có UI cấu hình danh mục; không tạo phân hệ mới. GET cho form lấy từ nguồn này.
+- Playwright Light/Dark: đã chọn Kết hợp và Trực tuyến trong Sheet, không còn empty warning, không bị pointer/z-index. Chưa tạo/sửa bản ghi buổi trên CSDL thật; submit/edit và FK persistence được kiểm bằng unit tests để không ghi thử vào dev DB (quy tắc DBdisposable).
+- BE/FE typecheck, lint/build, diffcheck đạt; BE41 test liên quan đạt. FE bổ sung3 case empty/loading/error và cập nhật fixture active/không liệt kê inactive; edit submit assert hinhThuc TRUC_TIEP. Ảnh .playwright-mcp/session-type-fixed-light.png, session-type-fixed-dark.png.
+
+# Tab Buổi học & điểm danh — 2026-12-09
+
+- Triển khai riêng Tab1: header Học tập nghị quyết,4 tab (3 tab sau chỉ Đang phát triển),5 KPI,7 bộ lọc trong Card bảng10 cột/phân trang, panel summary/donut/widget yêu cầu/thông tin buổi. Không tự chọn dòng đầu; chọn bằng click/keyboard, bỏ chọn khi filter/page/Assignment đổi; click button/link không gây chọn dòng.
+- GET /buoi DTO thêm maDonVi/hinhThucDiemDanh, return summary toàn tập lọc và từng dòng bằng tong-hop-buoi-hoc.ts (SQLaggregate có Scope). Basic KPIs dùng BUOI_XEM theo policy mới; báo cáo cá nhân vẫn THONG_KE_XEM/điểm danh riêng. Không schema/migration/catalog/quyền mới. Tên đợt vẫn kiểm DOT_XEM. Widget pending chỉ tải khi chọn buổi và DIEM_DANH_XEM; xử lý qua endpoint có quyền và xác nhận hiện có.
+- Tái sử dụng tạo/sửa, đồng bộ phụ trách, QR cửa sổ, mở/đóng, manual, chốt/điều chỉnh, roster/files/history/export từ ChiTietBuoiHocPage; action=edit mở editor một lần, không tự mở lại sau refresh.
+- Inventory endpoint/file/công thức/giới hạn tại docs/hoc-tap-nghi-quyet-buoi-hoc-kiem-ke.md.
+- BE/FE typecheck đạt; FE lint/build đạt (19 cảnh báo lint có sẵn/bundle lớn); backend architecture/data ownership đạt; BE41 test liên quan đạt, FE26 liên quan đạt; lượt chạy song song build có1timeout5s, chạy riêng13/13 đạt không tăngtimeout; diffcheck đạt.
+- Playwright dữ liệu thật không có buổi: KPI0, rate—;4tab/3placeholder, contextdotId/resetURL,1440/768/390 không tràn, Light/Dark. Ảnh .playwright-mcp/session-tab-*.png. Chưa thực hiện mutation nghiệp vụ trên dữ liệu thật, chưa chuyển Assignment trực quan, chưa test chart có dữ liệu thật. Không tạo dữ liệu giả. Console còn cảnh báo React script/avatar404 sẵn có.
+
+# Quy chuẩn chọn dữ liệu toàn Frontend — 2026-12-09
+
+- Shared Select mở rộng searchable/loading/onLoadMore, tái sử dụng Command+Popover, giữ value/onValueChange single và ID; tìm không dấu, keywords ID, trạng thái selected, phân biệt tên trùng, empty/loading/keyboard/portal/scroll. Command mặc định tìm không dấu; OrganizationUnitMultiPicker tóm tắt trên3 mục và portal z70.
+- Chuyển trường danh mục/tổ chức/năm học/đợt/vai trò/sự kiện/đào tạo trong13 file sang searchable; giữ trạng thái/giới tính/chế độ nhập/số dòng ngắn. Phạm vi đợt học dùng MultiPicker chung; Combobox tìm server filter=null để không lọc UUID.
+- Nguồn đợt học và năm học dùng useInfiniteQuery/tải thêm, bỏ tải vô hạn và giới hạn cứng trang đầu. Đợt theo URL chưa nằm trong trang đã tải có truy vấn detail riêng qua API có quyền hiện có. Không sửa Backend/schema/Permission/Scope, không đổi single thành multi.
+- Quy tắc UI-SELECT-001–009 tại frontend/AGENTS.md và docs/design-system.md. Inventory85 điểm ban đầu + nguồn phân trang/Multi tại docs/design-system-select-inventory.tsv; báo cáo file tại docs/design-system-select-changes.md.
+- Kiểm tra: FE typecheck/lint/build đạt;19 cảnh báo lint có sẵn/bundle>500kB. Toàn bộ test161/161; sau các cập nhật phân trang chạy lại27 test liên quan đạt. Tests searchable-controls2/2. diffcheck đạt. Playwright bộ lọc trang và Sheet: search hoc vien, ArrowDown/Enter/Escape, Multi không đóng sau chọn, mobile390 Dark không tràn. Ảnh select-sheet-search.png/select-mobile-dark.png.
+- Giới hạn: chưa mở từng form của toàn inventory, chưa đổi Assignment trực quan; chưa kiểm tra hàng trăm mục trên DB thật. Các nguồn năm học/đợt tìm trên trang đã tải và có tải thêm công khai; chưa nối tìm phía Backend cho hai nguồn này. Truy vấn người/hồ sơ vẫn tìm server hiện hành. Không báo mọi tiêu chí toàn dự án được nghiệm thu trực quan.
+
+# Chỉnh giao diện danh sách đợt học — 2026-12-09
+
+- Chỉ sửa DanhSachDotHocPage.tsx: xóa mô tả kỹ thuật KPI và dòng Scope/Assignment; giữ quyền Backend. Bộ lọc đúng thứ tự search/đơn vị/trạng thái/năm học/reset, grid gap3, control h9 w-full; desktop cùng baseline36px.
+- Table fixed colgroup9 cột/min1480px; tên và đơn vị whitespace-normal/break-words, bỏ line-clamp; hàng tự cao, cuộn ngang nội bộ. Trạng thái rộng160px, thao tác96px riêng.
+- FE typecheck/lint/build đạt (19 cảnh báo lint có sẵn, bundle lớn); test liên quan13/13; diffcheck đạt. Playwright1440/768/390 và dark; không tràn trang. Ảnh .playwright-mcp/campaign-clean-final.png và campaign-clean-dark-right.png.
+
+# Hoàn thiện tổng hợp danh sách đợt học — 2026-12-09
+
+- Quyết định mới nhất của chủ dự án: DOT_XEM + Scope hiện hành cho phép các chỉ số tổng hợp cơ bản; không áp dụng THONG_KE_XEM cho response này. Báo cáo cá nhân giữ quyền riêng.
+- GET /dot nhận maDonViToChuc; trả tongHop cho mỗi dòng (soBuoi, hoanThanh, coMat, duKien), và tongHop cấp trang (soBuoi toàn tập lọc, theoTrangThai bỏ bộ lọc trạng thái, phamVi). Không đổi schema/migration. Một query SQL nhóm các ID trang, count/groupBy toàn tập; không N+1.
+- Buổi hủy bị loại; Scope lọc pham_vi buổi và ma_chi_bo_snapshot roster. coMat chỉ kết quả chính thức CO_MAT, roster TRONG_DANH_SACH. Thiếu buổi thực tế trả 0/0 và 0%.
+- Frontend một Card bộ lọc/bảng/phân trang, 9 cột, Progress semantic, Tooltip, Badge chung. Query key gồm Assignment.
+- Kiểm tra: BE/FE typecheck đạt; FE lint 19 cảnh báo có sẵn; build đạt (bundle >500kB); test FE 13/13, BE summary 3/3 và catalog 4/4; diff check đạt. Playwright dữ liệu thật 6 đợt, tổng buổi 0; Light/Dark 1440 và mobile390; không tràn trang; tab kết thúc1, reset6. Chưa kiểm tra chuyển Assignment trực quan hoặc tiến độ có dữ liệu trên DB thật; 0/50/100% được kiểm tra unit.
+
+# Trống đồng cắt ở cả hai mép góc trên trái — 2026-12-09
+
+- Người dùng nhấn mạnh vị trí góc: left và top đều -1/3 kích thước, ảnh khuất cả mép trái và mép trên, thay cho left 0. Giữ chuyển động và độ mờ.
+
+# Khôi phục trống đồng góc trên trái — 2026-12-09
+
+- Theo lựa chọn cuối của người dùng, bỏ căn giữa, đặt left 0 và top -1/3 kích thước. Giữ xoay chậm, opacity và reduced-motion.
+
+# Xem thử trống đồng căn giữa — 2026-12-09
+
+- Theo yêu cầu mới, .login-drum căn giữa trang bằng top/left 50% và translate(-50%,-50%); bỏ vị trí góc trên trái/cắt 1/3. Giữ kích thước responsive, độ mờ và animation trên img riêng để không xung đột transform căn giữa wrapper.
+
+# Trống đồng chuyển động trang đăng nhập — 2026-12-09
+
+- Dùng nguyên ảnh public/Trong_Dong.png do người dùng cung cấp, không sửa asset. DangNhapPage thêm ảnh trang trí góc trên trái, wrapper nằm trên nền và sau nội dung, aria-hidden/alt rỗng/pointer-events-none.
+- CSS globals: kích thước clamp(20rem,52vw,48rem), top = -1/3 kích thước, left 0; khoảng 2/3 chiều cao ảnh hiện trong khung. Xoay đều chậm 100 giây/vòng, opacity .2 và blend multiply; prefers-reduced-motion tắt animation. Không đổi luồng đăng nhập.
+- Playwright 1440/390px: ảnh tải thật, tỷ lệ chiều cao hiển thị ~0.66667, không tràn ngang; reduced motion animation none. Ảnh .playwright-mcp/login-drum-*.png.
+
+# Kết thúc Architecture V1.0 — 2026-12-09
+
+- Đã thực hiện chỉ thị hoàn thiện cuối của chủ dự án; kết thúc refactor tổng thể, sử dụng V1.0 làm nền phát triển tiếp. Không mở kế hoạch refactor mới, không commit/push. HEAD giữ7d5d9f517c17ea8a91417d712aafc7d92e4adf2b, baseline f2ecc65; đầu lượt dirty.
+- AC-01: ToChucService.capNhatTrangThai kiểm quyền trước no-op; giữ response hợp lệ/không write/audit. Unit và HTTP/PG thật kiểm3 Scope tổ chức positive no-op/change, CA_NHAN/outside/wrong Permission/expired/revoked Assignment/invalid session negative, DB/audit tương ứng. File quyền PostgreSQL12 test, không bypass auth.
+- AC-02/AC-03 hoãn theo quyết định chủ dự án, chưa phân xử/chấp nhận policy; implementation guard/service/target giữ nguyên ngoài đổi tên symbol. Không coi tiêu chí11 đạt hoàn toàn hoặc nghiệm thu vô điều kiện toàn bộ phân quyền.
+- Đủ803 quyết định semantic:797 đổi,6 ngoại lệ có căn cứ; bổ sung44 adapter methods,10 alias,6 lazy-route. Inventory11150 declaration, bản gốc/sổ đổi tên/consumer/ngoại lệ đều giữ ở docs/architecture. Không dùng regex chứng nhận mọi token tiếng Anh biến mất.
+- Gate cuối session22689 tự thoát exit0: FE158/158 (30 file), BE379/379 (50 file), 0 skip, Playwright3/3,9/9. Log v1-quality-gate-closure.log và exit evidence/sha trong v1-final-verification.json. DB disposable kiem_thu_c3426771ff724282a0d8bbb9bea222c4,30 migration hiện có; không ghi dev/production.
+- Source runtime không đổi trong lúc gate. AST path31/31, method/path164/164, Permission Code115 bằng baseline, Prisma diff rỗng. DTO17 file/83 class giữ field/validation/default sau2 alias đã kiểm định nghĩa. Typed traces164 sinh lại; ownership ledger377 excerpt làm mới, checker chỉ theo giới hạn công bố.
+- Nghiệm thu:11 Đạt,5 giới hạn chủ dự án đã chấp nhận,2 điều kiện đã đáp ứng,1 còn phần hoãn policy (11).19 warnings/bundle/pg cảnh báo giữ trong technical debt; storage best-effort được chấp nhận.
+- Thay đổi UI, semantic-status-colors27 test và các cập nhật handoff của công việc song song được giữ nguyên. Kết quả full Frontend cũ139/145 ở lịch sử dưới đã được thay bằng gate158/158 sau đồng bộ adapter/mock, không xóa lịch sử hoặc assertion. Các hash11 component/13 adapter là checkpoint trước semantic rename, không phải hash runtime cuối.
+- Bộ bàn giao10 đầu ra: [v1-final-report.md](architecture/v1-final-report.md); [19 tiêu chí](architecture/v1-acceptance.md); [debt8 mục](architecture/v1-technical-debt.md); [luật phân quyền](architecture/authorization-rules.md). AGENTS root/frontend/backend, ADR/module boundaries/ownership/public API/TX/naming/fitness/gate bắt buộc cho mọi sửa/thêm code.
+
+---
+
+# Thu gọn giá trị KPI Chi tiết đợt học — 2026-12-09
+
+- ChiTietDotHocPage: hai KPI tiến độ/tỷ lệ chuyển typography default sang body của StatisticCard hiện có (24px xuống 14px), đồng bộ với tên đơn vị. Không sửa shared StatisticCard hoặc trang khác.
+- Bỏ max-w-[20rem]/ml-auto của Tổng quan nhanh, dùng đủ cột aside để loại khoảng trống bên trái; giữ grid và gap-5 hiện có. Khoảng cách giữa hàng KPI và panel đo còn 20px trên desktop/laptop.
+- Playwright mở đợt học thật 1440/1366/390px: giá trị cả ba KPI 14px, không tràn ngang; ảnh .playwright-mcp/campaign-kpi-normal-*.png.
+
+# Badge trạng thái không viền, bo 4px, chữ đậm — 2026-12-09
+
+- Giữ brand hiện hành #C62828/nền trắng theo quyết định người dùng, không áp mã #7A2633 trong prompt vì yêu cầu không đổi thương hiệu. Chỉ sửa Badge trạng thái; mapping/nhãn/API/quyền không đổi.
+- Shared badge.tsx tách shape/font/ring metadata khỏi sáu semantic variants và destructive alias. Status dùng status-badge, rounded-sm, font-semibold, không border/ring; globals.css thêm foreground Badge riêng theo bảng yêu cầu, palette Dark riêng và --badge-radius 4px. Không đổi token semantic chung nên Button/Alert/Toast/KPI không bị đổi chữ. Giữ padding; không đổi Chip/Filter Tag/Badge metadata.
+- Ba mapping class màu cũ chuyển sang variant: DanhSachDotHocPage, ChiTietDotHocPage, DanhSachHoSoDangVienPage; ChiTietBuoiHocPage bỏ rounded-none/border-0 override, giữ p-0/text-sm hiện hành ở kết quả. Không đổi trạng thái hay nhãn.
+- Browser đo cả 6 variant Light/Dark: border 0px, radius 4px, weight 600, shadow none; đợi transition hoàn tất trước đo. Đo thêm DataTable đợt học/hồ sơ/tài khoản và Sheet chi tiết tài khoản: đều 0px/4px/600. Ảnh .playwright-mcp/badge-v2-light.png và badge-v2-dark.png. Badge tương tác giữ outline focus vì accessibility, không có ring trang trí.
+- semantic-status-colors.test.tsx bổ sung AA foreground Badge/background và kiểm class shape; tài liệu docs/semantic-status-colors.md thêm thiết kế Badge, giữ quy chuẩn semantic cũ cho UI khác. Test liên quan cuối: 4 file, 44/44 đạt (27 semantic/contrast/ConfirmDialog). Typecheck, lint, build đạt; lint còn 19 warnings hiện hữu, build cảnh báo chunk >500 kB. git diff --check đạt.
+
+# Semantic Status Colors V1.0 — 2026-12-09
+
+- Người dùng xác nhận giữ primary đỏ tươi #C62828 và nền trắng, thay cho mã brand mâu thuẫn trong prompt. Quy chuẩn, bảng kiểm kê enum/DTO/derived states, mapping cũ/mới, ngoại lệ và danh sách 45 file tại docs/semantic-status-colors.md; docs/design-system.md liên kết quy chuẩn.
+- Sáu palette success/info/warning/danger/neutral/inactive có foreground/container/border Light/Dark tại globals.css. Neutral Light tham chiếu 4,40:1 được làm tối nhẹ #646D82 để đạt AA. Brand không đổi. Không thêm dependency, enum, API, dữ liệu hoặc Permission/Scope.
+- Mở rộng shared Badge/Alert, destructive alias danger, Alert default neutral; Sonner dùng palette qua CSS trung tâm; Button danger foreground riêng cho Dark. ConfirmDialog sửa truyền variant destructive vào AlertDialogAction thay class ghép với default (Browser xác nhận trước sửa vẫn primary, sau sửa đúng danger). StatisticCard opt-in tone đổi màu icon/giá trị; ImportSummaryCard trạng thái theo palette; Progress info; metadata/taxonomy thống kê giữ riêng.
+- Mapping ở tổ chức, tài khoản, Role/Assignment, danh mục Permission, hồ sơ/cập nhật/phê duyệt/đào tạo, năm học, học tập nghị quyết/điểm danh, nhập/xuất và audit đã đồng bộ. Mã trạng thái ở Backend chỉ đọc để đối chiếu. Không đổi validation, cơ chế mutation hoặc auth.
+- Browser đăng nhập thật: mở/đo Badge ở tài khoản, tổ chức, hồ sơ, đợt cập nhật, vai trò, năm học và đợt học ở Light/Dark 1440x1000; mở Sheet tạo đợt, menu và kiểm keyboard focus; responsive 390x844 không tràn ngang. Đã xem ảnh Badge Light/Dark, tài khoản Dark, mobile Light; ảnh cục bộ .playwright-mcp/status-*.png. Shared library kiểm đủ 6 Badge, Alert, 4 loại toast và ConfirmDialog, không dùng fixture thay cho luồng nghiệp vụ thật. Không thực hiện mutation nghiệp vụ.
+- Tests liên quan cuối: 9 file, 70/70 đạt (15 semantic/contrast/ConfirmDialog). Full Frontend chạy tuần tự: 139/145, 6 lỗi ở resolution-learning-navigation và resolution-learning-session-form: mock cacDotHoc thay campaigns, mock taoPhanCong/thuHoiPhanCong thay createAssignment/revokeAssignment và tìm tài khoản/phân công không khớp adapter. Không sửa nghiệp vụ để làm xanh test. Lượt full song song trước đó có thêm timeout khi chạy đồng thời build; kết quả tuần tự là căn cứ. Không báo toàn bộ suite xanh.
+- Typecheck/lint/build đã đạt, lint 19 warnings cũ và cảnh báo chunk >500 kB. git diff --check đạt. Khi có thêm thay đổi sau gate sẽ chạy lại gate cần thiết trước bàn giao.
+- Giới hạn: DB hiện không có buổi học để mở chi tiết/điểm danh/phê duyệt thật; các nhánh đó có source/type và test, chưa visual với dữ liệu thật. trangThaiHocTap của sinh viên là chuỗi tự do chưa có enum/danh mục, không đoán màu. Raw JSON snapshot/lịch sử kỹ thuật giữ nguyên cấu trúc. Mã chưa biết giữ trung tính.
+
+# Sửa Dark mode form đợt học — 2026-12-09
+
+- Nguyên nhân: .dark vẫn dùng modal trắng/modal-foreground tối, trong khi Card/Title/Input lấy theme tối. Đồng bộ .dark modal/card, modal-foreground/foreground và modal-muted-foreground/muted-foreground trong globals.css; Light giữ nguyên. Các modal dùng chung nhận cùng token hợp lệ.
+- BieuMauDotHoc bỏ đoạn thông báo kích hoạt theo yêu cầu; giữ logic lưu nháp/xác nhận.
+- Playwright mở form thật Dark: nền rgb(34,34,34), title/label/text rgb(245,245,245); thông báo đã bỏ. Mở lại Light nền trắng/chữ tối, đóng không lưu; không ghi dữ liệu. Ảnh .playwright-mcp/campaign-form-dark-fixed.png.
+
+# Chỉnh màu và vị trí trang đăng nhập — 2026-12-09
+
+- DangNhapPage: nút submit dùng bg-primary + hover:bg-primary, bỏ gradient hai màu; nền tuyến tính từ primary/20 ở trên qua primary/5 xuống background ở dưới, bỏ hai quầng radial cũ. Khối đăng nhập thêm xl:pl-10 để dịch phải nhẹ, giữ mobile. Không đổi auth hay nội dung.
+- Playwright context riêng không đăng nhập: kiểm tra 1440/390px, nút cùng màu trước/hover, background-image none, không tràn ngang. Ảnh .playwright-mcp/login-adjusted-*.png.
+
+# Đỏ chủ đạo tươi hơn — 2026-12-09
+
+- Theo phản hồi người dùng, Light primary đổi #8B1E2D → #C62828, đỏ đậm đi kèm #A61B1B; Dark primary #FFB4AC. Dùng token globals hiện có, giữ nền trắng, trạng thái, typography và bố cục.
+
+# Đồng bộ màu toàn dự án, nền trắng — 2026-12-09
+
+- Theo yêu cầu mới, thay thế phạm vi chỉ Học tập nghị quyết của lượt trước: cập nhật trực tiếp :root/.dark trong globals.css, bỏ toàn bộ scoped overrides và marker/useLocation trong AdminLayout.
+- Light background trắng #FFFFFF; các surface/muted/border dùng xám trung tính, primary đỏ đô #8B1E2D, accent đỏ nhạt, secondary đồng tối. Dark nền xám #191919, primary đỏ hồng nhạt dễ đọc; giữ màu trạng thái/statistics. Không đổi typography/layout/API/quyền.
+- Playwright computed styles xác nhận Năm học và Quản lý đợt học đều primary #8B1E2D, body rgb(255,255,255); Dark rgb(25,25,25). Ảnh .playwright-mcp/global-white-*.png.
+
+# Màu Học tập nghị quyết — 2026-12-09
+
+- Rà feature không thấy class blue/sky/indigo/cyan hoặc hex riêng. Sắc xanh đến từ globals: background #f8f9ff, muted #eff4ff, accent #dae2fd, foreground #0b1c30, tooltip #1e3a8a.
+- Dùng lại semantic variables, chỉ override khi AdminLayout đánh dấu route /hoc-tap-nghi-quyet/. CSS tập trung globals.css, áp trên body để cả portal Sheet/Select/Tooltip nhận đúng token. Route khác giữ theme cũ; không đổi cấu trúc/typography/API/quyền.
+- Light primary #8B1E2D, primary-container/accent-foreground #681522, accent #FBEFF0, background #F8F7F5; secondary chữ nhỏ dùng đồng tối #765A21 thay vàng sáng. Dark primary #ECA6AE, secondary #C49A45 trên nền tối. Giữ success/warning/destructive và stat-* có ý nghĩa phân loại; không đổi trạng thái.
+- Typecheck/lint/build và git diff --check đạt; lint còn 19 warnings, build cảnh báo chunk >500 kB. Bảy cặp chữ/nền primary/muted/accent/secondary Light/Dark được tính contrast >=4.5:1; chưa nghiệm thu mọi cặp trạng thái/opacity.
+- Playwright đã chụp trước/sau cùng 1440×1000 trên Chi tiết đợt học Light/Dark; computed primary/background khớp token. Ảnh tại .playwright-mcp/colors-*.png. Chưa kiểm hết các màn hình và trạng thái tương tác; dữ liệu buổi/tệp vẫn trống như lượt trước.
+
+# Chuẩn hóa typography Chi tiết đợt học — 2026-12-09
+
+- Phạm vi: `frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/pages/ChiTietDotHocPage.tsx` (tên hiện hành của CampaignDetailPage), shared `StatisticCard.tsx` và mục bàn giao này. Working tree đầu lượt đã có nhiều thay đổi Architecture V1; giữ nguyên các thay đổi đó. Không đổi API, Permission/Scope, schema, màu, padding, grid, tabs hoặc breakpoint.
+- Nguyên nhân đã đo trên Chromium/Playwright đăng nhập thật, viewport 1440×1000, zoom 100%, DPR 1, Light: `titleClassName="text-base"` ghi đè PageHeader xuống 16px; SectionTitle ép CardTitle `text-sm` 14px; DetailField dùng nhãn `text-[11px]` 11px và dữ liệu `text-xs leading-snug` 12px/16.5px; CardContent tổng quan phải `text-xs` khiến QuickLine kế thừa 12px; TimelineItem/cảnh báo/tên tệp/nút header dùng `text-xs`; metadata dung lượng `text-[10px]`. Ba StatisticCard chọn `compact`, nhãn 10px/giá trị 12px.
+- Root/body/layout/PageContainer cùng 16px, zoom 1, transform/scale none; không có CSS riêng feature, font-family override hoặc cấu hình Tailwind thu nhỏ trang. Tailwind v4 qua @tailwindcss/vite và @import tailwindcss; globals.css không định nghĩa typography riêng cho feature. Font thực đo thống nhất Be Vietnam Pro/Inter/system fallback.
+- Sửa: bỏ override tiêu đề PageHeader/CardTitle/Button; DetailField và panel phải dùng text-sm, dữ liệu font-medium như chi tiết hồ sơ, bỏ leading-snug để dùng line-height chuẩn. Dung lượng tệp dùng text-xs. Tiếp tục dùng PageHeader, Card/CardHeader/CardTitle/CardContent, StatisticCard, DataTable/Table, Tabs, Badge, Button, StandardSheet và Label hiện có.
+- StatisticCard thêm prop opt-in `typography` (default/compact/body), mặc định vẫn suy từ compact như trước; chỉ trang này truyền lựa chọn mới. Giữ nguyên compact padding/icon/gap; KPI số dùng scale mặc định 24px, tên đơn vị là dữ liệu văn bản 14px để tránh tên dài thành khối lớn. Consumer khác giữ typography mặc định cũ.
+
+| Vai trò | Trước | Sau |
+| --- | --- | --- |
+| PageHeader | 16px / line-height 24px | 24px / 32px |
+| CardTitle | 14px / 20px | 16px / 16px (mặc định shared) |
+| Nhãn thông tin | 11px / 16.5px | 14px / 20px |
+| Giá trị thông tin | 12px / 16.5px, weight 400 | 14px / 20px, weight 500 |
+| Nút header | 12px / 16px | 14px / 20px |
+| Panel phải / timeline | 12px | 14px |
+| KPI nhãn / số | 10px / 12px | 14px / 24px |
+| KPI tên đơn vị | 12px | 14px |
+| Tabs / Badge | 14px / 12px | giữ 14px / 12px |
+| Metadata dung lượng (source, chưa có tệp để đo) | 10px | 12px |
+
+- Đối chiếu giao diện thật cùng 1440×1000, zoom 100%: Chi tiết hồ sơ có h1 24px, section 16px, dt/dd 14px; trang Chi tiết vai trò `/quan-tri-phan-quyen/vai-tro/:maVaiTro` có h1 24px, CardTitle 16px, Label/Table/Tabs 14px, Badge 12px. Đối chiếu source thêm ChiTietBuoiHocPage và DanhSachDotHocPage, đều dùng typography shared tương ứng.
+- Đã chụp và xem ảnh trang đợt thật trước/sau; sau sửa ở Light: 1440×1000, 1366×768, 768×1024, 390×844 và 320×800; Dark: 1440×1000, 1366×768 và 390×844. Không có tràn ngang toàn trang; tại 320px thanh tab cuộn trong vùng overflow-x-auto sẵn có. Kiểm tra thêm đợt nháp với nút Chỉnh sửa ở desktop/laptop/mobile; mở/đóng form, Label/Input 14px, tiêu đề Sheet 16px. Bốn tab Tổng quan/Buổi học/Tệp đính kèm/Thống kê chuyển được; nút Làm mới hoạt động. Không thực hiện ghi dữ liệu nghiệp vụ.
+- Bằng chứng cục bộ (gitignored): `.playwright-mcp/typography-{before,after}-*.png`, các JSON computed styles `typography-before-desktop.json`, `typography-after-desktop.json`, `typography-reference-profile.json`, `typography-reference-role-detail.json`. Ảnh/JSON không chứa thông tin đăng nhập.
+- Giới hạn dữ liệu thật: danh sách buổi học hiện trả 0, các đợt đã mở không có buổi/tệp. Chưa thể mở Chi tiết buổi học thật hay đo hàng bảng buổi/tệp, tên tệp và dung lượng có dữ liệu; đã kiểm source DataTable/Table text-sm và giữ nguyên shared. Không tạo fixture thay luồng thật. Không bị chặn đăng nhập/Permission ở các trang đối chiếu đã mở.
+- Frontend `npm run typecheck`: đạt; `npm run lint`: exit 0, 19 warnings ngoài phần sửa, architecture checker đạt; `npm run build`: đạt, cảnh báo chunk >500 kB; `git diff --check`: đạt, cảnh báo LF/CRLF hiện hữu.
+- Kiểm thử bổ sung: campaigns 10/10 đạt; navigation 2/4 đạt. Hai lỗi navigation do mock khai báo cacDotHoc trong khi DanhSachBuoiHocPage gọi buoiHocApi.campaigns, assertion campaigns không phải spy; nằm ngoài hai file code đã sửa, giữ nguyên suite. Không báo toàn bộ tests đạt. Đối chiếu AST trang trước/sau bỏ riêng các thuộc tính className/titleClassName/typography: giống nhau, không thay logic nghiệp vụ hoặc cấu trúc JSX.
+
+# Trạng thái chốt lượt hoàn thiện Architecture V1.0
+
+Đây là trạng thái mới nhất; các mục bên dưới là lịch sử theo mốc, không dùng số test/source review cũ để thay kết quả này.
+
+- Tiếp nối HEAD7d5d9f517c17ea8a91417d712aafc7d92e4adf2b, đầu lượt working tree sạch. Không commit/push/reset/checkout đè. Baseline gốcf2ecc65 vẫn dùng đối chiếu bảo toàn.
+- Gate cuối sau đổi tên file đạt9/9 exit0, FE131/131 (29 file), BE371/371 (50 file),0 skip, E2E3/3. Lượt xác nhận cuối89338 đã kết thúc exit0, log docs/architecture/v1-quality-gate-final.log. Verification JSON lưu hash log và manifest runtime source. Prisma generate/build tuần tự; không ghi dev/prod.30 migrations hiện có áp vào DB disposable độc lập.
+- Hoàn tất source review164/164, tập method/path khớp0 thiếu/0 thừa:60 nền ở g5-api-reviewed.md,44 hồ sơ ở v1-profile-api-review.md,60 học tập ở v1-learning-api-review.md. v1-api-review-index.md nối từng endpoint với review. Typed traces/source contexts có DTO/request/return body, không thay HTTP test mọi nhánh.
+- Frontend: tách adapter phân quyền theo3 chức năng, import tài khoản có api/types riêng; CRUD miền giữ vì cross-feature consumer thật. Tách form mật khẩu/hook tìm hồ sơ, form/detail/review đợt cập nhật và3 Sheet phân công;11 feature path chuyển technical layers. Cây đầy đủ gồm styles/assets/README ở source-tree.md.11 body tách hash bằng nhau và13 body HTTP adapter phân quyền bằng nhau theo JS AST.
+- Backend: tách chuan-hoa-yeu-cau-cap-nhat.ts thuần; giữ snapshot/transaction/lock/media ở service. Quyết định giữ/tách từng miền trong v1-final-refactors.md; không thêm provider hoặc đổi policy.
+- Chuẩn hóa68 identifier tại334 references ở2 ledger cuối. v1-declaration-inventory.tsv có11069 declaration; v1-business-name-candidates.tsv có803 ứng viên/333 tên, chưa là phân loại semantic đầy đủ. Tiêu chí4 vẫn Chưa đạt. Lỗi lookup tên Object.prototype của công cụ tạm đã được khôi phục trước gate; không còn native-function text và không diff nội dung Calendar/Chart.
+- PostgreSQL stats: fixture do test tạo gồm year/campaign/session/scopes/4 roster,3 loại result và1 chưa điểm danh;5 report gọi vô điều kiện/exact counts. Mock Permission trong suite SQL-only không tính vào auth acceptance. New normalization2, hook2, password1 và access tests không giảm assertion baseline.
+- authorization.postgres.integration.spec.ts mới có5 test:4 Scope với Permission đúng/sai, cá nhân/hồ sơ khác, cây/con/ngoài cây, chỉ định không bao con, toàn hệ thống, Assignment hết hạn/thu hồi rồi khôi phục; login/chọn Assignment qua HTTP thật, core query PostgreSQL thật.
+- AC-01 đã tái hiện HTTP đăng nhập thật: CA_NHAN GET đơn vị ngoài scope403 nhưng PATCH trạng thái không đổi200 trả metadata và không audit. Không sửa policy. AC-02 ghi danh mục chỉ toàn hệ thống thiếu căn cứ ngoại lệ; AC-03 guard/kiemTra target rỗng chặn Scope tổ chức trước service ở tạo hồ sơ và một số CRUD account. Sổ cũ ghi sai TO_CHUC_DOI_TEN đã sửa theo source TO_CHUC_SUA_THONG_TIN. Xem v1-access-control-findings.md.
+- v1-permission-scope-matrix.md phân biệt source behavior, core/HTTP/unit/browser evidence và case còn thiếu. Không tuyên bố371 tests là371 PostgreSQL integrations hoặc164 API×4 Scope đã được kiểm hết.
+- Ownership44 model: ledger377 vị trí ghi/TX/nested/SQL và v1-ownership-review.md. Checker85 file chỉ nhận5 regex cross-write pairs; xác thực ghi tài khoản qua giaoDich/raw SQL không được checker nhận, được ghi ngoại lệ thủ công. Storage compensation best-effort, scheduler/script boot effects và giới hạn concurrency evidence được ghi rõ.
+- AGENTS root/frontend/backend + ADR/module-boundaries bắt buộc cho sửa và thêm code; giữ kiến trúc phê duyệt. Không đổi URL31/31, backend164/164, DTO/wire keys/Permission/schema/migration. Không mở rộng hiệu năng/công nghệ/nghiệp vụ/UI.
+- Bộ bàn giao10 đầu ra: docs/architecture/v1-final-report.md. Bảng19 tiêu chí:10 Đạt,7 Đạt có giới hạn cần chủ dự án chấp nhận,2 Chưa đạt (#4/#11). **Chưa đủ điều kiện đóng toàn bộ V1.0**. Giới hạn chưa được tự chấp nhận thay chủ dự án.
+
+---
+
+# Refactor kiến trúc V1.0 — lượt hoàn thiện tiếp nối 7d5d9f5
+
+- Bắt đầu lượt này HEAD 7d5d9f517c17ea8a91417d712aafc7d92e4adf2b, working tree sạch. Không tự commit/push. Các kết quả 128/363/3 và gate 9/9 của lượt trước được giữ làm mốc.
+- Thay suite thống kê PostgreSQL có conditional bằng fixture disposable với năm học/đợt/buổi/phạm vi và 4 roster, ba kết quả khác nhau cùng một chưa điểm danh. Năm báo cáo đều gọi bắt buộc và kiểm exact counts. Lượt runner riêng sau bổ sung thoiDiemCoMat đúng constraint đạt Backend 364/364, E2E 3/3, exit 0. Fixture SQL-only không được coi là kiểm auth/Scope.
+- Test mới xác nhận capNhatTrangThai tổ chức trả before trước Permission trong nhánh không đổi trạng thái. Không sửa policy. Xem v1-access-control-findings.md.
+- Tách DatLaiMatKhauSheet theo chức năng dat-lai-mat-khau/components. Body AST giống hệt function ResetPasswordSheet tại HEAD đầu lượt; test mismatch/submit/reset state đạt riêng 1/1. Xem v1-final-refactors.md và source-tree.md.
+- Chuẩn hóa 22 tên type/component/helper ở 119 tham chiếu theo v1-final-symbol-renames.tsv. Công cụ tạm bị lỗi lookup tên kế thừa JS và typecheck đã bắt; đã khôi phục toàn bộ tên kỹ thuật theo log, không còn content diff ở Calendar/Chart. Frontend typecheck sau sửa đạt. Cần lấy kết quả gate cuối trước khi kết luận tổng hợp.
+- Thêm source review 12 API phân quyền và 13 API tài khoản, tổng được ghi nhận 60/164. Đã đọc thêm các luồng hồ sơ/cập nhật/tài liệu, nhưng chưa hoàn tất ledger 44 hồ sơ và 60 học tập; không tính phần đọc dở là đã review xong.
+- trace-api-execution.mjs bổ sung source context gồm import/constant phục vụ lần theo các mã quyền và Scope qua helper. Cần sinh lại artifacts sau đổi tên. Bộ quy chuẩn cập nhật số model/enum theo schema thực tế.
+- v1-identifier-exceptions.md phân biệt ngoại lệ có căn cứ với tên chưa phân loại đầy đủ. Tiêu chí 3/4 vẫn chưa đóng. v1-test-harness-review.md ghi căn cứ các thay đổi test trước và sau; không coi test pass hiện trạng rủi ro là phê duyệt policy.
+- Quality gate mới đang chạy sau các thay đổi source. Đã quan sát Frontend 129/129 và build/typecheck/checker đạt. Backend disposable và E2E cần thu kết quả cuối của lượt này.
+
+### Kết quả gate của lượt tiếp nối 7d5d9f5
+
+- **Quality Gate PASSED 9/9, exit 0.** Frontend 28 files, 129/129; Backend disposable 48 files, 364/364, không skip; Playwright 3/3, tự thoát. Hai typecheck/build, architecture và lint đều đạt, lint còn 19 warning có sẵn. Lượt này đã chạy trên source sau khôi phục lỗi công cụ đổi tên.
+- trace-api-execution.mjs đã sinh lại 164 handler và g5-api-source-contexts.json với import/constant nguồn. Source-tree.md phản ánh form đã tách. Schema/migration không có diff, git diff --check exit 0.
+- Mục tiêu đóng V1.0 chưa đạt. Source review mới hoàn tất ghi nhận 60/164, chưa có ma trận kiểm chứng đầy đủ cho từng hành động của 44 API hồ sơ và 60 API học tập. Identifier/dependency/ownership còn phần chưa review hết. Không chuyển những phần này thành Đạt chỉ dựa vào gate.
+
+## Nhật ký G4–G7 trước lượt hoàn thiện
 
 - Đã lưu manifest G4 gồm HEAD, index, trạng thái và hash 835 đường dẫn. g7-manifest-delta.tsv kiểm file tồn tại lúc chốt G4, có mapping 21 đường dẫn chuyển trong G6, hiện không có file mất ngoài mapping.
 - Frontend chuyển 21 file hồ sơ/tài khoản/phân quyền về chức năng con trước lớp kỹ thuật, cập nhật import và typecheck pass. Đổi nhóm tên component qua language service TypeScript, giữ alias public khi có consumer; cần tiếp tục phân xử các alias nội bộ. Backend đổi TaiLieuHoSoService và helper chuẩn hóa nhập, tách cot-nhap-ho-so.ts khỏi service điều phối, typecheck pass.

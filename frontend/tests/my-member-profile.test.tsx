@@ -4,10 +4,10 @@ import { MemoryRouter } from 'react-router-dom'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { HoSoCaNhanPage } from '@/features/ho-so-dang-vien/ho-so-ca-nhan/pages/HoSoCaNhanPage'
 
-const mocks = vi.hoisted(() => ({ permissions: ['SINH_HOAT_XEM_HIEN_TAI'] as string[], myProfile: vi.fn(), myUpdateWindow: vi.fn(), myUpdateRequests: vi.fn(), submitUpdateRequest: vi.fn(), myAvatar: vi.fn(), membershipHistory: vi.fn(), partyProcess: vi.fn(), positionAssignments: vi.fn() }))
+const mocks = vi.hoisted(() => ({ permissions: ['SINH_HOAT_XEM_HIEN_TAI'] as string[], myProfile: vi.fn(), myUpdateWindow: vi.fn(), myUpdateRequests: vi.fn(), submitUpdateRequest: vi.fn(), myAvatar: vi.fn(), lichSuSinhHoat: vi.fn(), quaTrinhDang: vi.fn(), phanCongChucVu: vi.fn() }))
 vi.mock('@/core/auth/auth-context', () => ({ useAuth: () => ({ taiKhoan: { maTaiKhoan: 'account-a', quyenDangHoatDong: mocks.permissions } }) }))
 vi.mock('@/features/ho-so-dang-vien/quan-ly-ho-so/api/ho-so-dang-vien.api', () => ({ hoSoDangVienApi: mocks }))
-vi.mock('@/features/ho-so-dang-vien/ho-so-ca-nhan/api/ho-so-ca-nhan.api', () => ({ hoSoCaNhanApi: { profile: mocks.myProfile, updateWindow: mocks.myUpdateWindow, updateRequests: mocks.myUpdateRequests, submitUpdateRequest: mocks.submitUpdateRequest, avatar: mocks.myAvatar } }))
+vi.mock('@/features/ho-so-dang-vien/ho-so-ca-nhan/api/ho-so-ca-nhan.api', () => ({ hoSoCaNhanApi: { hoSo: mocks.myProfile, dotCapNhat: mocks.myUpdateWindow, updateRequests: mocks.myUpdateRequests, submitUpdateRequest: mocks.submitUpdateRequest, avatar: mocks.myAvatar } }))
 vi.mock('@/features/ho-so-dang-vien/ho-so-ca-nhan/components/AnhDaiDienCaNhan', () => ({ AnhDaiDienCaNhan: () => <div aria-label="Ảnh đại diện"/> }))
 
 const renderPage = () => {
@@ -68,7 +68,7 @@ describe('HoSoCaNhanPage', () => {
     const campaignNotice = await screen.findByText('Đang mở cập nhật hồ sơ · Rà soát hồ sơ')
     const campaignAlert = campaignNotice.closest('[data-slot="alert"]')!
     const tabList = screen.getByRole('tablist')
-    expect(campaignAlert).toHaveClass('border-success/40')
+    expect(campaignAlert).toHaveClass('border-info-border')
     expect(campaignAlert.compareDocumentPosition(tabList) & Node.DOCUMENT_POSITION_FOLLOWING).not.toBe(0)
     expect(screen.getByRole('button', { name: 'Sửa Số điện thoại' })).toBeInTheDocument()
     expect(screen.queryByRole('button', { name: 'Sửa Thư điện tử' })).not.toBeInTheDocument()

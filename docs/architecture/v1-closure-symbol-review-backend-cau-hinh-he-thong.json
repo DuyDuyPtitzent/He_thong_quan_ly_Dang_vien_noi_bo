@@ -1,0 +1,28 @@
+[
+  {
+    "file": "backend/src/modules/cau-hinh-he-thong/danh-muc-nghiep-vu.service.ts",
+    "line": 18,
+    "kind": "Parameter",
+    "before": "permission",
+    "target": "quyen",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của backend/src/modules/cau-hinh-he-thong/danh-muc-nghiep-vu.service.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "backend/src/modules/cau-hinh-he-thong/danh-muc-nghiep-vu.service.ts"
+    ],
+    "references": 4
+  },
+  {
+    "file": "backend/src/modules/cau-hinh-he-thong/danh-muc-nghiep-vu.service.ts",
+    "line": 45,
+    "kind": "VariableDeclaration",
+    "before": "readViaSessionCreation",
+    "target": "docQuaQuyenTaoBuoi",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của backend/src/modules/cau-hinh-he-thong/danh-muc-nghiep-vu.service.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "backend/src/modules/cau-hinh-he-thong/danh-muc-nghiep-vu.service.ts"
+    ],
+    "references": 3
+  }
+]

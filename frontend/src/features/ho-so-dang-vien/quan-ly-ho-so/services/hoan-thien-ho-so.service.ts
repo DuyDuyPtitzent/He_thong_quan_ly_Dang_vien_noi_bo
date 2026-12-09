@@ -1,6 +1,6 @@
 import type { HoSoChiTiet } from '../types/ho-so-dang-vien.types'
 
-type CompletionProfile = {
+type HoSoDanhGiaHoanThien = {
   maHoSoNoiBo?: string | null
   hoVaTen?: string | null
   trangThaiDangVien?: string | null
@@ -54,7 +54,7 @@ export type TienDoHoSo = {
   truongConThieu: TruongTienDoHoSo[]
 }
 
-type FieldDefinition = TruongTienDoHoSo & { get: (profile: CompletionProfile) => unknown; valid?: (value: unknown) => boolean }
+type FieldDefinition = TruongTienDoHoSo & { get: (hoSo: HoSoDanhGiaHoanThien) => unknown; valid?: (value: unknown) => boolean }
 
 const hasText = (value: unknown) => typeof value === 'string' && value.trim().length > 0
 const text = (maxLength: number) => (value: unknown) => hasText(value) && (value as string).trim().length <= maxLength
@@ -83,7 +83,7 @@ const fields: FieldDefinition[] = [
     ['NOI_SINH', 'Nơi sinh, cấp giấy khai sinh'], ['QUE_QUAN', 'Quê quán'], ['THUONG_TRU', 'Nơi thường trú'], ['NOI_O_HIEN_NAY', 'Nơi ở hiện nay'],
   ] as const).map(([kind, name]) => ({
     ma: `diaChi.${kind}`, ten: name, nhom: 'THONG_TIN_CA_NHAN' as const,
-    get: (p: CompletionProfile) => p.diaChi?.find((row) => row.loaiDiaChi === kind),
+    get: (p: HoSoDanhGiaHoanThien) => p.diaChi?.find((row) => row.loaiDiaChi === kind),
     valid: (value: unknown) => {
       if (!value || typeof value !== 'object') return false
       const row = value as NonNullable<HoSoChiTiet['diaChi']>[number]
@@ -98,7 +98,7 @@ const fields: FieldDefinition[] = [
     ['chuyenNganh', 'Chuyên ngành', 200], ['chuongTrinhDaoTao', 'Chương trình đào tạo', 250], ['lopHanhChinh', 'Lớp hành chính', 100],
   ] as const).map(([key, name, maxLength]) => ({
     ma: `thongTinSinhVien.${key}`, ten: name, nhom: 'THONG_TIN_SINH_VIEN' as const,
-    get: (p: CompletionProfile) => p.thongTinSinhVien?.[key], valid: text(maxLength),
+    get: (p: HoSoDanhGiaHoanThien) => p.thongTinSinhVien?.[key], valid: text(maxLength),
   })),
   { ma: 'maHoSoNoiBo', ten: 'Mã hồ sơ', nhom: 'THONG_TIN_DANG_VIEN', get: (p) => p.maHoSoNoiBo, valid: text(50) },
   { ma: 'soPhieuLyLich', ten: 'Số phiếu lý lịch', nhom: 'THONG_TIN_DANG_VIEN', get: (p) => p.soPhieuLyLich, valid: text(50) },
@@ -109,13 +109,13 @@ const fields: FieldDefinition[] = [
   { ma: 'ngayChinhThuc', ten: 'Ngày chính thức', nhom: 'THONG_TIN_DANG_VIEN', get: (p) => p.ngayChinhThuc, valid: date },
 ]
 
-export function tinhTienDoHoSo(profile: CompletionProfile): TienDoHoSo {
-  const applicable = fields.filter((field) => !field.ma.startsWith('thongTinSinhVien.') || Boolean(profile.thongTinSinhVien))
-    .filter((field) => field.ma !== 'ngayChinhThuc' || profile.trangThaiDangVien === 'CHINH_THUC')
-  const truongConThieu = applicable.filter((field) => !(field.valid ?? hasText)(field.get(profile))).map(({ ma, ten, nhom }) => ({ ma, ten, nhom }))
+export function tinhTienDoHoSo(hoSo: HoSoDanhGiaHoanThien): TienDoHoSo {
+  const applicable = fields.filter((field) => !field.ma.startsWith('thongTinSinhVien.') || Boolean(hoSo.thongTinSinhVien))
+    .filter((field) => field.ma !== 'ngayChinhThuc' || hoSo.trangThaiDangVien === 'CHINH_THUC')
+  const truongConThieu = applicable.filter((field) => !(field.valid ?? hasText)(field.get(hoSo))).map(({ ma, ten, nhom }) => ({ ma, ten, nhom }))
   const tongSoTruongBatBuoc = applicable.length
   const soTruongDaHoanThien = tongSoTruongBatBuoc - truongConThieu.length
   return { soTruongDaHoanThien, tongSoTruongBatBuoc, tyLe: tongSoTruongBatBuoc ? Math.round(soTruongDaHoanThien / tongSoTruongBatBuoc * 100) : 100, truongConThieu }
 }
 
-export const profileCompletionFieldId = (field: string) => `profile-field-${field.replaceAll('.', '-')}`
+export const maTruongHoanThienHoSo = (field: string) => `profile-field-${field.replaceAll('.', '-')}`

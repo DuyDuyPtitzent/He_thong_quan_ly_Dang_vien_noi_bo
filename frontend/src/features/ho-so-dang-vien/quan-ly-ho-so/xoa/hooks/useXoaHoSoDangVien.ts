@@ -7,7 +7,7 @@ export function useXoaHoSoDangVien() {
   const queryClient = useQueryClient()
 
   return useMutation({
-    mutationFn: hoSoDangVienApi.deleteProfile,
+    mutationFn: hoSoDangVienApi.xoaHoSo,
     onSuccess: async () => {
       await queryClient.invalidateQueries({ queryKey: ['member-profiles'] })
       await queryClient.invalidateQueries({ queryKey: ['member-profile-detail'] })

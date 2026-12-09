@@ -1,0 +1,30 @@
+[
+  {
+    "file": "frontend/src/features/ho-so-dang-vien/index.ts",
+    "line": 15,
+    "kind": "ExportSpecifier",
+    "before": "OutsideMembershipSection",
+    "target": "MucSinhHoatNgoai",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/ho-so-dang-vien/index.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/ho-so-dang-vien/index.ts",
+      "frontend/src/features/ho-so-dang-vien/ho-so-ca-nhan/pages/HoSoCaNhanPage.tsx"
+    ],
+    "references": 3
+  },
+  {
+    "file": "frontend/src/features/ho-so-dang-vien/index.ts",
+    "line": 16,
+    "kind": "ExportSpecifier",
+    "before": "PartyTrainingSection",
+    "target": "MucDaoTaoDang",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/ho-so-dang-vien/index.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/ho-so-dang-vien/index.ts",
+      "frontend/src/features/ho-so-dang-vien/ho-so-ca-nhan/pages/HoSoCaNhanPage.tsx"
+    ],
+    "references": 3
+  }
+]

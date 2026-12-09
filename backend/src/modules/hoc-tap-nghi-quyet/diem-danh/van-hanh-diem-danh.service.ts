@@ -8,7 +8,7 @@ import type { TaiKhoanDaXacThuc } from '../../xac-thuc'
 import { BaoMatDiemDanhService, type MucDichTokenDiemDanh } from './bao-mat-diem-danh.service'
 import type { GuiYeuCauCongKhaiDto, TaoLienKetBieuMauDto, TokenDiemDanhDto } from './diem-danh.dto'
 
-const PERMISSION = {
+const QUYEN_DIEM_DANH = {
   xem: 'HOC_TAP_NGHI_QUYET_DIEM_DANH_XEM',
   moDong: 'HOC_TAP_NGHI_QUYET_DIEM_DANH_DONG_MO',
   taoLienKet: 'TAO_LIEN_KET_BIEU_MAU',
@@ -31,8 +31,8 @@ export class VanHanhDiemDanhService {
     @Inject(ConfigService) private readonly config: ConfigService,
   ) {}
 
-  private async scope(actor: TaiKhoanDaXacThuc, permission: string, unitIds: string[]) {
-    const access = await this.phanQuyen.layDonViTrongPhamVi(actor.maTaiKhoan, permission, actor.maPhien)
+  private async scope(actor: TaiKhoanDaXacThuc, quyen: string, unitIds: string[]) {
+    const access = await this.phanQuyen.layDonViTrongPhamVi(actor.maTaiKhoan, quyen, actor.maPhien)
     if (!access.coQuyen || (!access.toanHeThong && unitIds.some(id => !access.maDonVi.includes(id)))) throw new ForbiddenException({ maLoi: 'KHONG_DU_PHAM_VI', thongBao: 'Bạn không có quyền trong toàn bộ phạm vi buổi học.' })
   }
 
@@ -46,7 +46,7 @@ export class VanHanhDiemDanhService {
     await tx.$queryRaw`SELECT ma_buoi FROM buoi_hoc_nghi_quyet WHERE ma_buoi = ${id}::uuid FOR UPDATE`
   }
 
-  private async currentWindow(tx: Prisma.TransactionClient, buoiId: string) {
+  private async layCuaSoHienTai(tx: Prisma.TransactionClient, buoiId: string) {
     return tx.cuaSoDiemDanhTrucTuyen.findFirst({ where: { maBuoi: buoiId, moLucThucTe: { not: null }, dongLucThucTe: null }, orderBy: { ngayTao: 'desc' } })
   }
 
@@ -56,18 +56,18 @@ export class VanHanhDiemDanhService {
 
   async trangThai(actor: TaiKhoanDaXacThuc, buoiId: string) {
     const buoi = await this.buoi(buoiId)
-    await this.scope(actor, PERMISSION.xem, buoi.phamVi.map(x => x.maDonVi))
-    const [window, config] = await Promise.all([
+    await this.scope(actor, QUYEN_DIEM_DANH.xem, buoi.phamVi.map(x => x.maDonVi))
+    const [cuaSoDiemDanh, config] = await Promise.all([
       this.prisma.cuaSoDiemDanhTrucTuyen.findFirst({ where: { maBuoi: buoiId }, orderBy: { ngayTao: 'desc' } }),
       this.prisma.cauHinhDiemDanhBuoiHoc.findUnique({ where: { maBuoi: buoiId } }),
     ])
     const now = new Date()
-    return { maBuoi: buoiId, trangThaiBuoi: buoi.trangThai, trangThaiCuaSo: !window ? 'CHUA_MO' : window.dongLucThucTe ? 'DA_DONG' : window.moLucThucTe && window.dongTheoKeHoachLuc <= now ? 'HET_HAN_THEO_LICH' : window.moLucThucTe ? 'DANG_MO' : 'CHUA_MO', cauHinh: config, cuaSo: window ? { ma: window.ma, choPhepQr: window.choPhepQr, choPhepBieuMau: window.choPhepBieuMau, choPhepKhongDangNhap: window.choPhepKhongDangNhap, chuKyQrGiay: window.chuKyQrGiay, moTheoKeHoachLuc: window.moTheoKeHoachLuc, dongTheoKeHoachLuc: window.dongTheoKeHoachLuc, moLucThucTe: window.moLucThucTe, dongLucThucTe: window.dongLucThucTe, maNguoiMo: window.maNguoiMo, maNguoiDong: window.maNguoiDong } : null }
+    return { maBuoi: buoiId, trangThaiBuoi: buoi.trangThai, trangThaiCuaSo: !cuaSoDiemDanh ? 'CHUA_MO' : cuaSoDiemDanh.dongLucThucTe ? 'DA_DONG' : cuaSoDiemDanh.moLucThucTe && cuaSoDiemDanh.dongTheoKeHoachLuc <= now ? 'HET_HAN_THEO_LICH' : cuaSoDiemDanh.moLucThucTe ? 'DANG_MO' : 'CHUA_MO', cauHinh: config, cuaSo: cuaSoDiemDanh ? { ma: cuaSoDiemDanh.ma, choPhepQr: cuaSoDiemDanh.choPhepQr, choPhepBieuMau: cuaSoDiemDanh.choPhepBieuMau, choPhepKhongDangNhap: cuaSoDiemDanh.choPhepKhongDangNhap, chuKyQrGiay: cuaSoDiemDanh.chuKyQrGiay, moTheoKeHoachLuc: cuaSoDiemDanh.moTheoKeHoachLuc, dongTheoKeHoachLuc: cuaSoDiemDanh.dongTheoKeHoachLuc, moLucThucTe: cuaSoDiemDanh.moLucThucTe, dongLucThucTe: cuaSoDiemDanh.dongLucThucTe, maNguoiMo: cuaSoDiemDanh.maNguoiMo, maNguoiDong: cuaSoDiemDanh.maNguoiDong } : null }
   }
 
   async moCuaSo(actor: TaiKhoanDaXacThuc, buoiId: string, ip?: string | null) {
     const before = await this.buoi(buoiId)
-    await this.scope(actor, PERMISSION.moDong, before.phamVi.map(x => x.maDonVi))
+    await this.scope(actor, QUYEN_DIEM_DANH.moDong, before.phamVi.map(x => x.maDonVi))
     if (before.trangThai !== 'DANG_DIEN_RA') throw new ConflictException({ maLoi: 'BUOI_KHONG_CHO_PHEP_MO_DIEM_DANH', thongBao: 'Chỉ mở điểm danh khi buổi đang diễn ra.' })
     const config = before.cauHinhDiemDanh
     if (!config?.choPhepTrucTuyen || (!config.choPhepQr && !config.choPhepBieuMau)) throw new ConflictException({ maLoi: 'KENH_DIEM_DANH_TRUC_TUYEN_DANG_TAT', thongBao: 'Cấu hình buổi không cho phép kênh điểm danh trực tuyến nào.' })
@@ -78,7 +78,7 @@ export class VanHanhDiemDanhService {
         await this.lockBuoi(tx, buoiId)
         const current = await tx.buoiHocNghiQuyet.findUnique({ where: { ma: buoiId }, include: { cauHinhDiemDanh: true } })
         if (!current || current.trangThai !== 'DANG_DIEN_RA' || !current.cauHinhDiemDanh?.choPhepTrucTuyen || (!current.cauHinhDiemDanh.choPhepQr && !current.cauHinhDiemDanh.choPhepBieuMau) || current.cauHinhDiemDanh.dongTheoKeHoachLuc <= now) throw new ConflictException({ maLoi: 'BUOI_KHONG_CHO_PHEP_MO_DIEM_DANH', thongBao: 'Trạng thái hoặc cấu hình buổi vừa thay đổi; hãy tải lại.' })
-        if (await this.currentWindow(tx, buoiId)) throw new ConflictException({ maLoi: 'CUA_SO_DANG_MO', thongBao: 'Buổi học đang có cửa sổ điểm danh mở.' })
+        if (await this.layCuaSoHienTai(tx, buoiId)) throw new ConflictException({ maLoi: 'CUA_SO_DANG_MO', thongBao: 'Buổi học đang có cửa sổ điểm danh mở.' })
         const row = await tx.cuaSoDiemDanhTrucTuyen.create({ data: { maBuoi: buoiId, choPhepQr: current.cauHinhDiemDanh.choPhepQr, choPhepBieuMau: current.cauHinhDiemDanh.choPhepBieuMau, choPhepKhongDangNhap: current.cauHinhDiemDanh.choPhepKhongDangNhap, chuKyQrGiay: current.cauHinhDiemDanh.chuKyQrGiay, moTheoKeHoachLuc: current.cauHinhDiemDanh.moTheoKeHoachLuc, dongTheoKeHoachLuc: current.cauHinhDiemDanh.dongTheoKeHoachLuc, moLucThucTe: now, maNguoiMo: actor.maTaiKhoan, maNguoiTao: actor.maTaiKhoan } })
         await this.audit(tx, actor, 'HOC_TAP_CUA_SO_MO', buoiId, row.ma, null, { maBuoi: buoiId, moLucThucTe: now, choPhepQr: row.choPhepQr, choPhepBieuMau: row.choPhepBieuMau, chuKyQrGiay: row.chuKyQrGiay }, ip)
         const { maPhienQr: _nonce, ...safeRow } = row
@@ -92,10 +92,10 @@ export class VanHanhDiemDanhService {
 
   async dongCuaSo(actor: TaiKhoanDaXacThuc, buoiId: string, ip?: string | null) {
     const before = await this.buoi(buoiId)
-    await this.scope(actor, PERMISSION.moDong, before.phamVi.map(x => x.maDonVi))
+    await this.scope(actor, QUYEN_DIEM_DANH.moDong, before.phamVi.map(x => x.maDonVi))
     return this.prisma.$transaction(async tx => {
       await this.lockBuoi(tx, buoiId)
-      const current = await this.currentWindow(tx, buoiId)
+      const current = await this.layCuaSoHienTai(tx, buoiId)
       if (!current) throw new ConflictException({ maLoi: 'CUA_SO_CHUA_MO_HOAC_DA_DONG', thongBao: 'Không có cửa sổ đang mở để đóng.' })
       const now = new Date()
       const row = await tx.cuaSoDiemDanhTrucTuyen.update({ where: { ma: current.ma }, data: { dongLucThucTe: now, maNguoiDong: actor.maTaiKhoan, phienBanLienKetBieuMau: { increment: 1 } } })
@@ -107,7 +107,7 @@ export class VanHanhDiemDanhService {
 
   async qr(actor: TaiKhoanDaXacThuc, buoiId: string) {
     const buoi = await this.buoi(buoiId)
-    await this.scope(actor, PERMISSION.moDong, buoi.phamVi.map(x => x.maDonVi))
+    await this.scope(actor, QUYEN_DIEM_DANH.moDong, buoi.phamVi.map(x => x.maDonVi))
     const now = new Date()
     const row = await this.prisma.cuaSoDiemDanhTrucTuyen.findFirst({ where: { maBuoi: buoiId, moLucThucTe: { not: null }, dongLucThucTe: null }, orderBy: { ngayTao: 'desc' } })
     if (!row || !row.choPhepQr || buoi.trangThai !== 'DANG_DIEN_RA' || row.dongTheoKeHoachLuc <= now) throw new ConflictException({ maLoi: 'QR_KHONG_HOAT_DONG', thongBao: 'QR không hoạt động khi cửa sổ đóng/hết hạn hoặc kênh QR bị tắt.' })
@@ -120,7 +120,7 @@ export class VanHanhDiemDanhService {
 
   async taoLienKet(actor: TaiKhoanDaXacThuc, buoiId: string, dto: TaoLienKetBieuMauDto, ip?: string | null) {
     const buoi = await this.buoi(buoiId)
-    await this.scope(actor, PERMISSION.taoLienKet, buoi.phamVi.map(x => x.maDonVi))
+    await this.scope(actor, QUYEN_DIEM_DANH.taoLienKet, buoi.phamVi.map(x => x.maDonVi))
     const rowBefore = await this.prisma.cuaSoDiemDanhTrucTuyen.findFirst({ where: { maBuoi: buoiId, moLucThucTe: { not: null }, dongLucThucTe: null }, orderBy: { ngayTao: 'desc' } })
     if (!rowBefore || !rowBefore.choPhepBieuMau || !rowBefore.choPhepKhongDangNhap || buoi.trangThai !== 'DANG_DIEN_RA' || rowBefore.dongTheoKeHoachLuc <= new Date()) throw new ConflictException({ maLoi: 'BIEU_MAU_CONG_KHAI_KHONG_HOAT_DONG', thongBao: 'Không thể phát hành biểu mẫu khi cửa sổ/kênh công khai không hoạt động.' })
     return this.prisma.$transaction(async tx => {
@@ -140,12 +140,12 @@ export class VanHanhDiemDanhService {
   private async validatePublicToken(token: string, purpose: MucDichTokenDiemDanh, tx: Prisma.TransactionClient, now = new Date(), requirePublicChannel = true) {
     const payload = this.security.xacMinhToken(token, purpose, now)
     if (!payload) throw new ForbiddenException({ maLoi: 'LIEN_KET_KHONG_HOP_LE', thongBao: 'Liên kết điểm danh không hợp lệ hoặc đã hết hạn.' })
-    const window = await tx.cuaSoDiemDanhTrucTuyen.findUnique({ where: { ma: payload.maCuaSo }, include: { buoiHoc: { select: { ten: true, trangThai: true, yeuCauPheDuyet: true, phamVi: { select: { maDonVi: true } }, dotHoc: { select: { ten: true } }, cauHinhDiemDanh: true } } } })
-    if (!window || window.maBuoi !== payload.maBuoi || !window.moLucThucTe || window.dongLucThucTe || window.dongTheoKeHoachLuc <= now || window.buoiHoc.trangThai !== 'DANG_DIEN_RA' || (requirePublicChannel && !window.choPhepKhongDangNhap)) throw new ForbiddenException({ maLoi: 'CUA_SO_DIEM_DANH_KHONG_HOAT_DONG', thongBao: 'Cửa sổ điểm danh không hoạt động.' })
+    const cuaSoDiemDanh = await tx.cuaSoDiemDanhTrucTuyen.findUnique({ where: { ma: payload.maCuaSo }, include: { buoiHoc: { select: { ten: true, trangThai: true, yeuCauPheDuyet: true, phamVi: { select: { maDonVi: true } }, dotHoc: { select: { ten: true } }, cauHinhDiemDanh: true } } } })
+    if (!cuaSoDiemDanh || cuaSoDiemDanh.maBuoi !== payload.maBuoi || !cuaSoDiemDanh.moLucThucTe || cuaSoDiemDanh.dongLucThucTe || cuaSoDiemDanh.dongTheoKeHoachLuc <= now || cuaSoDiemDanh.buoiHoc.trangThai !== 'DANG_DIEN_RA' || (requirePublicChannel && !cuaSoDiemDanh.choPhepKhongDangNhap)) throw new ForbiddenException({ maLoi: 'CUA_SO_DIEM_DANH_KHONG_HOAT_DONG', thongBao: 'Cửa sổ điểm danh không hoạt động.' })
     if (purpose === 'QR') {
-      if (!window.choPhepQr || payload.maPhienQr !== window.maPhienQr || payload.bucket !== Math.floor(now.getTime() / (window.chuKyQrGiay * 1000))) throw new ForbiddenException({ maLoi: 'QR_HET_HAN', thongBao: 'Mã QR không còn hiệu lực.' })
-    } else if (!window.choPhepBieuMau || payload.phienBan !== window.phienBanLienKetBieuMau || (window.hetHanLienKetBieuMauLuc && window.hetHanLienKetBieuMauLuc <= now)) throw new ForbiddenException({ maLoi: 'BIEU_MAU_HET_HAN', thongBao: 'Liên kết biểu mẫu không còn hiệu lực.' })
-    return { payload, window }
+      if (!cuaSoDiemDanh.choPhepQr || payload.maPhienQr !== cuaSoDiemDanh.maPhienQr || payload.bucket !== Math.floor(now.getTime() / (cuaSoDiemDanh.chuKyQrGiay * 1000))) throw new ForbiddenException({ maLoi: 'QR_HET_HAN', thongBao: 'Mã QR không còn hiệu lực.' })
+    } else if (!cuaSoDiemDanh.choPhepBieuMau || payload.phienBan !== cuaSoDiemDanh.phienBanLienKetBieuMau || (cuaSoDiemDanh.hetHanLienKetBieuMauLuc && cuaSoDiemDanh.hetHanLienKetBieuMauLuc <= now)) throw new ForbiddenException({ maLoi: 'BIEU_MAU_HET_HAN', thongBao: 'Liên kết biểu mẫu không còn hiệu lực.' })
+    return { payload, window: cuaSoDiemDanh }
   }
 
   async truyCapCongKhai(dto: TokenDiemDanhDto) {
@@ -155,24 +155,24 @@ export class VanHanhDiemDanhService {
     const verified = this.security.xacMinhToken(dto.token, purpose, now)
     if (!verified) throw new ForbiddenException({ maLoi: 'LIEN_KET_KHONG_HOP_LE', thongBao: 'Liên kết điểm danh không hợp lệ hoặc đã hết hạn.' })
     return this.prisma.$transaction(async tx => {
-      const { window } = await this.validatePublicToken(dto.token, purpose, tx, now)
-      const ids = window.buoiHoc.phamVi.map(x => x.maDonVi)
+      const { window: cuaSoDiemDanh } = await this.validatePublicToken(dto.token, purpose, tx, now)
+      const ids = cuaSoDiemDanh.buoiHoc.phamVi.map(x => x.maDonVi)
       const chiBos = await tx.donViToChuc.findMany({ where: { ma: { in: ids }, loaiDonVi: 'CHI_BO', trangThai: 'DANG_HOAT_DONG' }, select: { ma: true, tenDonVi: { where: { ngayHieuLucTu: { lte: now }, OR: [{ ngayHieuLucDen: null }, { ngayHieuLucDen: { gt: now } }] }, orderBy: { ngayHieuLucTu: 'desc' }, take: 1, select: { ten: true } } } })
-      const formEnabled = window.choPhepBieuMau
-      return { tenBuoi: window.buoiHoc.ten, tenDot: window.buoiHoc.dotHoc.ten, hetHanLuc: window.dongTheoKeHoachLuc.toISOString(), choPhepGuiBieuMau: formEnabled, truong: formEnabled ? fixedForm : [], danhSachChiBo: formEnabled ? chiBos.flatMap(x => x.tenDonVi[0]?.ten ? [{ ma: x.ma, ten: x.tenDonVi[0].ten }] : []) : [] }
+      const formEnabled = cuaSoDiemDanh.choPhepBieuMau
+      return { tenBuoi: cuaSoDiemDanh.buoiHoc.ten, tenDot: cuaSoDiemDanh.buoiHoc.dotHoc.ten, hetHanLuc: cuaSoDiemDanh.dongTheoKeHoachLuc.toISOString(), choPhepGuiBieuMau: formEnabled, truong: formEnabled ? fixedForm : [], danhSachChiBo: formEnabled ? chiBos.flatMap(x => x.tenDonVi[0]?.ten ? [{ ma: x.ma, ten: x.tenDonVi[0].ten }] : []) : [] }
     })
   }
 
   async tuDiemDanh(actor: TaiKhoanDaXacThuc, buoiId: string, dto: TokenDiemDanhDto, ip?: string | null) {
-    await this.phanQuyen.kiemTraQuyenCaNhan(actor.maTaiKhoan, PERMISSION.tuDiemDanh, actor.maPhien)
-    const profiles = await this.prisma.hoSoDangVien.findMany({
+    await this.phanQuyen.kiemTraQuyenCaNhan(actor.maTaiKhoan, QUYEN_DIEM_DANH.tuDiemDanh, actor.maPhien)
+    const cacHoSo = await this.prisma.hoSoDangVien.findMany({
       where: { maTaiKhoan: actor.maTaiKhoan },
       select: { ma: true, trangThai: true, hoVaTen: true, thongTinCaNhan: { select: { ngaySinh: true } } },
       take: 2,
     })
-    if (profiles.length !== 1 || !profiles[0]) throw new ForbiddenException({ maLoi: profiles.length ? 'LIEN_KET_HO_SO_KHONG_HOP_LE' : 'TAI_KHOAN_CHUA_LIEN_KET_HO_SO', thongBao: profiles.length ? 'Liên kết hồ sơ của tài khoản không hợp lệ; vui lòng liên hệ quản trị viên.' : 'Tài khoản chưa được liên kết hồ sơ Đảng viên.' })
-    const profile = profiles[0]
-    if (profile.trangThai !== 'DANG_HOAT_DONG') throw new ForbiddenException({ maLoi: 'HO_SO_KHONG_HOAT_DONG', thongBao: 'Hồ sơ Đảng viên không ở trạng thái hoạt động.' })
+    if (cacHoSo.length !== 1 || !cacHoSo[0]) throw new ForbiddenException({ maLoi: cacHoSo.length ? 'LIEN_KET_HO_SO_KHONG_HOP_LE' : 'TAI_KHOAN_CHUA_LIEN_KET_HO_SO', thongBao: cacHoSo.length ? 'Liên kết hồ sơ của tài khoản không hợp lệ; vui lòng liên hệ quản trị viên.' : 'Tài khoản chưa được liên kết hồ sơ Đảng viên.' })
+    const hoSo = cacHoSo[0]
+    if (hoSo.trangThai !== 'DANG_HOAT_DONG') throw new ForbiddenException({ maLoi: 'HO_SO_KHONG_HOAT_DONG', thongBao: 'Hồ sơ Đảng viên không ở trạng thái hoạt động.' })
 
     const tokenPayload = this.security.xacMinhToken(dto.token, 'QR')
     if (!tokenPayload || tokenPayload.maBuoi !== buoiId) throw new ForbiddenException({ maLoi: 'QR_KHONG_HOP_LE', thongBao: 'Mã QR không hợp lệ hoặc không thuộc buổi học này.' })
@@ -180,36 +180,36 @@ export class VanHanhDiemDanhService {
     try {
       return await this.prisma.$transaction(async tx => {
         await this.lockBuoi(tx, buoiId)
-        const { window } = await this.validatePublicToken(dto.token, 'QR', tx, new Date(), false)
-        const roster = await tx.danhSachThamGiaBuoiHoc.findUnique({
-          where: { maBuoi_maHoSo: { maBuoi: buoiId, maHoSo: profile.ma } },
+        const { window: cuaSoDiemDanh } = await this.validatePublicToken(dto.token, 'QR', tx, new Date(), false)
+        const danhSachThamGia = await tx.danhSachThamGiaBuoiHoc.findUnique({
+          where: { maBuoi_maHoSo: { maBuoi: buoiId, maHoSo: hoSo.ma } },
           select: { ma: true, trangThai: true, maChiBoSnapshot: true, tenChiBoSnapshot: true },
         })
-        if (!roster || roster.trangThai !== 'TRONG_DANH_SACH') throw new ConflictException({ maLoi: 'KHONG_THUOC_ROSTER', thongBao: 'Hồ sơ không nằm trong danh sách tham gia hiện hành của buổi học.' })
-        const pendingRequest = await tx.yeuCauDiemDanh.findFirst({ where: { maBuoi: buoiId, maHoSo: profile.ma, trangThai: { in: ['CHO_XAC_MINH', 'CHO_PHE_DUYET'] } } })
+        if (!danhSachThamGia || danhSachThamGia.trangThai !== 'TRONG_DANH_SACH') throw new ConflictException({ maLoi: 'KHONG_THUOC_ROSTER', thongBao: 'Hồ sơ không nằm trong danh sách tham gia hiện hành của buổi học.' })
+        const pendingRequest = await tx.yeuCauDiemDanh.findFirst({ where: { maBuoi: buoiId, maHoSo: hoSo.ma, trangThai: { in: ['CHO_XAC_MINH', 'CHO_PHE_DUYET'] } } })
         if (pendingRequest) {
-          if (pendingRequest.trangThai === 'CHO_PHE_DUYET' && pendingRequest.maCuaSo === window.ma) return { maBuoi: buoiId, maHoSo: profile.ma, maYeuCau: pendingRequest.ma, trangThai: pendingRequest.trangThai, choPheDuyet: true, daGuiTruocDo: true }
+          if (pendingRequest.trangThai === 'CHO_PHE_DUYET' && pendingRequest.maCuaSo === cuaSoDiemDanh.ma) return { maBuoi: buoiId, maHoSo: hoSo.ma, maYeuCau: pendingRequest.ma, trangThai: pendingRequest.trangThai, choPheDuyet: true, daGuiTruocDo: true }
           throw new ConflictException({ maLoi: 'YEU_CAU_DANG_CHO_XU_LY', thongBao: 'Hồ sơ đang có yêu cầu điểm danh chờ xử lý.' })
         }
-        const current = await tx.ketQuaDiemDanh.findUnique({ where: { maBuoi_maHoSo: { maBuoi: buoiId, maHoSo: profile.ma } } })
-        if (current?.trangThai === 'CO_MAT') return { maBuoi: buoiId, maHoSo: profile.ma, maKetQua: current.ma, ketQua: 'CO_MAT', version: current.version, choPheDuyet: false, khongThayDoi: true }
+        const current = await tx.ketQuaDiemDanh.findUnique({ where: { maBuoi_maHoSo: { maBuoi: buoiId, maHoSo: hoSo.ma } } })
+        if (current?.trangThai === 'CO_MAT') return { maBuoi: buoiId, maHoSo: hoSo.ma, maKetQua: current.ma, ketQua: 'CO_MAT', version: current.version, choPheDuyet: false, khongThayDoi: true }
         if (current) throw new ConflictException({ maLoi: 'KET_QUA_DA_TON_TAI', thongBao: 'Đã có kết quả điểm danh khác; vui lòng liên hệ người phụ trách để được xử lý.' })
 
         const now = new Date()
-        if (window.buoiHoc.yeuCauPheDuyet) {
+        if (cuaSoDiemDanh.buoiHoc.yeuCauPheDuyet) {
           const request = await tx.yeuCauDiemDanh.create({ data: {
-            maBuoi: buoiId, maCuaSo: window.ma, maHoSo: profile.ma, loaiYeuCau: 'TAO_MOI', ketQuaDuKien: 'CO_MAT',
-            trangThai: 'CHO_PHE_DUYET', hoVaTenDoiChieu: profile.hoVaTen, maDonViDoiChieu: roster.maChiBoSnapshot,
-            tenDonViDoiChieu: roster.tenChiBoSnapshot, namSinhDoiChieu: profile.thongTinCaNhan?.ngaySinh?.getUTCFullYear() ?? null,
+            maBuoi: buoiId, maCuaSo: cuaSoDiemDanh.ma, maHoSo: hoSo.ma, loaiYeuCau: 'TAO_MOI', ketQuaDuKien: 'CO_MAT',
+            trangThai: 'CHO_PHE_DUYET', hoVaTenDoiChieu: hoSo.hoVaTen, maDonViDoiChieu: danhSachThamGia.maChiBoSnapshot,
+            tenDonViDoiChieu: danhSachThamGia.tenChiBoSnapshot, namSinhDoiChieu: hoSo.thongTinCaNhan?.ngaySinh?.getUTCFullYear() ?? null,
           } })
-          await tx.nhatKyKiemToan.create({ data: { maNguoiThucHien: actor.maTaiKhoan, hanhDong: 'HOC_TAP_DIEM_DANH_TU_DIEM_DANH_GUI_DUYET', loaiDoiTuong: 'YEU_CAU_DIEM_DANH', maDoiTuong: request.ma, ketQua: 'THANH_CONG', duLieuSau: { maBuoi: buoiId, maHoSo: profile.ma, trangThai: 'CHO_PHE_DUYET' }, maTuongQuan: randomUUID(), diaChiIp: ip ?? undefined } })
-          return { maBuoi: buoiId, maHoSo: profile.ma, maYeuCau: request.ma, trangThai: request.trangThai, choPheDuyet: true, daGuiTruocDo: false }
+          await tx.nhatKyKiemToan.create({ data: { maNguoiThucHien: actor.maTaiKhoan, hanhDong: 'HOC_TAP_DIEM_DANH_TU_DIEM_DANH_GUI_DUYET', loaiDoiTuong: 'YEU_CAU_DIEM_DANH', maDoiTuong: request.ma, ketQua: 'THANH_CONG', duLieuSau: { maBuoi: buoiId, maHoSo: hoSo.ma, trangThai: 'CHO_PHE_DUYET' }, maTuongQuan: randomUUID(), diaChiIp: ip ?? undefined } })
+          return { maBuoi: buoiId, maHoSo: hoSo.ma, maYeuCau: request.ma, trangThai: request.trangThai, choPheDuyet: true, daGuiTruocDo: false }
         }
 
-        const result = await tx.ketQuaDiemDanh.create({ data: { maBuoi: buoiId, maHoSo: profile.ma, trangThai: 'CO_MAT', version: 1, maNguoiCapNhat: actor.maTaiKhoan, thoiDiemCapNhat: now, thoiDiemCoMat: now } })
-        await tx.lichSuDiemDanh.create({ data: { maBuoi: buoiId, maHoSo: profile.ma, ketQuaTruoc: null, ketQuaSau: 'CO_MAT', versionTruoc: null, versionSau: result.version, maNguoiThucHien: actor.maTaiKhoan, thoiDiem: now, maTuongQuan: randomUUID() } })
-        await tx.nhatKyKiemToan.create({ data: { maNguoiThucHien: actor.maTaiKhoan, hanhDong: 'HOC_TAP_DIEM_DANH_TU_DIEM_DANH', loaiDoiTuong: 'KET_QUA_DIEM_DANH', maDoiTuong: result.ma, ketQua: 'THANH_CONG', duLieuSau: { maBuoi: buoiId, maHoSo: profile.ma, ketQua: 'CO_MAT', version: result.version }, maTuongQuan: randomUUID(), diaChiIp: ip ?? undefined } })
-        return { maBuoi: buoiId, maHoSo: profile.ma, maKetQua: result.ma, ketQua: result.trangThai, version: result.version, choPheDuyet: false, khongThayDoi: false }
+        const result = await tx.ketQuaDiemDanh.create({ data: { maBuoi: buoiId, maHoSo: hoSo.ma, trangThai: 'CO_MAT', version: 1, maNguoiCapNhat: actor.maTaiKhoan, thoiDiemCapNhat: now, thoiDiemCoMat: now } })
+        await tx.lichSuDiemDanh.create({ data: { maBuoi: buoiId, maHoSo: hoSo.ma, ketQuaTruoc: null, ketQuaSau: 'CO_MAT', versionTruoc: null, versionSau: result.version, maNguoiThucHien: actor.maTaiKhoan, thoiDiem: now, maTuongQuan: randomUUID() } })
+        await tx.nhatKyKiemToan.create({ data: { maNguoiThucHien: actor.maTaiKhoan, hanhDong: 'HOC_TAP_DIEM_DANH_TU_DIEM_DANH', loaiDoiTuong: 'KET_QUA_DIEM_DANH', maDoiTuong: result.ma, ketQua: 'THANH_CONG', duLieuSau: { maBuoi: buoiId, maHoSo: hoSo.ma, ketQua: 'CO_MAT', version: result.version }, maTuongQuan: randomUUID(), diaChiIp: ip ?? undefined } })
+        return { maBuoi: buoiId, maHoSo: hoSo.ma, maKetQua: result.ma, ketQua: result.trangThai, version: result.version, choPheDuyet: false, khongThayDoi: false }
       }, { isolationLevel: Prisma.TransactionIsolationLevel.Serializable, maxWait: 5000, timeout: 15000 })
     } catch (error) {
       if (error instanceof Prisma.PrismaClientKnownRequestError && ['P2002', 'P2034'].includes(error.code)) throw new ConflictException({ maLoi: 'XUNG_DOT_DIEM_DANH', thongBao: 'Yêu cầu điểm danh vừa được xử lý ở thao tác khác; hãy tải lại trạng thái buổi học.' })
@@ -235,8 +235,8 @@ export class VanHanhDiemDanhService {
       return await this.prisma.$transaction(async tx => {
         await this.lockBuoi(tx, tokenPayload.maBuoi)
         const purpose: MucDichTokenDiemDanh = qrTokenPayload ? 'QR' : 'BIEU_MAU'
-        const { payload, window } = await this.validatePublicToken(dto.token, purpose, tx, now)
-        if (!window.choPhepBieuMau) throw new ForbiddenException({ maLoi: 'BIEU_MAU_CONG_KHAI_DANG_TAT', thongBao: 'Buổi học không tiếp nhận biểu mẫu công khai.' })
+        const { payload, window: cuaSoDiemDanh } = await this.validatePublicToken(dto.token, purpose, tx, now)
+        if (!cuaSoDiemDanh.choPhepBieuMau) throw new ForbiddenException({ maLoi: 'BIEU_MAU_CONG_KHAI_DANG_TAT', thongBao: 'Buổi học không tiếp nhận biểu mẫu công khai.' })
         const currentKey = baseCandidates[0]
         if (!currentKey) throw new ConflictException({ maLoi: 'KHOA_DIEM_DANH_KHONG_HOP_LE', thongBao: 'Không thể bảo vệ yêu cầu gửi.' })
         await tx.$queryRaw`SELECT pg_advisory_xact_lock(hashtextextended(${`${payload.maBuoi}:${currentKey.hash}`}, 0))`
@@ -254,15 +254,15 @@ export class VanHanhDiemDanhService {
         if (duplicateBase || duplicateCccd) return ack
         const validUnit = await tx.donViToChuc.findFirst({ where: { ma: dto.maChiBo, loaiDonVi: 'CHI_BO', trangThai: 'DANG_HOAT_DONG', phamViBuoiHocNghiQuyet: { some: { maBuoi: payload.maBuoi } } }, include: { tenDonVi: { where: { ngayHieuLucTu: { lte: now }, OR: [{ ngayHieuLucDen: null }, { ngayHieuLucDen: { gt: now } }] }, orderBy: { ngayHieuLucTu: 'desc' }, take: 1 } } })
         if (!validUnit?.tenDonVi[0]) throw new BadRequestException({ maLoi: 'CHI_BO_KHONG_HOP_LE', thongBao: 'Chi bộ không có trong danh sách được phép của buổi học.' })
-        let matchedProfileId: string | null = null
+        let maHoSoDoiChieu: string | null = null
         const matches = await tx.hoSoDangVien.findMany({ where: { hoVaTen: { equals: dto.hoVaTen, mode: 'insensitive' }, trangThai: 'DANG_HOAT_DONG', trangThaiDangVien: { in: ['DU_BI', 'CHINH_THUC'] }, lichSuDonVi: { some: { maChiBo: dto.maChiBo, ngayHieuLucTu: { lte: now }, OR: [{ ngayHieuLucDen: null }, { ngayHieuLucDen: { gt: now } }] } } }, take: 50, select: { ma: true, thongTinCaNhan: { select: { ngaySinh: true, soCccd: true } }, danhSachThamGiaNghiQuyet: { where: { maBuoi: payload.maBuoi, trangThai: 'TRONG_DANH_SACH' }, select: { ma: true } } } })
         const candidates = matches.filter(row => row.thongTinCaNhan?.ngaySinh?.getUTCFullYear() === dto.namSinh && (!dto.cccd || row.thongTinCaNhan.soCccd === dto.cccd))
         const candidate = candidates[0]
-        if (candidate && candidates.length === 1 && candidate.danhSachThamGiaNghiQuyet.length === 1) matchedProfileId = candidate.ma
+        if (candidate && candidates.length === 1 && candidate.danhSachThamGiaNghiQuyet.length === 1) maHoSoDoiChieu = candidate.ma
         const cccd = cccdCandidates.find(item => item.version === currentKey.version)
         const idHash = idempotencyCandidates.find(item => item.version === currentKey.version)?.hash
         if (!idHash) throw new ConflictException({ maLoi: 'KHOA_DIEM_DANH_KHONG_HOP_LE', thongBao: 'Không thể bảo vệ yêu cầu gửi.' })
-        await tx.yeuCauDiemDanh.create({ data: { maBuoi: payload.maBuoi, maCuaSo: window.ma, maHoSo: matchedProfileId, loaiYeuCau: 'TAO_MOI', ketQuaDuKien: 'CO_MAT', trangThai: 'CHO_XAC_MINH', hoVaTenDoiChieu: dto.hoVaTen.trim().replace(/\s+/g, ' '), maDonViDoiChieu: dto.maChiBo, tenDonViDoiChieu: validUnit.tenDonVi[0].ten, namSinhDoiChieu: dto.namSinh, cccd: dto.cccd ?? null, idempotencyHash: idHash, dauVanTayCoBanBam: currentKey.hash, dauVanTayCccdBam: cccd?.hash ?? null, phienBanKhoaBam: currentKey.version } })
+        await tx.yeuCauDiemDanh.create({ data: { maBuoi: payload.maBuoi, maCuaSo: cuaSoDiemDanh.ma, maHoSo: maHoSoDoiChieu, loaiYeuCau: 'TAO_MOI', ketQuaDuKien: 'CO_MAT', trangThai: 'CHO_XAC_MINH', hoVaTenDoiChieu: dto.hoVaTen.trim().replace(/\s+/g, ' '), maDonViDoiChieu: dto.maChiBo, tenDonViDoiChieu: validUnit.tenDonVi[0].ten, namSinhDoiChieu: dto.namSinh, cccd: dto.cccd ?? null, idempotencyHash: idHash, dauVanTayCoBanBam: currentKey.hash, dauVanTayCccdBam: cccd?.hash ?? null, phienBanKhoaBam: currentKey.version } })
         return ack
       }, { isolationLevel: Prisma.TransactionIsolationLevel.ReadCommitted, maxWait: 5000, timeout: 15000 })
     } catch (error) {

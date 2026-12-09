@@ -9,16 +9,16 @@ import { BamMatKhauService } from '../xac-thuc'
 import type { TaiKhoanDaXacThuc } from '../xac-thuc'
 import { PhanQuyenService } from '../phan-quyen'
 import { DataTransferService } from '../data-transfer'
-import { demQuanTriVienToanHeThongHopLe, khoaKiemTraQuanTriVienCuoi, systemAdministratorRoleCode } from '../phan-quyen'
+import { demQuanTriVienToanHeThongHopLe, khoaKiemTraQuanTriVienCuoi, maVaiTroQuanTriHeThong } from '../phan-quyen'
 import { DanhSachTaiKhoanDto, DoiTrangThaiTaiKhoanDto, LienKetHoSoDto, SuaTaiKhoanDto, TaoTaiKhoanDto, TimHoSoChuaLienKetDto } from './tai-khoan.dto'
 
 const statusValues = ['DANG_HOAT_DONG', 'TAM_KHOA', 'NGUNG_HOAT_DONG'] as const
 const nowFilter = (now: Date) => ({ ngayHieuLucTu: { lte: now }, OR: [{ ngayHieuLucDen: null }, { ngayHieuLucDen: { gt: now } }] })
-const activeAssignmentFilter = (now: Date) => ({ ...nowFilter(now), thuHoiLuc: null })
+const boLocPhanCongHieuLuc = (now: Date) => ({ ...nowFilter(now), thuHoiLuc: null })
 
 @Injectable()
 export class TaiKhoanService {
-  private readonly importSessions = new Map<string, { actor: string; expiresAt: number; mode: 'LIEN_KET_HO_SO' | 'DOC_LAP'; rows: { row: number; dto: Omit<TaoTaiKhoanDto, 'matKhauBanDau'>; passwordHash: string; login: string; email: string | null }[] }>()
+  private readonly cacPhienNhap = new Map<string, { actor: string; expiresAt: number; mode: 'LIEN_KET_HO_SO' | 'DOC_LAP'; rows: { row: number; dto: Omit<TaoTaiKhoanDto, 'matKhauBanDau'>; matKhauBam: string; login: string; email: string | null }[] }>()
   private readonly importsInProgress = new Set<string>()
   constructor(
     @Inject(DichVuPrisma) private readonly prisma: DichVuPrisma,
@@ -36,28 +36,28 @@ export class TaiKhoanService {
     if (ids && ids.length === 0) return { duLieu: [], phanTrang: { trang, gioiHan, tongSo: 0 }, thongKe: this.thongKeRong(), thongKePhanQuyen: this.thongKePhanQuyenRong(), danhMucChiBo: [] }
     const now = new Date()
     const scopeWhere: Prisma.TaiKhoanNguoiDungWhereInput = ids ? { ma: { in: ids } } : {}
-    const assignmentFilters: Prisma.TaiKhoanNguoiDungWhereInput[] = []
-    if (query.coPhanCong === 'CO') assignmentFilters.push({ phanCongVaiTroDuocGan: { some: activeAssignmentFilter(now) } })
-    if (query.coPhanCong === 'KHONG') assignmentFilters.push({ phanCongVaiTroDuocGan: { none: activeAssignmentFilter(now) } })
-    if (query.maVaiTro) assignmentFilters.push({ phanCongVaiTroDuocGan: { some: { ...activeAssignmentFilter(now), maVaiTro: query.maVaiTro } } })
-    const accountConditions: Prisma.TaiKhoanNguoiDungWhereInput[] = []
-    if (query.maTaiKhoan) accountConditions.push({ ma: query.maTaiKhoan })
-    if (query.tuKhoa?.trim()) accountConditions.push({ OR: [
+    const cacBoLocPhanCong: Prisma.TaiKhoanNguoiDungWhereInput[] = []
+    if (query.coPhanCong === 'CO') cacBoLocPhanCong.push({ phanCongVaiTroDuocGan: { some: boLocPhanCongHieuLuc(now) } })
+    if (query.coPhanCong === 'KHONG') cacBoLocPhanCong.push({ phanCongVaiTroDuocGan: { none: boLocPhanCongHieuLuc(now) } })
+    if (query.maVaiTro) cacBoLocPhanCong.push({ phanCongVaiTroDuocGan: { some: { ...boLocPhanCongHieuLuc(now), maVaiTro: query.maVaiTro } } })
+    const dieuKienTaiKhoan: Prisma.TaiKhoanNguoiDungWhereInput[] = []
+    if (query.maTaiKhoan) dieuKienTaiKhoan.push({ ma: query.maTaiKhoan })
+    if (query.tuKhoa?.trim()) dieuKienTaiKhoan.push({ OR: [
         { tenDangNhap: { contains: query.tuKhoa.trim(), mode: 'insensitive' } },
         { email: { contains: query.tuKhoa.trim(), mode: 'insensitive' } },
         { hoSoDangVien: { is: { hoVaTen: { contains: query.tuKhoa.trim(), mode: 'insensitive' } } } },
       ] })
-    if (query.trangThai === 'TAM_KHOA_HOAC_NGUNG_HOAT_DONG') accountConditions.push({ trangThai: { in: ['TAM_KHOA', 'NGUNG_HOAT_DONG'] } })
-    else if (query.trangThai) accountConditions.push({ trangThai: query.trangThai })
-    if (query.tinhTrangLienKet === 'DA_LIEN_KET') accountConditions.push({ hoSoDangVien: { isNot: null } })
-    if (query.tinhTrangLienKet === 'CHUA_LIEN_KET') accountConditions.push({ hoSoDangVien: { is: null } })
-    if (query.maChiBo) accountConditions.push({ hoSoDangVien: { is: { lichSuDonVi: { some: { AND: [nowFilter(now), { maChiBo: query.maChiBo }] } } } } })
-    accountConditions.push(...assignmentFilters)
+    if (query.trangThai === 'TAM_KHOA_HOAC_NGUNG_HOAT_DONG') dieuKienTaiKhoan.push({ trangThai: { in: ['TAM_KHOA', 'NGUNG_HOAT_DONG'] } })
+    else if (query.trangThai) dieuKienTaiKhoan.push({ trangThai: query.trangThai })
+    if (query.tinhTrangLienKet === 'DA_LIEN_KET') dieuKienTaiKhoan.push({ hoSoDangVien: { isNot: null } })
+    if (query.tinhTrangLienKet === 'CHUA_LIEN_KET') dieuKienTaiKhoan.push({ hoSoDangVien: { is: null } })
+    if (query.maChiBo) dieuKienTaiKhoan.push({ hoSoDangVien: { is: { lichSuDonVi: { some: { AND: [nowFilter(now), { maChiBo: query.maChiBo }] } } } } })
+    dieuKienTaiKhoan.push(...cacBoLocPhanCong)
     const base: Prisma.TaiKhoanNguoiDungWhereInput = {
       ...(ids ? { ma: { in: ids } } : {}),
-      ...(accountConditions.length ? { AND: accountConditions } : {}),
+      ...(dieuKienTaiKhoan.length ? { AND: dieuKienTaiKhoan } : {}),
     }
-    const [total, accounts, statusCounts, unlinked, totalInScope, assignedInScope, expiringAssignments, branchRows] = await Promise.all([
+    const [total, cacTaiKhoan, statusCounts, unlinked, totalInScope, assignedInScope, cacPhanCongSapHetHan, cacDongChiBo] = await Promise.all([
       this.prisma.taiKhoanNguoiDung.count({ where: base }),
       this.prisma.taiKhoanNguoiDung.findMany({
         where: base,
@@ -80,7 +80,7 @@ export class TaiKhoanService {
             },
           } },
           phanCongVaiTroDuocGan: {
-            where: activeAssignmentFilter(now),
+            where: boLocPhanCongHieuLuc(now),
             select: {
               ma: true, maVaiTro: true, loaiPhamVi: true, maDonViGoc: true, ngayHieuLucTu: true, ngayHieuLucDen: true,
               donViGoc: { select: { ma: true, maDinhDanh: true, tenDonVi: { where: { ngayHieuLucTu: { lte: now }, OR: [{ ngayHieuLucDen: null }, { ngayHieuLucDen: { gt: now } }] }, take: 1, select: { ten: true } } } },
@@ -99,8 +99,8 @@ export class TaiKhoanService {
       this.prisma.taiKhoanNguoiDung.groupBy({ by: ['trangThai'], where: scopeWhere, _count: { _all: true } }),
       this.prisma.taiKhoanNguoiDung.count({ where: { ...scopeWhere, hoSoDangVien: { is: null } } }),
       this.prisma.taiKhoanNguoiDung.count({ where: scopeWhere }),
-      this.prisma.taiKhoanNguoiDung.count({ where: { ...scopeWhere, phanCongVaiTroDuocGan: { some: activeAssignmentFilter(now) } } }),
-      this.prisma.phanCongVaiTro.count({ where: { ...(ids ? { maTaiKhoan: { in: ids } } : {}), ...activeAssignmentFilter(now), ngayHieuLucDen: { gt: now, lte: new Date(now.getTime() + 30 * 24 * 60 * 60 * 1000) } } }),
+      this.prisma.taiKhoanNguoiDung.count({ where: { ...scopeWhere, phanCongVaiTroDuocGan: { some: boLocPhanCongHieuLuc(now) } } }),
+      this.prisma.phanCongVaiTro.count({ where: { ...(ids ? { maTaiKhoan: { in: ids } } : {}), ...boLocPhanCongHieuLuc(now), ngayHieuLucDen: { gt: now, lte: new Date(now.getTime() + 30 * 24 * 60 * 60 * 1000) } } }),
       this.prisma.lichSuDonViDangVien.findMany({
         where: { ...nowFilter(now), hoSoDangVien: { is: { maTaiKhoan: ids ? { in: ids } : { not: null } } } },
         distinct: ['maChiBo'],
@@ -109,22 +109,22 @@ export class TaiKhoanService {
       }),
     ])
     const counts = new Map(statusCounts.map(({ trangThai, _count }) => [trangThai, _count._all]))
-    const profileIds = accounts.flatMap((row) => row.hoSoDangVien ? [row.hoSoDangVien.ma] : [])
-    const cccdPermission = await Promise.all(profileIds.map(async (id) => await this.coQuyen(actor, 'HO_SO_CA_NHAN_XEM', id) ? id : null))
-    const visibleProfileIds = cccdPermission.filter((id): id is string => id !== null)
-    const cccdRows = visibleProfileIds.length
-      ? await this.prisma.thongTinCaNhanDangVien.findMany({ where: { maHoSo: { in: visibleProfileIds } }, select: { maHoSo: true, soCccd: true } })
+    const cacMaHoSo = cacTaiKhoan.flatMap((row) => row.hoSoDangVien ? [row.hoSoDangVien.ma] : [])
+    const quyenXemCccd = await Promise.all(cacMaHoSo.map(async (id) => await this.coQuyen(actor, 'HO_SO_CA_NHAN_XEM', id) ? id : null))
+    const cacMaHoSoDuocXem = quyenXemCccd.filter((id): id is string => id !== null)
+    const cccdRows = cacMaHoSoDuocXem.length
+      ? await this.prisma.thongTinCaNhanDangVien.findMany({ where: { maHoSo: { in: cacMaHoSoDuocXem } }, select: { maHoSo: true, soCccd: true } })
       : []
-    const cccdByProfile = new Map(cccdRows.map(({ maHoSo, soCccd }) => [maHoSo, soCccd]))
+    const cccdTheoHoSo = new Map(cccdRows.map(({ maHoSo, soCccd }) => [maHoSo, soCccd]))
     return {
-      duLieu: accounts.map((row) => ({
+      duLieu: cacTaiKhoan.map((row) => ({
         maTaiKhoan: row.ma, tenDangNhap: row.tenDangNhap, email: row.email, trangThai: row.trangThai, ngayTao: row.ngayTao, ngayCapNhat: row.ngayCapNhat, khoaDen: row.khoaDen, doiMatKhauLanDau: row.doiMatKhauLanDau,
-        hoSoDangVien: row.hoSoDangVien ? { ma: row.hoSoDangVien.ma, maHoSoNoiBo: row.hoSoDangVien.maHoSoNoiBo, hoVaTen: row.hoSoDangVien.hoVaTen, trangThai: row.hoSoDangVien.trangThai, cccd: cccdByProfile.get(row.hoSoDangVien.ma) ?? null, coQuyenXemCccd: visibleProfileIds.includes(row.hoSoDangVien.ma), chiBoHienTai: row.hoSoDangVien.lichSuDonVi[0]?.chiBo.tenDonVi[0]?.ten ?? row.hoSoDangVien.lichSuDonVi[0]?.chiBo.maDinhDanh ?? null, maChiBoHienTai: row.hoSoDangVien.lichSuDonVi[0]?.chiBo.ma ?? null } : null,
+        hoSoDangVien: row.hoSoDangVien ? { ma: row.hoSoDangVien.ma, maHoSoNoiBo: row.hoSoDangVien.maHoSoNoiBo, hoVaTen: row.hoSoDangVien.hoVaTen, trangThai: row.hoSoDangVien.trangThai, cccd: cccdTheoHoSo.get(row.hoSoDangVien.ma) ?? null, coQuyenXemCccd: cacMaHoSoDuocXem.includes(row.hoSoDangVien.ma), chiBoHienTai: row.hoSoDangVien.lichSuDonVi[0]?.chiBo.tenDonVi[0]?.ten ?? row.hoSoDangVien.lichSuDonVi[0]?.chiBo.maDinhDanh ?? null, maChiBoHienTai: row.hoSoDangVien.lichSuDonVi[0]?.chiBo.ma ?? null } : null,
         hoVaTen: row.hoSoDangVien?.hoVaTen ?? null,
         chiBoHienTai: row.hoSoDangVien?.lichSuDonVi[0]?.chiBo.tenDonVi[0]?.ten ?? row.hoSoDangVien?.lichSuDonVi[0]?.chiBo.maDinhDanh ?? null,
         maChiBoHienTai: row.hoSoDangVien?.lichSuDonVi[0]?.chiBo.ma ?? null,
         vaiTroDangPhanCong: row.phanCongVaiTroDuocGan.map(({ vaiTro }) => vaiTro.ten),
-        phamViPhanCong: row.phanCongVaiTroDuocGan.map((assignment) => ({ maPhanCong: assignment.ma, maVaiTro: assignment.maVaiTro, maDinhDanhVaiTro: assignment.vaiTro.maDinhDanh, tenVaiTro: assignment.vaiTro.ten, loaiPhamVi: assignment.loaiPhamVi, maDonViGoc: assignment.maDonViGoc, tenDonViGoc: assignment.donViGoc?.tenDonVi[0]?.ten ?? assignment.donViGoc?.maDinhDanh ?? null, ngayHieuLucTu: assignment.ngayHieuLucTu, ngayHieuLucDen: assignment.ngayHieuLucDen, danhSachMaDonVi: assignment.phamViDonViChiDinh.map((item) => item.donVi.ma), donViChiDinh: assignment.phamViDonViChiDinh.map((item) => item.donVi.tenDonVi[0]?.ten ?? item.donVi.maDinhDanh ?? item.donVi.ma) })),
+        phamViPhanCong: row.phanCongVaiTroDuocGan.map((phanCong) => ({ maPhanCong: phanCong.ma, maVaiTro: phanCong.maVaiTro, maDinhDanhVaiTro: phanCong.vaiTro.maDinhDanh, tenVaiTro: phanCong.vaiTro.ten, loaiPhamVi: phanCong.loaiPhamVi, maDonViGoc: phanCong.maDonViGoc, tenDonViGoc: phanCong.donViGoc?.tenDonVi[0]?.ten ?? phanCong.donViGoc?.maDinhDanh ?? null, ngayHieuLucTu: phanCong.ngayHieuLucTu, ngayHieuLucDen: phanCong.ngayHieuLucDen, danhSachMaDonVi: phanCong.phamViDonViChiDinh.map((item) => item.donVi.ma), donViChiDinh: phanCong.phamViDonViChiDinh.map((item) => item.donVi.tenDonVi[0]?.ten ?? item.donVi.maDinhDanh ?? item.donVi.ma) })),
         soPhanCongHieuLuc: row.phanCongVaiTroDuocGan.length,
         dangNhapCuoiLuc: row.dangNhapCuoiLuc,
       })),
@@ -135,24 +135,24 @@ export class TaiKhoanService {
         khoaHoacVoHieuHoa: (counts.get('TAM_KHOA') ?? 0) + (counts.get('NGUNG_HOAT_DONG') ?? 0),
         chuaLienKetHoSo: unlinked,
       },
-      thongKePhanQuyen: { tongTaiKhoan: totalInScope, daPhanQuyen: assignedInScope, chuaPhanQuyen: Math.max(0, totalInScope - assignedInScope), sapHetHan: expiringAssignments },
-      danhMucChiBo: branchRows.map(({ maChiBo, chiBo }) => ({ ma: maChiBo, ten: chiBo.tenDonVi[0]?.ten ?? chiBo.maDinhDanh })),
+      thongKePhanQuyen: { tongTaiKhoan: totalInScope, daPhanQuyen: assignedInScope, chuaPhanQuyen: Math.max(0, totalInScope - assignedInScope), sapHetHan: cacPhanCongSapHetHan },
+      danhMucChiBo: cacDongChiBo.map(({ maChiBo, chiBo }) => ({ ma: maChiBo, ten: chiBo.tenDonVi[0]?.ten ?? chiBo.maDinhDanh })),
     }
   }
 
   async chiTiet(actor: TaiKhoanDaXacThuc, maTaiKhoan: string) {
     await this.kiemTraTaiKhoanTrongPhamVi(actor, maTaiKhoan)
-    const account = await this.prisma.taiKhoanNguoiDung.findUnique({
+    const taiKhoan = await this.prisma.taiKhoanNguoiDung.findUnique({
       where: { ma: maTaiKhoan },
       select: { ma: true, tenDangNhap: true, email: true, trangThai: true, dangNhapCuoiLuc: true, doiMatKhauLanDau: true, ngayTao: true, ngayCapNhat: true, khoaDen: true,
         hoSoDangVien: { select: { ma: true } } },
     })
-    if (!account) throw this.notFound()
+    if (!taiKhoan) throw this.notFound()
     let hoSoDangVien: Record<string, unknown> | null = null
-    if (account.hoSoDangVien && await this.coQuyen(actor, 'HO_SO_DANG_VIEN_XEM_TONG_QUAN', account.hoSoDangVien.ma)) {
+    if (taiKhoan.hoSoDangVien && await this.coQuyen(actor, 'HO_SO_DANG_VIEN_XEM_TONG_QUAN', taiKhoan.hoSoDangVien.ma)) {
       const now = new Date()
-      const caNhanDuocXem = await this.coQuyen(actor, 'HO_SO_CA_NHAN_XEM', account.hoSoDangVien.ma)
-      const profile = await this.prisma.hoSoDangVien.findUnique({ where: { ma: account.hoSoDangVien.ma }, select: {
+      const caNhanDuocXem = await this.coQuyen(actor, 'HO_SO_CA_NHAN_XEM', taiKhoan.hoSoDangVien.ma)
+      const hoSo = await this.prisma.hoSoDangVien.findUnique({ where: { ma: taiKhoan.hoSoDangVien.ma }, select: {
         ma: true, maHoSoNoiBo: true, hoVaTen: true, trangThai: true,
         thongTinCaNhan: caNhanDuocXem ? { select: { ngaySinh: true, soCccd: true } } : false,
         lichSuDonVi: { where: nowFilter(now), take: 1, select: {
@@ -161,11 +161,11 @@ export class TaiKhoanService {
           to: { select: { maDinhDanh: true, tenDonVi: { where: nowFilter(now), take: 1, select: { ten: true } } } },
         } },
       } })
-      if (profile) {
-        const currentUnit = profile.lichSuDonVi[0]
+      if (hoSo) {
+        const currentUnit = hoSo.lichSuDonVi[0]
         hoSoDangVien = {
-          ma: profile.ma, maHoSoNoiBo: profile.maHoSoNoiBo, hoVaTen: profile.hoVaTen, trangThai: profile.trangThai, coQuyenXemCccd: caNhanDuocXem,
-          ngaySinh: profile.thongTinCaNhan?.ngaySinh ?? null, cccd: profile.thongTinCaNhan?.soCccd ?? null,
+          ma: hoSo.ma, maHoSoNoiBo: hoSo.maHoSoNoiBo, hoVaTen: hoSo.hoVaTen, trangThai: hoSo.trangThai, coQuyenXemCccd: caNhanDuocXem,
+          ngaySinh: hoSo.thongTinCaNhan?.ngaySinh ?? null, cccd: hoSo.thongTinCaNhan?.soCccd ?? null,
           chiBoHienTai: currentUnit?.chiBo.tenDonVi[0]?.ten ?? currentUnit?.chiBo.maDinhDanh ?? null,
           maChiBoHienTai: currentUnit?.maChiBo ?? null,
           toHienTai: currentUnit?.to ? currentUnit.to.tenDonVi[0]?.ten ?? currentUnit.to.maDinhDanh : null,
@@ -178,7 +178,7 @@ export class TaiKhoanService {
       await this.phanQuyen.kiemTra(actor.maTaiKhoan, 'NHAT_KY_BAO_MAT_XEM', {}, actor.maPhien)
       phienDangNhap = await this.prisma.phienDangNhap.findMany({ where: { maTaiKhoan, thuHoiLuc: null, hetHanLuc: { gt: new Date() } }, orderBy: { ngayTao: 'desc' }, take: 20, select: { ngayTao: true, hetHanLuc: true, diaChiIp: true } })
     } catch (error) { if (!(error instanceof ForbiddenException)) throw error }
-    return { ...account, maTaiKhoan: account.ma, daLienKetHoSo: Boolean(account.hoSoDangVien), hoSoDangVien, phienDangNhap }
+    return { ...taiKhoan, maTaiKhoan: taiKhoan.ma, daLienKetHoSo: Boolean(taiKhoan.hoSoDangVien), hoSoDangVien, phienDangNhap }
   }
 
   async taoMauNhap(actor: TaiKhoanDaXacThuc, mode: 'LIEN_KET_HO_SO' | 'DOC_LAP') {
@@ -211,7 +211,7 @@ export class TaiKhoanService {
   }
 
   async kiemTraNhap(actor: TaiKhoanDaXacThuc, file: { buffer: Buffer; originalname: string; size: number } | undefined, mode: 'LIEN_KET_HO_SO' | 'DOC_LAP') {
-    for (const [key, session] of this.importSessions) if (session.expiresAt < Date.now()) this.importSessions.delete(key)
+    for (const [key, phienNhap] of this.cacPhienNhap) if (phienNhap.expiresAt < Date.now()) this.cacPhienNhap.delete(key)
     await this.phanQuyen.kiemTraQuyenDuocPhanCong(actor.maTaiKhoan, 'TAI_KHOAN_TAO', actor.maPhien)
     if (!file || file.size > 5 * 1024 * 1024 || !file.originalname.toLocaleLowerCase('vi-VN').endsWith('.xlsx')) throw new BadRequestException({ maLoi: 'TEP_KHONG_HOP_LE', thongBao: 'Chọn tệp .xlsx hợp lệ, tối đa 5 MB.' })
     const workbook = await this.transfer.read(file.buffer)
@@ -240,16 +240,16 @@ export class TaiKhoanService {
       const row = sheet.getRow(rowNumber)
       if (headers.every((_, index) => row.getCell(index + 1).value === null || row.getCell(index + 1).value === undefined || row.getCell(index + 1).value === '')) continue
       const offset = mode === 'LIEN_KET_HO_SO' ? 1 : 0
-      const profileCode = mode === 'LIEN_KET_HO_SO' ? cellText(row, 1, 'Mã hồ sơ nội bộ') : ''
+      const maHoSoNghiepVu = mode === 'LIEN_KET_HO_SO' ? cellText(row, 1, 'Mã hồ sơ nội bộ') : ''
       const login = cellText(row, offset + 1, 'Tên đăng nhập')
       const emailInput = cellText(row, offset + 2, 'Email đăng nhập')
-      const password = cellText(row, offset + 3, 'Mật khẩu khởi tạo')
+      const matKhau = cellText(row, offset + 3, 'Mật khẩu khởi tạo')
       const statusRaw = cellText(row, offset + 4, 'Trạng thái ban đầu').toLocaleUpperCase('en-US')
-      if (mode === 'LIEN_KET_HO_SO' && !profileCode) errors.push({ row: rowNumber, field: 'Mã hồ sơ nội bộ', message: 'Nhập mã hồ sơ Đảng viên cần liên kết.' })
+      if (mode === 'LIEN_KET_HO_SO' && !maHoSoNghiepVu) errors.push({ row: rowNumber, field: 'Mã hồ sơ nội bộ', message: 'Nhập mã hồ sơ Đảng viên cần liên kết.' })
       if (!login) errors.push({ row: rowNumber, field: 'Tên đăng nhập', message: 'Chưa nhập tên đăng nhập.' })
-      if (!password) errors.push({ row: rowNumber, field: 'Mật khẩu khởi tạo', message: 'Chưa nhập mật khẩu khởi tạo.' })
+      if (!matKhau) errors.push({ row: rowNumber, field: 'Mật khẩu khởi tạo', message: 'Chưa nhập mật khẩu khởi tạo.' })
       if (statusRaw && !statusValues.includes(statusRaw as typeof statusValues[number])) errors.push({ row: rowNumber, field: 'Trạng thái ban đầu', message: 'Trạng thái không hợp lệ. Chọn DANG_HOAT_DONG, TAM_KHOA hoặc NGUNG_HOAT_DONG.' })
-      const dto = plainToInstance(TaoTaiKhoanDto, { tenDangNhap: login, ...(emailInput ? { email: emailInput } : {}), matKhauBanDau: password, ...(statusRaw ? { trangThai: statusRaw } : {}) })
+      const dto = plainToInstance(TaoTaiKhoanDto, { tenDangNhap: login, ...(emailInput ? { email: emailInput } : {}), matKhauBanDau: matKhau, ...(statusRaw ? { trangThai: statusRaw } : {}) })
       const dtoErrors = await validate(dto)
       for (const issue of dtoErrors) {
         const field = issue.property === 'tenDangNhap' ? 'Tên đăng nhập' : issue.property === 'email' ? 'Email đăng nhập' : issue.property === 'matKhauBanDau' ? 'Mật khẩu khởi tạo' : issue.property === 'trangThai' ? 'Trạng thái ban đầu' : issue.property
@@ -261,7 +261,7 @@ export class TaiKhoanService {
         try { await this.phanQuyen.kiemTraQuyenDuocPhanCong(actor.maTaiKhoan, 'TAI_KHOAN_KHOA_MO_KHOA', actor.maPhien) }
         catch (error) { if (error instanceof ForbiddenException) errors.push({ row: rowNumber, field: 'Trạng thái ban đầu', message: 'Bạn không có quyền tạo tài khoản ở trạng thái bị khóa hoặc ngừng hoạt động.' }); else throw error }
       }
-      candidates.push({ row: rowNumber, dto: { ...dto, ...(mode === 'LIEN_KET_HO_SO' ? { maHoSoNoiBo: profileCode } : {}) } as TaoTaiKhoanDto & { maHoSoNoiBo?: string }, login, email: emailInput || null, trangThaiNhap: statusRaw })
+      candidates.push({ row: rowNumber, dto: { ...dto, ...(mode === 'LIEN_KET_HO_SO' ? { maHoSoNoiBo: maHoSoNghiepVu } : {}) } as TaoTaiKhoanDto & { maHoSoNoiBo?: string }, login, email: emailInput || null, trangThaiNhap: statusRaw })
     }
     const fileErrors = !candidates.length && !errors.length
       ? [{ field: 'Tệp', message: 'Tệp chưa có dòng tài khoản.' }]
@@ -279,10 +279,10 @@ export class TaiKhoanService {
       this.prisma.taiKhoanNguoiDung.findMany({ where: { tenDangNhap: { in: [...loginRows.keys()] } }, select: { tenDangNhap: true } }),
       this.prisma.taiKhoanNguoiDung.findMany({ where: { email: { in: [...emailRows.keys()] } }, select: { email: true } }),
     ])
-    for (const account of existingLogins) for (const row of loginRows.get(clean(account.tenDangNhap)) ?? []) { errors.push({ row, field: 'Tên đăng nhập', message: 'Tên đăng nhập đã tồn tại trong hệ thống.' }); existingRows.add(row) }
-    for (const account of existingEmails) if (account.email) for (const row of emailRows.get(clean(account.email)) ?? []) { errors.push({ row, field: 'Email đăng nhập', message: 'Email đã tồn tại trong hệ thống.' }); existingRows.add(row) }
+    for (const taiKhoan of existingLogins) for (const row of loginRows.get(clean(taiKhoan.tenDangNhap)) ?? []) { errors.push({ row, field: 'Tên đăng nhập', message: 'Tên đăng nhập đã tồn tại trong hệ thống.' }); existingRows.add(row) }
+    for (const taiKhoan of existingEmails) if (taiKhoan.email) for (const row of emailRows.get(clean(taiKhoan.email)) ?? []) { errors.push({ row, field: 'Email đăng nhập', message: 'Email đã tồn tại trong hệ thống.' }); existingRows.add(row) }
 
-    const profilesByCode = new Map<string, string>()
+    const hoSoTheoMaNghiepVu = new Map<string, string>()
     if (mode === 'LIEN_KET_HO_SO') {
       const codes = [...new Set(candidates.map((item) => (item.dto as TaoTaiKhoanDto & { maHoSoNoiBo?: string }).maHoSoNoiBo).filter((item): item is string => Boolean(item)))]
       const codeRows = new Map<string, number[]>()
@@ -291,16 +291,16 @@ export class TaiKhoanService {
         if (code) codeRows.set(code, [...(codeRows.get(code) ?? []), candidate.row])
       }
       for (const rows of codeRows.values()) if (rows.length > 1) for (const row of rows) errors.push({ row, field: 'Mã hồ sơ nội bộ', message: 'Mã hồ sơ bị lặp trong tệp; mỗi hồ sơ chỉ được liên kết với một tài khoản.' })
-      const profiles = await this.prisma.hoSoDangVien.findMany({ where: { maHoSoNoiBo: { in: codes } }, select: { ma: true, maHoSoNoiBo: true, maTaiKhoan: true } })
-      for (const profile of profiles) profilesByCode.set(profile.maHoSoNoiBo, profile.ma)
+      const cacHoSo = await this.prisma.hoSoDangVien.findMany({ where: { maHoSoNoiBo: { in: codes } }, select: { ma: true, maHoSoNoiBo: true, maTaiKhoan: true } })
+      for (const hoSo of cacHoSo) hoSoTheoMaNghiepVu.set(hoSo.maHoSoNoiBo, hoSo.ma)
       for (const candidate of candidates) {
         const code = (candidate.dto as TaoTaiKhoanDto & { maHoSoNoiBo?: string }).maHoSoNoiBo ?? ''
-        const profileId = profilesByCode.get(code)
-        if (!profileId) errors.push({ row: candidate.row, field: 'Mã hồ sơ nội bộ', message: 'Không tìm thấy hồ sơ Đảng viên tương ứng.' })
+        const maHoSo = hoSoTheoMaNghiepVu.get(code)
+        if (!maHoSo) errors.push({ row: candidate.row, field: 'Mã hồ sơ nội bộ', message: 'Không tìm thấy hồ sơ Đảng viên tương ứng.' })
         else {
-          const profile = profiles.find(({ ma }) => ma === profileId)
-          if (profile?.maTaiKhoan) { errors.push({ row: candidate.row, field: 'Mã hồ sơ nội bộ', message: 'Hồ sơ Đảng viên này đã được liên kết với tài khoản khác.' }); existingRows.add(candidate.row) }
-          else try { await this.phanQuyen.kiemTra(actor.maTaiKhoan, 'TAI_KHOAN_LIEN_KET_HO_SO', { maHoSo: profileId }, actor.maPhien) }
+          const hoSo = cacHoSo.find(({ ma }) => ma === maHoSo)
+          if (hoSo?.maTaiKhoan) { errors.push({ row: candidate.row, field: 'Mã hồ sơ nội bộ', message: 'Hồ sơ Đảng viên này đã được liên kết với tài khoản khác.' }); existingRows.add(candidate.row) }
+          else try { await this.phanQuyen.kiemTra(actor.maTaiKhoan, 'TAI_KHOAN_LIEN_KET_HO_SO', { maHoSo: maHoSo }, actor.maPhien) }
             catch (error) { if (error instanceof ForbiddenException) errors.push({ row: candidate.row, field: 'Mã hồ sơ nội bộ', message: 'Bạn không có quyền liên kết tài khoản với hồ sơ này.' }); else throw error }
         }
       }
@@ -339,49 +339,49 @@ export class TaiKhoanService {
       duLieu: duLieuXemTruoc,
     }
 
-    const rows: { row: number; dto: Omit<TaoTaiKhoanDto, 'matKhauBanDau'>; passwordHash: string; login: string; email: string | null }[] = []
+    const rows: { row: number; dto: Omit<TaoTaiKhoanDto, 'matKhauBanDau'>; matKhauBam: string; login: string; email: string | null }[] = []
     for (let start = 0; start < candidates.length; start += 4) {
       const batch = await Promise.all(candidates.slice(start, start + 4).map(async ({ row, dto, login, email }) => {
         const { matKhauBanDau, ...safeDto } = dto
-        return { row, dto: { ...safeDto, ...(mode === 'LIEN_KET_HO_SO' ? { maHoSo: profilesByCode.get((dto as TaoTaiKhoanDto & { maHoSoNoiBo?: string }).maHoSoNoiBo ?? '') } : {}) }, passwordHash: await this.bamMatKhau.tao(matKhauBanDau), login, email }
+        return { row, dto: { ...safeDto, ...(mode === 'LIEN_KET_HO_SO' ? { maHoSo: hoSoTheoMaNghiepVu.get((dto as TaoTaiKhoanDto & { maHoSoNoiBo?: string }).maHoSoNoiBo ?? '') } : {}) }, matKhauBam: await this.bamMatKhau.tao(matKhauBanDau), login, email }
       }))
       rows.push(...batch)
     }
     const id = randomUUID()
-    this.importSessions.set(id, { actor: actor.maTaiKhoan, expiresAt: Date.now() + 10 * 60_000, mode, rows })
+    this.cacPhienNhap.set(id, { actor: actor.maTaiKhoan, expiresAt: Date.now() + 10 * 60_000, mode, rows })
     return { maPhienNhap: id, hetHanSauGiay: 600, tongSo: rows.length, hopLe: rows.length, coLoi: 0, soDaTonTai: 0, soDongChuaKiemTra: 0, soTaiKhoanLienKet: mode === 'LIEN_KET_HO_SO' ? rows.length : 0, soTaiKhoanDocLap: mode === 'DOC_LAP' ? rows.length : 0, loi: [], loiTep: [], duLieu: rows.map(({ row, login, email, dto }) => ({ dong: row, tenDangNhap: login, email, trangThai: dto.trangThai ?? 'DANG_HOAT_DONG', lienKetHoSo: mode === 'LIEN_KET_HO_SO', hopLe: true, daTonTai: false, trangThaiTonTai: 'CHUA_TON_TAI' as const, trangThaiKiemTra: 'HOP_LE' as const, loi: [] })) }
   }
 
-  async xacNhanNhap(actor: TaiKhoanDaXacThuc, sessionId: string, ip: string | null) {
-    const session = this.importSessions.get(sessionId)
-    if (!session || session.actor !== actor.maTaiKhoan || session.expiresAt < Date.now()) throw new BadRequestException({ maLoi: 'PHIEN_NHAP_HET_HAN', thongBao: 'Phiên kiểm tra đã hết hạn. Vui lòng tải và kiểm tra lại tệp.' })
-    if (this.importsInProgress.has(sessionId)) throw new ConflictException({ maLoi: 'PHIEN_NHAP_DANG_XU_LY', thongBao: 'Phiên nhập này đang được xử lý. Vui lòng chờ kết quả.' })
-    this.importsInProgress.add(sessionId)
+  async xacNhanNhap(actor: TaiKhoanDaXacThuc, maPhienNhap: string, ip: string | null) {
+    const phienNhap = this.cacPhienNhap.get(maPhienNhap)
+    if (!phienNhap || phienNhap.actor !== actor.maTaiKhoan || phienNhap.expiresAt < Date.now()) throw new BadRequestException({ maLoi: 'PHIEN_NHAP_HET_HAN', thongBao: 'Phiên kiểm tra đã hết hạn. Vui lòng tải và kiểm tra lại tệp.' })
+    if (this.importsInProgress.has(maPhienNhap)) throw new ConflictException({ maLoi: 'PHIEN_NHAP_DANG_XU_LY', thongBao: 'Phiên nhập này đang được xử lý. Vui lòng chờ kết quả.' })
+    this.importsInProgress.add(maPhienNhap)
     try {
       await this.phanQuyen.kiemTraQuyenDuocPhanCong(actor.maTaiKhoan, 'TAI_KHOAN_TAO', actor.maPhien)
-      if (session.rows.some(({ dto }) => dto.trangThai && dto.trangThai !== 'DANG_HOAT_DONG')) await this.phanQuyen.kiemTraQuyenDuocPhanCong(actor.maTaiKhoan, 'TAI_KHOAN_KHOA_MO_KHOA', actor.maPhien)
-      const logins = session.rows.map(({ login }) => login.toLocaleLowerCase('vi-VN'))
-      const emails = session.rows.flatMap(({ email }) => email ? [email.toLocaleLowerCase('vi-VN')] : [])
+      if (phienNhap.rows.some(({ dto }) => dto.trangThai && dto.trangThai !== 'DANG_HOAT_DONG')) await this.phanQuyen.kiemTraQuyenDuocPhanCong(actor.maTaiKhoan, 'TAI_KHOAN_KHOA_MO_KHOA', actor.maPhien)
+      const logins = phienNhap.rows.map(({ login }) => login.toLocaleLowerCase('vi-VN'))
+      const emails = phienNhap.rows.flatMap(({ email }) => email ? [email.toLocaleLowerCase('vi-VN')] : [])
       if (await this.prisma.taiKhoanNguoiDung.count({ where: { OR: [{ tenDangNhap: { in: logins } }, ...(emails.length ? [{ email: { in: emails } }] : [])] } })) throw new ConflictException({ maLoi: 'DU_LIEU_NHAP_DA_THAY_DOI', thongBao: 'Tên đăng nhập hoặc email đã được sử dụng sau bước kiểm tra. Hãy tải và kiểm tra lại tệp.' })
-      if (session.mode === 'LIEN_KET_HO_SO') {
-        for (const row of session.rows) if (row.dto.maHoSo) {
+      if (phienNhap.mode === 'LIEN_KET_HO_SO') {
+        for (const row of phienNhap.rows) if (row.dto.maHoSo) {
           await this.phanQuyen.kiemTra(actor.maTaiKhoan, 'TAI_KHOAN_LIEN_KET_HO_SO', { maHoSo: row.dto.maHoSo }, actor.maPhien)
           await this.kiemTraHoSoChuaLienKet(row.dto.maHoSo)
         }
       }
       const created = await this.prisma.$transaction(async (tx) => {
         const result: { ma: string; tenDangNhap: string; email: string | null; trangThai: string; lienKetHoSo: boolean; dong: number }[] = []
-        for (const row of session.rows) {
-          const account = await tx.taiKhoanNguoiDung.create({ data: { tenDangNhap: row.dto.tenDangNhap.trim(), email: row.dto.email?.trim() || null, matKhauBam: row.passwordHash, trangThai: row.dto.trangThai ?? 'DANG_HOAT_DONG', doiMatKhauLanDau: false, ...(row.dto.maHoSo ? { hoSoDangVien: { connect: { ma: row.dto.maHoSo } } } : {}) }, select: { ma: true, tenDangNhap: true, email: true, trangThai: true } })
-          await this.audit(tx, actor, account.ma, 'TAI_KHOAN_TAO', ip, undefined, { tenDangNhap: account.tenDangNhap, emailDaThietLap: Boolean(account.email), nhapHangLoat: true, lienKetHoSo: Boolean(row.dto.maHoSo) })
-          result.push({ ...account, lienKetHoSo: Boolean(row.dto.maHoSo), dong: row.row })
+        for (const row of phienNhap.rows) {
+          const taiKhoan = await tx.taiKhoanNguoiDung.create({ data: { tenDangNhap: row.dto.tenDangNhap.trim(), email: row.dto.email?.trim() || null, matKhauBam: row.matKhauBam, trangThai: row.dto.trangThai ?? 'DANG_HOAT_DONG', doiMatKhauLanDau: false, ...(row.dto.maHoSo ? { hoSoDangVien: { connect: { ma: row.dto.maHoSo } } } : {}) }, select: { ma: true, tenDangNhap: true, email: true, trangThai: true } })
+          await this.audit(tx, actor, taiKhoan.ma, 'TAI_KHOAN_TAO', ip, undefined, { tenDangNhap: taiKhoan.tenDangNhap, emailDaThietLap: Boolean(taiKhoan.email), nhapHangLoat: true, lienKetHoSo: Boolean(row.dto.maHoSo) })
+          result.push({ ...taiKhoan, lienKetHoSo: Boolean(row.dto.maHoSo), dong: row.row })
         }
         return result
       })
-      this.importSessions.delete(sessionId)
+      this.cacPhienNhap.delete(maPhienNhap)
       return { tongSo: created.length, soTaiKhoanLienKet: created.filter((item) => item.lienKetHoSo).length, soTaiKhoanDocLap: created.filter((item) => !item.lienKetHoSo).length, duLieu: created.map((item) => ({ dong: item.dong, tenDangNhap: item.tenDangNhap, email: item.email, trangThai: item.trangThai, lienKetHoSo: item.lienKetHoSo, hopLe: true, daTonTai: true, trangThaiTonTai: 'DA_TON_TAI' as const, trangThaiKiemTra: 'HOP_LE' as const, loi: [] })) }
     } catch (error) { this.mapError(error) }
-    finally { this.importsInProgress.delete(sessionId) }
+    finally { this.importsInProgress.delete(maPhienNhap) }
   }
 
   async taoBaoCaoLoiNhap(actor: TaiKhoanDaXacThuc, errors: { row: number; field: string; message: string }[] = []) {
@@ -401,11 +401,11 @@ export class TaiKhoanService {
       await this.phanQuyen.kiemTra(actor.maTaiKhoan, 'TAI_KHOAN_LIEN_KET_HO_SO', { maHoSo: dto.maHoSo }, actor.maPhien)
       await this.kiemTraHoSoChuaLienKet(dto.maHoSo)
     }
-    const passwordHash = await this.bamMatKhau.tao(dto.matKhauBanDau)
+    const matKhauBam = await this.bamMatKhau.tao(dto.matKhauBanDau)
     try {
       return await this.prisma.$transaction(async (tx) => {
         const created = await tx.taiKhoanNguoiDung.create({ data: {
-          tenDangNhap: dto.tenDangNhap.trim(), email: dto.email?.trim() || null, matKhauBam: passwordHash,
+          tenDangNhap: dto.tenDangNhap.trim(), email: dto.email?.trim() || null, matKhauBam: matKhauBam,
         trangThai: dto.trangThai ?? 'DANG_HOAT_DONG', doiMatKhauLanDau: false,
           ...(dto.maHoSo ? { hoSoDangVien: { connect: { ma: dto.maHoSo } } } : {}),
         }, select: { ma: true, tenDangNhap: true, email: true, trangThai: true } })
@@ -426,7 +426,7 @@ export class TaiKhoanService {
       return await this.prisma.$transaction(async (tx) => {
         if (before.trangThai === 'DANG_HOAT_DONG' && dto.trangThai !== undefined && dto.trangThai !== 'DANG_HOAT_DONG') {
           await khoaKiemTraQuanTriVienCuoi(tx)
-          const isSystemAdmin = await tx.phanCongVaiTro.count({ where: { maTaiKhoan, vaiTro: { maDinhDanh: systemAdministratorRoleCode, laVaiTroHeThong: true } } })
+          const isSystemAdmin = await tx.phanCongVaiTro.count({ where: { maTaiKhoan, vaiTro: { maDinhDanh: maVaiTroQuanTriHeThong, laVaiTroHeThong: true } } })
           if (isSystemAdmin && await demQuanTriVienToanHeThongHopLe(tx, new Date(), { maTaiKhoan }) === 0) throw new ConflictException({ maLoi: 'KHONG_THE_THU_HOI_QUAN_TRI_VIEN_CUOI_CUNG', thongBao: 'Không thể khóa hoặc vô hiệu hóa Quản trị viên toàn hệ thống hợp lệ cuối cùng.' })
         }
         const updated = await tx.taiKhoanNguoiDung.update({
@@ -453,7 +453,7 @@ export class TaiKhoanService {
     return this.prisma.$transaction(async (tx) => {
       if (before.trangThai === 'DANG_HOAT_DONG' && dto.trangThai !== 'DANG_HOAT_DONG') {
         await khoaKiemTraQuanTriVienCuoi(tx)
-        const isSystemAdmin = await tx.phanCongVaiTro.count({ where: { maTaiKhoan, vaiTro: { maDinhDanh: systemAdministratorRoleCode, laVaiTroHeThong: true } } })
+        const isSystemAdmin = await tx.phanCongVaiTro.count({ where: { maTaiKhoan, vaiTro: { maDinhDanh: maVaiTroQuanTriHeThong, laVaiTroHeThong: true } } })
         if (isSystemAdmin && await demQuanTriVienToanHeThongHopLe(tx, new Date(), { maTaiKhoan }) === 0) {
           throw new ConflictException({ maLoi: 'KHONG_THE_THU_HOI_QUAN_TRI_VIEN_CUOI_CUNG', thongBao: 'Không thể khóa hoặc vô hiệu hóa Quản trị viên toàn hệ thống hợp lệ cuối cùng.' })
         }
@@ -473,7 +473,7 @@ export class TaiKhoanService {
       await khoaKiemTraQuanTriVienCuoi(tx)
       const target = await tx.taiKhoanNguoiDung.findUnique({ where: { ma: maTaiKhoan }, select: { ma: true, tenDangNhap: true, trangThai: true } })
       if (!target) throw this.notFound()
-      const isSystemAdmin = await tx.phanCongVaiTro.count({ where: { maTaiKhoan, vaiTro: { maDinhDanh: systemAdministratorRoleCode, laVaiTroHeThong: true } } })
+      const isSystemAdmin = await tx.phanCongVaiTro.count({ where: { maTaiKhoan, vaiTro: { maDinhDanh: maVaiTroQuanTriHeThong, laVaiTroHeThong: true } } })
       if (isSystemAdmin && await demQuanTriVienToanHeThongHopLe(tx, new Date(), { maTaiKhoan }) === 0) {
         throw new ConflictException({ maLoi: 'KHONG_THE_THU_HOI_QUAN_TRI_VIEN_CUOI_CUNG', thongBao: 'Không thể xóa Quản trị viên toàn hệ thống hợp lệ cuối cùng.' })
       }
@@ -501,13 +501,13 @@ export class TaiKhoanService {
   async lienKetHoSo(actor: TaiKhoanDaXacThuc, maTaiKhoan: string, dto: LienKetHoSoDto, ip: string | null) {
     await this.phanQuyen.kiemTra(actor.maTaiKhoan, 'TAI_KHOAN_LIEN_KET_HO_SO', {}, actor.maPhien)
     await this.kiemTraTaiKhoanTrongPhamVi(actor, maTaiKhoan)
-    const account = await this.prisma.taiKhoanNguoiDung.findUnique({ where: { ma: maTaiKhoan }, include: { hoSoDangVien: true } })
-    if (!account) throw this.notFound()
+    const taiKhoan = await this.prisma.taiKhoanNguoiDung.findUnique({ where: { ma: maTaiKhoan }, include: { hoSoDangVien: true } })
+    if (!taiKhoan) throw this.notFound()
     if (dto.maHoSo) {
       await this.phanQuyen.kiemTra(actor.maTaiKhoan, 'TAI_KHOAN_LIEN_KET_HO_SO', { maHoSo: dto.maHoSo }, actor.maPhien)
       await this.kiemTraHoSoChuaLienKet(dto.maHoSo)
     }
-    const previous = account.hoSoDangVien?.ma ?? null
+    const previous = taiKhoan.hoSoDangVien?.ma ?? null
     if (previous === (dto.maHoSo ?? null)) return { maTaiKhoan, maHoSo: previous }
     return this.prisma.$transaction(async (tx) => {
       await tx.hoSoDangVien.updateMany({ where: { maTaiKhoan }, data: { maTaiKhoan: null } })
@@ -552,9 +552,9 @@ export class TaiKhoanService {
   }
 
   private async kiemTraHoSoChuaLienKet(maHoSo: string) {
-    const profile = await this.prisma.hoSoDangVien.findUnique({ where: { ma: maHoSo }, select: { maTaiKhoan: true } })
-    if (!profile) throw new NotFoundException({ maLoi: 'KHONG_TIM_THAY_HO_SO', thongBao: 'Không tìm thấy hồ sơ Đảng viên.' })
-    if (profile.maTaiKhoan) throw new ConflictException({ maLoi: 'HO_SO_DA_LIEN_KET_TAI_KHOAN', thongBao: 'Hồ sơ này đã được liên kết với tài khoản khác.' })
+    const hoSo = await this.prisma.hoSoDangVien.findUnique({ where: { ma: maHoSo }, select: { maTaiKhoan: true } })
+    if (!hoSo) throw new NotFoundException({ maLoi: 'KHONG_TIM_THAY_HO_SO', thongBao: 'Không tìm thấy hồ sơ Đảng viên.' })
+    if (hoSo.maTaiKhoan) throw new ConflictException({ maLoi: 'HO_SO_DA_LIEN_KET_TAI_KHOAN', thongBao: 'Hồ sơ này đã được liên kết với tài khoản khác.' })
   }
 
   private async kiemTraTaiKhoanTrongPhamVi(actor: TaiKhoanDaXacThuc, maTaiKhoan: string) {
@@ -564,30 +564,30 @@ export class TaiKhoanService {
     if (ids && !ids.includes(maTaiKhoan)) throw this.notFound()
   }
 
-  private async coQuyen(actor: TaiKhoanDaXacThuc, permission: string, maHoSo: string) {
-    try { await this.phanQuyen.kiemTra(actor.maTaiKhoan, permission, { maHoSo }, actor.maPhien); return true }
+  private async coQuyen(actor: TaiKhoanDaXacThuc, quyen: string, maHoSo: string) {
+    try { await this.phanQuyen.kiemTra(actor.maTaiKhoan, quyen, { maHoSo }, actor.maPhien); return true }
     catch (error) { if (error instanceof ForbiddenException) return false; throw error }
   }
 
   private async layTaiKhoanTrongDonVi(maDonVi: string[]) {
     if (!maDonVi.length) return []
     const now = new Date()
-    const assignments = await this.prisma.phanCongVaiTro.findMany({
-      where: { ...activeAssignmentFilter(now), vaiTro: { trangThai: 'DANG_HOAT_DONG' }, loaiPhamVi: { in: ['CAY_DON_VI', 'DON_VI_CHI_DINH'] } },
+    const cacPhanCong = await this.prisma.phanCongVaiTro.findMany({
+      where: { ...boLocPhanCongHieuLuc(now), vaiTro: { trangThai: 'DANG_HOAT_DONG' }, loaiPhamVi: { in: ['CAY_DON_VI', 'DON_VI_CHI_DINH'] } },
       select: { maTaiKhoan: true, loaiPhamVi: true, maDonViGoc: true, phamViDonViChiDinh: { select: { maDonVi: true } } },
     })
     const ids = new Set<string>()
-    for (const row of assignments) {
+    for (const row of cacPhanCong) {
       const inside = row.loaiPhamVi === 'CAY_DON_VI'
         ? Boolean(row.maDonViGoc && maDonVi.includes(row.maDonViGoc))
         : row.phamViDonViChiDinh.some(({ maDonVi: id }) => maDonVi.includes(id))
       if (inside) ids.add(row.maTaiKhoan)
     }
-    const profiles = await this.prisma.hoSoDangVien.findMany({
+    const cacHoSo = await this.prisma.hoSoDangVien.findMany({
       where: { maTaiKhoan: { not: null }, lichSuDonVi: { some: { ...nowFilter(now), OR: [{ maChiBo: { in: maDonVi } }, { maTo: { in: maDonVi } }] } } },
       select: { maTaiKhoan: true },
     })
-    for (const { maTaiKhoan } of profiles) if (maTaiKhoan) ids.add(maTaiKhoan)
+    for (const { maTaiKhoan } of cacHoSo) if (maTaiKhoan) ids.add(maTaiKhoan)
     return [...ids]
   }
 

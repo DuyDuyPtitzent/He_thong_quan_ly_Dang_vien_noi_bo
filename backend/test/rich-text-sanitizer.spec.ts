@@ -3,11 +3,11 @@ import { validate } from 'class-validator'
 import 'reflect-metadata'
 import { describe, expect, it } from 'vitest'
 import { TuChoiYeuCauDto } from '../src/modules/ho-so-dang-vien/cap-nhat-ho-so.dto'
-import { sanitizeRejectionHtml } from '../src/modules/ho-so-dang-vien/lam-sach-van-ban-giau-dinh-dang'
+import { lamSachHtmlLyDoTuChoi } from '../src/modules/ho-so-dang-vien/lam-sach-van-ban-giau-dinh-dang'
 
 describe('lọc HTML lý do từ chối', () => {
   it('giữ định dạng hợp lệ và loại script, ảnh, event handler cùng URL nguy hiểm', () => {
-    const result = sanitizeRejectionHtml('<p>Thiếu <strong>thông tin</strong>.</p><script>alert(1)</script><a href="javascript:alert(1)" onclick="alert(2)">Xem hướng dẫn</a><img src=x onerror=alert(3)>')
+    const result = lamSachHtmlLyDoTuChoi('<p>Thiếu <strong>thông tin</strong>.</p><script>alert(1)</script><a href="javascript:alert(1)" onclick="alert(2)">Xem hướng dẫn</a><img src=x onerror=alert(3)>')
     expect(result).toContain('<strong>thông tin</strong>')
     expect(result).toContain('Xem hướng dẫn')
     expect(result).not.toMatch(/script|javascript:|<img|onerror|onclick/i)

@@ -5,11 +5,11 @@ import { DichVuPrisma } from '../../../infrastructure/database/prisma.service'
 import { DataTransferService } from '../../data-transfer'
 import { PhanQuyenService } from '../../phan-quyen'
 import type { TaiKhoanDaXacThuc } from '../../xac-thuc'
-import { ATTENDANCE_EXPORT_FIELDS, ATTENDANCE_EXPORT_PERMISSION, type AttendanceExportField } from './truong-xuat-du-lieu-diem-danh'
+import { CAC_TRUONG_XUAT_DIEM_DANH, QUYEN_XUAT_DIEM_DANH, type TruongXuatDiemDanh } from './truong-xuat-du-lieu-diem-danh'
 import type { XuatKetQuaDiemDanhDto } from './xuat-du-lieu-diem-danh.dto'
 
 type Access = { coQuyen: boolean; toanHeThong: boolean; maDonVi: string[] }
-type RosterRow = {
+type DongDanhSachThamGia = {
   maHoSo: string; trangThai: string; maChiBoSnapshot: string; tenChiBoSnapshot: string; maToSnapshot: string | null; tenToSnapshot: string | null
   hoSo: { maHoSoNoiBo: string; hoVaTen: string }
 }
@@ -29,44 +29,44 @@ const labels: Record<string, string> = {
 export class XuatKetQuaDiemDanhService {
   constructor(
     @Inject(DichVuPrisma) private readonly prisma: DichVuPrisma,
-    @Inject(PhanQuyenService) private readonly permissions: PhanQuyenService,
+    @Inject(PhanQuyenService) private readonly phanQuyen: PhanQuyenService,
     @Inject(DataTransferService) private readonly transfer: DataTransferService,
   ) {}
 
-  private async access(actor: TaiKhoanDaXacThuc, permission: string): Promise<Access> {
+  private async access(actor: TaiKhoanDaXacThuc, quyen: string): Promise<Access> {
     if (!actor.maPhien) throw new ForbiddenException({ maLoi: 'PHIEN_DANG_NHAP_KHONG_HOP_LE', thongBao: 'Không xác định được Assignment đang hoạt động.' })
-    const access = await this.permissions.layDonViTrongPhamVi(actor.maTaiKhoan, permission, actor.maPhien)
+    const access = await this.phanQuyen.layDonViTrongPhamVi(actor.maTaiKhoan, quyen, actor.maPhien)
     if (!access.coQuyen) throw new ForbiddenException({ maLoi: 'KHONG_CO_QUYEN_XUAT_BAO_CAO', thongBao: 'Assignment đang hoạt động chưa được cấp quyền xuất báo cáo học tập nghị quyết.' })
     if (!access.toanHeThong && access.maDonVi.length === 0) throw new ForbiddenException({ maLoi: 'SCOPE_KHONG_HO_TRO_XUAT', thongBao: 'Scope hiện tại không cho phép xuất báo cáo quản trị.' })
     return access
   }
 
-  private trongDonVi(access: Access, row: Pick<RosterRow, 'maChiBoSnapshot' | 'maToSnapshot'>) {
+  private trongDonVi(access: Access, row: Pick<DongDanhSachThamGia, 'maChiBoSnapshot' | 'maToSnapshot'>) {
     return access.toanHeThong || access.maDonVi.includes(row.maChiBoSnapshot) || Boolean(row.maToSnapshot && access.maDonVi.includes(row.maToSnapshot))
   }
 
-  private whereRosterScope(access: Access): Prisma.DanhSachThamGiaBuoiHocWhereInput {
+  private dieuKienPhamViDanhSach(access: Access): Prisma.DanhSachThamGiaBuoiHocWhereInput {
     return access.toanHeThong ? {} : { OR: [{ maChiBoSnapshot: { in: access.maDonVi } }, { maToSnapshot: { in: access.maDonVi } }] }
   }
 
   private async fieldAccess(actor: TaiKhoanDaXacThuc) {
-    const permissions = [...new Set(ATTENDANCE_EXPORT_FIELDS.map(field => field.permission))]
+    const cacQuyen = [...new Set(CAC_TRUONG_XUAT_DIEM_DANH.map(field => field.permission))]
     if (!actor.maPhien) throw new ForbiddenException({ maLoi: 'PHIEN_DANG_NHAP_KHONG_HOP_LE', thongBao: 'Không xác định được Assignment đang hoạt động.' })
-    const values = await Promise.all(permissions.map(async permission => [permission, await this.permissions.layDonViTrongPhamVi(actor.maTaiKhoan, permission, actor.maPhien)] as const))
+    const values = await Promise.all(cacQuyen.map(async quyen => [quyen, await this.phanQuyen.layDonViTrongPhamVi(actor.maTaiKhoan, quyen, actor.maPhien)] as const))
     return new Map(values)
   }
 
-  private fieldCovers(scopes: Map<string, Access>, permission: string, row: RosterRow) {
-    const access = scopes.get(permission)
+  private fieldCovers(scopes: Map<string, Access>, quyen: string, row: DongDanhSachThamGia) {
+    const access = scopes.get(quyen)
     return Boolean(access?.coQuyen && (access.toanHeThong || this.trongDonVi(access, row)))
   }
 
   async cauHinh(actor: TaiKhoanDaXacThuc) {
-    const access = await this.access(actor, ATTENDANCE_EXPORT_PERMISSION)
+    const access = await this.access(actor, QUYEN_XUAT_DIEM_DANH)
     await this.access(actor, 'HOC_TAP_NGHI_QUYET_DANH_SACH_XEM')
     const fields = await this.fieldAccess(actor)
     return {
-      truong: ATTENDANCE_EXPORT_FIELDS.filter(field => {
+      truong: CAC_TRUONG_XUAT_DIEM_DANH.filter(field => {
         const fieldScope = fields.get(field.permission)
         return fieldScope?.coQuyen && Boolean(fieldScope.toanHeThong || fieldScope.maDonVi.length)
       }).map(({ key, label, group }) => ({ key, label, group })),
@@ -76,36 +76,36 @@ export class XuatKetQuaDiemDanhService {
   }
 
   private assertFields(dto: XuatKetQuaDiemDanhDto, fieldAccess: Map<string, Access>) {
-    if (!Array.isArray(dto.truong) || dto.truong.length < 1 || dto.truong.length > ATTENDANCE_EXPORT_FIELDS.length) throw new BadRequestException({ maLoi: 'TRUONG_XUAT_KHONG_HOP_LE', thongBao: 'Hãy chọn từ 1 đến 17 trường trong danh mục được hỗ trợ.' })
+    if (!Array.isArray(dto.truong) || dto.truong.length < 1 || dto.truong.length > CAC_TRUONG_XUAT_DIEM_DANH.length) throw new BadRequestException({ maLoi: 'TRUONG_XUAT_KHONG_HOP_LE', thongBao: 'Hãy chọn từ 1 đến 17 trường trong danh mục được hỗ trợ.' })
     const unique = [...new Set(dto.truong)]
     if (unique.length !== dto.truong.length) throw new BadRequestException({ maLoi: 'TRUONG_XUAT_BI_TRUNG', thongBao: 'Danh sách trường xuất có giá trị lặp.' })
-    const selected = unique.map(key => ATTENDANCE_EXPORT_FIELDS.find(field => field.key === key))
+    const selected = unique.map(key => CAC_TRUONG_XUAT_DIEM_DANH.find(field => field.key === key))
     if (selected.some(field => !field)) throw new BadRequestException({ maLoi: 'TRUONG_XUAT_KHONG_HOP_LE', thongBao: 'Có trường không thuộc danh mục xuất học tập nghị quyết.' })
-    const valid = selected as AttendanceExportField[]
+    const valid = selected as TruongXuatDiemDanh[]
     if (valid.some(field => !fieldAccess.get(field.permission)?.coQuyen || (!fieldAccess.get(field.permission)?.toanHeThong && !fieldAccess.get(field.permission)?.maDonVi.length))) throw new ForbiddenException({ maLoi: 'KHONG_DU_QUYEN_XUAT_TRUONG', thongBao: 'Assignment hiện hành không có đủ Permission và Scope cho một hoặc nhiều trường đã chọn.' })
     return valid
   }
 
   private time(date: Date | null | undefined) { return date ? date.toISOString() : null }
 
-  private async personalData(rows: RosterRow[], access: Access, selected: AttendanceExportField[]) {
+  private async personalData(rows: DongDanhSachThamGia[], access: Access, selected: TruongXuatDiemDanh[]) {
     const needsPersonal = selected.some(field => field.key === 'soCccd' || field.key === 'ngaySinh')
     if (!needsPersonal || !rows.length) return new Map<string, { soCccd: string | null; ngaySinh: Date | null }>()
-    const memberIds = [...new Set(rows.map(row => row.maHoSo))]
-    let permittedIds = memberIds
+    const cacMaHoSoThamGia = [...new Set(rows.map(row => row.maHoSo))]
+    let permittedIds = cacMaHoSoThamGia
     if (!access.toanHeThong) {
-      const memberships = await this.prisma.lichSuDonViDangVien.findMany({
-        where: { maHoSo: { in: memberIds }, ngayHieuLucTu: { lte: new Date() }, OR: [{ ngayHieuLucDen: null }, { ngayHieuLucDen: { gt: new Date() } }] },
+      const cacSinhHoat = await this.prisma.lichSuDonViDangVien.findMany({
+        where: { maHoSo: { in: cacMaHoSoThamGia }, ngayHieuLucTu: { lte: new Date() }, OR: [{ ngayHieuLucDen: null }, { ngayHieuLucDen: { gt: new Date() } }] },
         select: { maHoSo: true, maChiBo: true, maTo: true },
       })
-      const byProfile = new Map<string, typeof memberships>()
-      for (const membership of memberships) byProfile.set(membership.maHoSo, [...(byProfile.get(membership.maHoSo) ?? []), membership])
-      permittedIds = memberIds.filter(id => {
-        const current = byProfile.get(id) ?? []
+      const theoHoSo = new Map<string, typeof cacSinhHoat>()
+      for (const sinhHoat of cacSinhHoat) theoHoSo.set(sinhHoat.maHoSo, [...(theoHoSo.get(sinhHoat.maHoSo) ?? []), sinhHoat])
+      permittedIds = cacMaHoSoThamGia.filter(id => {
+        const current = theoHoSo.get(id) ?? []
         if (current.length !== 1) return false
-        const membership = current[0]
-        if (!membership) return false
-        return access.maDonVi.includes(membership.maChiBo) || Boolean(membership.maTo && access.maDonVi.includes(membership.maTo))
+        const sinhHoat = current[0]
+        if (!sinhHoat) return false
+        return access.maDonVi.includes(sinhHoat.maChiBo) || Boolean(sinhHoat.maTo && access.maDonVi.includes(sinhHoat.maTo))
       })
     }
     if (!permittedIds.length) return new Map()
@@ -117,7 +117,7 @@ export class XuatKetQuaDiemDanhService {
   }
 
   async xuat(actor: TaiKhoanDaXacThuc, dto: XuatKetQuaDiemDanhDto) {
-    const reportAccess = await this.access(actor, ATTENDANCE_EXPORT_PERMISSION)
+    const reportAccess = await this.access(actor, QUYEN_XUAT_DIEM_DANH)
     await this.access(actor, 'HOC_TAP_NGHI_QUYET_DANH_SACH_XEM')
     const fieldScopes = await this.fieldAccess(actor)
     const selected = this.assertFields(dto, fieldScopes)
@@ -133,39 +133,39 @@ export class XuatKetQuaDiemDanhService {
     if (!buoi) throw new NotFoundException({ maLoi: 'KHONG_TIM_THAY_BUOI', thongBao: 'Không tìm thấy buổi học cần xuất.' })
     if (buoi.trangThai === 'DA_HUY' && dto.baoGomBuoiDaHuy !== true) throw new ConflictException({ maLoi: 'BUOI_DA_HUY_CAN_CHON_BO_LOC', thongBao: 'Buổi đã hủy chỉ được xuất khi bật bộ lọc bao gồm buổi đã hủy.' })
 
-    const roster = await this.prisma.danhSachThamGiaBuoiHoc.findMany({
-      where: { maBuoi: buoi.ma, ...this.whereRosterScope(reportAccess) },
+    const danhSachThamGia = await this.prisma.danhSachThamGiaBuoiHoc.findMany({
+      where: { maBuoi: buoi.ma, ...this.dieuKienPhamViDanhSach(reportAccess) },
       orderBy: [{ tenChiBoSnapshot: 'asc' }, { tenToSnapshot: 'asc' }, { hoSo: { hoVaTen: 'asc' } }, { maHoSo: 'asc' }],
       select: { maHoSo: true, trangThai: true, maChiBoSnapshot: true, tenChiBoSnapshot: true, maToSnapshot: true, tenToSnapshot: true, hoSo: { select: { maHoSoNoiBo: true, hoVaTen: true } } },
-    }) as RosterRow[]
+    }) as DongDanhSachThamGia[]
     const hasUnitIntersection = reportAccess.toanHeThong
       || buoi.phamVi.some(scope => reportAccess.maDonVi.includes(scope.maDonVi))
       || buoi.dotHoc.phamVi.some(scope => reportAccess.maDonVi.includes(scope.maDonVi))
-    if (!hasUnitIntersection && roster.length === 0) throw new ForbiddenException({ maLoi: 'BUOI_NGOAI_PHAM_VI_XUAT', thongBao: 'Buổi học không có dữ liệu thuộc Scope xuất hiện hành.' })
+    if (!hasUnitIntersection && danhSachThamGia.length === 0) throw new ForbiddenException({ maLoi: 'BUOI_NGOAI_PHAM_VI_XUAT', thongBao: 'Buổi học không có dữ liệu thuộc Scope xuất hiện hành.' })
 
     const needsResults = selected.some(field => field.key === 'ketQuaDiemDanh' || field.key === 'thoiDiemCoMat')
-    const rowsWithResultPermission = needsResults ? roster.filter(row => this.fieldCovers(fieldScopes, 'HOC_TAP_NGHI_QUYET_DIEM_DANH_XEM', row)) : []
-    const results = rowsWithResultPermission.length ? await this.prisma.ketQuaDiemDanh.findMany({
-      where: { maBuoi: buoi.ma, maHoSo: { in: rowsWithResultPermission.map(row => row.maHoSo) } },
+    const cacDongDuocXemKetQua = needsResults ? danhSachThamGia.filter(row => this.fieldCovers(fieldScopes, 'HOC_TAP_NGHI_QUYET_DIEM_DANH_XEM', row)) : []
+    const results = cacDongDuocXemKetQua.length ? await this.prisma.ketQuaDiemDanh.findMany({
+      where: { maBuoi: buoi.ma, maHoSo: { in: cacDongDuocXemKetQua.map(row => row.maHoSo) } },
       select: { maHoSo: true, trangThai: true, thoiDiemCoMat: true },
     }) : []
-    const resultByProfile = new Map(results.map(row => [row.maHoSo, row]))
+    const ketQuaTheoHoSo = new Map(results.map(row => [row.maHoSo, row]))
     const personalAccess = fieldScopes.get('HO_SO_CA_NHAN_XEM') ?? { coQuyen: false, toanHeThong: false, maDonVi: [] }
-    const personal = await this.personalData(roster, personalAccess, selected)
-    const rowData: ExportRow[] = roster.map((row, index) => {
-      const result = resultByProfile.get(row.maHoSo)
+    const personal = await this.personalData(danhSachThamGia, personalAccess, selected)
+    const rowData: ExportRow[] = danhSachThamGia.map((row, index) => {
+      const result = ketQuaTheoHoSo.get(row.maHoSo)
       const currentResult = result?.trangThai ? labels[result.trangThai] ?? result.trangThai : 'Chưa điểm danh'
       const resultAllowed = this.fieldCovers(fieldScopes, 'HOC_TAP_NGHI_QUYET_DIEM_DANH_XEM', row)
-      const rosterAllowed = this.fieldCovers(fieldScopes, 'HOC_TAP_NGHI_QUYET_DANH_SACH_XEM', row)
+      const duocXemDanhSach = this.fieldCovers(fieldScopes, 'HOC_TAP_NGHI_QUYET_DANH_SACH_XEM', row)
       const buoiAllowed = this.fieldCovers(fieldScopes, 'HOC_TAP_NGHI_QUYET_BUOI_XEM', row)
       const dotAllowed = this.fieldCovers(fieldScopes, 'HOC_TAP_NGHI_QUYET_DOT_XEM', row)
-      const memberAllowed = personal.has(row.maHoSo)
+      const duocXemCaNhan = personal.has(row.maHoSo)
       const values: ExportRow = {
         stt: index + 1,
-        maHoSoNoiBo: rosterAllowed ? row.hoSo.maHoSoNoiBo : null,
-        hoVaTen: rosterAllowed ? row.hoSo.hoVaTen : null,
-        chiBoSnapshot: rosterAllowed ? row.tenChiBoSnapshot : null,
-        toSnapshot: rosterAllowed ? row.tenToSnapshot : null,
+        maHoSoNoiBo: duocXemDanhSach ? row.hoSo.maHoSoNoiBo : null,
+        hoVaTen: duocXemDanhSach ? row.hoSo.hoVaTen : null,
+        chiBoSnapshot: duocXemDanhSach ? row.tenChiBoSnapshot : null,
+        toSnapshot: duocXemDanhSach ? row.tenToSnapshot : null,
         dotHoc: dotAllowed ? buoi.dotHoc.ten : null,
         namHoc: dotAllowed ? buoi.dotHoc.namHoc.tenNamHoc : null,
         buoiHoc: buoiAllowed ? buoi.ten : null,
@@ -173,11 +173,11 @@ export class XuatKetQuaDiemDanhService {
         thoiGianDuKien: buoiAllowed ? `${this.time(buoi.batDauLuc)} — ${this.time(buoi.ketThucLuc)}` : null,
         diaDiem: buoiAllowed ? buoi.diaDiem : null,
         trangThaiBuoi: buoiAllowed ? labels[buoi.trangThai] ?? buoi.trangThai : '',
-        trangThaiRoster: rosterAllowed ? labels[row.trangThai] ?? row.trangThai : null,
+        trangThaiRoster: duocXemDanhSach ? labels[row.trangThai] ?? row.trangThai : null,
         ketQuaDiemDanh: resultAllowed ? currentResult : null,
         thoiDiemCoMat: resultAllowed ? this.time(result?.thoiDiemCoMat) : null,
-        soCccd: memberAllowed ? personal.get(row.maHoSo)?.soCccd ?? null : null,
-        ngaySinh: memberAllowed ? personal.get(row.maHoSo)?.ngaySinh ?? null : null,
+        soCccd: duocXemCaNhan ? personal.get(row.maHoSo)?.soCccd ?? null : null,
+        ngaySinh: duocXemCaNhan ? personal.get(row.maHoSo)?.ngaySinh ?? null : null,
       }
       return values
     })

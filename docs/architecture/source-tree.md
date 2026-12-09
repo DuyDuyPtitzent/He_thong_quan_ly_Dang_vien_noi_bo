@@ -1,453 +1,493 @@
 # Cây mã nguồn thực tế
 
-Sinh từ working tree G4–G7, bỏ Prisma generated client.
+Snapshot kết thúc V1.0 ngày 2026-12-09. Liệt kê mọi file dưới hai source root, gồm assets/styles/README; chỉ bỏ client sinh tự động. Các file test/tooling xem snapshot hash riêng. Không suy tính đầy đủ nghiệp vụ từ cây thư mục.
 
 ## frontend/src
 
 ```text
-frontend/src/app/
-frontend/src/app/providers/
-frontend/src/app/providers/AppProviders.tsx
-frontend/src/app/router/
-frontend/src/app/router/router.tsx
-frontend/src/app/styles/
-frontend/src/app/styles/globals.css
-frontend/src/App.tsx
-frontend/src/assets/
-frontend/src/assets/hero.png
-frontend/src/assets/react.svg
-frontend/src/assets/vite.svg
-frontend/src/core/
-frontend/src/core/api/
-frontend/src/core/api/client.ts
-frontend/src/core/auth/
-frontend/src/core/auth/auth-context.ts
-frontend/src/core/auth/auth.api.ts
-frontend/src/core/auth/auth.types.ts
-frontend/src/core/auth/AuthProvider.tsx
-frontend/src/core/auth/RequireAuth.tsx
-frontend/src/core/auth/system-log-access.ts
-frontend/src/core/config/
-frontend/src/core/config/app.config.ts
-frontend/src/core/config/navigation.config.ts
-frontend/src/features/
-frontend/src/features/bang-dieu-khien/
-frontend/src/features/bang-dieu-khien/BangDieuKhienPage.tsx
-frontend/src/features/cai-dat/
-frontend/src/features/cai-dat/CaiDatPage.tsx
-frontend/src/features/ho-so-dang-vien/
-frontend/src/features/ho-so-dang-vien/cap-nhat-ho-so/
-frontend/src/features/ho-so-dang-vien/cap-nhat-ho-so/api/
-frontend/src/features/ho-so-dang-vien/cap-nhat-ho-so/api/cap-nhat-ho-so.api.ts
-frontend/src/features/ho-so-dang-vien/cap-nhat-ho-so/hooks/
-frontend/src/features/ho-so-dang-vien/cap-nhat-ho-so/index.ts
-frontend/src/features/ho-so-dang-vien/cap-nhat-ho-so/pages/
-frontend/src/features/ho-so-dang-vien/cap-nhat-ho-so/pages/QuanLyCapNhatHoSoPage.tsx
-frontend/src/features/ho-so-dang-vien/cap-nhat-ho-so/README.md
-frontend/src/features/ho-so-dang-vien/cap-nhat-ho-so/services/
-frontend/src/features/ho-so-dang-vien/cap-nhat-ho-so/types/
-frontend/src/features/ho-so-dang-vien/cap-nhat-ho-so/types/cap-nhat-ho-so.types.ts
-frontend/src/features/ho-so-dang-vien/ho-so-ca-nhan/
-frontend/src/features/ho-so-dang-vien/ho-so-ca-nhan/api/
-frontend/src/features/ho-so-dang-vien/ho-so-ca-nhan/api/ho-so-ca-nhan.api.ts
-frontend/src/features/ho-so-dang-vien/ho-so-ca-nhan/components/
-frontend/src/features/ho-so-dang-vien/ho-so-ca-nhan/components/AnhDaiDienCaNhan.tsx
-frontend/src/features/ho-so-dang-vien/ho-so-ca-nhan/pages/
-frontend/src/features/ho-so-dang-vien/ho-so-ca-nhan/pages/DeNghiCapNhatHoSoCaNhanPage.tsx
-frontend/src/features/ho-so-dang-vien/ho-so-ca-nhan/pages/HoSoCaNhanPage.tsx
-frontend/src/features/ho-so-dang-vien/ho-so-ca-nhan/README.md
-frontend/src/features/ho-so-dang-vien/index.ts
-frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/
-frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/api/
-frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/api/ho-so-dang-vien.api.ts
-frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/bieu-mau/
-frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/bieu-mau/components/
-frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/bieu-mau/components/BieuMauHoSoSheet.tsx
-frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/chi-tiet/
-frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/chi-tiet/components/
-frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/chi-tiet/components/CacMucBoSungHoSo.tsx
-frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/chi-tiet/components/CacMucChiTietHoSo.tsx
-frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/chi-tiet/pages/
-frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/chi-tiet/pages/ChiTietHoSoDangVienPage.tsx
-frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/components/
-frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/components/AnhDaiDienHoSo.tsx
-frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/components/forms/
-frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/components/import-export/
-frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/components/TienDoHoanThienHoSo.tsx
-frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/constants/
-frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/constants/ho-so-dang-vien.constants.ts
-frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/danh-sach/
-frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/danh-sach/pages/
-frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/danh-sach/pages/DanhSachHoSoDangVienPage.tsx
-frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/hooks/
-frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/nhap-xuat/
-frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/nhap-xuat/components/
-frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/nhap-xuat/components/NhapDuLieuDialog.tsx
-frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/nhap-xuat/components/NhapXuatHoSoDangVien.tsx
-frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/nhap-xuat/components/XuatDuLieuDialog.tsx
-frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/nhap-xuat/hooks/
-frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/nhap-xuat/hooks/useNhapHoSoDangVien.ts
-frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/nhap-xuat/hooks/useXuatHoSoDangVien.ts
-frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/pages/
-frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/README.md
-frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/services/
-frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/services/bieu-mau-ho-so.service.ts
-frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/services/hien-thi-ho-so.service.ts
-frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/services/hoan-thien-ho-so.service.ts
-frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/types/
-frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/types/ho-so-dang-vien.types.ts
-frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/validation/
-frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/validation/ho-so-dang-vien.validation.ts
-frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/xoa/
-frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/xoa/components/
-frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/xoa/components/XacNhanXoaHoSoDialog.tsx
-frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/xoa/hooks/
-frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/xoa/hooks/useXoaHoSoDangVien.ts
-frontend/src/features/ho-so-dang-vien/README.md
-frontend/src/features/hoc-tap-nghi-quyet/
-frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/
-frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/api/
-frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/api/buoi-hoc.api.ts
-frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/components/
-frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/components/BieuMauBuoiHoc.tsx
-frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/
-frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/ChiTietBuoiHocPage.tsx
-frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/DanhSachBuoiHocPage.tsx
-frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/services/
-frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/services/bieu-mau-buoi-hoc.ts
-frontend/src/features/hoc-tap-nghi-quyet/diem-danh/
-frontend/src/features/hoc-tap-nghi-quyet/diem-danh/pages/
-frontend/src/features/hoc-tap-nghi-quyet/diem-danh/pages/DiemDanhCongKhaiPage.tsx
-frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/
-frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/api/
-frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/api/dot-hoc.api.ts
-frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/components/
-frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/components/BangBuoiHocTrongDot.tsx
-frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/components/BangTaiLieuDotHoc.tsx
-frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/components/BieuMauDotHoc.tsx
-frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/components/DuongDanDotHoc.tsx
-frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/pages/
-frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/pages/ChiTietDotHocPage.tsx
-frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/pages/DanhSachDotHocPage.tsx
-frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/services/
-frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/services/dinh-dang-dot-hoc.ts
-frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/types/
-frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/types/dot-hoc.ts
-frontend/src/features/hoc-tap-nghi-quyet/thong-ke/
-frontend/src/features/hoc-tap-nghi-quyet/thong-ke/pages/
-frontend/src/features/hoc-tap-nghi-quyet/thong-ke/pages/ThongKeDangPhatTrienPage.tsx
-frontend/src/features/nam-hoc/
-frontend/src/features/nam-hoc/nam-hoc.api.ts
-frontend/src/features/nam-hoc/NamHocPage.tsx
-frontend/src/features/nhat-ky-he-thong/
-frontend/src/features/nhat-ky-he-thong/api/
-frontend/src/features/nhat-ky-he-thong/api/nhat-ky-he-thong.api.ts
-frontend/src/features/nhat-ky-he-thong/components/
-frontend/src/features/nhat-ky-he-thong/hooks/
-frontend/src/features/nhat-ky-he-thong/hooks/useNhatKyHeThong.ts
-frontend/src/features/nhat-ky-he-thong/pages/
-frontend/src/features/nhat-ky-he-thong/pages/NhatKyHeThongPage.tsx
-frontend/src/features/nhat-ky-he-thong/types/
-frontend/src/features/nhat-ky-he-thong/types/nhat-ky-he-thong.ts
-frontend/src/features/phan-quyen/
-frontend/src/features/phan-quyen/api/
-frontend/src/features/phan-quyen/api/phan-quyen.api.ts
-frontend/src/features/phan-quyen/components/
-frontend/src/features/phan-quyen/components/TieuDePhanQuyen.tsx
-frontend/src/features/phan-quyen/danh-muc-quyen/
-frontend/src/features/phan-quyen/danh-muc-quyen/pages/
-frontend/src/features/phan-quyen/danh-muc-quyen/pages/DanhMucQuyenPage.tsx
-frontend/src/features/phan-quyen/hooks/
-frontend/src/features/phan-quyen/pages/
-frontend/src/features/phan-quyen/phan-cong/
-frontend/src/features/phan-quyen/phan-cong/pages/
-frontend/src/features/phan-quyen/phan-cong/pages/PhanCongTaiKhoanPage.tsx
-frontend/src/features/phan-quyen/phan-cong/services/
-frontend/src/features/phan-quyen/phan-cong/services/dinh-dang-phan-cong.ts
-frontend/src/features/phan-quyen/services/
-frontend/src/features/phan-quyen/types/
-frontend/src/features/phan-quyen/types/phan-quyen.types.ts
-frontend/src/features/phan-quyen/vai-tro/
-frontend/src/features/phan-quyen/vai-tro/pages/
-frontend/src/features/phan-quyen/vai-tro/pages/ChiTietVaiTroPage.tsx
-frontend/src/features/phan-quyen/vai-tro/pages/DanhSachVaiTroPage.tsx
-frontend/src/features/phat-trien/
-frontend/src/features/phat-trien/MucThuVienNgayGio.tsx
-frontend/src/features/phat-trien/ThuVienThanhPhanPage.tsx
-frontend/src/features/tai-khoan/
-frontend/src/features/tai-khoan/api/
-frontend/src/features/tai-khoan/api/tai-khoan.api.ts
-frontend/src/features/tai-khoan/components/
-frontend/src/features/tai-khoan/hooks/
-frontend/src/features/tai-khoan/index.ts
-frontend/src/features/tai-khoan/nhap-du-lieu/
-frontend/src/features/tai-khoan/nhap-du-lieu/components/
-frontend/src/features/tai-khoan/nhap-du-lieu/components/BangDongNhapTaiKhoan.tsx
-frontend/src/features/tai-khoan/nhap-du-lieu/components/NhapTaiKhoanDialog.tsx
-frontend/src/features/tai-khoan/pages/
-frontend/src/features/tai-khoan/quan-ly/
-frontend/src/features/tai-khoan/quan-ly/components/
-frontend/src/features/tai-khoan/quan-ly/components/CacSheetTaiKhoan.tsx
-frontend/src/features/tai-khoan/quan-ly/pages/
-frontend/src/features/tai-khoan/quan-ly/pages/QuanLyTaiKhoanPage.tsx
-frontend/src/features/tai-khoan/services/
-frontend/src/features/tai-khoan/services/chuyen-doi-tai-khoan.ts
-frontend/src/features/tai-khoan/types/
-frontend/src/features/tai-khoan/types/tai-khoan.models.ts
-frontend/src/features/to-chuc/
-frontend/src/features/to-chuc/to-chuc.api.ts
-frontend/src/features/to-chuc/ToChucPage.tsx
-frontend/src/features/xac-thuc/
-frontend/src/features/xac-thuc/DangNhapPage.tsx
-frontend/src/features/xac-thuc/DoiMatKhauDialog.tsx
-frontend/src/features/xac-thuc/DoiMatKhauPage.tsx
-frontend/src/layouts/
-frontend/src/layouts/admin-layout/
-frontend/src/layouts/admin-layout/admin-header.api.ts
-frontend/src/layouts/admin-layout/AdminLayout.tsx
-frontend/src/layouts/admin-layout/AppSidebar.tsx
-frontend/src/layouts/admin-layout/UserDropdown.tsx
-frontend/src/main.tsx
-frontend/src/shared/
-frontend/src/shared/components/
-frontend/src/shared/components/ConfirmDialog.tsx
-frontend/src/shared/components/data-transfer/
-frontend/src/shared/components/data-transfer/ExportFieldSelector.tsx
-frontend/src/shared/components/data-transfer/ImportStepProgress.tsx
-frontend/src/shared/components/data-transfer/ImportSummaryCard.tsx
-frontend/src/shared/components/DataTable.tsx
-frontend/src/shared/components/date-time/
-frontend/src/shared/components/date-time/components/
-frontend/src/shared/components/date-time/components/PickerTrigger.tsx
-frontend/src/shared/components/date-time/components/RangeCalendar.tsx
-frontend/src/shared/components/date-time/components/TimeSelector.tsx
-frontend/src/shared/components/date-time/DatePicker.tsx
-frontend/src/shared/components/date-time/DateRangePicker.tsx
-frontend/src/shared/components/date-time/DateTimePicker.tsx
-frontend/src/shared/components/date-time/DateTimeRangePicker.tsx
-frontend/src/shared/components/date-time/index.ts
-frontend/src/shared/components/date-time/lib/
-frontend/src/shared/components/date-time/lib/date-utils.ts
-frontend/src/shared/components/date-time/MonthPicker.tsx
-frontend/src/shared/components/date-time/types.ts
-frontend/src/shared/components/date-time/YearPicker.tsx
-frontend/src/shared/components/EmptyState.tsx
-frontend/src/shared/components/LoadingState.tsx
-frontend/src/shared/components/NotFoundPage.tsx
-frontend/src/shared/components/OrganizationUnitPicker.tsx
-frontend/src/shared/components/PageContainer.tsx
-frontend/src/shared/components/PageHeader.tsx
-frontend/src/shared/components/ProfileAvatar.tsx
-frontend/src/shared/components/RichTextContent.tsx
-frontend/src/shared/components/RichTextEditor.tsx
-frontend/src/shared/components/RouteErrorPage.tsx
-frontend/src/shared/components/StandardSheet.tsx
-frontend/src/shared/components/StatisticCard.tsx
-frontend/src/shared/components/theme-provider.tsx
-frontend/src/shared/components/ui/
-frontend/src/shared/components/ui/accordion.tsx
-frontend/src/shared/components/ui/alert-dialog.tsx
-frontend/src/shared/components/ui/alert.tsx
-frontend/src/shared/components/ui/aspect-ratio.tsx
-frontend/src/shared/components/ui/attachment.tsx
-frontend/src/shared/components/ui/avatar.tsx
-frontend/src/shared/components/ui/badge.tsx
-frontend/src/shared/components/ui/breadcrumb.tsx
-frontend/src/shared/components/ui/bubble.tsx
-frontend/src/shared/components/ui/button-group.tsx
-frontend/src/shared/components/ui/button.tsx
-frontend/src/shared/components/ui/calendar.tsx
-frontend/src/shared/components/ui/card.tsx
-frontend/src/shared/components/ui/carousel.tsx
-frontend/src/shared/components/ui/chart.tsx
-frontend/src/shared/components/ui/checkbox.tsx
-frontend/src/shared/components/ui/collapsible.tsx
-frontend/src/shared/components/ui/combobox.tsx
-frontend/src/shared/components/ui/command.tsx
-frontend/src/shared/components/ui/context-menu.tsx
-frontend/src/shared/components/ui/dialog.tsx
-frontend/src/shared/components/ui/direction.tsx
-frontend/src/shared/components/ui/drawer.tsx
-frontend/src/shared/components/ui/dropdown-menu.tsx
-frontend/src/shared/components/ui/empty.tsx
-frontend/src/shared/components/ui/field.tsx
-frontend/src/shared/components/ui/hover-card.tsx
-frontend/src/shared/components/ui/input-group.tsx
-frontend/src/shared/components/ui/input-otp.tsx
-frontend/src/shared/components/ui/input.tsx
-frontend/src/shared/components/ui/item.tsx
-frontend/src/shared/components/ui/kbd.tsx
-frontend/src/shared/components/ui/label.tsx
-frontend/src/shared/components/ui/marker.tsx
-frontend/src/shared/components/ui/menubar.tsx
-frontend/src/shared/components/ui/message-scroller.tsx
-frontend/src/shared/components/ui/message.tsx
-frontend/src/shared/components/ui/navigation-menu.tsx
-frontend/src/shared/components/ui/pagination.tsx
-frontend/src/shared/components/ui/popover.tsx
-frontend/src/shared/components/ui/progress.tsx
-frontend/src/shared/components/ui/radio-group.tsx
-frontend/src/shared/components/ui/resizable.tsx
-frontend/src/shared/components/ui/scroll-area.tsx
-frontend/src/shared/components/ui/select.tsx
-frontend/src/shared/components/ui/separator.tsx
-frontend/src/shared/components/ui/sheet.tsx
-frontend/src/shared/components/ui/sidebar.tsx
-frontend/src/shared/components/ui/skeleton.tsx
-frontend/src/shared/components/ui/slider.tsx
-frontend/src/shared/components/ui/sonner.tsx
-frontend/src/shared/components/ui/spinner.tsx
-frontend/src/shared/components/ui/switch.tsx
-frontend/src/shared/components/ui/table.tsx
-frontend/src/shared/components/ui/tabs.tsx
-frontend/src/shared/components/ui/textarea.tsx
-frontend/src/shared/components/ui/toggle.tsx
-frontend/src/shared/components/ui/tooltip.tsx
-frontend/src/shared/hooks/
-frontend/src/shared/hooks/use-mobile.ts
-frontend/src/shared/lib/
-frontend/src/shared/lib/rich-text.ts
-frontend/src/shared/lib/utils.ts
+frontend/src/
+├── app/
+│   ├── providers/
+│   │   └── AppProviders.tsx
+│   ├── router/
+│   │   └── router.tsx
+│   └── styles/
+│       └── globals.css
+├── App.tsx
+├── assets/
+│   ├── hero.png
+│   ├── react.svg
+│   └── vite.svg
+├── core/
+│   ├── api/
+│   │   └── client.ts
+│   ├── auth/
+│   │   ├── auth-context.ts
+│   │   ├── auth.api.ts
+│   │   ├── auth.types.ts
+│   │   ├── AuthProvider.tsx
+│   │   ├── RequireAuth.tsx
+│   │   └── system-log-access.ts
+│   └── config/
+│       ├── app.config.ts
+│       └── navigation.config.ts
+├── features/
+│   ├── bang-dieu-khien/
+│   │   └── pages/
+│   │       └── BangDieuKhienPage.tsx
+│   ├── cai-dat/
+│   │   └── pages/
+│   │       └── CaiDatPage.tsx
+│   ├── ho-so-dang-vien/
+│   │   ├── cap-nhat-ho-so/
+│   │   │   ├── api/
+│   │   │   │   └── cap-nhat-ho-so.api.ts
+│   │   │   ├── components/
+│   │   │   │   ├── ChiTietDotCapNhatDialog.tsx
+│   │   │   │   ├── DanhSachChoDuyet.tsx
+│   │   │   │   ├── TaoDotCapNhatSheet.tsx
+│   │   │   │   └── TrangThaiVaThongKeCapNhat.tsx
+│   │   │   ├── hooks/
+│   │   │   ├── index.ts
+│   │   │   ├── pages/
+│   │   │   │   └── QuanLyCapNhatHoSoPage.tsx
+│   │   │   ├── README.md
+│   │   │   ├── services/
+│   │   │   │   └── hien-thi-cap-nhat-ho-so.ts
+│   │   │   └── types/
+│   │   │       └── cap-nhat-ho-so.types.ts
+│   │   ├── ho-so-ca-nhan/
+│   │   │   ├── api/
+│   │   │   │   └── ho-so-ca-nhan.api.ts
+│   │   │   ├── components/
+│   │   │   │   └── AnhDaiDienCaNhan.tsx
+│   │   │   ├── pages/
+│   │   │   │   ├── DeNghiCapNhatHoSoCaNhanPage.tsx
+│   │   │   │   └── HoSoCaNhanPage.tsx
+│   │   │   └── README.md
+│   │   ├── index.ts
+│   │   ├── quan-ly-ho-so/
+│   │   │   ├── api/
+│   │   │   │   └── ho-so-dang-vien.api.ts
+│   │   │   ├── bieu-mau/
+│   │   │   │   └── components/
+│   │   │   │       └── BieuMauHoSoSheet.tsx
+│   │   │   ├── chi-tiet/
+│   │   │   │   ├── components/
+│   │   │   │   │   ├── CacMucBoSungHoSo.tsx
+│   │   │   │   │   └── CacMucChiTietHoSo.tsx
+│   │   │   │   └── pages/
+│   │   │   │       └── ChiTietHoSoDangVienPage.tsx
+│   │   │   ├── components/
+│   │   │   │   ├── AnhDaiDienHoSo.tsx
+│   │   │   │   ├── forms/
+│   │   │   │   ├── import-export/
+│   │   │   │   └── TienDoHoanThienHoSo.tsx
+│   │   │   ├── constants/
+│   │   │   │   └── ho-so-dang-vien.constants.ts
+│   │   │   ├── danh-sach/
+│   │   │   │   └── pages/
+│   │   │   │       └── DanhSachHoSoDangVienPage.tsx
+│   │   │   ├── hooks/
+│   │   │   ├── nhap-xuat/
+│   │   │   │   ├── components/
+│   │   │   │   │   ├── NhapDuLieuDialog.tsx
+│   │   │   │   │   ├── NhapXuatHoSoDangVien.tsx
+│   │   │   │   │   └── XuatDuLieuDialog.tsx
+│   │   │   │   └── hooks/
+│   │   │   │       ├── useNhapHoSoDangVien.ts
+│   │   │   │       └── useXuatHoSoDangVien.ts
+│   │   │   ├── pages/
+│   │   │   ├── README.md
+│   │   │   ├── services/
+│   │   │   │   ├── bieu-mau-ho-so.service.ts
+│   │   │   │   ├── hien-thi-ho-so.service.ts
+│   │   │   │   └── hoan-thien-ho-so.service.ts
+│   │   │   ├── types/
+│   │   │   │   └── ho-so-dang-vien.types.ts
+│   │   │   ├── validation/
+│   │   │   │   └── ho-so-dang-vien.validation.ts
+│   │   │   └── xoa/
+│   │   │       ├── components/
+│   │   │       │   └── XacNhanXoaHoSoDialog.tsx
+│   │   │       └── hooks/
+│   │   │           └── useXoaHoSoDangVien.ts
+│   │   └── README.md
+│   ├── hoc-tap-nghi-quyet/
+│   │   ├── buoi-hoc/
+│   │   │   ├── api/
+│   │   │   │   └── buoi-hoc.api.ts
+│   │   │   ├── components/
+│   │   │   │   └── BieuMauBuoiHoc.tsx
+│   │   │   ├── pages/
+│   │   │   │   ├── ChiTietBuoiHocPage.tsx
+│   │   │   │   └── DanhSachBuoiHocPage.tsx
+│   │   │   └── services/
+│   │   │       └── bieu-mau-buoi-hoc.ts
+│   │   ├── diem-danh/
+│   │   │   └── pages/
+│   │   │       └── DiemDanhCongKhaiPage.tsx
+│   │   ├── dot-hoc/
+│   │   │   ├── api/
+│   │   │   │   └── dot-hoc.api.ts
+│   │   │   ├── components/
+│   │   │   │   ├── BangBuoiHocTrongDot.tsx
+│   │   │   │   ├── BangTaiLieuDotHoc.tsx
+│   │   │   │   ├── BieuMauDotHoc.tsx
+│   │   │   │   └── DuongDanDotHoc.tsx
+│   │   │   ├── pages/
+│   │   │   │   ├── ChiTietDotHocPage.tsx
+│   │   │   │   └── DanhSachDotHocPage.tsx
+│   │   │   ├── services/
+│   │   │   │   └── dinh-dang-dot-hoc.ts
+│   │   │   └── types/
+│   │   │       └── dot-hoc.ts
+│   │   └── thong-ke/
+│   │       └── pages/
+│   │           └── ThongKeDangPhatTrienPage.tsx
+│   ├── nam-hoc/
+│   │   ├── api/
+│   │   │   └── nam-hoc.api.ts
+│   │   └── pages/
+│   │       └── NamHocPage.tsx
+│   ├── nhat-ky-he-thong/
+│   │   ├── api/
+│   │   │   └── nhat-ky-he-thong.api.ts
+│   │   ├── components/
+│   │   ├── hooks/
+│   │   │   └── useNhatKyHeThong.ts
+│   │   ├── pages/
+│   │   │   └── NhatKyHeThongPage.tsx
+│   │   └── types/
+│   │       └── nhat-ky-he-thong.ts
+│   ├── phan-quyen/
+│   │   ├── components/
+│   │   │   └── TieuDePhanQuyen.tsx
+│   │   ├── danh-muc-quyen/
+│   │   │   ├── api/
+│   │   │   │   └── danh-muc-quyen.api.ts
+│   │   │   └── pages/
+│   │   │       └── DanhMucQuyenPage.tsx
+│   │   ├── hooks/
+│   │   ├── pages/
+│   │   ├── phan-cong/
+│   │   │   ├── api/
+│   │   │   │   └── phan-cong.api.ts
+│   │   │   ├── components/
+│   │   │   │   ├── BieuMauPhanCongSheet.tsx
+│   │   │   │   ├── ChiTietPhanCongSheet.tsx
+│   │   │   │   └── ThuHoiPhanCongDialog.tsx
+│   │   │   ├── pages/
+│   │   │   │   └── PhanCongTaiKhoanPage.tsx
+│   │   │   ├── services/
+│   │   │   │   ├── cay-don-vi.ts
+│   │   │   │   └── dinh-dang-phan-cong.ts
+│   │   │   └── types/
+│   │   │       └── bieu-mau-phan-cong.types.ts
+│   │   ├── services/
+│   │   │   └── nhom-quyen.ts
+│   │   ├── types/
+│   │   │   └── phan-quyen.types.ts
+│   │   └── vai-tro/
+│   │       ├── api/
+│   │       │   └── vai-tro.api.ts
+│   │       └── pages/
+│   │           ├── ChiTietVaiTroPage.tsx
+│   │           └── DanhSachVaiTroPage.tsx
+│   ├── phat-trien/
+│   │   ├── components/
+│   │   │   └── MucThuVienNgayGio.tsx
+│   │   └── pages/
+│   │       └── ThuVienThanhPhanPage.tsx
+│   ├── tai-khoan/
+│   │   ├── api/
+│   │   │   └── tai-khoan.api.ts
+│   │   ├── components/
+│   │   ├── dat-lai-mat-khau/
+│   │   │   └── components/
+│   │   │       └── DatLaiMatKhauSheet.tsx
+│   │   ├── hooks/
+│   │   ├── index.ts
+│   │   ├── nhap-du-lieu/
+│   │   │   ├── api/
+│   │   │   │   └── nhap-tai-khoan.api.ts
+│   │   │   ├── components/
+│   │   │   │   ├── BangDongNhapTaiKhoan.tsx
+│   │   │   │   └── NhapTaiKhoanDialog.tsx
+│   │   │   └── types/
+│   │   │       └── nhap-tai-khoan.types.ts
+│   │   ├── pages/
+│   │   ├── quan-ly/
+│   │   │   ├── components/
+│   │   │   │   └── CacSheetTaiKhoan.tsx
+│   │   │   ├── hooks/
+│   │   │   │   └── useTimHoSoChuaLienKet.ts
+│   │   │   ├── pages/
+│   │   │   │   └── QuanLyTaiKhoanPage.tsx
+│   │   │   └── services/
+│   │   │       └── chuyen-doi-tai-khoan.ts
+│   │   └── types/
+│   │       └── tai-khoan.models.ts
+│   ├── to-chuc/
+│   │   ├── api/
+│   │   │   └── to-chuc.api.ts
+│   │   └── pages/
+│   │       └── ToChucPage.tsx
+│   └── xac-thuc/
+│       ├── components/
+│       │   └── DoiMatKhauDialog.tsx
+│       └── pages/
+│           ├── DangNhapPage.tsx
+│           └── DoiMatKhauPage.tsx
+├── layouts/
+│   └── admin-layout/
+│       ├── admin-header.api.ts
+│       ├── AdminLayout.tsx
+│       ├── AppSidebar.tsx
+│       └── UserDropdown.tsx
+├── main.tsx
+└── shared/
+    ├── components/
+    │   ├── ConfirmDialog.tsx
+    │   ├── data-transfer/
+    │   │   ├── ExportFieldSelector.tsx
+    │   │   ├── ImportStepProgress.tsx
+    │   │   └── ImportSummaryCard.tsx
+    │   ├── DataTable.tsx
+    │   ├── date-time/
+    │   │   ├── components/
+    │   │   │   ├── PickerTrigger.tsx
+    │   │   │   ├── RangeCalendar.tsx
+    │   │   │   └── TimeSelector.tsx
+    │   │   ├── DatePicker.tsx
+    │   │   ├── DateRangePicker.tsx
+    │   │   ├── DateTimePicker.tsx
+    │   │   ├── DateTimeRangePicker.tsx
+    │   │   ├── index.ts
+    │   │   ├── lib/
+    │   │   │   └── date-utils.ts
+    │   │   ├── MonthPicker.tsx
+    │   │   ├── types.ts
+    │   │   └── YearPicker.tsx
+    │   ├── EmptyState.tsx
+    │   ├── LoadingState.tsx
+    │   ├── NotFoundPage.tsx
+    │   ├── OrganizationUnitPicker.tsx
+    │   ├── PageContainer.tsx
+    │   ├── PageHeader.tsx
+    │   ├── ProfileAvatar.tsx
+    │   ├── RichTextContent.tsx
+    │   ├── RichTextEditor.tsx
+    │   ├── RouteErrorPage.tsx
+    │   ├── StandardSheet.tsx
+    │   ├── StatisticCard.tsx
+    │   ├── theme-provider.tsx
+    │   └── ui/
+    │       ├── accordion.tsx
+    │       ├── alert-dialog.tsx
+    │       ├── alert.tsx
+    │       ├── aspect-ratio.tsx
+    │       ├── attachment.tsx
+    │       ├── avatar.tsx
+    │       ├── badge.tsx
+    │       ├── breadcrumb.tsx
+    │       ├── bubble.tsx
+    │       ├── button-group.tsx
+    │       ├── button.tsx
+    │       ├── calendar.tsx
+    │       ├── card.tsx
+    │       ├── carousel.tsx
+    │       ├── chart.tsx
+    │       ├── checkbox.tsx
+    │       ├── collapsible.tsx
+    │       ├── combobox.tsx
+    │       ├── command.tsx
+    │       ├── context-menu.tsx
+    │       ├── dialog.tsx
+    │       ├── direction.tsx
+    │       ├── drawer.tsx
+    │       ├── dropdown-menu.tsx
+    │       ├── empty.tsx
+    │       ├── field.tsx
+    │       ├── hover-card.tsx
+    │       ├── input-group.tsx
+    │       ├── input-otp.tsx
+    │       ├── input.tsx
+    │       ├── item.tsx
+    │       ├── kbd.tsx
+    │       ├── label.tsx
+    │       ├── marker.tsx
+    │       ├── menubar.tsx
+    │       ├── message-scroller.tsx
+    │       ├── message.tsx
+    │       ├── navigation-menu.tsx
+    │       ├── pagination.tsx
+    │       ├── popover.tsx
+    │       ├── progress.tsx
+    │       ├── radio-group.tsx
+    │       ├── resizable.tsx
+    │       ├── scroll-area.tsx
+    │       ├── select.tsx
+    │       ├── separator.tsx
+    │       ├── sheet.tsx
+    │       ├── sidebar.tsx
+    │       ├── skeleton.tsx
+    │       ├── slider.tsx
+    │       ├── sonner.tsx
+    │       ├── spinner.tsx
+    │       ├── switch.tsx
+    │       ├── table.tsx
+    │       ├── tabs.tsx
+    │       ├── textarea.tsx
+    │       ├── toggle.tsx
+    │       └── tooltip.tsx
+    ├── hooks/
+    │   └── use-mobile.ts
+    └── lib/
+        ├── rich-text.ts
+        └── utils.ts
 ```
 
 ## backend/src
 
 ```text
-backend/src/app.config.ts
-backend/src/app.module.ts
-backend/src/common/
-backend/src/common/config/
-backend/src/common/config/config.module.ts
-backend/src/common/config/validate-config.ts
-backend/src/common/errors/
-backend/src/common/errors/http-exception.filter.ts
-backend/src/common/logging/
-backend/src/common/logging/request-logging.middleware.ts
-backend/src/common/private-storage/
-backend/src/common/private-storage/index.ts
-backend/src/common/private-storage/private-file-storage.service.ts
-backend/src/common/private-storage/private-storage.module.ts
-backend/src/infrastructure/
-backend/src/infrastructure/database/
-backend/src/infrastructure/database/database.module.ts
-backend/src/infrastructure/database/prisma.service.ts
-backend/src/main.ts
-backend/src/modules/
-backend/src/modules/cau-hinh-he-thong/
-backend/src/modules/cau-hinh-he-thong/danh-muc-nghiep-vu.controller.ts
-backend/src/modules/cau-hinh-he-thong/danh-muc-nghiep-vu.dto.ts
-backend/src/modules/cau-hinh-he-thong/danh-muc-nghiep-vu.module.ts
-backend/src/modules/cau-hinh-he-thong/danh-muc-nghiep-vu.service.ts
-backend/src/modules/cau-hinh-he-thong/index.ts
-backend/src/modules/cau-hinh-he-thong/README.md
-backend/src/modules/data-transfer/
-backend/src/modules/data-transfer/data-transfer.module.ts
-backend/src/modules/data-transfer/data-transfer.service.ts
-backend/src/modules/data-transfer/index.ts
-backend/src/modules/data-transfer/README.md
-backend/src/modules/health/
-backend/src/modules/health/health.controller.ts
-backend/src/modules/health/health.module.ts
-backend/src/modules/health/README.md
-backend/src/modules/ho-so-dang-vien/
-backend/src/modules/ho-so-dang-vien/cap-nhat-ho-so.dto.ts
-backend/src/modules/ho-so-dang-vien/cap-nhat-ho-so.service.ts
-backend/src/modules/ho-so-dang-vien/chuan-hoa-nhap-ho-so.ts
-backend/src/modules/ho-so-dang-vien/cot-nhap-ho-so.ts
-backend/src/modules/ho-so-dang-vien/ho-so-dang-vien.controller.ts
-backend/src/modules/ho-so-dang-vien/ho-so-dang-vien.dto.ts
-backend/src/modules/ho-so-dang-vien/ho-so-dang-vien.module.ts
-backend/src/modules/ho-so-dang-vien/ho-so-dang-vien.service.ts
-backend/src/modules/ho-so-dang-vien/lam-sach-van-ban-giau-dinh-dang.ts
-backend/src/modules/ho-so-dang-vien/README.md
-backend/src/modules/ho-so-dang-vien/tai-lieu-ho-so.service.ts
-backend/src/modules/hoc-tap-nghi-quyet/
-backend/src/modules/hoc-tap-nghi-quyet/diem-danh/
-backend/src/modules/hoc-tap-nghi-quyet/diem-danh/bao-mat-diem-danh.service.ts
-backend/src/modules/hoc-tap-nghi-quyet/diem-danh/chot-diem-danh.dto.ts
-backend/src/modules/hoc-tap-nghi-quyet/diem-danh/chot-diem-danh.service.ts
-backend/src/modules/hoc-tap-nghi-quyet/diem-danh/diem-danh-thu-cong.dto.ts
-backend/src/modules/hoc-tap-nghi-quyet/diem-danh/diem-danh-thu-cong.service.ts
-backend/src/modules/hoc-tap-nghi-quyet/diem-danh/diem-danh.controller.ts
-backend/src/modules/hoc-tap-nghi-quyet/diem-danh/diem-danh.dto.ts
-backend/src/modules/hoc-tap-nghi-quyet/diem-danh/gioi-han-tan-suat-diem-danh.middleware.ts
-backend/src/modules/hoc-tap-nghi-quyet/diem-danh/truong-xuat-du-lieu-diem-danh.ts
-backend/src/modules/hoc-tap-nghi-quyet/diem-danh/van-hanh-diem-danh.service.ts
-backend/src/modules/hoc-tap-nghi-quyet/diem-danh/xuat-du-lieu-diem-danh.controller.ts
-backend/src/modules/hoc-tap-nghi-quyet/diem-danh/xuat-du-lieu-diem-danh.dto.ts
-backend/src/modules/hoc-tap-nghi-quyet/diem-danh/xuat-du-lieu-diem-danh.service.ts
-backend/src/modules/hoc-tap-nghi-quyet/diem-danh/yeu-cau-diem-danh.dto.ts
-backend/src/modules/hoc-tap-nghi-quyet/diem-danh/yeu-cau-diem-danh.service.ts
-backend/src/modules/hoc-tap-nghi-quyet/dot-hoc/
-backend/src/modules/hoc-tap-nghi-quyet/dot-hoc/dot-hoc.controller.ts
-backend/src/modules/hoc-tap-nghi-quyet/dot-hoc/dot-hoc.dto.ts
-backend/src/modules/hoc-tap-nghi-quyet/dot-hoc/dot-hoc.service.ts
-backend/src/modules/hoc-tap-nghi-quyet/dot-hoc/lich-trinh-vong-doi-dot-hoc.ts
-backend/src/modules/hoc-tap-nghi-quyet/hoc-tap-ca-nhan/
-backend/src/modules/hoc-tap-nghi-quyet/hoc-tap-ca-nhan/hoc-tap-ca-nhan.controller.ts
-backend/src/modules/hoc-tap-nghi-quyet/hoc-tap-ca-nhan/hoc-tap-ca-nhan.dto.ts
-backend/src/modules/hoc-tap-nghi-quyet/hoc-tap-ca-nhan/hoc-tap-ca-nhan.service.ts
-backend/src/modules/hoc-tap-nghi-quyet/hoc-tap-nghi-quyet.module.ts
-backend/src/modules/hoc-tap-nghi-quyet/README.md
-backend/src/modules/hoc-tap-nghi-quyet/tai-lieu/
-backend/src/modules/hoc-tap-nghi-quyet/tai-lieu/bo-loc-tai-len-tai-lieu.filter.ts
-backend/src/modules/hoc-tap-nghi-quyet/tai-lieu/tai-lieu-hoc-tap.controller.ts
-backend/src/modules/hoc-tap-nghi-quyet/tai-lieu/tai-lieu-hoc-tap.service.ts
-backend/src/modules/hoc-tap-nghi-quyet/thong-ke/
-backend/src/modules/hoc-tap-nghi-quyet/thong-ke/thong-ke.controller.ts
-backend/src/modules/hoc-tap-nghi-quyet/thong-ke/thong-ke.dto.ts
-backend/src/modules/hoc-tap-nghi-quyet/thong-ke/thong-ke.service.ts
-backend/src/modules/nam-hoc/
-backend/src/modules/nam-hoc/nam-hoc.controller.ts
-backend/src/modules/nam-hoc/nam-hoc.dto.ts
-backend/src/modules/nam-hoc/nam-hoc.module.ts
-backend/src/modules/nam-hoc/nam-hoc.service.ts
-backend/src/modules/nam-hoc/README.md
-backend/src/modules/nhat-ky-he-thong/
-backend/src/modules/nhat-ky-he-thong/nhat-ky-he-thong.controller.ts
-backend/src/modules/nhat-ky-he-thong/nhat-ky-he-thong.dto.ts
-backend/src/modules/nhat-ky-he-thong/nhat-ky-he-thong.module.ts
-backend/src/modules/nhat-ky-he-thong/nhat-ky-he-thong.service.ts
-backend/src/modules/nhat-ky-he-thong/README.md
-backend/src/modules/phan-quyen/
-backend/src/modules/phan-quyen/chinh-sach-quan-tri-he-thong.ts
-backend/src/modules/phan-quyen/danh-muc-quyen.ts
-backend/src/modules/phan-quyen/index.ts
-backend/src/modules/phan-quyen/phan-quyen.guard.ts
-backend/src/modules/phan-quyen/phan-quyen.module.ts
-backend/src/modules/phan-quyen/phan-quyen.service.ts
-backend/src/modules/phan-quyen/phan-quyen.types.ts
-backend/src/modules/phan-quyen/quan-tri-phan-quyen.controller.ts
-backend/src/modules/phan-quyen/quan-tri-phan-quyen.dto.ts
-backend/src/modules/phan-quyen/quan-tri-phan-quyen.service.ts
-backend/src/modules/phan-quyen/README.md
-backend/src/modules/phan-quyen/yeu-cau-quyen.decorator.ts
-backend/src/modules/tai-khoan/
-backend/src/modules/tai-khoan/README.md
-backend/src/modules/tai-khoan/tai-khoan.controller.ts
-backend/src/modules/tai-khoan/tai-khoan.dto.ts
-backend/src/modules/tai-khoan/tai-khoan.module.ts
-backend/src/modules/tai-khoan/tai-khoan.service.ts
-backend/src/modules/to-chuc/
-backend/src/modules/to-chuc/README.md
-backend/src/modules/to-chuc/to-chuc.controller.ts
-backend/src/modules/to-chuc/to-chuc.dto.ts
-backend/src/modules/to-chuc/to-chuc.module.ts
-backend/src/modules/to-chuc/to-chuc.service.ts
-backend/src/modules/xac-thuc/
-backend/src/modules/xac-thuc/bam-mat-khau.ts
-backend/src/modules/xac-thuc/index.ts
-backend/src/modules/xac-thuc/README.md
-backend/src/modules/xac-thuc/xac-thuc.controller.ts
-backend/src/modules/xac-thuc/xac-thuc.dto.ts
-backend/src/modules/xac-thuc/xac-thuc.guard.ts
-backend/src/modules/xac-thuc/xac-thuc.module.ts
-backend/src/modules/xac-thuc/xac-thuc.service.ts
-backend/src/modules/xac-thuc/xac-thuc.types.ts
-backend/src/scripts/
-backend/src/scripts/bootstrap-admin.ts
-backend/src/scripts/initialize-resolution-learning-catalogs.ts
-backend/src/scripts/initialize-root-organization.ts
-backend/src/scripts/manage-system-administrator.ts
-backend/src/scripts/sync-permissions.ts
+backend/src/
+├── app.config.ts
+├── app.module.ts
+├── common/
+│   ├── config/
+│   │   ├── config.module.ts
+│   │   └── validate-config.ts
+│   ├── errors/
+│   │   └── http-exception.filter.ts
+│   ├── logging/
+│   │   └── request-logging.middleware.ts
+│   └── private-storage/
+│       ├── index.ts
+│       ├── private-file-storage.service.ts
+│       └── private-storage.module.ts
+├── infrastructure/
+│   └── database/
+│       ├── database.module.ts
+│       └── prisma.service.ts
+├── main.ts
+├── modules/
+│   ├── cau-hinh-he-thong/
+│   │   ├── danh-muc-nghiep-vu.controller.ts
+│   │   ├── danh-muc-nghiep-vu.dto.ts
+│   │   ├── danh-muc-nghiep-vu.module.ts
+│   │   ├── danh-muc-nghiep-vu.service.ts
+│   │   ├── index.ts
+│   │   └── README.md
+│   ├── data-transfer/
+│   │   ├── data-transfer.module.ts
+│   │   ├── data-transfer.service.ts
+│   │   ├── index.ts
+│   │   └── README.md
+│   ├── health/
+│   │   ├── health.controller.ts
+│   │   ├── health.module.ts
+│   │   └── README.md
+│   ├── ho-so-dang-vien/
+│   │   ├── cap-nhat-ho-so.dto.ts
+│   │   ├── cap-nhat-ho-so.service.ts
+│   │   ├── chuan-hoa-nhap-ho-so.ts
+│   │   ├── chuan-hoa-yeu-cau-cap-nhat.ts
+│   │   ├── cot-nhap-ho-so.ts
+│   │   ├── ho-so-dang-vien.controller.ts
+│   │   ├── ho-so-dang-vien.dto.ts
+│   │   ├── ho-so-dang-vien.module.ts
+│   │   ├── ho-so-dang-vien.service.ts
+│   │   ├── lam-sach-van-ban-giau-dinh-dang.ts
+│   │   ├── README.md
+│   │   └── tai-lieu-ho-so.service.ts
+│   ├── hoc-tap-nghi-quyet/
+│   │   ├── diem-danh/
+│   │   │   ├── bao-mat-diem-danh.service.ts
+│   │   │   ├── chot-diem-danh.dto.ts
+│   │   │   ├── chot-diem-danh.service.ts
+│   │   │   ├── diem-danh-thu-cong.dto.ts
+│   │   │   ├── diem-danh-thu-cong.service.ts
+│   │   │   ├── diem-danh.controller.ts
+│   │   │   ├── diem-danh.dto.ts
+│   │   │   ├── gioi-han-tan-suat-diem-danh.middleware.ts
+│   │   │   ├── truong-xuat-du-lieu-diem-danh.ts
+│   │   │   ├── van-hanh-diem-danh.service.ts
+│   │   │   ├── xuat-du-lieu-diem-danh.controller.ts
+│   │   │   ├── xuat-du-lieu-diem-danh.dto.ts
+│   │   │   ├── xuat-du-lieu-diem-danh.service.ts
+│   │   │   ├── yeu-cau-diem-danh.dto.ts
+│   │   │   └── yeu-cau-diem-danh.service.ts
+│   │   ├── dot-hoc/
+│   │   │   ├── dot-hoc.controller.ts
+│   │   │   ├── dot-hoc.dto.ts
+│   │   │   ├── dot-hoc.service.ts
+│   │   │   └── lich-trinh-vong-doi-dot-hoc.ts
+│   │   ├── hoc-tap-ca-nhan/
+│   │   │   ├── hoc-tap-ca-nhan.controller.ts
+│   │   │   ├── hoc-tap-ca-nhan.dto.ts
+│   │   │   └── hoc-tap-ca-nhan.service.ts
+│   │   ├── hoc-tap-nghi-quyet.module.ts
+│   │   ├── README.md
+│   │   ├── tai-lieu/
+│   │   │   ├── bo-loc-tai-len-tai-lieu.filter.ts
+│   │   │   ├── tai-lieu-hoc-tap.controller.ts
+│   │   │   └── tai-lieu-hoc-tap.service.ts
+│   │   └── thong-ke/
+│   │       ├── thong-ke.controller.ts
+│   │       ├── thong-ke.dto.ts
+│   │       └── thong-ke.service.ts
+│   ├── nam-hoc/
+│   │   ├── nam-hoc.controller.ts
+│   │   ├── nam-hoc.dto.ts
+│   │   ├── nam-hoc.module.ts
+│   │   ├── nam-hoc.service.ts
+│   │   └── README.md
+│   ├── nhat-ky-he-thong/
+│   │   ├── nhat-ky-he-thong.controller.ts
+│   │   ├── nhat-ky-he-thong.dto.ts
+│   │   ├── nhat-ky-he-thong.module.ts
+│   │   ├── nhat-ky-he-thong.service.ts
+│   │   └── README.md
+│   ├── phan-quyen/
+│   │   ├── chinh-sach-quan-tri-he-thong.ts
+│   │   ├── danh-muc-quyen.ts
+│   │   ├── index.ts
+│   │   ├── phan-quyen.guard.ts
+│   │   ├── phan-quyen.module.ts
+│   │   ├── phan-quyen.service.ts
+│   │   ├── phan-quyen.types.ts
+│   │   ├── quan-tri-phan-quyen.controller.ts
+│   │   ├── quan-tri-phan-quyen.dto.ts
+│   │   ├── quan-tri-phan-quyen.service.ts
+│   │   ├── README.md
+│   │   └── yeu-cau-quyen.decorator.ts
+│   ├── tai-khoan/
+│   │   ├── README.md
+│   │   ├── tai-khoan.controller.ts
+│   │   ├── tai-khoan.dto.ts
+│   │   ├── tai-khoan.module.ts
+│   │   └── tai-khoan.service.ts
+│   ├── to-chuc/
+│   │   ├── README.md
+│   │   ├── to-chuc.controller.ts
+│   │   ├── to-chuc.dto.ts
+│   │   ├── to-chuc.module.ts
+│   │   └── to-chuc.service.ts
+│   └── xac-thuc/
+│       ├── bam-mat-khau.ts
+│       ├── index.ts
+│       ├── README.md
+│       ├── xac-thuc.controller.ts
+│       ├── xac-thuc.dto.ts
+│       ├── xac-thuc.guard.ts
+│       ├── xac-thuc.module.ts
+│       ├── xac-thuc.service.ts
+│       └── xac-thuc.types.ts
+└── scripts/
+    ├── bootstrap-admin.ts
+    ├── initialize-resolution-learning-catalogs.ts
+    ├── initialize-root-organization.ts
+    ├── manage-system-administrator.ts
+    └── sync-permissions.ts
 ```

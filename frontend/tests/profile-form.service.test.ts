@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { HoSoInput } from '../src/features/ho-so-dang-vien/quan-ly-ho-so/types/ho-so-dang-vien.types'
-import { profileDetailToForm, profileFormToCreatePayload, profileFormToUpdatePayload } from '../src/features/ho-so-dang-vien/quan-ly-ho-so/services/bieu-mau-ho-so.service'
+import { chuyenChiTietHoSoSangBieuMau, chuyenBieuMauSangDuLieuTaoHoSo, chuyenBieuMauSangDuLieuSuaHoSo } from '../src/features/ho-so-dang-vien/quan-ly-ho-so/services/bieu-mau-ho-so.service'
 
 const form: HoSoInput = {
   maHoSoNoiBo: 'HS-01', hoVaTen: 'Nguyễn An', trangThai: 'DANG_HOAT_DONG',
@@ -14,22 +14,22 @@ describe('member profile form service', () => {
     const base = { ...form }
     delete base.taiKhoanMoi
     delete base.thongTinSinhVien
-    expect(profileFormToCreatePayload(base, false, false)).not.toHaveProperty('taiKhoanMoi')
-    expect(profileFormToCreatePayload(base, false, false)).not.toHaveProperty('thongTinSinhVien')
-    expect(profileFormToCreatePayload(form, true, true)).toMatchObject({ taiKhoanMoi: form.taiKhoanMoi, thongTinSinhVien: form.thongTinSinhVien })
+    expect(chuyenBieuMauSangDuLieuTaoHoSo(base, false, false)).not.toHaveProperty('taiKhoanMoi')
+    expect(chuyenBieuMauSangDuLieuTaoHoSo(base, false, false)).not.toHaveProperty('thongTinSinhVien')
+    expect(chuyenBieuMauSangDuLieuTaoHoSo(form, true, true)).toMatchObject({ taiKhoanMoi: form.taiKhoanMoi, thongTinSinhVien: form.thongTinSinhVien })
   })
 
   it('limits update payload sections to the active permissions', () => {
-    const payload = profileFormToUpdatePayload(form, (permission) => permission === 'HO_SO_CA_NHAN_SUA')
+    const payload = chuyenBieuMauSangDuLieuSuaHoSo(form, (permission) => permission === 'HO_SO_CA_NHAN_SUA')
     expect(payload).toMatchObject({ hoVaTen: form.hoVaTen, soCccd: form.soCccd })
     expect(payload).not.toHaveProperty('diaChi')
     expect(payload).not.toHaveProperty('thongTinSinhVien')
-    expect(profileFormToUpdatePayload(form, () => true)).toHaveProperty('diaChi')
+    expect(chuyenBieuMauSangDuLieuSuaHoSo(form, () => true)).toHaveProperty('diaChi')
   })
 
   it('maps API detail values and current organization into editable form values', () => {
     const blank = { ...form, maChiBo: '', maTo: undefined, hoVaTen: '', ngaySinhHoatTu: '' }
-    const result = profileDetailToForm({
+    const result = chuyenChiTietHoSoSangBieuMau({
       ...form,
       ngayVaoDang: '2020-01-02T00:00:00.000Z',
       thongTinCaNhan: { ngaySinh: '2000-02-03T00:00:00.000Z', soCccd: '098765432101' },

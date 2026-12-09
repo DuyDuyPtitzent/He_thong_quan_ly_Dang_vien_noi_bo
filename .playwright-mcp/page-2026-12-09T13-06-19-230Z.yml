@@ -1,0 +1,172 @@
+- generic:
+  - generic:
+    - generic [aria-hidden]:
+      - generic:
+        - generic:
+          - generic:
+            - generic: Hệ thống Quản lý Công tác Đảng Nội bộ
+            - generic:
+              - generic:
+                - generic: Tổng quan
+                - generic:
+                  - list:
+                    - listitem:
+                      - link:
+                        - /url: /
+                        - generic: Tổng quan
+              - generic: Quản lý Đảng viên
+              - generic: Học tập nghị quyết
+              - generic:
+                - generic: Học tập của tôi
+                - generic:
+                  - list:
+                    - listitem:
+                      - button:
+                        - generic: Học tập của tôi
+              - generic: Tổ chức và danh mục
+              - generic:
+                - generic: Quản trị hệ thống
+                - generic:
+                  - list:
+                    - listitem:
+                      - button:
+                        - generic: Cài đặt hệ thống
+              - generic:
+                - generic: Thống kê và báo cáo
+                - generic:
+                  - list:
+                    - listitem:
+                      - button [disabled]:
+                        - generic: Báo cáo, thống kê (Đang phát triển)
+            - generic:
+              - button:
+                - generic: Chưa chọn vai trò
+              - button:
+                - generic: Toggle Sidebar
+            - button
+      - main:
+        - generic:
+          - generic:
+            - button:
+              - generic: Toggle Sidebar
+            - generic: Chưa có phạm vi đang hoạt động
+          - generic:
+            - button
+            - button
+            - button:
+              - generic: "N"
+              - generic:
+                - generic: NGUYỄN NGỌC DUY
+                - generic: Chưa chọn vai trò
+        - main:
+          - generic:
+            - generic:
+              - generic:
+                - heading [level=1]: Tổng quan
+                - paragraph: Chào mừng trở lại. Đây là tình hình hoạt động gần đây.
+            - generic:
+              - button: Tải báo cáo
+          - generic:
+            - generic:
+              - generic: Tổng người dùng
+              - generic:
+                - generic: "2.480"
+                - paragraph:
+                  - generic: +12,8%
+                  - text: so với tháng trước
+            - generic:
+              - generic: Yêu cầu xử lý
+              - generic:
+                - generic: "184"
+                - paragraph:
+                  - generic: +8,2%
+                  - text: so với tháng trước
+            - generic:
+              - generic: Tỷ lệ hoàn thành
+              - generic:
+                - generic: 96,4%
+                - paragraph:
+                  - generic: +2,4%
+                  - text: so với tháng trước
+            - generic:
+              - generic: Thời gian phản hồi
+              - generic:
+                - generic: 2,4 giờ
+                - paragraph:
+                  - generic: "-0,6 giờ"
+                  - text: so với tháng trước
+          - generic:
+            - generic:
+              - generic:
+                - generic: Hoạt động gần đây
+                - generic: Cập nhật mới nhất từ các module trong hệ thống.
+              - generic:
+                - generic:
+                  - table:
+                    - rowgroup:
+                      - row:
+                        - columnheader: Người dùng
+                        - columnheader: Hoạt động
+                        - columnheader: Trạng thái
+                        - columnheader: Thời gian
+                    - rowgroup:
+                      - row:
+                        - cell: Nguyễn Minh Anh
+                        - cell: đã tạo hồ sơ mới
+                        - cell:
+                          - generic: Hoàn tất
+                        - cell: 5 phút trước
+                      - row:
+                        - cell: Trần Hoàng Nam
+                        - cell: đã cập nhật thông tin
+                        - cell:
+                          - generic: Đang xử lý
+                        - cell: 22 phút trước
+                      - row:
+                        - cell: Lê Thu Hà
+                        - cell: đã gửi yêu cầu hỗ trợ
+                        - cell:
+                          - generic: Mới
+                        - cell: 1 giờ trước
+                      - row:
+                        - cell: Phạm Quốc Bảo
+                        - cell: đã hoàn thành biểu mẫu
+                        - cell:
+                          - generic: Hoàn tất
+                        - cell: 2 giờ trước
+            - generic:
+              - generic:
+                - generic: Tiến độ công việc
+                - generic: Tổng hợp các yêu cầu trong tuần này.
+              - generic:
+                - img:
+                  - generic: T2
+                  - generic: T3
+                  - generic: T4
+                  - generic: T5
+                  - generic: T6
+                  - generic: T7
+                  - generic: CN
+                - generic:
+                  - generic:
+                    - paragraph: "1.284"
+                    - paragraph: Yêu cầu đã xử lý
+                  - generic: 7 ngày qua
+          - generic:
+            - generic:
+              - paragraph: Khu vực module mở rộng
+              - paragraph: Thêm các widget nghiệp vụ tại feature tương ứng khi bắt đầu dự án mới.
+    - region "Notifications alt+T"
+  - dialog "Chọn vai trò làm việc" [ref=e72]:
+    - generic [ref=e73]:
+      - heading "Chọn vai trò làm việc" [level=2] [ref=e74]
+      - paragraph [ref=e75]: Chọn một phân công còn hiệu lực để tiếp tục. Quyền và phạm vi không được cộng dồn.
+    - generic [ref=e76]:
+      - button "Chánh văn phòng Đảng ủy Đảng ủy Học viện Công nghệ Bưu chính Viễn thông và các đơn vị con" [active] [ref=e77]:
+        - generic [ref=e78]:
+          - generic [ref=e79]: Chánh văn phòng Đảng ủy
+          - generic [ref=e80]: Đảng ủy Học viện Công nghệ Bưu chính Viễn thông và các đơn vị con
+      - button "Đảng Viên Chi bộ Phòng Chính Trị và Công Tác Sinh Viên và các đơn vị con" [ref=e81]:
+        - generic [ref=e82]:
+          - generic [ref=e83]: Đảng Viên
+          - generic [ref=e84]: Chi bộ Phòng Chính Trị và Công Tác Sinh Viên và các đơn vị con

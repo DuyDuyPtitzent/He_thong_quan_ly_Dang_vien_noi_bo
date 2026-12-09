@@ -33,7 +33,7 @@ const sanitizeOptions: sanitizeHtml.IOptions = {
   transformTags: { a: sanitizeHtml.simpleTransform('a', { rel: 'noopener noreferrer' }) },
 }
 
-export function sanitizeRejectionHtml(value: string) {
+export function lamSachHtmlLyDoTuChoi(value: string) {
   const html = sanitizeHtml(value, sanitizeOptions)
   const text = sanitizeHtml(html, { allowedTags: [], allowedAttributes: {} })
     .replace(/&nbsp;|&#0*160;|&#x0*a0;|&thinsp;|&ensp;|&emsp;/gi, ' ')

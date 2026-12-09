@@ -10,10 +10,10 @@ import { BamMatKhauService } from '../modules/xac-thuc'
 import {
   demQuanTriVienToanHeThongHopLe,
   khoaKiemTraQuanTriVienCuoi,
-  systemAdministratorManuallyManagedPermissionCodes,
-  systemAdministratorPermissionCodes,
-  systemAdministratorRoleDescription,
-  systemAdministratorRoleCode,
+  cacMaQuyenQuanTriHeThongQuanLyThuCong,
+  cacMaQuyenQuanTriHeThong,
+  moTaVaiTroQuanTriHeThong,
+  maVaiTroQuanTriHeThong,
   yeuCauConQuanTriVienHopLe,
 } from '../modules/phan-quyen'
 
@@ -23,7 +23,7 @@ class SafeAdminOperationError extends Error {}
 
 function inputSecret(label: string) {
   if (!stdin.isTTY || typeof stdin.setRawMode !== 'function') throw new Error('Cần terminal tương tác để xác minh thông tin xác thực.')
-  return new Promise<string>((resolve, reject) => {
+  return new Promise<string>((resolve, tuChoi) => {
     let value = ''
     const decoder = new StringDecoder('utf8')
     stdin.setRawMode(true)
@@ -33,7 +33,7 @@ function inputSecret(label: string) {
       stdin.off('data', onData)
       stdin.setRawMode(false)
       stdout.write('\n')
-      error ? reject(error) : resolve(value)
+      error ? tuChoi(error) : resolve(value)
     }
     const onData = (chunk: Buffer) => {
       for (const char of decoder.write(chunk)) {
@@ -49,70 +49,70 @@ function inputSecret(label: string) {
 
 function operatorIdentity() {
   const identity = userInfo().username
-  const approved = (process.env['NGUOI_VAN_HANH_DUOC_UY_QUYEN'] ?? '').split(',').map((value) => value.trim().toLowerCase()).filter(Boolean)
-  if (!approved.includes(identity.toLowerCase())) throw new Error('Tài khoản hệ điều hành không nằm trong danh sách người vận hành được ủy quyền.')
+  const daPheDuyet = (process.env['NGUOI_VAN_HANH_DUOC_UY_QUYEN'] ?? '').split(',').map((value) => value.trim().toLowerCase()).filter(Boolean)
+  if (!daPheDuyet.includes(identity.toLowerCase())) throw new Error('Tài khoản hệ điều hành không nằm trong danh sách người vận hành được ủy quyền.')
   return identity
 }
 
-async function verifyAccount(prisma: PrismaClient, username: string, password: string, mustBeSystemAdmin: boolean) {
-  const account = await prisma.taiKhoanNguoiDung.findUnique({ where: { tenDangNhap: username } })
-  if (!account || account.trangThai !== active || account.doiMatKhauLanDau
-    || !(await new BamMatKhauService().kiemTra(password, account.matKhauBam))) {
+async function xacMinhTaiKhoan(prisma: PrismaClient, username: string, matKhau: string, mustBeSystemAdmin: boolean) {
+  const taiKhoan = await prisma.taiKhoanNguoiDung.findUnique({ where: { tenDangNhap: username } })
+  if (!taiKhoan || taiKhoan.trangThai !== active || taiKhoan.doiMatKhauLanDau
+    || !(await new BamMatKhauService().kiemTra(matKhau, taiKhoan.matKhauBam))) {
     throw new Error('Không thể xác minh tài khoản hoặc tài khoản chưa sẵn sàng.')
   }
   if (mustBeSystemAdmin) {
     const now = new Date()
-    const assignment = await prisma.phanCongVaiTro.findFirst({
+    const phanCong = await prisma.phanCongVaiTro.findFirst({
       where: {
-        maTaiKhoan: account.ma, loaiPhamVi: 'TOAN_HE_THONG', thuHoiLuc: null,
+        maTaiKhoan: taiKhoan.ma, loaiPhamVi: 'TOAN_HE_THONG', thuHoiLuc: null,
         ngayHieuLucTu: { lte: now }, OR: [{ ngayHieuLucDen: null }, { ngayHieuLucDen: { gt: now } }],
-        vaiTro: { maDinhDanh: systemAdministratorRoleCode, laVaiTroHeThong: true, trangThai: active },
+        vaiTro: { maDinhDanh: maVaiTroQuanTriHeThong, laVaiTroHeThong: true, trangThai: active },
       }, select: { ma: true },
     })
-    if (!assignment) throw new Error('Người duyệt phải là Quản trị viên toàn hệ thống đang hoạt động.')
+    if (!phanCong) throw new Error('Người duyệt phải là Quản trị viên toàn hệ thống đang hoạt động.')
   }
-  return account
+  return taiKhoan
 }
 
 async function verifyAdministratorInTransaction(tx: Prisma.TransactionClient, maTaiKhoan: string, expectedHash: string) {
-  const account = await tx.taiKhoanNguoiDung.findUnique({ where: { ma: maTaiKhoan }, select: { matKhauBam: true, trangThai: true, doiMatKhauLanDau: true } })
-  if (!account || account.matKhauBam !== expectedHash || account.trangThai !== active || account.doiMatKhauLanDau) {
+  const taiKhoan = await tx.taiKhoanNguoiDung.findUnique({ where: { ma: maTaiKhoan }, select: { matKhauBam: true, trangThai: true, doiMatKhauLanDau: true } })
+  if (!taiKhoan || taiKhoan.matKhauBam !== expectedHash || taiKhoan.trangThai !== active || taiKhoan.doiMatKhauLanDau) {
     throw new Error('Tài khoản người duyệt thay đổi trong lúc xác minh; thao tác đã hủy.')
   }
   const now = new Date()
-  const assignment = await tx.phanCongVaiTro.findFirst({
+  const phanCong = await tx.phanCongVaiTro.findFirst({
     where: {
       maTaiKhoan, loaiPhamVi: 'TOAN_HE_THONG', thuHoiLuc: null,
       ngayHieuLucTu: { lte: now }, OR: [{ ngayHieuLucDen: null }, { ngayHieuLucDen: { gt: now } }],
       taiKhoan: { trangThai: active },
-      vaiTro: { maDinhDanh: systemAdministratorRoleCode, laVaiTroHeThong: true, trangThai: active },
+      vaiTro: { maDinhDanh: maVaiTroQuanTriHeThong, laVaiTroHeThong: true, trangThai: active },
     }, select: { ma: true },
   })
-  if (!assignment) throw new Error('Người duyệt không còn là Quản trị viên toàn hệ thống hợp lệ.')
+  if (!phanCong) throw new Error('Người duyệt không còn là Quản trị viên toàn hệ thống hợp lệ.')
 }
 
 async function grant(prisma: PrismaClient, operator: string, reference: string, recovery = false) {
   const prompt = createInterface({ input: stdin, output: stdout })
   let username: string
-  let approverUsername: string | undefined
+  let tenDangNhapNguoiPheDuyet: string | undefined
   try {
     username = (await prompt.question('Tài khoản được chỉ định giữ quyền Quản trị viên toàn hệ thống: ')).trim()
     if (!username || username.length > 100) throw new Error('Tên tài khoản không hợp lệ.')
     const administratorCount = await demQuanTriVienToanHeThongHopLe(prisma as never)
     if (recovery && administratorCount > 0) throw new Error('Chỉ dùng khôi phục khi hiện không còn Quản trị viên toàn hệ thống hợp lệ.')
     if (administratorCount > 0 && !recovery) {
-      approverUsername = (await prompt.question('Tài khoản Quản trị viên phê duyệt thao tác: ')).trim()
-      if (!approverUsername || approverUsername === username) throw new Error('Người duyệt phải là tài khoản khác với tài khoản đích.')
+      tenDangNhapNguoiPheDuyet = (await prompt.question('Tài khoản Quản trị viên phê duyệt thao tác: ')).trim()
+      if (!tenDangNhapNguoiPheDuyet || tenDangNhapNguoiPheDuyet === username) throw new Error('Người duyệt phải là tài khoản khác với tài khoản đích.')
     } else if (!recovery && username.toLowerCase() !== (process.env['TAI_KHOAN_QUAN_TRI_VIEN_DAU_TIEN'] ?? '').trim().toLowerCase()) {
       throw new Error('Tài khoản đích không khớp tài khoản Quản trị viên đầu tiên đã chỉ định trong cấu hình vận hành.')
     }
   } finally { prompt.close() }
-  const password = await inputSecret(`Mật khẩu hiện tại của ${username} (không hiển thị): `)
-  const target = await verifyAccount(prisma, username, password, false)
-  let approver: Awaited<ReturnType<typeof verifyAccount>> | undefined
-  if (approverUsername) {
-    const approverPassword = await inputSecret(`Mật khẩu hiện tại của ${approverUsername} (không hiển thị): `)
-    approver = await verifyAccount(prisma, approverUsername, approverPassword, true)
+  const matKhau = await inputSecret(`Mật khẩu hiện tại của ${username} (không hiển thị): `)
+  const target = await xacMinhTaiKhoan(prisma, username, matKhau, false)
+  let nguoiPheDuyet: Awaited<ReturnType<typeof xacMinhTaiKhoan>> | undefined
+  if (tenDangNhapNguoiPheDuyet) {
+    const matKhauNguoiPheDuyet = await inputSecret(`Mật khẩu hiện tại của ${tenDangNhapNguoiPheDuyet} (không hiển thị): `)
+    nguoiPheDuyet = await xacMinhTaiKhoan(prisma, tenDangNhapNguoiPheDuyet, matKhauNguoiPheDuyet, true)
   }
 
   const result = await prisma.$transaction(async (tx) => {
@@ -124,79 +124,79 @@ async function grant(prisma: PrismaClient, operator: string, reference: string, 
     }
     const activeAdministrators = await demQuanTriVienToanHeThongHopLe(tx)
     if (recovery && activeAdministrators > 0) throw new Error('Khôi phục bị từ chối vì vẫn còn Quản trị viên toàn hệ thống hợp lệ.')
-    if (!recovery && activeAdministrators > 0 && !approver) throw new Error('Cần Quản trị viên toàn hệ thống đang hoạt động phê duyệt.')
+    if (!recovery && activeAdministrators > 0 && !nguoiPheDuyet) throw new Error('Cần Quản trị viên toàn hệ thống đang hoạt động phê duyệt.')
     if (await tx.phanCongVaiTro.findFirst({
       where: {
         maTaiKhoan: target.ma, loaiPhamVi: 'TOAN_HE_THONG', thuHoiLuc: null,
         ngayHieuLucTu: { lte: new Date() }, OR: [{ ngayHieuLucDen: null }, { ngayHieuLucDen: { gt: new Date() } }],
-        vaiTro: { maDinhDanh: systemAdministratorRoleCode, laVaiTroHeThong: true, trangThai: active },
+        vaiTro: { maDinhDanh: maVaiTroQuanTriHeThong, laVaiTroHeThong: true, trangThai: active },
       },
       select: { ma: true },
     })) throw new Error('Tài khoản đã có Assignment Quản trị viên toàn hệ thống; không cấp trùng.')
-    if (approver) await verifyAdministratorInTransaction(tx, approver.ma, approver.matKhauBam)
+    if (nguoiPheDuyet) await verifyAdministratorInTransaction(tx, nguoiPheDuyet.ma, nguoiPheDuyet.matKhauBam)
 
-    const permissionRows = await tx.quyen.findMany({ where: { maDinhDanh: { in: [...systemAdministratorPermissionCodes] } }, select: { ma: true, maDinhDanh: true } })
-    if (permissionRows.length !== systemAdministratorPermissionCodes.length) throw new Error('Danh mục Permission quản trị chưa được đồng bộ đầy đủ.')
-    let role = await tx.vaiTro.findUnique({ where: { maDinhDanh: systemAdministratorRoleCode } })
-    const createdRole = !role
-    if (!role) role = await tx.vaiTro.create({ data: {
-      maDinhDanh: systemAdministratorRoleCode, ten: 'Quản trị viên toàn hệ thống',
-      moTa: systemAdministratorRoleDescription,
+    const cacDongQuyen = await tx.quyen.findMany({ where: { maDinhDanh: { in: [...cacMaQuyenQuanTriHeThong] } }, select: { ma: true, maDinhDanh: true } })
+    if (cacDongQuyen.length !== cacMaQuyenQuanTriHeThong.length) throw new Error('Danh mục Permission quản trị chưa được đồng bộ đầy đủ.')
+    let vaiTro = await tx.vaiTro.findUnique({ where: { maDinhDanh: maVaiTroQuanTriHeThong } })
+    const daTaoVaiTro = !vaiTro
+    if (!vaiTro) vaiTro = await tx.vaiTro.create({ data: {
+      maDinhDanh: maVaiTroQuanTriHeThong, ten: 'Quản trị viên toàn hệ thống',
+      moTa: moTaVaiTroQuanTriHeThong,
       laVaiTroHeThong: true, trangThai: active,
     } })
-    if (!role.laVaiTroHeThong || role.trangThai !== active) throw new Error('Role quản trị toàn hệ thống hiện có không đúng trạng thái hệ thống.')
-    const existingLinks = await tx.vaiTroQuyen.findMany({ where: { maVaiTro: role.ma }, include: { quyen: { select: { maDinhDanh: true } } } })
-    const expected = new Set<string>([...systemAdministratorPermissionCodes, ...systemAdministratorManuallyManagedPermissionCodes])
+    if (!vaiTro.laVaiTroHeThong || vaiTro.trangThai !== active) throw new Error('Role quản trị toàn hệ thống hiện có không đúng trạng thái hệ thống.')
+    const existingLinks = await tx.vaiTroQuyen.findMany({ where: { maVaiTro: vaiTro.ma }, include: { quyen: { select: { maDinhDanh: true } } } })
+    const expected = new Set<string>([...cacMaQuyenQuanTriHeThong, ...cacMaQuyenQuanTriHeThongQuanLyThuCong])
     if (existingLinks.some(({ quyen }) => !expected.has(quyen.maDinhDanh))) throw new Error('Role hệ thống có Permission ngoài danh sách được duyệt; từ chối tự ý mở rộng.')
     const linked = new Set(existingLinks.map(({ quyen }) => quyen.maDinhDanh))
-    const missing = permissionRows.filter(({ maDinhDanh }) => !linked.has(maDinhDanh))
+    const missing = cacDongQuyen.filter(({ maDinhDanh }) => !linked.has(maDinhDanh))
     if (missing.length) {
-      await tx.vaiTroQuyen.createMany({ data: missing.map(({ ma }) => ({ maVaiTro: role!.ma, maQuyen: ma, maNguoiGhiNhan: null })) })
+      await tx.vaiTroQuyen.createMany({ data: missing.map(({ ma }) => ({ maVaiTro: vaiTro!.ma, maQuyen: ma, maNguoiGhiNhan: null })) })
       await tx.nhatKyKiemToan.create({ data: {
-        maNguoiThucHien: approver?.ma ?? null, hanhDong: 'CAP_NHAT_QUYEN_QUAN_TRI_VIEN_TOAN_HE_THONG',
-        loaiDoiTuong: 'VAI_TRO', maDoiTuong: role.ma, ketQua: 'THANH_CONG', lyDo: reference,
-        duLieuSau: { nguoiVanHanh: operator, maTaiKhoanPheDuyet: approver?.ma ?? null, maQuyenThem: missing.map(({ maDinhDanh }) => maDinhDanh) },
+        maNguoiThucHien: nguoiPheDuyet?.ma ?? null, hanhDong: 'CAP_NHAT_QUYEN_QUAN_TRI_VIEN_TOAN_HE_THONG',
+        loaiDoiTuong: 'VAI_TRO', maDoiTuong: vaiTro.ma, ketQua: 'THANH_CONG', lyDo: reference,
+        duLieuSau: { nguoiVanHanh: operator, maTaiKhoanPheDuyet: nguoiPheDuyet?.ma ?? null, maQuyenThem: missing.map(({ maDinhDanh }) => maDinhDanh) },
         maTuongQuan: randomUUID(),
       } })
     }
-    if (createdRole) await tx.nhatKyKiemToan.create({ data: {
-      maNguoiThucHien: approver?.ma ?? null, hanhDong: 'TAO_ROLE_QUAN_TRI_VIEN_TOAN_HE_THONG',
-      loaiDoiTuong: 'VAI_TRO', maDoiTuong: role.ma, ketQua: 'THANH_CONG', lyDo: reference,
-      duLieuSau: { nguoiVanHanh: operator, maTaiKhoanPheDuyet: approver?.ma ?? null, maDinhDanh: systemAdministratorRoleCode },
+    if (daTaoVaiTro) await tx.nhatKyKiemToan.create({ data: {
+      maNguoiThucHien: nguoiPheDuyet?.ma ?? null, hanhDong: 'TAO_ROLE_QUAN_TRI_VIEN_TOAN_HE_THONG',
+      loaiDoiTuong: 'VAI_TRO', maDoiTuong: vaiTro.ma, ketQua: 'THANH_CONG', lyDo: reference,
+      duLieuSau: { nguoiVanHanh: operator, maTaiKhoanPheDuyet: nguoiPheDuyet?.ma ?? null, maDinhDanh: maVaiTroQuanTriHeThong },
       maTuongQuan: randomUUID(),
     } })
 
     const now = new Date()
-    const assignment = await tx.phanCongVaiTro.create({ data: {
-      maTaiKhoan: target.ma, maVaiTro: role.ma, loaiPhamVi: 'TOAN_HE_THONG',
+    const phanCong = await tx.phanCongVaiTro.create({ data: {
+      maTaiKhoan: target.ma, maVaiTro: vaiTro.ma, loaiPhamVi: 'TOAN_HE_THONG',
       ngayHieuLucTu: now, ngayHieuLucDen: null, maNguoiCap: null,
       lyDo: `CAP_QUAN_TRI_VIEN_TOAN_HE_THONG; ${reference}`,
     } })
     await tx.nhatKyKiemToan.create({ data: {
-      maNguoiThucHien: approver?.ma ?? null,
-      hanhDong: recovery ? 'KHOI_PHUC_QUAN_TRI_VIEN_TOAN_HE_THONG' : createdRole ? 'KHOI_TAO_QUAN_TRI_VIEN_TOAN_HE_THONG' : 'CAP_QUAN_TRI_VIEN_TOAN_HE_THONG',
-      loaiDoiTuong: 'PHAN_CONG_VAI_TRO', maDoiTuong: assignment.ma, ketQua: 'THANH_CONG',
+      maNguoiThucHien: nguoiPheDuyet?.ma ?? null,
+      hanhDong: recovery ? 'KHOI_PHUC_QUAN_TRI_VIEN_TOAN_HE_THONG' : daTaoVaiTro ? 'KHOI_TAO_QUAN_TRI_VIEN_TOAN_HE_THONG' : 'CAP_QUAN_TRI_VIEN_TOAN_HE_THONG',
+      loaiDoiTuong: 'PHAN_CONG_VAI_TRO', maDoiTuong: phanCong.ma, ketQua: 'THANH_CONG',
       lyDo: reference,
-      duLieuSau: { maTaiKhoanDich: target.ma, maVaiTro: role.ma, maPermission: [...systemAdministratorPermissionCodes],
-        loaiPhamVi: 'TOAN_HE_THONG', hetHanLuc: null, nguoiVanHanh: operator, maTaiKhoanPheDuyet: approver?.ma ?? null },
+      duLieuSau: { maTaiKhoanDich: target.ma, maVaiTro: vaiTro.ma, maPermission: [...cacMaQuyenQuanTriHeThong],
+        loaiPhamVi: 'TOAN_HE_THONG', hetHanLuc: null, nguoiVanHanh: operator, maTaiKhoanPheDuyet: nguoiPheDuyet?.ma ?? null },
       maTuongQuan: randomUUID(),
     } })
 
-    const legacyAssignments = await tx.phanCongVaiTro.findMany({
+    const cacPhanCongCu = await tx.phanCongVaiTro.findMany({
       where: { maTaiKhoan: target.ma, thuHoiLuc: null, vaiTro: { maDinhDanh: 'QUAN_TRI_KHOI_TAO_24H', laVaiTroHeThong: true } },
       select: { ma: true },
     })
-    for (const legacy of legacyAssignments) {
+    for (const legacy of cacPhanCongCu) {
       await tx.phanCongVaiTro.update({ where: { ma: legacy.ma }, data: {
-        thuHoiLuc: now, maNguoiThuHoi: approver?.ma ?? null, lyDo: `THAY_THE_PHUONG_AN_QUAN_TRI_CU; ${reference}`,
+        thuHoiLuc: now, maNguoiThuHoi: nguoiPheDuyet?.ma ?? null, lyDo: `THAY_THE_PHUONG_AN_QUAN_TRI_CU; ${reference}`,
       } })
       await tx.nhatKyKiemToan.create({ data: {
-        maNguoiThucHien: approver?.ma ?? null, hanhDong: 'THU_HOI_QUYEN_KHOI_TAO_CU',
+        maNguoiThucHien: nguoiPheDuyet?.ma ?? null, hanhDong: 'THU_HOI_QUYEN_KHOI_TAO_CU',
         loaiDoiTuong: 'PHAN_CONG_VAI_TRO', maDoiTuong: legacy.ma, ketQua: 'THANH_CONG', lyDo: reference,
-        duLieuSau: { nguoiVanHanh: operator, maTaiKhoanPheDuyet: approver?.ma ?? null }, maTuongQuan: randomUUID(),
+        duLieuSau: { nguoiVanHanh: operator, maTaiKhoanPheDuyet: nguoiPheDuyet?.ma ?? null }, maTuongQuan: randomUUID(),
       } })
     }
-    return { maPhanCong: assignment.ma, maVaiTro: role.ma, soLegacyRevoked: legacyAssignments.length }
+    return { maPhanCong: phanCong.ma, maVaiTro: vaiTro.ma, soLegacyRevoked: cacPhanCongCu.length }
   }, { isolationLevel: Prisma.TransactionIsolationLevel.Serializable })
   stdout.write(`Đã cấp Assignment quản trị toàn hệ thống không đặt hạn: ${result.maPhanCong}. Assignment khởi tạo cũ được thu hồi: ${result.soLegacyRevoked}.\n`)
 }
@@ -204,81 +204,81 @@ async function grant(prisma: PrismaClient, operator: string, reference: string, 
 async function revoke(prisma: PrismaClient, operator: string, reference: string) {
   const prompt = createInterface({ input: stdin, output: stdout })
   let username: string
-  let approverUsername: string
+  let tenDangNhapNguoiPheDuyet: string
   try {
     username = (await prompt.question('Tài khoản Quản trị viên cần thu hồi: ')).trim()
-    approverUsername = (await prompt.question('Tài khoản Quản trị viên phê duyệt thu hồi: ')).trim()
-    if (!username || !approverUsername || username === approverUsername) throw new Error('Tài khoản đích và người phê duyệt phải hợp lệ, khác nhau.')
+    tenDangNhapNguoiPheDuyet = (await prompt.question('Tài khoản Quản trị viên phê duyệt thu hồi: ')).trim()
+    if (!username || !tenDangNhapNguoiPheDuyet || username === tenDangNhapNguoiPheDuyet) throw new Error('Tài khoản đích và người phê duyệt phải hợp lệ, khác nhau.')
   } finally { prompt.close() }
-  const approverPassword = await inputSecret(`Mật khẩu hiện tại của ${approverUsername} (không hiển thị): `)
-  const approver = await verifyAccount(prisma, approverUsername, approverPassword, true)
+  const matKhauNguoiPheDuyet = await inputSecret(`Mật khẩu hiện tại của ${tenDangNhapNguoiPheDuyet} (không hiển thị): `)
+  const nguoiPheDuyet = await xacMinhTaiKhoan(prisma, tenDangNhapNguoiPheDuyet, matKhauNguoiPheDuyet, true)
   const target = await prisma.taiKhoanNguoiDung.findUnique({ where: { tenDangNhap: username }, select: { ma: true } })
   if (!target) throw new Error('Không tìm thấy tài khoản đích.')
   const result = await prisma.$transaction(async (tx) => {
     await khoaKiemTraQuanTriVienCuoi(tx)
-    await verifyAdministratorInTransaction(tx, approver.ma, approver.matKhauBam)
-    const assignments = await tx.phanCongVaiTro.findMany({
-      where: { maTaiKhoan: target.ma, loaiPhamVi: 'TOAN_HE_THONG', thuHoiLuc: null, vaiTro: { maDinhDanh: systemAdministratorRoleCode, laVaiTroHeThong: true } },
+    await verifyAdministratorInTransaction(tx, nguoiPheDuyet.ma, nguoiPheDuyet.matKhauBam)
+    const cacPhanCong = await tx.phanCongVaiTro.findMany({
+      where: { maTaiKhoan: target.ma, loaiPhamVi: 'TOAN_HE_THONG', thuHoiLuc: null, vaiTro: { maDinhDanh: maVaiTroQuanTriHeThong, laVaiTroHeThong: true } },
       select: { ma: true },
     })
-    if (!assignments.length) throw new Error('Tài khoản không có Assignment quản trị toàn hệ thống đang chờ thu hồi.')
+    if (!cacPhanCong.length) throw new Error('Tài khoản không có Assignment quản trị toàn hệ thống đang chờ thu hồi.')
     await yeuCauConQuanTriVienHopLe(tx, { maTaiKhoan: target.ma })
     const now = new Date()
-    for (const assignment of assignments) {
-      await tx.phanCongVaiTro.update({ where: { ma: assignment.ma }, data: { thuHoiLuc: now, maNguoiThuHoi: approver.ma, lyDo: reference } })
+    for (const phanCong of cacPhanCong) {
+      await tx.phanCongVaiTro.update({ where: { ma: phanCong.ma }, data: { thuHoiLuc: now, maNguoiThuHoi: nguoiPheDuyet.ma, lyDo: reference } })
       await tx.nhatKyKiemToan.create({ data: {
-        maNguoiThucHien: approver.ma, hanhDong: 'THU_HOI_QUAN_TRI_VIEN_TOAN_HE_THONG',
-        loaiDoiTuong: 'PHAN_CONG_VAI_TRO', maDoiTuong: assignment.ma, ketQua: 'THANH_CONG', lyDo: reference,
-        duLieuSau: { nguoiVanHanh: operator, maTaiKhoanPheDuyet: approver.ma, thuHoiLuc: now.toISOString() }, maTuongQuan: randomUUID(),
+        maNguoiThucHien: nguoiPheDuyet.ma, hanhDong: 'THU_HOI_QUAN_TRI_VIEN_TOAN_HE_THONG',
+        loaiDoiTuong: 'PHAN_CONG_VAI_TRO', maDoiTuong: phanCong.ma, ketQua: 'THANH_CONG', lyDo: reference,
+        duLieuSau: { nguoiVanHanh: operator, maTaiKhoanPheDuyet: nguoiPheDuyet.ma, thuHoiLuc: now.toISOString() }, maTuongQuan: randomUUID(),
       } })
     }
-    return assignments.length
+    return cacPhanCong.length
   }, { isolationLevel: Prisma.TransactionIsolationLevel.Serializable })
   stdout.write(`Đã thu hồi ${result} Assignment quản trị toàn hệ thống.\n`)
 }
 
-async function syncPermissions(prisma: PrismaClient, operator: string, reference: string) {
+async function dongBoQuyen(prisma: PrismaClient, operator: string, reference: string) {
   const prompt = createInterface({ input: stdin, output: stdout })
-  let approverUsername: string
+  let tenDangNhapNguoiPheDuyet: string
   try {
-    approverUsername = (await prompt.question('Tài khoản Quản trị viên phê duyệt đồng bộ quyền: ')).trim()
-    if (!approverUsername || approverUsername.length > 100) throw new Error('Tài khoản người duyệt không hợp lệ.')
+    tenDangNhapNguoiPheDuyet = (await prompt.question('Tài khoản Quản trị viên phê duyệt đồng bộ quyền: ')).trim()
+    if (!tenDangNhapNguoiPheDuyet || tenDangNhapNguoiPheDuyet.length > 100) throw new Error('Tài khoản người duyệt không hợp lệ.')
   } finally { prompt.close() }
-  const account = await prisma.taiKhoanNguoiDung.findUnique({ where: { tenDangNhap: approverUsername }, select: { ma: true, trangThai: true, doiMatKhauLanDau: true } })
-  if (!account) throw new SafeAdminOperationError('Không tìm thấy đúng tên đăng nhập này. Hãy nhập tên đăng nhập nội bộ, không phải tên hiển thị.')
-  if (account.trangThai !== active) throw new SafeAdminOperationError('Tài khoản phê duyệt chưa ở trạng thái Đang hoạt động.')
-  if (account.doiMatKhauLanDau) throw new SafeAdminOperationError('Tài khoản đang bị yêu cầu đổi mật khẩu; hãy hoàn tất đổi mật khẩu trước.')
+  const taiKhoan = await prisma.taiKhoanNguoiDung.findUnique({ where: { tenDangNhap: tenDangNhapNguoiPheDuyet }, select: { ma: true, trangThai: true, doiMatKhauLanDau: true } })
+  if (!taiKhoan) throw new SafeAdminOperationError('Không tìm thấy đúng tên đăng nhập này. Hãy nhập tên đăng nhập nội bộ, không phải tên hiển thị.')
+  if (taiKhoan.trangThai !== active) throw new SafeAdminOperationError('Tài khoản phê duyệt chưa ở trạng thái Đang hoạt động.')
+  if (taiKhoan.doiMatKhauLanDau) throw new SafeAdminOperationError('Tài khoản đang bị yêu cầu đổi mật khẩu; hãy hoàn tất đổi mật khẩu trước.')
   const now = new Date()
-  const assignment = await prisma.phanCongVaiTro.findFirst({ where: {
-    maTaiKhoan: account.ma, loaiPhamVi: 'TOAN_HE_THONG', thuHoiLuc: null,
+  const phanCong = await prisma.phanCongVaiTro.findFirst({ where: {
+    maTaiKhoan: taiKhoan.ma, loaiPhamVi: 'TOAN_HE_THONG', thuHoiLuc: null,
     ngayHieuLucTu: { lte: now }, OR: [{ ngayHieuLucDen: null }, { ngayHieuLucDen: { gt: now } }],
-    taiKhoan: { trangThai: active }, vaiTro: { maDinhDanh: systemAdministratorRoleCode, laVaiTroHeThong: true, trangThai: active },
+    taiKhoan: { trangThai: active }, vaiTro: { maDinhDanh: maVaiTroQuanTriHeThong, laVaiTroHeThong: true, trangThai: active },
   }, select: { ma: true } })
-  if (!assignment) throw new SafeAdminOperationError('Tài khoản chưa có Assignment Quản trị viên toàn hệ thống đang có hiệu lực.')
-  const password = await inputSecret(`Mật khẩu hiện tại của ${approverUsername} (không hiển thị): `)
-  let approver: Awaited<ReturnType<typeof verifyAccount>>
-  try { approver = await verifyAccount(prisma, approverUsername, password, true) }
+  if (!phanCong) throw new SafeAdminOperationError('Tài khoản chưa có Assignment Quản trị viên toàn hệ thống đang có hiệu lực.')
+  const matKhau = await inputSecret(`Mật khẩu hiện tại của ${tenDangNhapNguoiPheDuyet} (không hiển thị): `)
+  let nguoiPheDuyet: Awaited<ReturnType<typeof xacMinhTaiKhoan>>
+  try { nguoiPheDuyet = await xacMinhTaiKhoan(prisma, tenDangNhapNguoiPheDuyet, matKhau, true) }
   catch { throw new SafeAdminOperationError('Không xác minh được mật khẩu hiện tại. Hãy kiểm tra mật khẩu của đúng tài khoản vừa nhập; mật khẩu không được hiển thị khi gõ.') }
   const added = await prisma.$transaction(async (tx) => {
-    await verifyAdministratorInTransaction(tx, approver.ma, approver.matKhauBam)
-    const role = await tx.vaiTro.findUnique({ where: { maDinhDanh: systemAdministratorRoleCode } })
-    if (!role || !role.laVaiTroHeThong || role.trangThai !== active) throw new SafeAdminOperationError('Không tìm thấy Role Quản trị viên toàn hệ thống đang hoạt động.')
-    const permissionRows = await tx.quyen.findMany({ where: { maDinhDanh: { in: [...systemAdministratorPermissionCodes] } }, select: { ma: true, maDinhDanh: true } })
-    if (permissionRows.length !== systemAdministratorPermissionCodes.length) throw new SafeAdminOperationError('Cần đồng bộ đầy đủ danh mục Permission trước khi đồng bộ Role.')
-    const existingLinks = await tx.vaiTroQuyen.findMany({ where: { maVaiTro: role.ma }, include: { quyen: { select: { maDinhDanh: true } } } })
-    const expected = new Set<string>([...systemAdministratorPermissionCodes, ...systemAdministratorManuallyManagedPermissionCodes])
+    await verifyAdministratorInTransaction(tx, nguoiPheDuyet.ma, nguoiPheDuyet.matKhauBam)
+    const vaiTro = await tx.vaiTro.findUnique({ where: { maDinhDanh: maVaiTroQuanTriHeThong } })
+    if (!vaiTro || !vaiTro.laVaiTroHeThong || vaiTro.trangThai !== active) throw new SafeAdminOperationError('Không tìm thấy Role Quản trị viên toàn hệ thống đang hoạt động.')
+    const cacDongQuyen = await tx.quyen.findMany({ where: { maDinhDanh: { in: [...cacMaQuyenQuanTriHeThong] } }, select: { ma: true, maDinhDanh: true } })
+    if (cacDongQuyen.length !== cacMaQuyenQuanTriHeThong.length) throw new SafeAdminOperationError('Cần đồng bộ đầy đủ danh mục Permission trước khi đồng bộ Role.')
+    const existingLinks = await tx.vaiTroQuyen.findMany({ where: { maVaiTro: vaiTro.ma }, include: { quyen: { select: { maDinhDanh: true } } } })
+    const expected = new Set<string>([...cacMaQuyenQuanTriHeThong, ...cacMaQuyenQuanTriHeThongQuanLyThuCong])
     if (existingLinks.some(({ quyen }) => !expected.has(quyen.maDinhDanh))) throw new SafeAdminOperationError('Role hệ thống có Permission ngoài danh mục hiện hành; từ chối đồng bộ để cần rà soát.')
     const linked = new Set(existingLinks.map(({ quyen }) => quyen.maDinhDanh))
-    const missing = permissionRows.filter(({ maDinhDanh }) => !linked.has(maDinhDanh))
-    if (missing.length) await tx.vaiTroQuyen.createMany({ data: missing.map(({ ma }) => ({ maVaiTro: role.ma, maQuyen: ma, maNguoiGhiNhan: approver.ma })) })
-    await tx.vaiTro.update({ where: { ma: role.ma }, data: { moTa: systemAdministratorRoleDescription } })
+    const missing = cacDongQuyen.filter(({ maDinhDanh }) => !linked.has(maDinhDanh))
+    if (missing.length) await tx.vaiTroQuyen.createMany({ data: missing.map(({ ma }) => ({ maVaiTro: vaiTro.ma, maQuyen: ma, maNguoiGhiNhan: nguoiPheDuyet.ma })) })
+    await tx.vaiTro.update({ where: { ma: vaiTro.ma }, data: { moTa: moTaVaiTroQuanTriHeThong } })
     await tx.nhatKyKiemToan.create({ data: {
-      maNguoiThucHien: approver.ma, hanhDong: 'CAP_NHAT_QUYEN_QUAN_TRI_VIEN_TOAN_HE_THONG',
-      loaiDoiTuong: 'VAI_TRO', maDoiTuong: role.ma, ketQua: 'THANH_CONG', lyDo: reference,
-      duLieuSau: { nguoiVanHanh: operator, maTaiKhoanPheDuyet: approver.ma, tongPermission: permissionRows.length, maQuyenThem: missing.map(({ maDinhDanh }) => maDinhDanh) },
+      maNguoiThucHien: nguoiPheDuyet.ma, hanhDong: 'CAP_NHAT_QUYEN_QUAN_TRI_VIEN_TOAN_HE_THONG',
+      loaiDoiTuong: 'VAI_TRO', maDoiTuong: vaiTro.ma, ketQua: 'THANH_CONG', lyDo: reference,
+      duLieuSau: { nguoiVanHanh: operator, maTaiKhoanPheDuyet: nguoiPheDuyet.ma, tongPermission: cacDongQuyen.length, maQuyenThem: missing.map(({ maDinhDanh }) => maDinhDanh) },
       maTuongQuan: randomUUID(),
     } })
-    return { added: missing.length, total: permissionRows.length }
+    return { added: missing.length, total: cacDongQuyen.length }
   }, { isolationLevel: Prisma.TransactionIsolationLevel.Serializable })
   stdout.write(`Đã đồng bộ Quản trị viên toàn hệ thống: ${added.total} Permission, thêm mới ${added.added}.\n`)
 }
@@ -299,7 +299,7 @@ async function main() {
     if (operation === 'grant') await grant(prisma, operator, reference)
     else if (operation === 'recover') await grant(prisma, operator, reference, true)
     else if (operation === 'revoke') await revoke(prisma, operator, reference)
-    else await syncPermissions(prisma, operator, reference)
+    else await dongBoQuyen(prisma, operator, reference)
   } finally { await prisma.$disconnect() }
 }
 

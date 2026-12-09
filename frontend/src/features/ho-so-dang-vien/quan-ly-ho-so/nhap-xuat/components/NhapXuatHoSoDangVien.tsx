@@ -27,11 +27,11 @@ export function NhapXuatHoSoDangVien({ canImport, canExport, filters, selectedId
   const [importOpen, setImportOpen] = useState(false)
   const [exportOpen, setExportOpen] = useState(false)
   const [selectedFields, setSelectedFields] = useState<string[]>([])
-  const [organizationId, setOrganizationId] = useState('')
+  const [maDonViToChuc, datMaDonViToChuc] = useState('')
   const [exportConfiguration, setCauHinhXuatDuLieuuration] = useState<CauHinhXuatDuLieuuration | null>(null)
   const [configurationError, setConfigurationError] = useState(false)
   const importController = useNhapHoSoDangVien(onImported)
-  const exportController = useXuatHoSoDangVien(selectedIds, filters, selectedFields, organizationId)
+  const exportController = useXuatHoSoDangVien(selectedIds, filters, selectedFields, maDonViToChuc)
   useEffect(() => {
     if (!exportOpen || exportConfiguration) return
     void hoSoDangVienApi.exportConfiguration().then((configuration) => {
@@ -50,8 +50,8 @@ export function NhapXuatHoSoDangVien({ canImport, canExport, filters, selectedId
 
   return <>
     {canImport && <Button variant="outline" onClick={() => setImportOpen(true)}><Upload />Nhập dữ liệu</Button>}
-    {canExport && <Button variant="outline" onClick={() => { exportController.setMode(selectedIds.length ? 'selected' : 'filtered'); exportController.setError(''); setConfigurationError(false); setOrganizationId(''); setSelectedFields(exportConfiguration?.truong.filter((field) => field.group === 'Thông tin hồ sơ').map((field) => field.key) ?? []); setExportOpen(true) }}><Download />Xuất dữ liệu</Button>}
+    {canExport && <Button variant="outline" onClick={() => { exportController.setMode(selectedIds.length ? 'selected' : 'filtered'); exportController.setError(''); setConfigurationError(false); datMaDonViToChuc(''); setSelectedFields(exportConfiguration?.truong.filter((field) => field.group === 'Thông tin hồ sơ').map((field) => field.key) ?? []); setExportOpen(true) }}><Download />Xuất dữ liệu</Button>}
     <NhapDuLieuDialog open={importOpen} onOpenChange={setImportOpen} controller={importController} />
-    <XuatDuLieuDialog open={exportOpen} onOpenChange={setExportOpen} mode={exportController.mode} onModeChange={exportController.setMode} selectedCount={selectedIds.length} busy={exportController.busy} error={exportController.error || (configurationError ? 'Không tải được danh sách thông tin xuất. Vui lòng đóng và mở lại.' : '')} onExport={() => void exportData()} fields={exportConfiguration?.truong ?? []} units={exportConfiguration?.donVi ?? []} selectedFields={selectedFields} onFieldsChange={setSelectedFields} organizationId={organizationId} onOrganizationChange={setOrganizationId} />
+    <XuatDuLieuDialog open={exportOpen} onOpenChange={setExportOpen} mode={exportController.mode} onModeChange={exportController.setMode} selectedCount={selectedIds.length} busy={exportController.busy} error={exportController.error || (configurationError ? 'Không tải được danh sách thông tin xuất. Vui lòng đóng và mở lại.' : '')} onExport={() => void exportData()} fields={exportConfiguration?.truong ?? []} units={exportConfiguration?.donVi ?? []} selectedFields={selectedFields} onFieldsChange={setSelectedFields} maDonViToChuc={maDonViToChuc} khiDoiDonVi={datMaDonViToChuc} />
   </>
 }

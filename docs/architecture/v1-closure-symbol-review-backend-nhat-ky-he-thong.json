@@ -1,0 +1,54 @@
+[
+  {
+    "file": "backend/src/modules/nhat-ky-he-thong/nhat-ky-he-thong.service.ts",
+    "line": 38,
+    "kind": "Parameter",
+    "before": "permissions",
+    "target": "phanQuyen",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của backend/src/modules/nhat-ky-he-thong/nhat-ky-he-thong.service.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "backend/src/modules/nhat-ky-he-thong/nhat-ky-he-thong.service.ts"
+    ],
+    "references": 7
+  },
+  {
+    "file": "backend/src/modules/nhat-ky-he-thong/nhat-ky-he-thong.service.ts",
+    "line": 44,
+    "kind": "VariableDeclaration",
+    "before": "permission",
+    "target": "quyen",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của backend/src/modules/nhat-ky-he-thong/nhat-ky-he-thong.service.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "backend/src/modules/nhat-ky-he-thong/nhat-ky-he-thong.service.ts"
+    ],
+    "references": 2
+  },
+  {
+    "file": "backend/src/modules/nhat-ky-he-thong/nhat-ky-he-thong.service.ts",
+    "line": 51,
+    "kind": "VariableDeclaration",
+    "before": "profiles",
+    "target": "cacHoSo",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của backend/src/modules/nhat-ky-he-thong/nhat-ky-he-thong.service.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "backend/src/modules/nhat-ky-he-thong/nhat-ky-he-thong.service.ts"
+    ],
+    "references": 3
+  },
+  {
+    "file": "backend/src/modules/nhat-ky-he-thong/nhat-ky-he-thong.service.ts",
+    "line": 55,
+    "kind": "VariableDeclaration",
+    "before": "accountIds",
+    "target": "cacMaTaiKhoan",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của backend/src/modules/nhat-ky-he-thong/nhat-ky-he-thong.service.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "backend/src/modules/nhat-ky-he-thong/nhat-ky-he-thong.service.ts"
+    ],
+    "references": 5
+  }
+]

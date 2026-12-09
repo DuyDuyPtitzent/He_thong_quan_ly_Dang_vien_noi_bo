@@ -8,9 +8,9 @@ const thamSoR = 8
 const thamSoP = 1
 
 function taoKhoa(matKhau: string, muoi: Buffer, tuyChon: ScryptOptions) {
-  return new Promise<Buffer>((resolve, reject) => {
+  return new Promise<Buffer>((resolve, tuChoi) => {
     hamScrypt(matKhau, muoi, doDaiKhoa, tuyChon, (loi, khoa) => {
-      if (loi) reject(loi)
+      if (loi) tuChoi(loi)
       else resolve(khoa)
     })
   })

@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Badge } from '@/shared/components/ui/badge'
 import { Button } from '@/shared/components/ui/button'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/shared/components/ui/table'
-import type { DongNhapTaiKhoan } from '../../api/tai-khoan.api'
+import type { DongNhapTaiKhoan } from '../types/nhap-tai-khoan.types'
 
 const existenceLabels = {
   DA_TON_TAI: 'Đã tồn tại',
@@ -33,7 +33,7 @@ export function BangDongNhapTaiKhoan({ rows, label }: { rows: DongNhapTaiKhoan[]
           <TableCell>{row.lienKetHoSo ? 'Liên kết hồ sơ' : 'Độc lập'}</TableCell>
           <TableCell><Badge variant={row.hopLe ? 'success' : 'destructive'}>{row.hopLe ? 'Hợp lệ' : 'Có lỗi'}</Badge></TableCell>
           <TableCell>{row.trangThaiTonTai === 'DA_TON_TAI'
-            ? <Badge variant="outline" className="border-stat-exists text-stat-exists">{existenceLabels[row.trangThaiTonTai]}</Badge>
+            ? <Badge variant="warning">{existenceLabels[row.trangThaiTonTai]}</Badge>
             : row.trangThaiTonTai === 'CHUA_KIEM_TRA'
               ? <Badge variant="secondary">{existenceLabels[row.trangThaiTonTai]}</Badge>
               : <span className="text-sm text-muted-foreground">{existenceLabels[row.trangThaiTonTai]}</span>}</TableCell>

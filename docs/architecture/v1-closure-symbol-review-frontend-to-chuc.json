@@ -1,0 +1,16 @@
+[
+  {
+    "file": "frontend/src/features/to-chuc/api/to-chuc.api.ts",
+    "line": 61,
+    "kind": "VariableDeclaration",
+    "before": "organizationsApi",
+    "target": "toChucApi",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/to-chuc/api/to-chuc.api.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/to-chuc/api/to-chuc.api.ts",
+      "frontend/src/features/to-chuc/pages/ToChucPage.tsx"
+    ],
+    "references": 12
+  }
+]

@@ -1,6 +1,6 @@
-export const ATTENDANCE_EXPORT_PERMISSION = 'HOC_TAP_NGHI_QUYET_BAO_CAO_XUAT'
+export const QUYEN_XUAT_DIEM_DANH = 'HOC_TAP_NGHI_QUYET_BAO_CAO_XUAT'
 
-export const ATTENDANCE_EXPORT_FIELDS = [
+export const CAC_TRUONG_XUAT_DIEM_DANH = [
   { key: 'stt', label: 'STT', group: 'Danh sách', permission: 'HOC_TAP_NGHI_QUYET_DANH_SACH_XEM', kind: 'number' },
   { key: 'maHoSoNoiBo', label: 'Mã hồ sơ', group: 'Đảng viên', permission: 'HOC_TAP_NGHI_QUYET_DANH_SACH_XEM', kind: 'text' },
   { key: 'hoVaTen', label: 'Họ và tên', group: 'Đảng viên', permission: 'HOC_TAP_NGHI_QUYET_DANH_SACH_XEM', kind: 'text' },
@@ -20,4 +20,4 @@ export const ATTENDANCE_EXPORT_FIELDS = [
   { key: 'ngaySinh', label: 'Ngày sinh', group: 'Thông tin cá nhân', permission: 'HO_SO_CA_NHAN_XEM', kind: 'date' },
 ] as const
 
-export type AttendanceExportField = typeof ATTENDANCE_EXPORT_FIELDS[number]
+export type TruongXuatDiemDanh = typeof CAC_TRUONG_XUAT_DIEM_DANH[number]

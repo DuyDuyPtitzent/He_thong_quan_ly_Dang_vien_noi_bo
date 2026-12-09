@@ -1,5 +1,50 @@
 # API đã đối chiếu luồng thực thi
 
+## Tài khoản — 13 đường vào
+
+TaiKhoanController dùng XacThucGuard. Danh sách/chi tiết và thao tác quản trị resolve TAI_KHOAN_XEM qua Assignment phiên. layTaiKhoanTrongDonVi hợp tài khoản liên kết hồ sơ đang sinh hoạt và tài khoản có Assignment tổ chức trong các đơn vị được phép. Nhánh DON_VI_CHI_DINH của tài khoản đích dùng some, khác helper quản trị phân quyền dùng every; cần test riêng, không hợp nhất hai helper khi refactor. Quyền cấp/sửa/xóa liên quan target rỗng được kiểm bằng kiemTra rồi scope tài khoản đích kiểm riêng. Import dùng kiemTraQuyenDuocPhanCong và kiểm hồ sơ liên kết theo từng dòng.
+
+| Method/path dưới /api/v1/tai-khoan | Validation và Permission | Response/effect |
+|---|---|---|
+|GET /|DanhSachTaiKhoanDto, trang default1, gioiHan default20 10..100, keyword ≤150, trạng thái/liên kết/phân công allowlist, UUID tài khoản/chi bộ/role; TAI_KHOAN_XEM|200 duLieu,phanTrang,thongKe,thongKePhanQuyen,danhMucChiBo. Tập rỗng trong scope trả envelope rỗng. Count và query dùng base scope, statistics có tập trước lọc được thiết kế riêng. Không trả password hash/token.|
+|GET /:maTaiKhoan|TAI_KHOAN_XEM và phạm vi tài khoản|200 selected account + maTaiKhoan,daLienKetHoSo,hoSoDangVien,phienDangNhap. Hồ sơ cần HO_SO_DANG_VIEN_XEM_TONG_QUAN; CCCD/ngày sinh cần HO_SO_CA_NHAN_XEM; phiên chỉ cho policy quản trị + NHAT_KY_BAO_MAT_XEM, tối đa20 phiên sống. Thiếu/outside-scope →404.|
+|POST /|TaoTaiKhoanDto tên 3..100, mật khẩu 12..128, email optional≤254, UUID hồ sơ optional, trạng thái allowlist; TAI_KHOAN_TAO, thêm KHOA_MO_KHOA nếu trạng thái khác hoạt động và LIEN_KET_HO_SO nếu có hồ sơ|201 selected account +maTaiKhoan. Hash trước TX; create/nested connect hồ sơ và audit trong TX.|
+|PATCH /:maTaiKhoan|SuaTaiKhoanDto, TAI_KHOAN_SUA_THONG_TIN và TAI_KHOAN_XEM; có trạng thái cần TAI_KHOAN_KHOA_MO_KHOA|200 account đã select. DTO yeuCauDoiMatKhau hiện chỉ IsOptional, không có IsBoolean. TX khóa kiểm admin cuối khi vô hiệu hóa, update, revoke phiên khi đổi mật khẩu/ngừng hoạt động, audit không lưu secret.|
+|PATCH /:maTaiKhoan/trang-thai|DoiTrangThaiTaiKhoanDto, TAI_KHOAN_KHOA_MO_KHOA và phạm vi TAI_KHOAN_XEM|200 trạng thái, thêm maTaiKhoan nếu có thay đổi. Nhánh không đổi đã kiểm Permission trước khi return. TX bảo vệ admin cuối, update/revoke phiên/audit.|
+|PATCH /:maTaiKhoan/lien-ket-ho-so|LienKetHoSoDto UUID/null, TAI_KHOAN_LIEN_KET_HO_SO, scope account và profile đích|200 {maTaiKhoan,maHoSo}. Cấm hồ sơ đã liên kết. TX unlink trước và link mới cùng audit; no-op return sau kiểm quyền.|
+|DELETE /:maTaiKhoan|TAI_KHOAN_XOA và phạm vi TAI_KHOAN_XEM|200 {daXoa:true,maTaiKhoan}. Cấm tự xóa, bảo vệ admin cuối, cấm còn references cần giữ. Audit+delete trong TX.|
+|GET /:maTaiKhoan/lich-su|Policy quản trị hệ thống, TAI_KHOAN_XEM theo scope và NHAT_KY_KIEM_TOAN_XEM|200 tối đa100 audit loại TAI_KHOAN mới nhất, select action/outcome/lý do/trước/sau/thời điểm/actor.|
+|GET /ho-so-chua-lien-ket|TimHoSoChuaLienKetDto từ khóa 2..100, TAI_KHOAN_LIEN_KET_HO_SO|200 tối đa20 hồ sơ chưa liên kết thuộc scope sinh hoạt hiện tại, kèm mã/tên chi bộ.|
+|GET /nhap-xuat/mau|loaiNhap chỉ LIEN_KET_HO_SO hoặc DOC_LAP, TAI_KHOAN_TAO qua kiemTraQuyenDuocPhanCong|200 workbook, XLSX MIME và attachment filename theo mode. Dùng DataTransferService, không ghi DB.|
+|POST /nhap-xuat/kiem-tra|Multipart tep ≤5MB, 1 file, loaiNhap allowlist, đúng sheet/header, 1..200 dòng, DTO/duplicate và scope liên kết từng dòng|201 preview, lỗi có maPhienNhap:null và row errors; hợp lệ có session600giây gắn actor, giữ DTO an toàn/passwordHash trong memory, không giữ plaintext trong preview. TAI_KHOAN_TAO; trạng thái đặc biệt cần quyền khóa; hồ sơ đích kiểm quyền liên kết. Không ghi DB.|
+|POST /nhap-xuat/xac-nhan|maPhienNhap, session thuộc actor/chưa hết hạn/chưa xử lý; kiểm lại TAI_KHOAN_TAO, trạng thái và liên kết, uniqueness|201 tongSo/soTaiKhoanLienKet/soTaiKhoanDocLap/duLieu không chứa secret. Một TX tạo toàn bộ account/nested connect/audit; lỗi rollback, finally nhả in-progress, thành công xóa preview chống lặp.|
+|POST /nhap-xuat/bao-cao-loi|loi array tối đa1000, TAI_KHOAN_TAO qua kiemTraQuyenDuocPhanCong|200 XLSX attachment; cắt field/message và sanitize prefix formula. Chỉ dựng báo cáo từ lỗi client gửi, không truy dữ liệu nghiệp vụ ngoài scope.|
+
+Body DTO dùng pipeline validation chung; body parameter riêng của các endpoint import còn kiểm tay theo service. Params tài khoản không có UUID pipe tại controller. Error mapError và các exception được BoLocLoiHttp serialize. Ranh giới ownership hợp lệ gồm account điều phối liên kết HoSoDangVien và thu hồi PhienDangNhap, được bảo toàn cùng TX. Chưa coi source review là đã kiểm HTTP mọi nhánh Assignment/Scope.
+
+## Quản trị phân quyền — 12 đường vào
+
+QuanTriPhanQuyenController gắn XacThucGuard ở class. kiemTraCoTheCap chỉ query Assignment có ma trùng lựa chọn hiện hành, thuộc actor, role hoạt động, trong thời hạn, chưa thu hồi. Actor phải có requiredPermission. Khi cấp quyền, người thường phải sở hữu toàn bộ targetPermissions; vai trò quản trị hệ thống thực sự với Scope TOAN_HE_THONG có ngoại lệ cấp quyền. Không gộp Permission từ Assignment khác.
+
+phamViCon cho nguồn TOAN_HE_THONG bao phủ đích. Nguồn DON_VI_CHI_DINH chỉ bao phủ đích DON_VI_CHI_DINH có mọi đơn vị trong danh sách nguồn. Nguồn CAY_DON_VI kiểm các đơn vị đích trong cây bằng CTE tổ tiên hiệu lực tại NOW. Đích CA_NHAN/TOAN_HE_THONG không có targetUnits nên nguồn tổ chức hẹp không bao phủ. Riêng tạo/sửa Assignment ở controller này từ chối đích CA_NHAN và TOAN_HE_THONG ngay trong service, không được suy ra chính sách toàn hệ thống từ giới hạn riêng của luồng cấp quản trị này. Căn cứ vận hành các loại Assignment khác phải đọc scripts hệ thống và module tài khoản.
+
+| Method/path dưới /api/v1 | Request, Permission | Response và effect |
+|---|---|---|
+|GET /quyen|QUYEN_XEM_DANH_MUC qua kiemTraQuyenDanhMuc|200 mảng ma/maDinhDanh cộng permissionMetadata hoặc nhãn fallback. Read-only.|
+|GET /vai-tro|VAI_TRO_XEM|200 danh sách role và quan hệ quyền theo vaiTro(). Không nhận Scope để thay Assignment.|
+|POST /vai-tro|TaoVaiTroDto mã bắt buộc ≤80, tên bắt buộc ≤150, mô tả tùy chọn ≤2000; VAI_TRO_TAO|201 role thường hoạt động. Cấm mã role quản trị/khởi tạo, transaction role+audit. Constraint lỗi qua mapError.|
+|PATCH /vai-tro/:maVaiTro|SuaVaiTroDto tên/mô tả/trạng thái allowlist optional; VAI_TRO_SUA|200 updated role, 404 nếu thiếu, cấm role hệ thống. Update+audit trong TX.|
+|DELETE /vai-tro/:maVaiTro|VAI_TRO_XOA|200 {daXoa:true,maVaiTro}; cấm hệ thống hoặc role có Assignment bất kỳ; audit+delete trong TX.|
+|PATCH /vai-tro/:maVaiTro/quyen|CapNhatQuyenVaiTroDto hai mảng UUID4 duy nhất; VAI_TRO_GAN_QUYEN|200 {maVaiTro,soQuyenThem,soQuyenGo}. Mảng thêm/gỡ giao nhau →409; quyền thêm thiếu →404. Role hệ thống đòi policy quản trị; cấm bỏ ba quyền quản trị cốt lõi. Kiểm resultingCodes và phạm vi của toàn bộ Assignment dùng role, rồi deleteMany/createMany quyền và audit trong TX. Không đổi Scope Assignment.|
+|POST /phan-cong-vai-tro|TaoPhanCongVaiTroDto actor/role UUID4, Scope enum, đơn vị UUID, mốc ISO, lý do bắt buộc ≤1000; PHAN_CONG_VAI_TRO_TAO|201 {maPhanCong,ngayHieuLucTu,ngayHieuLucDen}. Cấm tự cấp, role hệ thống, đích cá nhân/toàn hệ thống. Kiểm tài khoản/role hoạt động, Scope tương thích và thời hạn. Assignment+nested scope units+audit trong TX.|
+|GET /phan-cong-vai-tro|maTaiKhoan UUID4 bắt buộc; PHAN_CONG_VAI_TRO_XEM|200 mảng Assignment của tài khoản, lọc từng hàng qua coPhamViQuanSatDuoc. Có tên đơn vị, role, danh sách quyền, ngày và người cấp/thu hồi. 404 nếu account thiếu.|
+|GET /phan-cong-vai-tro/cua-toi|Lấy account từ phiên; cùng PHAN_CONG_VAI_TRO_XEM|200 qua cùng danhSachPhanCong, vẫn áp cùng Permission/Scope quan sát. Đây không phải endpoint cá nhân tự do không có quyền.|
+|GET /phan-cong-vai-tro/lich-su|maTaiKhoan UUID4, policy quản trị toàn hệ thống + NHAT_KY_KIEM_TOAN_XEM + quyền xem Assignment|200 tối đa200 audit cho các Assignment nhìn thấy, sort mới nhất. Không có Assignment nhìn thấy trả []; map tenNguoiThucHien, bỏ object nguoiThucHien.|
+|PATCH /phan-cong-vai-tro/:maPhanCong|SuaPhanCongVaiTroDto Scope/đơn vị, ngày kết thúc optional, lý do; PHAN_CONG_VAI_TRO_SUA|200 {maPhanCong,loaiPhamVi,ngayHieuLucDen}. Cấm self, role hệ thống, Assignment thu hồi/hết hạn, đích toàn hệ thống/cá nhân. TX xóa scope units cũ, update/nested create scope mới, audit.|
+|POST /phan-cong-vai-tro/:maPhanCong/thu-hoi|ThuHoiPhanCongVaiTroDto lý do bắt buộc ≤1000; PHAN_CONG_VAI_TRO_THU_HOI và quyền của role đích|201 {daThuHoi:true,maPhanCong,thuHoiLuc}. Cấm self và Assignment role hệ thống. TX cập nhật thuHoiLuc/người thu hồi/lý do và audit; xác thực phiên kiểm lại Assignment ở yêu cầu sau.|
+
+Service kiemTraCoTheSuaQuyenVaiTro xét toàn bộ Assignment của role, kể cả record lịch sử theo query hiện tại. Điểm này cần được bảo toàn khi tách logic. Các Param role/Assignment trong controller là string không có ParseUUIDPipe, DTO body/query mới có UUID validation. Ma trận Scope cần test cả kiểm quyền cấp, phạm vi con, role đã được gán nhiều nhánh, hết hạn/thu hồi và self restriction. Review source 12 route này chưa thay thế bằng chứng HTTP thật từng nhánh.
+
 ## Nhật ký — 6 đường vào và sức khỏe — 1 đường vào
 
 NhatKyHeThongController gắn XacThucGuard ở class. phanLoai chỉ nhận thao-tac/bao-mat, khác trả 404. Context yêu cầu policy quản trị viên toàn hệ thống rồi Permission NHAT_KY_KIEM_TOAN_XEM hoặc NHAT_KY_BAO_MAT_XEM và Scope của Assignment hiện hành. selectedUnit ngoài phạm vi trả 403; đơn vị thiếu khi scope toàn hệ thống trả 404. Khi giới hạn đơn vị, service tìm hồ sơ đang sinh hoạt, liên kết account và lọc audit theo actor/target. Bộ lọc theo loại nhật ký dùng tập securityActions. Phải kiểm nguồn policy quản trị viên và các nhánh Scope khi nghiệm thu, không suy từ tên Permission.
@@ -27,8 +72,8 @@ RequirePermission kết hợp SetMetadata với XacThucGuard và PhanQuyenGuard.
 |GET /:maDonVi/lich-su-quan-he|TO_CHUC_XEM_LICH_SU tại guard|200 các quan hệ đơn vị cha hoặc con, sort ngày bắt đầu giảm dần; 404 nếu đơn vị thiếu.|
 |POST /|TO_CHUC_TAO ở service, target cha nếu có, root kiểm target rỗng|TaoDonViDto. 201 đơn vị mới hoặc root có sẵn khớp định danh/tên. Transaction khóa bảng khi tạo root, ghi đơn vị/tên/quan hệ và audit.|
 |PATCH /:maDonVi|TO_CHUC_SUA_THONG_TIN ở guard, thêm TO_CHUC_SUA_LOAI khi dto.loaiDonVi có giá trị|SuaDonViDto. 200 record sau sửa, transaction update + audit. Cấm đổi loại root.|
-|PATCH /:maDonVi/trang-thai|TO_CHUC_KHOI_PHUC khi từ NGUNG_HOAT_DONG sang DANG_HOAT_DONG, còn lại TO_CHUC_DOI_TRANG_THAI|CapNhatTrangThaiDonViDto. Đọc before trong transaction; **nếu trạng thái yêu cầu bằng hiện tại trả before trước kiểm Permission**. Đây là nhánh hành vi cần phân xử policy, chưa nghiệm thu Permission đầy đủ.|
-|POST /:maDonVi/doi-ten|TO_CHUC_DOI_TEN ở service, target đơn vị|DoiTenDonViDto. 201 {maDonVi,tenDonVi,ngayHieuLucTu}, đóng lịch sử cũ, mở mới và audit trong transaction.|
+|PATCH /:maDonVi/trang-thai|TO_CHUC_KHOI_PHUC khi từ NGUNG_HOAT_DONG sang DANG_HOAT_DONG, còn lại TO_CHUC_DOI_TRANG_THAI|CapNhatTrangThaiDonViDto. Đọc before trong transaction; xác thực phiên tại guard, kiểm Assignment/Permission/Scope tại service trước return. No-op hợp lệ trả before không update/audit; thiếu quyền/ngoài Scope403. Đổi trạng thái hợp lệ update + audit trong cùng transaction. AC-01 đã sửa theo phê duyệt và có HTTP/DB/audit regression thật.|
+|POST /:maDonVi/doi-ten|TO_CHUC_SUA_THONG_TIN ở service (permissions.edit; không phải Permission suy ra từ tên hành động), target đơn vị|DoiTenDonViDto. 201 {maDonVi,tenDonVi,ngayHieuLucTu}, đóng lịch sử cũ, mở mới và audit trong transaction.|
 |POST /:maDonVi/cap-nhat-quan-he-cha|TO_CHUC_DOI_DON_VI_CHA cho đơn vị và cha mới|DoiQuanHeChaDto. 201 {maDonVi,maDonViCha,ngayHieuLucTu}; khóa bảng quan hệ, ngăn cycle, đóng/mở lịch sử cùng audit.|
 |DELETE /:maDonVi|TO_CHUC_XOA tại guard và service|200 kết quả xóa; cấm root và đơn vị có tham chiếu/lịch sử nghiệp vụ. Transaction kiểm reference, xóa các bản ghi khởi tạo đủ điều kiện, audit.|
 
@@ -69,7 +114,7 @@ HTTP năm học hiện dùng đăng nhập và chọn Assignment thật, E2E ki�
 
 ## Danh mục năm học — chi tiết
 
-NamHocController dùng XacThucGuard. Mọi handler chuyển actor của phiên vào NamHocService. Helper check gọi PhanQuyenService.kiemTraQuyenDanhMucNamHoc → kiemTraQuyenDanhMucChung → layAssignments. Quyền được lấy từ Assignment của phiên đang chọn. CAY_DON_VI, DON_VI_CHI_DINH và TOAN_HE_THONG được phép khi role có Permission tương ứng. CA_NHAN bị từ chối. Năm học là danh mục dùng chung, query không lọc theo đơn vị. Không lấy quyền của Assignment khác để bù cho Assignment đang chọn.
+NamHocController dùng XacThucGuard. Mọi handler chuyển actor của phiên vào NamHocService. Helper check gọi PhanQuyenService.kiemTraQuyenDanhMucNamHoc → kiemTraQuyenDanhMucChung → layCacPhanCong. Quyền được lấy từ Assignment của phiên đang chọn. CAY_DON_VI, DON_VI_CHI_DINH và TOAN_HE_THONG được phép khi role có Permission tương ứng. CA_NHAN bị từ chối. Năm học là danh mục dùng chung, query không lọc theo đơn vị. Không lấy quyền của Assignment khác để bù cho Assignment đang chọn.
 
 | Method/path | Request | Permission | Response và effects |
 |---|---|---|---|

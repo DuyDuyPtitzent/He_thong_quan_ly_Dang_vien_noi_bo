@@ -12,12 +12,12 @@ export {
   MucPhanCongChucVu as PositionAssignmentsSection,
 } from './quan-ly-ho-so/chi-tiet/components/CacMucChiTietHoSo'
 export {
-  OutsideMembershipSection,
-  PartyTrainingSection,
+  MucSinhHoatNgoai,
+  MucDaoTaoDang,
 } from './quan-ly-ho-so/chi-tiet/components/CacMucBoSungHoSo'
 export { TienDoHoanThienHoSo } from './quan-ly-ho-so/components/TienDoHoanThienHoSo'
 export { formatHoSoDangVienDate, formatHoSoDangVienEnum } from './quan-ly-ho-so/services/hien-thi-ho-so.service'
 export {
-  profileCompletionFieldId,
+  maTruongHoanThienHoSo,
   tinhTienDoHoSo,
 } from './quan-ly-ho-so/services/hoan-thien-ho-so.service'

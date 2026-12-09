@@ -1,13 +1,13 @@
 import type { HoSoInput } from '../types/ho-so-dang-vien.types'
 
-type ProfileDetailForForm = HoSoInput & {
+type ChiTietHoSoChoBieuMau = HoSoInput & {
   quaTrinh?: { soQuyetDinh?: string | null; ngayQuyetDinh?: string | null; donViBanHanhQuyetDinh?: string | null; nguoiGioiThieuThuNhat?: string | null; nguoiGioiThieuThuHai?: string | null }[]
   thongTinCaNhan?: { ngaySinh?: string | null; gioiTinh?: string | null; soCccd?: string | null; ngayCapCccd?: string | null; noiCapCccd?: string | null; quocTich?: string | null; danToc?: string | null; tonGiao?: string | null; soDienThoai?: string | null; soDienThoaiBoNguoiNuoiDuong?: string | null; soDienThoaiMeNguoiNuoiDuong?: string | null; emailLienHe?: string | null }
   lichSuDonVi?: { maChiBo: string; maTo: string | null; ngayHieuLucTu: string }[]
   thongTinSinhVien?: HoSoInput['thongTinSinhVien'] | null
 }
 
-export function profileDetailToForm(row: ProfileDetailForForm, blank: HoSoInput): HoSoInput {
+export function chuyenChiTietHoSoSangBieuMau(row: ChiTietHoSoChoBieuMau, blank: HoSoInput): HoSoInput {
   return {
     ...blank,
     ...row,
@@ -41,16 +41,16 @@ export function profileDetailToForm(row: ProfileDetailForForm, blank: HoSoInput)
   }
 }
 
-export function profileFormToCreatePayload(form: HoSoInput, withStudent: boolean, createAccount: boolean): HoSoInput {
+export function chuyenBieuMauSangDuLieuTaoHoSo(form: HoSoInput, withStudent: boolean, taoTaiKhoan: boolean): HoSoInput {
   return {
     ...form,
     maChiBo: form.maChiBo,
     ...(withStudent ? { thongTinSinhVien: form.thongTinSinhVien } : {}),
-    ...(createAccount ? { taiKhoanMoi: form.taiKhoanMoi } : {}),
+    ...(taoTaiKhoan ? { taiKhoanMoi: form.taiKhoanMoi } : {}),
   }
 }
 
-export function profileFormToUpdatePayload(form: HoSoInput, can: (permission: string) => boolean): Partial<HoSoInput> {
+export function chuyenBieuMauSangDuLieuSuaHoSo(form: HoSoInput, can: (quyen: string) => boolean): Partial<HoSoInput> {
   return {
     maHoSoNoiBo: form.maHoSoNoiBo,
     soPhieuLyLich: form.soPhieuLyLich,

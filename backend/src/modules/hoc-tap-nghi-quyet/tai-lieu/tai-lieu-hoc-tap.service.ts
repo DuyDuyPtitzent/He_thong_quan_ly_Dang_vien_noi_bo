@@ -20,17 +20,17 @@ export class TepDinhKemHocTapService {
   private readonly logger = new Logger(TepDinhKemHocTapService.name)
   constructor(
     @Inject(DichVuPrisma) private readonly prisma: DichVuPrisma,
-    @Inject(PhanQuyenService) private readonly permissions: PhanQuyenService,
+    @Inject(PhanQuyenService) private readonly phanQuyen: PhanQuyenService,
     @Inject(PrivateFileStorageService) private readonly storage: PrivateFileStorageService,
   ) {}
 
-  private async access(actor: TaiKhoanDaXacThuc, permission: string) {
-    return this.permissions.layDonViTrongPhamVi(actor.maTaiKhoan, permission, actor.maPhien)
+  private async access(actor: TaiKhoanDaXacThuc, quyen: string) {
+    return this.phanQuyen.layDonViTrongPhamVi(actor.maTaiKhoan, quyen, actor.maPhien)
   }
 
-  private async requireScope(actor: TaiKhoanDaXacThuc, permission: string, units: string[]) {
+  private async requireScope(actor: TaiKhoanDaXacThuc, quyen: string, units: string[]) {
     if (!units.length) throw new ConflictException({ maLoi: 'OWNER_CHUA_CO_PHAM_VI', thongBao: 'Đợt hoặc buổi học chưa có phạm vi tổ chức để quản lý tệp.' })
-    const access = await this.access(actor, permission)
+    const access = await this.access(actor, quyen)
     if (!access.coQuyen) throw new ForbiddenException({ maLoi: 'KHONG_DU_QUYEN', thongBao: 'Tài khoản không được phân công quyền quản lý tệp trong phiên hiện tại.' })
     if (!access.toanHeThong && units.some(unit => !access.maDonVi.includes(unit))) throw new ForbiddenException({ maLoi: 'KHONG_DU_PHAM_VI', thongBao: 'Phạm vi được cấp chưa bao phủ toàn bộ đợt hoặc buổi học.' })
   }
@@ -108,11 +108,11 @@ export class TepDinhKemHocTapService {
     return this.save(actor, { maBuoi: buoi.ma }, units, file, ip)
   }
 
-  private async fileWithAccess(actor: TaiKhoanDaXacThuc, id: string, permission: string, allowDeleted = false) {
+  private async fileWithAccess(actor: TaiKhoanDaXacThuc, id: string, quyen: string, allowDeleted = false) {
     const row = await this.prisma.tepDinhKemHocTap.findUnique({ where: { ma: id }, select: { ma: true, maDot: true, maBuoi: true, khoaLuuTru: true, tenTepGoc: true, kieuNoiDung: true, kichThuoc: true, maSha256: true, trangThai: true, ngayXoa: true } })
     if (!row || (row.trangThai !== 'DANG_SU_DUNG' && !(allowDeleted && row.trangThai === 'DA_XOA'))) throw new NotFoundException({ maLoi: 'KHONG_TIM_THAY_TEP', thongBao: 'Không tìm thấy tệp khả dụng.' })
     const units = row.maDot ? (await this.ownerForAccessDot(row.maDot)) : (await this.ownerForAccessBuoi(row.maBuoi!))
-    try { await this.requireScope(actor, permission, units) }
+    try { await this.requireScope(actor, quyen, units) }
     catch (error) { if (error instanceof ForbiddenException) throw new NotFoundException({ maLoi: 'KHONG_TIM_THAY_TEP', thongBao: 'Không tìm thấy tệp khả dụng.' }); throw error }
     return row
   }

@@ -43,9 +43,7 @@ export function ConfirmDialog({
           <AlertDialogAction
             disabled={loading}
             onClick={onConfirm}
-            className={
-              destructive ? 'bg-destructive text-white hover:bg-destructive/90' : undefined
-            }
+            variant={destructive ? 'destructive' : 'default'}
           >
             {loading ? 'Đang xử lý…' : confirmLabel}
           </AlertDialogAction>

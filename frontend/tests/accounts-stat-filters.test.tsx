@@ -11,7 +11,7 @@ vi.mock('../src/core/auth/auth-context', () => ({ useAuth: () => ({ taiKhoan: { 
 vi.mock('../src/core/auth/system-log-access', () => ({ coQuyenTruyCapNhatKyToanHeThong: () => false }))
 vi.mock('../src/features/tai-khoan/quan-ly/components/CacSheetTaiKhoan', () => ({
   XacNhanTaiKhoanDialog: () => null, ChiTietTaiKhoanSheet: () => null, BieuMauTaiKhoanSheet: () => null,
-  LichSuTaiKhoanSheet: () => null, ProfileLinkSheet: () => null, ResetPasswordSheet: () => null, StatusBadge: () => null,
+  LichSuTaiKhoanSheet: () => null, LienKetHoSoSheet: () => null, DatLaiMatKhauSheet: () => null, StatusBadge: () => null,
 }))
 
 describe('QuanLyTaiKhoanPage statistic filters', () => {

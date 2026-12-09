@@ -12,6 +12,7 @@ const location = node => {
   return path.relative(root, file.fileName).replaceAll('\\', '/') + ':' + (file.getLineAndCharacterOfPosition(node.getStart()).line + 1)
 }
 const routes = []
+const sourceContexts = {}
 for (const file of program.getSourceFiles().filter(f => f.fileName.endsWith('.controller.ts') && path.resolve(f.fileName).startsWith(root))) {
   for (const cls of file.statements.filter(ts.isClassDeclaration)) {
     for (const method of cls.members.filter(ts.isMethodDeclaration)) {
@@ -21,6 +22,13 @@ for (const file of program.getSourceFiles().filter(f => f.fileName.endsWith('.co
       function inspect(node) {
         if (visited.has(node)) return
         visited.add(node)
+        const sourceFile = node.getSourceFile()
+        const sourceKey = path.relative(root, sourceFile.fileName).replaceAll('\\', '/')
+        if (!sourceContexts[sourceKey]) {
+          sourceContexts[sourceKey] = sourceFile.statements
+            .filter(statement => ts.isImportDeclaration(statement) || ts.isVariableStatement(statement))
+            .map(statement => ({ source: location(statement), declaration: statement.getText() }))
+        }
         const signature = checker.getSignatureFromDeclaration(node)
         methods.push({
           source: location(node),
@@ -57,4 +65,5 @@ for (const file of program.getSourceFiles().filter(f => f.fileName.endsWith('.co
   }
 }
 fs.writeFileSync('../docs/architecture/g5-api-execution-traces.json', JSON.stringify(routes, null, 2))
+fs.writeFileSync('../docs/architecture/g5-api-source-contexts.json', JSON.stringify(sourceContexts, null, 2))
 console.log(routes.length + ' handlers traced')

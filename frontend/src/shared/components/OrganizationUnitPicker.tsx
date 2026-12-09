@@ -45,7 +45,7 @@ export function OrganizationUnitPicker({ id, label, options, value, onValueChang
         <ChevronsUpDown className="ml-2 size-4 shrink-0 opacity-50" aria-hidden="true" />
       </Button>
     </PopoverTrigger>
-    <PopoverContent align="start" side="bottom" sideOffset={4} className="w-[max(var(--radix-popover-trigger-width),24rem)] max-w-[calc(100vw-2rem)] overflow-hidden p-0">
+    <PopoverContent align="start" side="bottom" sideOffset={4} className="z-[70] w-[max(var(--radix-popover-trigger-width),24rem)] max-w-[calc(100vw-2rem)] overflow-hidden p-0">
       <Command shouldFilter={false}>
         <CommandInput aria-label={`Tìm ${label.toLocaleLowerCase('vi-VN')}`} placeholder="Nhập tên đơn vị để tìm kiếm..." value={search} onValueChange={setSearch} />
         <CommandList className="max-h-72 overscroll-contain">
@@ -88,10 +88,10 @@ export function OrganizationUnitMultiPicker({ label, options, value, onValueChan
   return <Popover open={open} onOpenChange={(next) => { setOpen(next); if (!next) setSearch('') }}>
     <PopoverTrigger asChild>
       <Button type="button" variant="outline" role="combobox" aria-label={label} aria-expanded={open} disabled={disabled} className="h-auto min-h-10 w-full justify-between bg-background py-2 text-left font-normal">
-        <span className="min-w-0 whitespace-normal break-words">{selectedNames.length ? selectedNames.join(', ') : 'Chọn đơn vị'}</span><ChevronsUpDown className="ml-2 size-4 shrink-0 opacity-50" aria-hidden="true" />
+        <span className="min-w-0 whitespace-normal break-words">{selectedNames.length ? selectedNames.length > 3 ? `${selectedNames.length} đơn vị đã chọn` : selectedNames.join(', ') : 'Chọn đơn vị'}</span><ChevronsUpDown className="ml-2 size-4 shrink-0 opacity-50" aria-hidden="true" />
       </Button>
     </PopoverTrigger>
-    <PopoverContent align="start" side="bottom" sideOffset={4} className="w-[max(var(--radix-popover-trigger-width),24rem)] max-w-[calc(100vw-2rem)] overflow-hidden p-0">
+    <PopoverContent align="start" side="bottom" sideOffset={4} className="z-[70] w-[max(var(--radix-popover-trigger-width),24rem)] max-w-[calc(100vw-2rem)] overflow-hidden p-0">
       <Command shouldFilter={false}>
         <CommandInput aria-label={`Tìm ${label.toLocaleLowerCase('vi-VN')}`} placeholder="Nhập tên đơn vị để tìm kiếm..." value={search} onValueChange={setSearch} />
         <CommandList className="max-h-72 overscroll-contain">

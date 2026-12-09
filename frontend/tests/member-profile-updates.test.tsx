@@ -6,7 +6,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { QuanLyCapNhatHoSoPage } from '@/features/ho-so-dang-vien/cap-nhat-ho-so/pages/QuanLyCapNhatHoSoPage'
 import type { YeuCauCapNhatHoSo } from '@/features/ho-so-dang-vien/cap-nhat-ho-so/types/cap-nhat-ho-so.types'
 
-const mocks = vi.hoisted(() => ({ permissions: ['HO_SO_CA_NHAN_MO_DOT_CAP_NHAT'] as string[], updateWindows: vi.fn(), updateUnits: vi.fn(), createUpdateWindow: vi.fn(), createAndActivateUpdateWindow: vi.fn(), updateUpdateWindow: vi.fn(), activateUpdateWindow: vi.fn(), finishUpdateWindow: vi.fn(), deleteUpdateWindow: vi.fn(), updateWindowStats: vi.fn(), reviewRequests: vi.fn(), approveUpdateRequest: vi.fn(), rejectUpdateRequest: vi.fn() }))
+const mocks = vi.hoisted(() => ({ permissions: ['HO_SO_CA_NHAN_MO_DOT_CAP_NHAT'] as string[], cacDotCapNhat: vi.fn(), updateUnits: vi.fn(), taoDotCapNhat: vi.fn(), taoVaKichHoatDotCapNhat: vi.fn(), suaDotCapNhat: vi.fn(), kichHoatDotCapNhat: vi.fn(), ketThucDotCapNhat: vi.fn(), xoaDotCapNhat: vi.fn(), thongKeDotCapNhat: vi.fn(), cacYeuCauCanDuyet: vi.fn(), duyetYeuCauCapNhat: vi.fn(), tuChoiYeuCauCapNhat: vi.fn() }))
 vi.mock('@/core/auth/auth-context', () => ({ useAuth: () => ({ taiKhoan: { quyenDangHoatDong: mocks.permissions } }) }))
 vi.mock('@/features/ho-so-dang-vien/cap-nhat-ho-so/api/cap-nhat-ho-so.api', () => ({ capNhatHoSoApi: mocks }))
 vi.mock('@/shared/components/RichTextEditor', () => ({ RichTextEditor: ({ id, label, value, onChange }: { id: string; label: string; value: string; onChange: (value: string) => void }) => <label htmlFor={id}>{label}<textarea id={id} value={value} onChange={(event) => onChange(event.target.value)}/></label> }))
@@ -52,16 +52,16 @@ describe('QuanLyCapNhatHoSoPage', () => {
   beforeEach(() => {
     mocks.permissions = ['HO_SO_CA_NHAN_MO_DOT_CAP_NHAT']
     const now = Date.now()
-    mocks.updateWindows.mockResolvedValue([
+    mocks.cacDotCapNhat.mockResolvedValue([
       makeWindow('open', 'Đợt đang mở', new Date(now - 60_000), new Date(now + 60_000)),
       makeWindow('future', 'Đợt sắp tới', new Date(now + 3_600_000), new Date(now + 7_200_000)),
       makeWindow('closed', 'Đợt đã kết thúc', new Date(now - 7_200_000), new Date(now - 3_600_000)),
     ])
     mocks.updateUnits.mockResolvedValue({ donVi: [], coTheMoToanPhamVi: true })
-    mocks.createUpdateWindow.mockResolvedValue({ ma: 'draft-campaign' })
-    mocks.createAndActivateUpdateWindow.mockResolvedValue({ ma: 'active-campaign', trangThaiQuanLy: 'DA_KICH_HOAT' })
-    mocks.reviewRequests.mockResolvedValue(makeQueueResponse([]))
-    mocks.updateWindowStats.mockResolvedValue({ tongYeuCau: 0, choXuLy: 0, daPheDuyet: 0, daTuChoi: 0 })
+    mocks.taoDotCapNhat.mockResolvedValue({ ma: 'draft-campaign' })
+    mocks.taoVaKichHoatDotCapNhat.mockResolvedValue({ ma: 'active-campaign', trangThaiQuanLy: 'DA_KICH_HOAT' })
+    mocks.cacYeuCauCanDuyet.mockResolvedValue(makeQueueResponse([]))
+    mocks.thongKeDotCapNhat.mockResolvedValue({ tongYeuCau: 0, choXuLy: 0, daPheDuyet: 0, daTuChoi: 0 })
   })
   afterEach(() => { cleanup(); vi.clearAllMocks() })
 
@@ -93,7 +93,7 @@ describe('QuanLyCapNhatHoSoPage', () => {
   })
 
   it('mở biểu mẫu và chỉ gửi khi xác nhận tạo', async () => {
-    mocks.createUpdateWindow.mockResolvedValue({ ma: 'new-campaign' })
+    mocks.taoDotCapNhat.mockResolvedValue({ ma: 'new-campaign' })
     renderPage()
     await screen.findByText('Đợt đang mở')
     fireEvent.click(screen.getByRole('button', { name: 'Tạo đợt cập nhật' }))
@@ -101,10 +101,10 @@ describe('QuanLyCapNhatHoSoPage', () => {
     setDateTimeRange('2026-11-10T09:00', '2026-12-03T17:00')
     fireEvent.click(screen.getByRole('checkbox', { name: 'Cho phép đề nghị thay đổi Số điện thoại' }))
     fireEvent.click(screen.getByRole('button', { name: 'Lưu bản nháp' }))
-    expect(mocks.createUpdateWindow).not.toHaveBeenCalled()
+    expect(mocks.taoDotCapNhat).not.toHaveBeenCalled()
     fireEvent.click(await screen.findByRole('button', { name: 'Lưu bản nháp' }))
-    await waitFor(() => expect(mocks.createUpdateWindow).toHaveBeenCalledOnce())
-    expect(mocks.createUpdateWindow).toHaveBeenCalledWith(expect.objectContaining({ ten: 'Đợt rà soát mới', cacTruongDuocPhep: ['thongTinCaNhan.soDienThoai'] }))
+    await waitFor(() => expect(mocks.taoDotCapNhat).toHaveBeenCalledOnce())
+    expect(mocks.taoDotCapNhat).toHaveBeenCalledWith(expect.objectContaining({ ten: 'Đợt rà soát mới', cacTruongDuocPhep: ['thongTinCaNhan.soDienThoai'] }))
   }, 15_000)
 
   it('tạo và kích hoạt nguyên tử sau khi xác nhận từ cùng biểu mẫu', async () => {
@@ -115,16 +115,16 @@ describe('QuanLyCapNhatHoSoPage', () => {
     setDateTimeRange('2026-11-09T09:00', '2026-11-09T10:00')
     fireEvent.click(screen.getByRole('checkbox', { name: 'Cho phép đề nghị thay đổi Số điện thoại' }))
     fireEvent.click(screen.getByRole('button', { name: 'Lưu và kích hoạt' }))
-    expect(mocks.createAndActivateUpdateWindow).not.toHaveBeenCalled()
+    expect(mocks.taoVaKichHoatDotCapNhat).not.toHaveBeenCalled()
     fireEvent.click(await screen.findByRole('button', { name: 'Lưu và kích hoạt' }))
-    await waitFor(() => expect(mocks.createAndActivateUpdateWindow).toHaveBeenCalledOnce())
-    expect(mocks.createUpdateWindow).not.toHaveBeenCalled()
-    expect(mocks.createAndActivateUpdateWindow).toHaveBeenCalledWith(expect.objectContaining({ ten: 'Đợt cần mở ngay', cacTruongDuocPhep: ['thongTinCaNhan.soDienThoai'] }))
+    await waitFor(() => expect(mocks.taoVaKichHoatDotCapNhat).toHaveBeenCalledOnce())
+    expect(mocks.taoDotCapNhat).not.toHaveBeenCalled()
+    expect(mocks.taoVaKichHoatDotCapNhat).toHaveBeenCalledWith(expect.objectContaining({ ten: 'Đợt cần mở ngay', cacTruongDuocPhep: ['thongTinCaNhan.soDienThoai'] }))
     await waitFor(() => expect(screen.queryByLabelText(/Tên đợt cập nhật/)).not.toBeInTheDocument())
   }, 15_000)
 
   it('keeps entered values when creating and activating fails', async () => {
-    mocks.createAndActivateUpdateWindow.mockRejectedValue(new Error('Thời hạn bị trùng với đợt khác.'))
+    mocks.taoVaKichHoatDotCapNhat.mockRejectedValue(new Error('Thời hạn bị trùng với đợt khác.'))
     renderPage()
     await screen.findByText('Đợt đang mở')
     fireEvent.click(screen.getByRole('button', { name: 'Tạo đợt cập nhật' }))
@@ -133,9 +133,9 @@ describe('QuanLyCapNhatHoSoPage', () => {
     fireEvent.click(screen.getByRole('checkbox', { name: 'Cho phép đề nghị thay đổi Số điện thoại' }))
     fireEvent.click(screen.getByRole('button', { name: 'Lưu và kích hoạt' }))
     fireEvent.click(await screen.findByRole('button', { name: 'Lưu và kích hoạt' }))
-    await waitFor(() => expect(mocks.createAndActivateUpdateWindow).toHaveBeenCalledOnce())
+    await waitFor(() => expect(mocks.taoVaKichHoatDotCapNhat).toHaveBeenCalledOnce())
     expect(screen.getByLabelText(/Tên đợt cập nhật/)).toHaveValue('Đợt không được mất dữ liệu')
-    expect(mocks.createUpdateWindow).not.toHaveBeenCalled()
+    expect(mocks.taoDotCapNhat).not.toHaveBeenCalled()
   }, 15_000)
 
   it('yêu cầu chọn Chi bộ nếu tài khoản không có phạm vi toàn hệ thống', async () => {
@@ -150,35 +150,35 @@ describe('QuanLyCapNhatHoSoPage', () => {
 
   it('activates a draft only after confirmation and refreshes campaign data', async () => {
     const now = Date.now()
-    mocks.updateWindows.mockResolvedValue([makeWindow('draft', 'Bản nháp cần kích hoạt', new Date(now + 60_000), new Date(now + 3_600_000), 'BAN_NHAP')])
-    mocks.activateUpdateWindow.mockResolvedValue({ trangThai: 'CHUA_BAT_DAU' })
+    mocks.cacDotCapNhat.mockResolvedValue([makeWindow('draft', 'Bản nháp cần kích hoạt', new Date(now + 60_000), new Date(now + 3_600_000), 'BAN_NHAP')])
+    mocks.kichHoatDotCapNhat.mockResolvedValue({ trangThai: 'CHUA_BAT_DAU' })
     renderPage()
     await screen.findByText('Bản nháp cần kích hoạt')
     fireEvent.pointerDown(screen.getByRole('button', { name: 'Thao tác: Bản nháp cần kích hoạt' }), { button: 0, pointerType: 'mouse' })
     fireEvent.click(await screen.findByText('Kích hoạt đợt'))
-    expect(mocks.activateUpdateWindow).not.toHaveBeenCalled()
+    expect(mocks.kichHoatDotCapNhat).not.toHaveBeenCalled()
     fireEvent.click(await screen.findByRole('button', { name: 'Kích hoạt đợt' }))
-    await waitFor(() => expect(mocks.activateUpdateWindow).toHaveBeenCalledWith('draft'))
+    await waitFor(() => expect(mocks.kichHoatDotCapNhat).toHaveBeenCalledWith('draft'))
   })
 
   it('opens the review queue filtered by campaign and request status from campaign statistics', async () => {
     const now = Date.now()
     mocks.permissions = ['HO_SO_CA_NHAN_MO_DOT_CAP_NHAT', 'HO_SO_CA_NHAN_XEM_YEU_CAU_CAP_NHAT']
-    mocks.updateWindows.mockResolvedValue([makeWindow('window-a', 'Đợt có thống kê', new Date(now - 60_000), new Date(now + 60_000))])
-    mocks.updateWindowStats.mockResolvedValue({ tongYeuCau: 3, choXuLy: 1, daPheDuyet: 1, daTuChoi: 1 })
-    mocks.reviewRequests.mockResolvedValue(makeQueueResponse([{ ma: 'request-a', maHoSo: 'profile-a', maDonViDuyet: 'unit-a', maDotCapNhat: 'window-a', trangThai: 'CHO_DUYET', giaTriTruoc: {}, giaTriDeNghi: {}, coAnhDaiDienDuocDeNghi: false, tenChiBo: 'Chi bộ A', tenDotCapNhat: 'Đợt có thống kê', nguoiGui: 'an', hoSo: { maHoSoNoiBo: 'HS-A', hoVaTen: 'Nguyễn An' }, ngayTao: new Date().toISOString(), thoiDiemXuLy: null, lyDoXuLy: null }]) as YeuCauCapNhatHoSo[])
+    mocks.cacDotCapNhat.mockResolvedValue([makeWindow('window-a', 'Đợt có thống kê', new Date(now - 60_000), new Date(now + 60_000))])
+    mocks.thongKeDotCapNhat.mockResolvedValue({ tongYeuCau: 3, choXuLy: 1, daPheDuyet: 1, daTuChoi: 1 })
+    mocks.cacYeuCauCanDuyet.mockResolvedValue(makeQueueResponse([{ ma: 'request-a', maHoSo: 'profile-a', maDonViDuyet: 'unit-a', maDotCapNhat: 'window-a', trangThai: 'CHO_DUYET', giaTriTruoc: {}, giaTriDeNghi: {}, coAnhDaiDienDuocDeNghi: false, tenChiBo: 'Chi bộ A', tenDotCapNhat: 'Đợt có thống kê', nguoiGui: 'an', hoSo: { maHoSoNoiBo: 'HS-A', hoVaTen: 'Nguyễn An' }, ngayTao: new Date().toISOString(), thoiDiemXuLy: null, lyDoXuLy: null }]) as YeuCauCapNhatHoSo[])
     renderPage()
     await screen.findByText('Đợt có thống kê')
     fireEvent.pointerDown(screen.getByRole('button', { name: 'Thao tác: Đợt có thống kê' }), { button: 0, pointerType: 'mouse' })
     fireEvent.click(await screen.findByText('Xem chi tiết'))
     fireEvent.click(await screen.findByRole('button', { name: /Chờ xử lý/ }))
     expect(await screen.findByText('Nguyễn An')).toBeInTheDocument()
-    expect(mocks.reviewRequests).toHaveBeenCalledWith(expect.objectContaining({ maDotCapNhat: 'window-a', trangThai: 'CHO_DUYET', trang: 1, gioiHan: 25 }))
+    expect(mocks.cacYeuCauCanDuyet).toHaveBeenCalledWith(expect.objectContaining({ maDotCapNhat: 'window-a', trangThai: 'CHO_DUYET', trang: 1, gioiHan: 25 }))
   })
 
   it('shows the actual queue API error instead of displaying zero counts when loading fails', async () => {
     mocks.permissions = ['HO_SO_CA_NHAN_XEM_YEU_CAU_CAP_NHAT']
-    mocks.reviewRequests.mockRejectedValue(new Error('Tài khoản không có quyền hoặc phạm vi xem yêu cầu này.'))
+    mocks.cacYeuCauCanDuyet.mockRejectedValue(new Error('Tài khoản không có quyền hoặc phạm vi xem yêu cầu này.'))
     renderPage()
     fireEvent.mouseDown(screen.getByRole('tab', { name: 'Yêu cầu đang chờ xử lý' }), { button: 0 })
     expect(await screen.findByRole('alert')).toHaveTextContent('Tài khoản không có quyền hoặc phạm vi xem yêu cầu này.')
@@ -194,13 +194,13 @@ describe('QuanLyCapNhatHoSoPage', () => {
       { ...base, ma: 'request-b', maHoSo: 'profile-b', maDotCapNhat: 'window-b', tenDotCapNhat: 'Rà soát năm trước', trangThai: 'DA_DUYET', hoSo: { maHoSoNoiBo: 'HS-B', hoVaTen: 'Trần Bình' } },
       { ...base, ma: 'request-c', maHoSo: 'profile-c', trangThai: 'DA_TU_CHOI', hoSo: { maHoSoNoiBo: 'HS-C', hoVaTen: 'Lê Chi' } },
     ] as YeuCauCapNhatHoSo[]
-    mocks.reviewRequests.mockImplementation(async (params: { trang?: number; gioiHan?: number; trangThai?: YeuCauCapNhatHoSo['trangThai'] }) => {
+    mocks.cacYeuCauCanDuyet.mockImplementation(async (params: { trang?: number; gioiHan?: number; trangThai?: YeuCauCapNhatHoSo['trangThai'] }) => {
       const matches = params.trangThai ? allRequests.filter((item) => item.trangThai === params.trangThai) : allRequests
       const page = params.trang ?? 1
       const size = params.gioiHan ?? 25
       return { ...makeQueueResponse(matches.slice((page - 1) * size, page * size), matches.length, page, size), thongKe: { tongYeuCau: 3, choXuLy: 1, daPheDuyet: 1, daTuChoi: 1, daHuy: 0 } }
     })
-    mocks.approveUpdateRequest.mockResolvedValue({ trangThai: 'DA_DUYET' })
+    mocks.duyetYeuCauCapNhat.mockResolvedValue({ trangThai: 'DA_DUYET' })
     renderPage()
     fireEvent.mouseDown(screen.getByRole('tab', { name: 'Yêu cầu đang chờ xử lý' }), { button: 0 })
     expect(await screen.findByText('Nguyễn An')).toBeInTheDocument()
@@ -216,15 +216,15 @@ describe('QuanLyCapNhatHoSoPage', () => {
     expect(await screen.findByText('Chi tiết yêu cầu cập nhật')).toBeInTheDocument()
     expect(screen.getAllByText('Rà soát hồ sơ').length).toBeGreaterThan(1)
     fireEvent.click(screen.getByRole('button', { name: 'Phê duyệt' }))
-    expect(mocks.approveUpdateRequest).not.toHaveBeenCalled()
+    expect(mocks.duyetYeuCauCapNhat).not.toHaveBeenCalled()
     fireEvent.click(await screen.findByRole('button', { name: 'Xác nhận phê duyệt' }))
-    await waitFor(() => expect(mocks.approveUpdateRequest).toHaveBeenCalledWith('request-a'))
+    await waitFor(() => expect(mocks.duyetYeuCauCapNhat).toHaveBeenCalledWith('request-a'))
   })
 
   it('loads a 1,000-request queue in 25-row pages and applies search on the server', async () => {
     mocks.permissions = ['HO_SO_CA_NHAN_XEM_YEU_CAU_CAP_NHAT']
     const makeRequest = (index: number): YeuCauCapNhatHoSo => ({ ma: `request-${index}`, maHoSo: `profile-${index}`, maDonViDuyet: 'unit-a', maDotCapNhat: 'window-a', trangThai: 'CHO_DUYET', giaTriTruoc: {}, giaTriDeNghi: {}, coAnhDaiDienDuocDeNghi: false, tenChiBo: 'Chi bộ A', tenDotCapNhat: 'Rà soát hồ sơ', nguoiGui: `user-${index}`, hoSo: { maHoSoNoiBo: `HS-${index}`, hoVaTen: `Đảng viên ${index}` }, ngayTao: new Date(Date.now() - index * 1000).toISOString(), thoiDiemXuLy: null, lyDoXuLy: null })
-    mocks.reviewRequests.mockImplementation(async (params: { trang?: number; gioiHan?: number; tuKhoa?: string }) => {
+    mocks.cacYeuCauCanDuyet.mockImplementation(async (params: { trang?: number; gioiHan?: number; tuKhoa?: string }) => {
       const page = params.trang ?? 1
       const size = params.gioiHan ?? 25
       const total = params.tuKhoa ? 1 : 1000
@@ -236,18 +236,18 @@ describe('QuanLyCapNhatHoSoPage', () => {
     expect(await screen.findByText('Trang 1/40')).toBeInTheDocument()
     expect(screen.getByText('1000 yêu cầu phù hợp · Chờ xử lý')).toBeInTheDocument()
     fireEvent.click(screen.getByRole('button', { name: 'Sau' }))
-    await waitFor(() => expect(mocks.reviewRequests).toHaveBeenCalledWith(expect.objectContaining({ trang: 2, gioiHan: 25 })))
+    await waitFor(() => expect(mocks.cacYeuCauCanDuyet).toHaveBeenCalledWith(expect.objectContaining({ trang: 2, gioiHan: 25 })))
     expect(await screen.findByText('Trang 2/40')).toBeInTheDocument()
     fireEvent.change(screen.getByLabelText('Tìm theo họ tên hoặc mã hồ sơ'), { target: { value: 'Đảng viên 777' } })
-    await waitFor(() => expect(mocks.reviewRequests).toHaveBeenCalledWith(expect.objectContaining({ tuKhoa: 'Đảng viên 777', trang: 1 })), { timeout: 2000 })
+    await waitFor(() => expect(mocks.cacYeuCauCanDuyet).toHaveBeenCalledWith(expect.objectContaining({ tuKhoa: 'Đảng viên 777', trang: 1 })), { timeout: 2000 })
     expect(await screen.findByText('Đảng viên 777')).toBeInTheDocument()
     expect(screen.getByText('1 yêu cầu phù hợp · Chờ xử lý')).toBeInTheDocument()
   })
 
   it('requires a reason before rejecting and submits it through the existing review API', async () => {
     mocks.permissions = ['HO_SO_CA_NHAN_DUYET_CAP_NHAT']
-    mocks.reviewRequests.mockResolvedValue(makeQueueResponse([{ ma: 'request-a', maHoSo: 'profile-a', maDonViDuyet: 'unit-a', maDotCapNhat: 'window-a', trangThai: 'CHO_DUYET', giaTriTruoc: {}, giaTriDeNghi: { hoVaTen: 'Nguyễn An' }, coAnhDaiDienDuocDeNghi: false, tenChiBo: 'Chi bộ A', tenDotCapNhat: 'Rà soát hồ sơ', nguoiGui: 'an', hoSo: { maHoSoNoiBo: 'HS-A', hoVaTen: 'Nguyễn An' }, ngayTao: new Date().toISOString(), thoiDiemXuLy: null, lyDoXuLy: null }]) as YeuCauCapNhatHoSo[])
-    mocks.rejectUpdateRequest.mockResolvedValue({ trangThai: 'DA_TU_CHOI' })
+    mocks.cacYeuCauCanDuyet.mockResolvedValue(makeQueueResponse([{ ma: 'request-a', maHoSo: 'profile-a', maDonViDuyet: 'unit-a', maDotCapNhat: 'window-a', trangThai: 'CHO_DUYET', giaTriTruoc: {}, giaTriDeNghi: { hoVaTen: 'Nguyễn An' }, coAnhDaiDienDuocDeNghi: false, tenChiBo: 'Chi bộ A', tenDotCapNhat: 'Rà soát hồ sơ', nguoiGui: 'an', hoSo: { maHoSoNoiBo: 'HS-A', hoVaTen: 'Nguyễn An' }, ngayTao: new Date().toISOString(), thoiDiemXuLy: null, lyDoXuLy: null }]) as YeuCauCapNhatHoSo[])
+    mocks.tuChoiYeuCauCapNhat.mockResolvedValue({ trangThai: 'DA_TU_CHOI' })
     renderPage()
     fireEvent.mouseDown(screen.getByRole('tab', { name: 'Yêu cầu đang chờ xử lý' }), { button: 0 })
     await screen.findByText('Nguyễn An')
@@ -258,6 +258,6 @@ describe('QuanLyCapNhatHoSoPage', () => {
     expect(screen.getByRole('button', { name: 'Xác nhận từ chối' })).toBeDisabled()
     fireEvent.change(reason, { target: { value: '<p>Vui lòng bổ sung giấy tờ.</p>' } })
     fireEvent.click(screen.getByRole('button', { name: 'Xác nhận từ chối' }))
-    await waitFor(() => expect(mocks.rejectUpdateRequest).toHaveBeenCalledWith('request-a', '<p>Vui lòng bổ sung giấy tờ.</p>'))
+    await waitFor(() => expect(mocks.tuChoiYeuCauCapNhat).toHaveBeenCalledWith('request-a', '<p>Vui lòng bổ sung giấy tờ.</p>'))
   })
 })

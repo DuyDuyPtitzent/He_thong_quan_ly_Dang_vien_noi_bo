@@ -1,0 +1,7 @@
+file	line	kind	identifier	classification	reason
+frontend/src/features/phat-trien/pages/ThuVienThanhPhanPage.tsx	138	FunctionDeclaration	Preview	KY_THUAT	Component trình diễn primitive tại thư viện phát triển, nhận children ReactNode; không mang nghiệp vụ Đảng viên.
+backend/src/modules/hoc-tap-nghi-quyet/diem-danh/bao-mat-diem-danh.service.ts	71	VariableDeclaration	windowMs	KY_THUAT	Độ rộng bucket rate-limit theo millisecond, không phải cửa sổ điểm danh nghiệp vụ.
+backend/src/modules/hoc-tap-nghi-quyet/diem-danh/xuat-du-lieu-diem-danh.service.ts	19	PropertySignature	trangThaiRoster	HOP_DONG_NGOAI	Key workbook/export và field catalog hiện hành; thuộc biểu diễn bên ngoài phải bảo toàn.
+backend/src/modules/hoc-tap-nghi-quyet/dot-hoc/lich-trinh-vong-doi-dot-hoc.ts	8	ClassDeclaration	CampaignLifecycleScheduler	METADATA_DA_XAC_MINH	Nest provider class token và Logger(class.name); giữ định danh runtime, consumer module/test dùng chính class; lifecycle onModuleInit/onModuleDestroy không đổi.
+backend/src/modules/phan-quyen/phan-quyen.types.ts	1	VariableDeclaration	PERMISSION_METADATA	METADATA_DA_XAC_MINH	Hằng khóa giao thức Reflector/SetMetadata; giá trị rbac:permission và consumer guard/decorator được bảo toàn.
+backend/src/modules/phan-quyen/yeu-cau-quyen.decorator.ts	8	VariableDeclaration	RequirePermission	KY_THUAT	Decorator kỹ thuật ghép Nest SetMetadata/UseGuards; không biểu diễn một hành động nghiệp vụ, các consumer controller dùng giao thức metadata này.

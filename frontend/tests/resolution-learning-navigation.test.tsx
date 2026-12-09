@@ -11,7 +11,7 @@ import { buoiHocApi } from '@/features/hoc-tap-nghi-quyet/buoi-hoc/api/buoi-hoc.
 const auth = vi.hoisted(() => ({ permissions: ['HOC_TAP_NGHI_QUYET_DOT_XEM', 'HOC_TAP_NGHI_QUYET_BUOI_XEM', 'HOC_TAP_NGHI_QUYET_THONG_KE_XEM'] as string[] }))
 vi.mock('@/shared/hooks/use-mobile', () => ({ useIsMobile: () => false }))
 vi.mock('@/core/auth/auth-context', () => ({ useAuth: () => ({ taiKhoan: { quyenDangHoatDong: auth.permissions, maPhanCongVaiTroDangHoatDong: 'assignment-current', phanCongHopLe: [{ maPhanCong: 'assignment-current', tenVaiTro: 'Vai trò kiểm thử', loaiPhamVi: 'CAY_DON_VI', donViChiDinh: [] }] }, chonPhanCong: vi.fn() }) }))
-vi.mock('@/features/hoc-tap-nghi-quyet/buoi-hoc/api/buoi-hoc.api', () => ({ buoiHocApi: { campaigns: vi.fn().mockResolvedValue({ duLieu: [], phanTrang: { trang: 1, gioiHan: 100, tongSo: 0 } }), all: vi.fn().mockResolvedValue({ duLieu: [], phanTrang: { trang: 1, gioiHan: 10, tongSo: 0 } }), sessions: vi.fn().mockResolvedValue({ duLieu: [], phanTrang: { trang: 1, gioiHan: 100, tongSo: 0 } }) } }))
+vi.mock('@/features/hoc-tap-nghi-quyet/buoi-hoc/api/buoi-hoc.api', () => ({ buoiHocApi: { cacDotHoc: vi.fn().mockResolvedValue({ duLieu: [], phanTrang: { trang: 1, gioiHan: 100, tongSo: 0 } }), all: vi.fn().mockResolvedValue({ duLieu: [], phanTrang: { trang: 1, gioiHan: 10, tongSo: 0 } }), cacBuoiHoc: vi.fn().mockResolvedValue({ duLieu: [], phanTrang: { trang: 1, gioiHan: 100, tongSo: 0 } }) } }))
 function CurrentPath() { const location = useLocation(); return <output data-testid="current-path">{location.pathname}</output> }
 
 describe('resolution learning sidebar groups', () => {
@@ -38,9 +38,26 @@ describe('resolution learning sidebar groups', () => {
   it('opens the sessions workspace and displays the list controls', async () => {
     const client = new QueryClient({ defaultOptions: { queries: { retry: false } } })
     render(<QueryClientProvider client={client}><MemoryRouter initialEntries={['/hoc-tap-nghi-quyet/buoi']}><SidebarProvider><AppSidebar /><Routes><Route path="/hoc-tap-nghi-quyet/buoi" element={<DanhSachBuoiHocPage />} /></Routes></SidebarProvider></MemoryRouter></QueryClientProvider>)
-    expect(screen.getByRole('heading', { name: 'Quản lý buổi học', level: 1 })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Học tập nghị quyết', level: 1 })).toBeInTheDocument()
     expect(screen.getByText('Tổng số buổi')).toBeInTheDocument()
     expect(await screen.findByText('Chưa có buổi học phù hợp')).toBeInTheDocument()
+  })
+
+  it('keeps later tabs as placeholders and does not select the first session', async () => {
+    vi.mocked(buoiHocApi.all).mockResolvedValueOnce({duLieu:[{ma:'session',maDot:'dot',maBuoi:'B1',ten:'Buổi kiểm thử',hinhThuc:'TRUC_TIEP',trangThai:'NHAP',batDauLuc:'2026-12-01T01:00:00Z',ketThucLuc:'2026-12-01T03:00:00Z',phamVi:[],tongHop:{duKien:3,coMat:1,daDiemDanh:2,choDuyet:1,dangMo:0}}],phanTrang:{trang:1,gioiHan:10,tongSo:1}})
+    const client=new QueryClient({defaultOptions:{queries:{retry:false}}})
+    render(<QueryClientProvider client={client}><MemoryRouter><DanhSachBuoiHocPage/></MemoryRouter></QueryClientProvider>)
+    const name=await screen.findByRole('button',{name:'Buổi kiểm thử',exact:true})
+    expect(screen.getAllByRole('columnheader')).toHaveLength(8)
+    expect(screen.queryByRole('columnheader', { name: 'Phạm vi / Chi bộ' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('columnheader', { name: 'Thời gian' })).not.toBeInTheDocument()
+    expect(screen.getByText('Chọn một buổi học để xem thông tin.')).toBeInTheDocument()
+    fireEvent.click(name.closest('tr')!)
+    expect(screen.queryByText('Chọn một buổi học để xem thông tin.')).not.toBeInTheDocument()
+    for(const label of ['Yêu cầu phê duyệt','Biểu mẫu công khai','Thống kê']) {
+      fireEvent.mouseDown(screen.getByRole('tab',{name:label,exact:true}),{button:0,ctrlKey:false})
+      expect(await screen.findByText('Đang phát triển',{exact:true})).toBeInTheDocument()
+    }
   })
 
   it('loads the scoped session list when the active assignment has BUOI_XEM without DOT_XEM', async () => {
@@ -50,6 +67,6 @@ describe('resolution learning sidebar groups', () => {
     expect(await screen.findByText('Chưa có buổi học phù hợp')).toBeInTheDocument()
     expect(screen.queryByText('Bạn chưa được cấp quyền xem buổi học.')).not.toBeInTheDocument()
     expect(buoiHocApi.all).toHaveBeenCalled()
-    expect(buoiHocApi.campaigns).not.toHaveBeenCalled()
+    expect(buoiHocApi.cacDotHoc).not.toHaveBeenCalled()
   })
 })

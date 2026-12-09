@@ -4,12 +4,12 @@ type Variant = 'default' | 'total' | 'success' | 'destructive' | 'independent' |
 const tones: Record<Variant, { value: string; selected: string }> = {
   default: { value: 'text-foreground', selected: 'border-primary bg-accent' },
   total: { value: 'text-stat-total', selected: 'border-stat-total bg-stat-total-container' },
-  success: { value: 'text-success', selected: 'border-success bg-success/10' },
-  destructive: { value: 'text-destructive', selected: 'border-destructive bg-destructive/10' },
+  success: { value: 'text-success', selected: 'border-success-border bg-success-container' },
+  destructive: { value: 'text-destructive', selected: 'border-danger-border bg-danger-container' },
   independent: { value: 'text-stat-independent', selected: 'border-stat-independent bg-stat-independent-container' },
   linked: { value: 'text-stat-linked', selected: 'border-stat-linked bg-stat-linked-container' },
   warning: { value: 'text-warning', selected: 'border-warning bg-warning-container' },
-  exists: { value: 'text-stat-exists', selected: 'border-stat-exists bg-stat-exists-container' },
+  exists: { value: 'text-warning', selected: 'border-warning-border bg-warning-container' },
 }
 
 export function ImportSummaryCard({ label, value, variant = 'default', onClick, selected = false, disabled = false, loading = false }: { label: string; value: number; variant?: Variant; onClick?: () => void; selected?: boolean; disabled?: boolean; loading?: boolean }) {

@@ -12,10 +12,10 @@ type RequestWithContext = Prisma.YeuCauDiemDanhGetPayload<typeof requestContext>
 
 @Injectable()
 export class XuLyYeuCauDiemDanhService {
-  constructor(@Inject(DichVuPrisma) private readonly prisma: DichVuPrisma, @Inject(PhanQuyenService) private readonly permissions: PhanQuyenService) {}
+  constructor(@Inject(DichVuPrisma) private readonly prisma: DichVuPrisma, @Inject(PhanQuyenService) private readonly phanQuyen: PhanQuyenService) {}
 
-  private async access(actor: TaiKhoanDaXacThuc, permission: string) {
-    const access = await this.permissions.layDonViTrongPhamVi(actor.maTaiKhoan, permission, actor.maPhien)
+  private async access(actor: TaiKhoanDaXacThuc, quyen: string) {
+    const access = await this.phanQuyen.layDonViTrongPhamVi(actor.maTaiKhoan, quyen, actor.maPhien)
     if (!access.coQuyen) throw new ForbiddenException({ maLoi: 'KHONG_CO_QUYEN', thongBao: 'Bạn không có quyền thực hiện thao tác này.' })
     return access
   }
@@ -29,10 +29,10 @@ export class XuLyYeuCauDiemDanhService {
     const buoiUnitIds = row.buoiHoc.phamVi.map(unit => unit.maDonVi)
     if (!buoiUnitIds.includes(row.maDonViDoiChieu) || !this.inScope(access, row.maDonViDoiChieu) || (candidateUnit && (!buoiUnitIds.includes(candidateUnit) || !this.inScope(access, candidateUnit)))) throw new ForbiddenException({ maLoi: 'NGOAI_PHAM_VI', thongBao: 'Yêu cầu hoặc hồ sơ liên quan nằm ngoài phạm vi được cấp.' })
   }
-  private async cccdHoSoDuocXem(actor: TaiKhoanDaXacThuc, profileId: string | null) {
-    if (!profileId) return false
+  private async cccdHoSoDuocXem(actor: TaiKhoanDaXacThuc, maHoSo: string | null) {
+    if (!maHoSo) return false
     try {
-      await this.permissions.kiemTra(actor.maTaiKhoan, 'HO_SO_CA_NHAN_XEM', { maHoSo: profileId }, actor.maPhien)
+      await this.phanQuyen.kiemTra(actor.maTaiKhoan, 'HO_SO_CA_NHAN_XEM', { maHoSo: maHoSo }, actor.maPhien)
       return true
     } catch (error) {
       if (error instanceof ForbiddenException) return false
@@ -98,39 +98,39 @@ export class XuLyYeuCauDiemDanhService {
         await this.audit(tx, actor, 'HOC_TAP_YEU_CAU_XAC_MINH_TU_CHOI', id, before, { trangThai: updated.trangThai, maNguoiXacMinh: actor.maTaiKhoan, xacMinhLuc: now }, ip)
         return { ma: updated.ma, trangThai: updated.trangThai, maNguoiXacMinh: actor.maTaiKhoan, xacMinhLuc: now, ketQuaDaGhiNhan: false }
       }
-      const profileId = dto.maHoSo ?? row.maHoSo
-      if (!profileId) throw new BadRequestException({ maLoi: 'HO_SO_KHONG_HOP_LE', thongBao: 'Chọn hồ sơ Đảng viên hợp lệ để xác minh yêu cầu.' })
-      const roster = await tx.danhSachThamGiaBuoiHoc.findUnique({ where: { maBuoi_maHoSo: { maBuoi: row.maBuoi, maHoSo: profileId } }, include: { hoSo: { select: { ma: true, maHoSoNoiBo: true, hoVaTen: true, trangThai: true, trangThaiDangVien: true, thongTinCaNhan: { select: { ngaySinh: true } } } } } })
-      if (!roster || roster.trangThai !== 'TRONG_DANH_SACH') throw new BadRequestException({ maLoi: 'KHONG_THUOC_ROSTER', thongBao: 'Hồ sơ không nằm trong danh sách tham gia hiện hành của buổi học.' })
-      await this.assertRequestScope(access, row, roster.maChiBoSnapshot)
-      const profile = roster.hoSo
-      const fullNameMatches = this.normalize(profile.hoVaTen) === this.normalize(row.hoVaTenDoiChieu)
-      const yearMatches = !!profile.thongTinCaNhan?.ngaySinh && profile.thongTinCaNhan.ngaySinh.getFullYear() === row.namSinhDoiChieu
-      if (profile.trangThai !== 'DANG_HOAT_DONG' || !['DU_BI', 'CHINH_THUC'].includes(profile.trangThaiDangVien ?? '') || !fullNameMatches || !yearMatches || roster.maChiBoSnapshot !== row.maDonViDoiChieu) throw new BadRequestException({ maLoi: 'HO_SO_KHONG_HOP_LE', thongBao: 'Hồ sơ không khớp thông tin đã khai báo hoặc không đủ điều kiện xác minh.' })
+      const maHoSo = dto.maHoSo ?? row.maHoSo
+      if (!maHoSo) throw new BadRequestException({ maLoi: 'HO_SO_KHONG_HOP_LE', thongBao: 'Chọn hồ sơ Đảng viên hợp lệ để xác minh yêu cầu.' })
+      const danhSachThamGia = await tx.danhSachThamGiaBuoiHoc.findUnique({ where: { maBuoi_maHoSo: { maBuoi: row.maBuoi, maHoSo: maHoSo } }, include: { hoSo: { select: { ma: true, maHoSoNoiBo: true, hoVaTen: true, trangThai: true, trangThaiDangVien: true, thongTinCaNhan: { select: { ngaySinh: true } } } } } })
+      if (!danhSachThamGia || danhSachThamGia.trangThai !== 'TRONG_DANH_SACH') throw new BadRequestException({ maLoi: 'KHONG_THUOC_ROSTER', thongBao: 'Hồ sơ không nằm trong danh sách tham gia hiện hành của buổi học.' })
+      await this.assertRequestScope(access, row, danhSachThamGia.maChiBoSnapshot)
+      const hoSo = danhSachThamGia.hoSo
+      const fullNameMatches = this.normalize(hoSo.hoVaTen) === this.normalize(row.hoVaTenDoiChieu)
+      const khopNamSinh = !!hoSo.thongTinCaNhan?.ngaySinh && hoSo.thongTinCaNhan.ngaySinh.getFullYear() === row.namSinhDoiChieu
+      if (hoSo.trangThai !== 'DANG_HOAT_DONG' || !['DU_BI', 'CHINH_THUC'].includes(hoSo.trangThaiDangVien ?? '') || !fullNameMatches || !khopNamSinh || danhSachThamGia.maChiBoSnapshot !== row.maDonViDoiChieu) throw new BadRequestException({ maLoi: 'HO_SO_KHONG_HOP_LE', thongBao: 'Hồ sơ không khớp thông tin đã khai báo hoặc không đủ điều kiện xác minh.' })
       const before = { trangThai: row.trangThai, maHoSo: row.maHoSo, maNguoiXacMinh: row.maNguoiXacMinh, xacMinhLuc: row.xacMinhLuc }
       const direct = !row.buoiHoc.yeuCauPheDuyet
-      if (direct) await this.applyResult(tx, row, profileId, actor, now)
-      const updated = await tx.yeuCauDiemDanh.update({ where: { ma: id }, data: { maHoSo: profileId, trangThai: direct ? 'DA_DUYET' : 'CHO_PHE_DUYET', maNguoiXacMinh: actor.maTaiKhoan, xacMinhLuc: now, ...(direct ? { maNguoiXuLy: actor.maTaiKhoan, xuLyLuc: now, dauVanTayCoBanBam: null, dauVanTayCccdBam: null, phienBanKhoaBam: null } : {}) } })
-      await this.audit(tx, actor, 'HOC_TAP_YEU_CAU_XAC_MINH', id, before, { trangThai: updated.trangThai, maHoSo: profileId, maNguoiXacMinh: actor.maTaiKhoan, xacMinhLuc: now, ghiNhanKetQuaTrucTiep: direct }, ip)
+      if (direct) await this.applyResult(tx, row, maHoSo, actor, now)
+      const updated = await tx.yeuCauDiemDanh.update({ where: { ma: id }, data: { maHoSo: maHoSo, trangThai: direct ? 'DA_DUYET' : 'CHO_PHE_DUYET', maNguoiXacMinh: actor.maTaiKhoan, xacMinhLuc: now, ...(direct ? { maNguoiXuLy: actor.maTaiKhoan, xuLyLuc: now, dauVanTayCoBanBam: null, dauVanTayCccdBam: null, phienBanKhoaBam: null } : {}) } })
+      await this.audit(tx, actor, 'HOC_TAP_YEU_CAU_XAC_MINH', id, before, { trangThai: updated.trangThai, maHoSo: maHoSo, maNguoiXacMinh: actor.maTaiKhoan, xacMinhLuc: now, ghiNhanKetQuaTrucTiep: direct }, ip)
       return { ma: updated.ma, trangThai: updated.trangThai, maHoSo: updated.maHoSo, maNguoiXacMinh: updated.maNguoiXacMinh, xacMinhLuc: updated.xacMinhLuc, ketQuaDaGhiNhan: direct }
     }) } catch (error) { if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2002') throw new ConflictException({ maLoi: 'XUNG_DOT_CAP_NHAT', thongBao: 'Yêu cầu vừa được xử lý ở thao tác khác. Hãy tải lại trạng thái.' }); throw error }
   }
   private normalize(value: string) { return value.normalize('NFC').trim().replace(/\s+/g, ' ').toLocaleLowerCase('vi-VN') }
-  private async applyResult(tx: Prisma.TransactionClient, row: Awaited<ReturnType<XuLyYeuCauDiemDanhService['request']>>, profileId: string, actor: TaiKhoanDaXacThuc, now: Date) {
+  private async applyResult(tx: Prisma.TransactionClient, row: Awaited<ReturnType<XuLyYeuCauDiemDanhService['request']>>, maHoSo: string, actor: TaiKhoanDaXacThuc, now: Date) {
     if (row.loaiYeuCau === 'DIEU_CHINH') {
-      const current = await tx.ketQuaDiemDanh.findUnique({ where: { maBuoi_maHoSo: { maBuoi: row.maBuoi, maHoSo: profileId } } })
+      const current = await tx.ketQuaDiemDanh.findUnique({ where: { maBuoi_maHoSo: { maBuoi: row.maBuoi, maHoSo: maHoSo } } })
       if (!current || current.ma !== row.maKetQuaHienTai || current.version !== row.versionKetQuaLucTao) throw new ConflictException({ maLoi: 'XUNG_DOT_KET_QUA', thongBao: 'Kết quả điểm danh đã thay đổi; cần tải lại trước khi xử lý yêu cầu.' })
       const updated = await tx.ketQuaDiemDanh.update({ where: { ma: current.ma }, data: { trangThai: row.ketQuaDuKien, version: { increment: 1 }, ghiNhanLuc: now, thoiDiemCoMat: row.ketQuaDuKien === 'CO_MAT' ? row.guiLuc : null, maNguoiCapNhat: actor.maTaiKhoan, thoiDiemCapNhat: now } })
-      await tx.lichSuDiemDanh.create({ data: { maBuoi: row.maBuoi, maHoSo: profileId, maYeuCau: row.ma, maYeuCauNguon: row.ma, ketQuaTruoc: current.trangThai, ketQuaSau: updated.trangThai, versionTruoc: current.version, versionSau: updated.version, maNguoiThucHien: actor.maTaiKhoan, maTuongQuan: randomUUID() } })
+      await tx.lichSuDiemDanh.create({ data: { maBuoi: row.maBuoi, maHoSo: maHoSo, maYeuCau: row.ma, maYeuCauNguon: row.ma, ketQuaTruoc: current.trangThai, ketQuaSau: updated.trangThai, versionTruoc: current.version, versionSau: updated.version, maNguoiThucHien: actor.maTaiKhoan, maTuongQuan: randomUUID() } })
       return
     }
-    const existing = await tx.ketQuaDiemDanh.findUnique({ where: { maBuoi_maHoSo: { maBuoi: row.maBuoi, maHoSo: profileId } } })
+    const existing = await tx.ketQuaDiemDanh.findUnique({ where: { maBuoi_maHoSo: { maBuoi: row.maBuoi, maHoSo: maHoSo } } })
     if (!row.ketQuaDuKien) throw new ConflictException({ maLoi: 'KET_QUA_YEU_CAU_KHONG_HOP_LE', thongBao: 'Yêu cầu tạo mới không thể có đích Chưa điểm danh.' })
     if (existing && existing.trangThai !== null) throw new ConflictException({ maLoi: 'KET_QUA_DA_TON_TAI', thongBao: 'Hồ sơ đã có kết quả điểm danh chính thức; không thể ghi đè từ yêu cầu tạo mới.' })
     const created = existing
       ? await tx.ketQuaDiemDanh.update({ where: { ma: existing.ma }, data: { trangThai: row.ketQuaDuKien, version: { increment: 1 }, ghiNhanLuc: now, thoiDiemCoMat: row.ketQuaDuKien === 'CO_MAT' ? row.guiLuc : null, maNguoiCapNhat: actor.maTaiKhoan, thoiDiemCapNhat: now } })
-      : await tx.ketQuaDiemDanh.create({ data: { maBuoi: row.maBuoi, maHoSo: profileId, trangThai: row.ketQuaDuKien, ghiNhanLuc: now, thoiDiemCoMat: row.ketQuaDuKien === 'CO_MAT' ? row.guiLuc : null, maNguoiCapNhat: actor.maTaiKhoan, thoiDiemCapNhat: now } })
-    await tx.lichSuDiemDanh.create({ data: { maBuoi: row.maBuoi, maHoSo: profileId, maYeuCau: row.ma, maYeuCauNguon: row.ma, ketQuaTruoc: existing?.trangThai ?? null, ketQuaSau: created.trangThai, versionTruoc: existing?.version ?? null, versionSau: created.version, maNguoiThucHien: actor.maTaiKhoan, maTuongQuan: randomUUID() } })
+      : await tx.ketQuaDiemDanh.create({ data: { maBuoi: row.maBuoi, maHoSo: maHoSo, trangThai: row.ketQuaDuKien, ghiNhanLuc: now, thoiDiemCoMat: row.ketQuaDuKien === 'CO_MAT' ? row.guiLuc : null, maNguoiCapNhat: actor.maTaiKhoan, thoiDiemCapNhat: now } })
+    await tx.lichSuDiemDanh.create({ data: { maBuoi: row.maBuoi, maHoSo: maHoSo, maYeuCau: row.ma, maYeuCauNguon: row.ma, ketQuaTruoc: existing?.trangThai ?? null, ketQuaSau: created.trangThai, versionTruoc: existing?.version ?? null, versionSau: created.version, maNguoiThucHien: actor.maTaiKhoan, maTuongQuan: randomUUID() } })
   }
   async duyet(actor: TaiKhoanDaXacThuc, id: string, dto: XuLyYeuCauDiemDanhDto, ip?: string | null) {
     const access = await this.access(actor, P.pheDuyet)
@@ -139,9 +139,9 @@ export class XuLyYeuCauDiemDanhService {
       if (row.trangThai === 'CHO_XAC_MINH') throw new ConflictException({ maLoi: 'YEU_CAU_CHUA_XAC_MINH', thongBao: 'Yêu cầu cần được xác minh trước khi phê duyệt.' })
       if (row.trangThai !== 'CHO_PHE_DUYET') this.statusError(row)
       if (!row.buoiHoc.yeuCauPheDuyet) throw new ConflictException({ maLoi: 'BUOI_KHONG_YEU_CAU_PHE_DUYET', thongBao: 'Buổi học không bật yêu cầu phê duyệt.' })
-      const roster = await tx.danhSachThamGiaBuoiHoc.findUnique({ where: { maBuoi_maHoSo: { maBuoi: row.maBuoi, maHoSo: row.maHoSo! } } })
-      if (!roster || roster.trangThai !== 'TRONG_DANH_SACH') throw new BadRequestException({ maLoi: 'KHONG_THUOC_ROSTER', thongBao: 'Hồ sơ không còn thuộc danh sách tham gia hiện hành.' })
-      await this.assertRequestScope(access, row, roster.maChiBoSnapshot)
+      const danhSachThamGia = await tx.danhSachThamGiaBuoiHoc.findUnique({ where: { maBuoi_maHoSo: { maBuoi: row.maBuoi, maHoSo: row.maHoSo! } } })
+      if (!danhSachThamGia || danhSachThamGia.trangThai !== 'TRONG_DANH_SACH') throw new BadRequestException({ maLoi: 'KHONG_THUOC_ROSTER', thongBao: 'Hồ sơ không còn thuộc danh sách tham gia hiện hành.' })
+      await this.assertRequestScope(access, row, danhSachThamGia.maChiBoSnapshot)
       const now = new Date(); await this.applyResult(tx, row, row.maHoSo!, actor, now)
       const updated = await tx.yeuCauDiemDanh.update({ where: { ma: id }, data: { trangThai: 'DA_DUYET', maNguoiXuLy: actor.maTaiKhoan, xuLyLuc: now, dauVanTayCoBanBam: null, dauVanTayCccdBam: null, phienBanKhoaBam: null } })
       await this.audit(tx, actor, 'HOC_TAP_YEU_CAU_DUYET', id, { trangThai: row.trangThai, maHoSo: row.maHoSo }, { trangThai: updated.trangThai, maNguoiXuLy: actor.maTaiKhoan, xuLyLuc: now }, ip)

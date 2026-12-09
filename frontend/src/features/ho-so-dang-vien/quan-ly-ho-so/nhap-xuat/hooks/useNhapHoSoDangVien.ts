@@ -14,18 +14,18 @@ function importErrorMessage(cause: unknown, fallback: string) {
 export function useNhapHoSoDangVien(onImported?: () => void) {
   const [step, setStep] = useState<ImportStep>('file')
   const [file, setFile] = useState<File | null>(null)
-  const [preview, setPreview] = useState<XemTruocNhapHoSo | null>(null)
+  const [xemTruoc, datXemTruoc] = useState<XemTruocNhapHoSo | null>(null)
   const [result, setResult] = useState<KetQuaNhapHoSo | null>(null)
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
   const [confirmed, setConfirmed] = useState(false)
   const [commonDate, setCommonDate] = useState('')
 
-  const hasDraft = Boolean(file || preview || result)
+  const hasDraft = Boolean(file || xemTruoc || result)
 
   const chooseFile = (nextFile?: File) => {
     setError('')
-    setPreview(null)
+    datXemTruoc(null)
     setResult(null)
     setConfirmed(false)
     setStep('file')
@@ -57,7 +57,7 @@ export function useNhapHoSoDangVien(onImported?: () => void) {
     setError('')
     try {
       const response = await hoSoDangVienApi.validateImport(file)
-      setPreview(response)
+      datXemTruoc(response)
       setStep('preview')
       if (response.loi.length) toast.warning(`Đã kiểm tra tệp: tìm thấy ${response.loi.length} lỗi cần xử lý.`)
       else if (response.chuaCoNgay) toast.warning(`Đã kiểm tra ${response.tongSo} hồ sơ. Cần bổ sung ngày bắt đầu sinh hoạt cho ${response.chuaCoNgay} hồ sơ trước khi xác nhận.`)
@@ -72,17 +72,17 @@ export function useNhapHoSoDangVien(onImported?: () => void) {
   }
 
   const applyDates = async (updates: { dong: number; ngaySinhHoatTu: string }[]) => {
-    if (!preview?.maPhienNhap || !updates.length || busy) return
+    if (!xemTruoc?.maPhienNhap || !updates.length || busy) return
     setBusy(true)
     setError('')
     try {
-      const response = await hoSoDangVienApi.configureImportDates(preview.maPhienNhap, updates)
+      const response = await hoSoDangVienApi.configureImportDates(xemTruoc.maPhienNhap, updates)
       const dates = new Map(response.ngaySinhHoat.map((item) => [item.dong, item.ngaySinhHoatTu]))
-      setPreview({
-        ...preview,
+      datXemTruoc({
+        ...xemTruoc,
         chuaCoNgay: response.chuaCoNgay,
         canXacNhan: response.canXacNhan,
-        duLieu: preview.duLieu.map((row) => dates.has(row.dong) ? { ...row, ngaySinhHoatTu: dates.get(row.dong) ?? null } : row),
+        duLieu: xemTruoc.duLieu.map((row) => dates.has(row.dong) ? { ...row, ngaySinhHoatTu: dates.get(row.dong) ?? null } : row),
       })
       setConfirmed(false)
       toast.success('Đã cập nhật ngày bắt đầu sinh hoạt trong bản xem trước.')
@@ -96,11 +96,11 @@ export function useNhapHoSoDangVien(onImported?: () => void) {
   }
 
   const confirmImport = async () => {
-    if (!preview?.maPhienNhap || !preview.canXacNhan || preview.loi.length || !confirmed || busy) return
+    if (!xemTruoc?.maPhienNhap || !xemTruoc.canXacNhan || xemTruoc.loi.length || !confirmed || busy) return
     setBusy(true)
     setError('')
     try {
-      const response = await hoSoDangVienApi.confirmImport(preview.maPhienNhap)
+      const response = await hoSoDangVienApi.confirmImport(xemTruoc.maPhienNhap)
       setResult(response)
       setStep('result')
       onImported?.()
@@ -130,11 +130,11 @@ export function useNhapHoSoDangVien(onImported?: () => void) {
   }
 
   const downloadErrors = async () => {
-    if (!preview) return null
+    if (!xemTruoc) return null
     setBusy(true)
     setError('')
     try {
-      return await hoSoDangVienApi.importErrorReport(preview.loi)
+      return await hoSoDangVienApi.importErrorReport(xemTruoc.loi)
     } catch (cause) {
       const message = importErrorMessage(cause, 'Không tải được báo cáo lỗi.')
       setError(message)
@@ -148,7 +148,7 @@ export function useNhapHoSoDangVien(onImported?: () => void) {
   const clear = () => {
     setStep('file')
     setFile(null)
-    setPreview(null)
+    datXemTruoc(null)
     setResult(null)
     setError('')
     setConfirmed(false)
@@ -156,10 +156,10 @@ export function useNhapHoSoDangVien(onImported?: () => void) {
   }
 
   return {
-    step, setStep, file, preview, result, error, setError, busy, confirmed, setConfirmed,
+    step, setStep, file, preview: xemTruoc, result, error, setError, busy, confirmed, setConfirmed,
     commonDate, setCommonDate, hasDraft, chooseFile, checkFile, applyDates, confirmImport,
     downloadTemplate, downloadErrors, clear,
   }
 }
 
-export type MemberImportController = ReturnType<typeof useNhapHoSoDangVien>
+export type DieuKhienNhapHoSo = ReturnType<typeof useNhapHoSoDangVien>

@@ -49,9 +49,9 @@ export function kiemTraTaoHoSo(
   if (tuyChon.taoTaiKhoan) {
     if (!/^\d{12}$/.test(form.soCccd?.trim() ?? '')) errors.soCccd = 'Vui lòng nhập CCCD gồm đúng 12 chữ số để kiểm tra trùng hồ sơ/tài khoản.'
     const username = form.taiKhoanMoi?.tenDangNhap?.trim() ?? ''
-    const password = form.taiKhoanMoi?.matKhau ?? ''
+    const matKhau = form.taiKhoanMoi?.matKhau ?? ''
     if (username.length < 3 || username.length > 100) errors['taiKhoanMoi.tenDangNhap'] = 'Tên đăng nhập phải có từ 3 đến 100 ký tự.'
-    if (password.length < 12 || password.length > 128) errors['taiKhoanMoi.matKhau'] = 'Mật khẩu khởi tạo phải có từ 12 đến 128 ký tự.'
+    if (matKhau.length < 12 || matKhau.length > 128) errors['taiKhoanMoi.matKhau'] = 'Mật khẩu khởi tạo phải có từ 12 đến 128 ký tự.'
     const loginEmail = form.taiKhoanMoi?.email?.trim()
     if (loginEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(loginEmail)) errors['taiKhoanMoi.email'] = 'Vui lòng nhập địa chỉ thư điện tử hợp lệ.'
   }

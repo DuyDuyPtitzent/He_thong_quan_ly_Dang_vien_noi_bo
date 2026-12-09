@@ -27,3 +27,7 @@ Runner disposable tạo container postgres:17-alpine với DB/role duy nhất, l
 ## Tích hợp CI sau này
 
 Khi chủ dự án chọn nền tảng CI, job có thể checkout repository, cài Node theo `engines` backend, chạy `npm ci` trong từng package và gọi cùng script PowerShell trên Windows runner, hoặc gọi các lệnh tương ứng theo thứ tự trong pipeline của nền tảng được chọn. Cần bổ sung secrets/fixture kiểm thử qua cơ chế CI được duyệt và giữ E2E sau đăng nhập tách khỏi job không có tài khoản thử nghiệm.
+
+## Checkpoint kết thúc V1.0 — 2026-12-09
+
+Gate9/9 exit0, FE158/158, BE379/379 không skip, Playwright3/3 trên DB disposable. Log/hash/exit và phạm vi bằng chứng tại v1-final-verification.json. Chỉ công bố đúng lớp kiểm thử;379 gồm cả unit/controller double. Các giới hạn được chấp nhận và AC-02/03 hoãn ghi trong v1-acceptance.md/v1-technical-debt.md, không suy gate xanh thành phê duyệt toàn bộ policy.

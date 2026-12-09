@@ -1,0 +1,15 @@
+[
+  {
+    "file": "backend/src/modules/nam-hoc/nam-hoc.service.ts",
+    "line": 18,
+    "kind": "Parameter",
+    "before": "permission",
+    "target": "quyen",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của backend/src/modules/nam-hoc/nam-hoc.service.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "backend/src/modules/nam-hoc/nam-hoc.service.ts"
+    ],
+    "references": 2
+  }
+]

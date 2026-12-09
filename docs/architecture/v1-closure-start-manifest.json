@@ -1,0 +1,2977 @@
+{
+  "head": "7d5d9f517c17ea8a91417d712aafc7d92e4adf2b",
+  "files": [
+    {
+      "file": "backend/src/modules/ho-so-dang-vien/chuan-hoa-yeu-cau-cap-nhat.ts",
+      "sha256": "a8e598fc1a401df19f3ab5671a5f6b92f27f65efc3e48df14fe89f8b7ccd55a4"
+    },
+    {
+      "file": "backend/test/authorization.postgres.integration.spec.ts",
+      "sha256": "f0bbd75eb09b7199a335f5be2143018e92f952fcc5e7216f72854618fea1028f"
+    },
+    {
+      "file": "backend/test/profile-update-normalization.spec.ts",
+      "sha256": "eed240b0a326304f99418f717feda6698a3b67df22cd14700c2d5b47814f46cf"
+    },
+    {
+      "file": "docs/architecture/g5-api-source-contexts.json",
+      "sha256": "2e55fc6046ac2e132725c18703bc8b2855e0943d2955ec3ca397ae3a2462a5c5"
+    },
+    {
+      "file": "docs/architecture/v1-access-control-findings.md",
+      "sha256": "4c029d7a932a86a7aefee7b677d6084deffa0bd06327499b0c1e9659f952e785"
+    },
+    {
+      "file": "docs/architecture/v1-api-review-index.md",
+      "sha256": "81676d48bd9ccb314b9cf4426db59bad94b88ee7ce3579e301d03c0ed1e5fb27"
+    },
+    {
+      "file": "docs/architecture/v1-authorization-adapter-proof.tsv",
+      "sha256": "d575ea7ac9b0e9dd218a9f7ff1ae9f9f34d713bfc9a3440a3fcfa1ae9a1e480e"
+    },
+    {
+      "file": "docs/architecture/v1-authorization-api-split.tsv",
+      "sha256": "fb2f7ba99dce7b699dc32c169f2ec36704db062def607e46f85ae7e6523fe82b"
+    },
+    {
+      "file": "docs/architecture/v1-business-name-candidates.tsv",
+      "sha256": "e8f73b3596c20dc493676b4b3e9aaee0062ab0ccf608b7184cb64192073f2140"
+    },
+    {
+      "file": "docs/architecture/v1-component-extraction-proof.tsv",
+      "sha256": "dc12d43e54db5dcd053329b3d220286f98cf7d7b3cb5d411bbfe8245e0b868bd"
+    },
+    {
+      "file": "docs/architecture/v1-declaration-inventory.tsv",
+      "sha256": "7dd05a7738ea80d3c606f0397fe831fdd990f448202fb58a0b87c5a35076c85b"
+    },
+    {
+      "file": "docs/architecture/v1-final-paths.tsv",
+      "sha256": "5bf78b3e7a808a21d9874c54e5a4367a9fb132a199c1b3da2c369e231764e015"
+    },
+    {
+      "file": "docs/architecture/v1-final-refactors.md",
+      "sha256": "a2b39e310da65d80637a279eb667e2c6710dd6d65baa17a55d36f0c3a43c5e24"
+    },
+    {
+      "file": "docs/architecture/v1-final-report.md",
+      "sha256": "bff553c05191c57ef374ef89bcdc9e583bf19241b30ac1eea16b09ff4e05513b"
+    },
+    {
+      "file": "docs/architecture/v1-final-symbol-renames-2.tsv",
+      "sha256": "ae4fe010ad7f8b2eca159ec66aee85f371ed492ae94b5b033037e98ae070b1db"
+    },
+    {
+      "file": "docs/architecture/v1-final-symbol-renames.tsv",
+      "sha256": "4c757150e0bebf2574a55b7a22e8f2f8cfbaf31ad00028ccef58ed0188dc0641"
+    },
+    {
+      "file": "docs/architecture/v1-final-verification.json",
+      "sha256": "0418301da364e5324549e2199de8ed9bbacf0e26eefec67d4f0b577dca8916a8"
+    },
+    {
+      "file": "docs/architecture/v1-identifier-exceptions.md",
+      "sha256": "c1754f37c3d30d062d4444493a1cecd4ec972c8819a64951e029947234d783ab"
+    },
+    {
+      "file": "docs/architecture/v1-learning-api-review.md",
+      "sha256": "0737fe3e283283228cdbdf300182860ad257e6333ab04c9627ef2da7e9a4a932"
+    },
+    {
+      "file": "docs/architecture/v1-ownership-review.md",
+      "sha256": "836bc9007cfb6e1f33b93ddbeb4b0d46c885ecda8e1ca7c8f4e61c1ed9f74d31"
+    },
+    {
+      "file": "docs/architecture/v1-permission-scope-matrix.md",
+      "sha256": "bc8d7d6a7d562a1b8608e0985e74d4481f34ff16f5e41e66e28332d7506c9a3b"
+    },
+    {
+      "file": "docs/architecture/v1-profile-api-review.md",
+      "sha256": "efec1d87a2decfeda781e8a11a86b634bdadf970f3aad20ae973c2af5d4cedb6"
+    },
+    {
+      "file": "docs/architecture/v1-runtime-snapshot.tsv",
+      "sha256": "e867e62228eb1c6e6863302cb58f99d08904ad904761be46fbf5b04fa115e599"
+    },
+    {
+      "file": "docs/architecture/v1-test-harness-review.md",
+      "sha256": "d92ec4423f7e66c4530966871b1c86cd12caebf0b77cb3e26639aca1f141c9b4"
+    },
+    {
+      "file": "docs/architecture/v1-write-review-ledger.tsv",
+      "sha256": "d7174dfa81015f3f9fcde096fb95d7823242a52cbc8e0b97fc5a092d1e3efe16"
+    },
+    {
+      "file": "frontend/src/features/bang-dieu-khien/pages/BangDieuKhienPage.tsx",
+      "sha256": "644bd20e1e5c9b8f726f148893682e1a1295d9b899606941b23216e1e9cd4bab"
+    },
+    {
+      "file": "frontend/src/features/cai-dat/pages/CaiDatPage.tsx",
+      "sha256": "88a664150feec96bcd84d7e8195c98e1080388e4007cc4edaca71aafac6bcc47"
+    },
+    {
+      "file": "frontend/src/features/ho-so-dang-vien/cap-nhat-ho-so/components/ChiTietDotCapNhatDialog.tsx",
+      "sha256": "0391098e2a2caaa1b80529a9e0052a21ac3f3fb111174c16b0af80da56877773"
+    },
+    {
+      "file": "frontend/src/features/ho-so-dang-vien/cap-nhat-ho-so/components/DanhSachChoDuyet.tsx",
+      "sha256": "196d06a97d9b1d8cdebeb518ad25a899e5fe0fba6d77622bf584072d715d2eda"
+    },
+    {
+      "file": "frontend/src/features/ho-so-dang-vien/cap-nhat-ho-so/components/TaoDotCapNhatSheet.tsx",
+      "sha256": "a23173b867a0aa655510bf31312fea1e4905d887ea7c08a98c43aec8370c9562"
+    },
+    {
+      "file": "frontend/src/features/ho-so-dang-vien/cap-nhat-ho-so/components/TrangThaiVaThongKeCapNhat.tsx",
+      "sha256": "8b13d8d5bc9218a7a8f5ae0c95d928fb3b1dc00f07fd4aba92cdc04911142975"
+    },
+    {
+      "file": "frontend/src/features/ho-so-dang-vien/cap-nhat-ho-so/services/hien-thi-cap-nhat-ho-so.ts",
+      "sha256": "859cdc0493bbcedaf35b413a6c90337e1ea28bb94e2a5585174eccddb3c7b0b2"
+    },
+    {
+      "file": "frontend/src/features/nam-hoc/api/nam-hoc.api.ts",
+      "sha256": "fc37dca1c5deb247c9bbe46f12eab05cc78a09f2cdd1096d148684e8c2bc0ea9"
+    },
+    {
+      "file": "frontend/src/features/nam-hoc/pages/NamHocPage.tsx",
+      "sha256": "a796162a8d8988222e52cc628530ee0ab9f975055f88f7259c90d4540589f950"
+    },
+    {
+      "file": "frontend/src/features/phan-quyen/danh-muc-quyen/api/danh-muc-quyen.api.ts",
+      "sha256": "fcf5baa1fb3312dd5ec9c5ca82015c9e90881b4317400ec0f34381cb0874129a"
+    },
+    {
+      "file": "frontend/src/features/phan-quyen/phan-cong/api/phan-cong.api.ts",
+      "sha256": "d2e01dfd23f58232615a04f5d2480bd72e3c4b4ec44f63a7c1bb02285ed245af"
+    },
+    {
+      "file": "frontend/src/features/phan-quyen/phan-cong/components/BieuMauPhanCongSheet.tsx",
+      "sha256": "54cd0ccb9f6cd8bb64270d0e6207aa886ea3fde9abaed940a31abea8b6abbd11"
+    },
+    {
+      "file": "frontend/src/features/phan-quyen/phan-cong/components/ChiTietPhanCongSheet.tsx",
+      "sha256": "0c74cd8bfa58469cbee61cb1b3bea727dca7fa4d322dfcd013278e6c1d0b1bb2"
+    },
+    {
+      "file": "frontend/src/features/phan-quyen/phan-cong/components/ThuHoiPhanCongDialog.tsx",
+      "sha256": "1abb7af68e6612d3fc79b78b21d581fced4d1434070b89745c3e700179734118"
+    },
+    {
+      "file": "frontend/src/features/phan-quyen/phan-cong/services/cay-don-vi.ts",
+      "sha256": "78d5e6a98a26b5f8cc7ff6892c2e32bbf666e8e5d52f05cc66580d3273e0a4aa"
+    },
+    {
+      "file": "frontend/src/features/phan-quyen/phan-cong/types/bieu-mau-phan-cong.types.ts",
+      "sha256": "96b9a3c3eb93d9c26e809b46711447000fdfe042e4f6e20697624e7ae0b0a5ab"
+    },
+    {
+      "file": "frontend/src/features/phan-quyen/services/nhom-quyen.ts",
+      "sha256": "dc2bf0f7aa8a7bbf255ae08bd86bc22302bce45c8ba84fb097736eada70cc9af"
+    },
+    {
+      "file": "frontend/src/features/phan-quyen/vai-tro/api/vai-tro.api.ts",
+      "sha256": "27474ed1bfddae8cf4560b5f45fe571ab3f970c47dc67928bb10211d1cb5fb35"
+    },
+    {
+      "file": "frontend/src/features/phat-trien/components/MucThuVienNgayGio.tsx",
+      "sha256": "f36d33affb78df8bc42de6d989eb94092969a048a90c8d0709f0bfaabd648fce"
+    },
+    {
+      "file": "frontend/src/features/phat-trien/pages/ThuVienThanhPhanPage.tsx",
+      "sha256": "a67a66538e467fe8bdb92094151d679744da3480079cf1afb4f202ed4442c150"
+    },
+    {
+      "file": "frontend/src/features/tai-khoan/dat-lai-mat-khau/components/DatLaiMatKhauSheet.tsx",
+      "sha256": "80e8c63dafb69018f53be676a89974282c9b1364b9d62b7e7d6d5af9a589780b"
+    },
+    {
+      "file": "frontend/src/features/tai-khoan/nhap-du-lieu/api/nhap-tai-khoan.api.ts",
+      "sha256": "c74689d10494df3b7a04222495ad49566cde42d236297e045b0db866a76ffb9a"
+    },
+    {
+      "file": "frontend/src/features/tai-khoan/nhap-du-lieu/types/nhap-tai-khoan.types.ts",
+      "sha256": "ecf0619c7133b8faf41c9c1322ba72245088a6987576f80b0f7d0bf15e810a7a"
+    },
+    {
+      "file": "frontend/src/features/tai-khoan/quan-ly/hooks/useTimHoSoChuaLienKet.ts",
+      "sha256": "1cd0dc8413bbf22caf2fa6ac8046d46b2158e85a25ed9865d870c5f1cd9db506"
+    },
+    {
+      "file": "frontend/src/features/tai-khoan/quan-ly/services/chuyen-doi-tai-khoan.ts",
+      "sha256": "c51b9dfbe630c40541d34880de1b6961c1b79f768f0d30ad4d8fe57d81b55a51"
+    },
+    {
+      "file": "frontend/src/features/to-chuc/api/to-chuc.api.ts",
+      "sha256": "a8df33a5299df340124283a7a2c055a4ea155977a0a2fffff6a2f8910b2cea55"
+    },
+    {
+      "file": "frontend/src/features/to-chuc/pages/ToChucPage.tsx",
+      "sha256": "06096056c0d9084133da8e99b1e83173d5b9113912b8d21b1930aa8e86cc8a6f"
+    },
+    {
+      "file": "frontend/src/features/xac-thuc/components/DoiMatKhauDialog.tsx",
+      "sha256": "15ea577e92abc7006cb7c3be3c85d28c90e990f97594b92cb9e3765418646179"
+    },
+    {
+      "file": "frontend/src/features/xac-thuc/pages/DangNhapPage.tsx",
+      "sha256": "da892dad52164feb4fe16f4e5d265f4d2d613353089e78ba3a280143fe821daf"
+    },
+    {
+      "file": "frontend/src/features/xac-thuc/pages/DoiMatKhauPage.tsx",
+      "sha256": "d7cf6c32b88edb559031cb9ecba823af1620e385f38a4eec73c4dc9320d52acb"
+    },
+    {
+      "file": "frontend/tests/account-password-sheet.test.tsx",
+      "sha256": "f8208e466e9d7e6f98400505e08d2e229742e258f715a881117fd8d56021afbc"
+    },
+    {
+      "file": "frontend/tests/account-profile-search.test.tsx",
+      "sha256": "3648f44faf361d20a4691a4a0647c9085fa1598c2e709cc65f8dd78f74ddc9e5"
+    },
+    {
+      "file": ".agents/skills/banner-design/SKILL.md",
+      "sha256": "913d9c4b2a3b405d638d50131e0dd3fe2787c839423d79287b7858ac29255acc"
+    },
+    {
+      "file": ".agents/skills/banner-design/references/banner-sizes-and-styles.md",
+      "sha256": "c8906fb1073a576ee8c680d9bc8586249cbc4ed36690da960d65a1c9c37143b7"
+    },
+    {
+      "file": ".agents/skills/brand/SKILL.md",
+      "sha256": "6a450ee1a83a403d47cec2ede9030feb60a67a81fc425d2406e975339313bd44"
+    },
+    {
+      "file": ".agents/skills/brand/references/approval-checklist.md",
+      "sha256": "4bf8549687f53a7b9684005b4b87de93c26f018e00609b4c506a5812abd13d20"
+    },
+    {
+      "file": ".agents/skills/brand/references/asset-organization.md",
+      "sha256": "de98123417e9c5a1cc71a78131bba979c4c8ed2e5289e6c7a7f166576e488101"
+    },
+    {
+      "file": ".agents/skills/brand/references/brand-guideline-template.md",
+      "sha256": "392db8cf10fef492221c15a86e68590074bf5716de1f2982f41c01fbe30567cc"
+    },
+    {
+      "file": ".agents/skills/brand/references/color-palette-management.md",
+      "sha256": "c429298ffe3955edb8b22c9f51426fef75e83d02848cd4300e89c0d3fc34b44a"
+    },
+    {
+      "file": ".agents/skills/brand/references/consistency-checklist.md",
+      "sha256": "56d8b2d4852cda11e600adec4b9dd68fc89a1b8265382359953bec5c5e5e2c36"
+    },
+    {
+      "file": ".agents/skills/brand/references/logo-usage-rules.md",
+      "sha256": "044c5ddf30cfe0eea047451cfce6ea654939198ffdd8968a19161c97066a5a26"
+    },
+    {
+      "file": ".agents/skills/brand/references/messaging-framework.md",
+      "sha256": "24b2500a72867b55dd10f4bf359178b0eb347fddd852659ce47b69d9f597d4e6"
+    },
+    {
+      "file": ".agents/skills/brand/references/typography-specifications.md",
+      "sha256": "921c3d9e6ddfde2677b9a3e32eee94c7922f54f22c1f380c5ed2eb25a7d5bfa9"
+    },
+    {
+      "file": ".agents/skills/brand/references/update.md",
+      "sha256": "537cb55ebe260e1de127bd6288b19d8d7b15b6c893545442a58b739cbd342b37"
+    },
+    {
+      "file": ".agents/skills/brand/references/visual-identity.md",
+      "sha256": "63f0cfc5d95403d8e12aca4d839cc28471515574d9a431334bfbb96c15407c31"
+    },
+    {
+      "file": ".agents/skills/brand/references/voice-framework.md",
+      "sha256": "08c15ac79f81cd964c5efbe593131b61a093c7e1b060d5dd28b17f3cc5b331fb"
+    },
+    {
+      "file": ".agents/skills/brand/scripts/extract-colors.cjs",
+      "sha256": "36d21f3905e5762cfc8054b3f3b7276f6bc656884fe57c6bfa539526044778ed"
+    },
+    {
+      "file": ".agents/skills/brand/scripts/inject-brand-context.cjs",
+      "sha256": "5b98abdeb5c636f247102cd235f1d3421db7a4de53fd853360feaa0c471b5c96"
+    },
+    {
+      "file": ".agents/skills/brand/scripts/sync-brand-to-tokens.cjs",
+      "sha256": "390a760570fdba6d6ecfdfd8907fc802b64659b6178f8920349b0c6a2c822106"
+    },
+    {
+      "file": ".agents/skills/brand/scripts/tests/test_sync_brand_to_tokens.py",
+      "sha256": "0ace0cf7c6a8c12c0b9154f317e847b1084eb00b065b6f22431e37b7c7e948d6"
+    },
+    {
+      "file": ".agents/skills/brand/scripts/validate-asset.cjs",
+      "sha256": "4546c9109fb0f4f767426508cb29e60d02b301f8897cf16d8e378b7ce9d997fc"
+    },
+    {
+      "file": ".agents/skills/brand/templates/brand-guidelines-starter.md",
+      "sha256": "d157a57b15f0b458c79636d11de42f3c89f03d8c0bbea1bdd3cf1c3542b2140d"
+    },
+    {
+      "file": ".agents/skills/design-system/SKILL.md",
+      "sha256": "655468bb723a6bc9d17fcb09a6a005e10e313d63b879f4d74fb2abdc3041ae3f"
+    },
+    {
+      "file": ".agents/skills/design-system/data/slide-backgrounds.csv",
+      "sha256": "d1bb701b87bef493d72974d6fac1087c8ba4e2df14185fe3e0c36a13fe35f3d1"
+    },
+    {
+      "file": ".agents/skills/design-system/data/slide-charts.csv",
+      "sha256": "12ef876cd76e67a6553444bfa2ebf1d5d4d6216289d34db052a6e87421135033"
+    },
+    {
+      "file": ".agents/skills/design-system/data/slide-color-logic.csv",
+      "sha256": "ea68c737075f1615b2a7e461e2878c06bfe8f803dcabfbcc2977ffe5f9ec9ded"
+    },
+    {
+      "file": ".agents/skills/design-system/data/slide-copy.csv",
+      "sha256": "43152937a0e598b3fbfdd418684311c105d44e3c5b333703ddb0b8cb28e40658"
+    },
+    {
+      "file": ".agents/skills/design-system/data/slide-layout-logic.csv",
+      "sha256": "26b5b75782d5aba89836c0479acd3111cc69b67853db9c2259b30ac1e966bc62"
+    },
+    {
+      "file": ".agents/skills/design-system/data/slide-layouts.csv",
+      "sha256": "95d558c1b7d2552d7a75402dc68facbd16125e574985851db5729d1145e14896"
+    },
+    {
+      "file": ".agents/skills/design-system/data/slide-strategies.csv",
+      "sha256": "f656be0ab0b3a85fa7fc74202e9701a7236220412d67d5f63eb6dbb100bb2639"
+    },
+    {
+      "file": ".agents/skills/design-system/data/slide-typography.csv",
+      "sha256": "b96cd11dd4ff1dea8a9454b0b9e898e7f82f9243182f8f237af1f2c9b8824ce5"
+    },
+    {
+      "file": ".agents/skills/design-system/references/component-specs.md",
+      "sha256": "b265d979a741dd748d4e595e6898ae430faeef4f6d13d7a634fa6241b91d2da4"
+    },
+    {
+      "file": ".agents/skills/design-system/references/component-tokens.md",
+      "sha256": "e27f8f5999badee425c98235eabbd2cb3ebe2a1a364766d5c7a6b3134ceaaec8"
+    },
+    {
+      "file": ".agents/skills/design-system/references/primitive-tokens.md",
+      "sha256": "91e6caa12646c08c8aadf8e09399aed65760a25c8d80595936d81a9131118fc3"
+    },
+    {
+      "file": ".agents/skills/design-system/references/semantic-tokens.md",
+      "sha256": "97e16d8061bbc22e82b51966a7015e3fc990932902e4647843506669a1cdebcc"
+    },
+    {
+      "file": ".agents/skills/design-system/references/states-and-variants.md",
+      "sha256": "8dacb95d57d4bb37d8a99cc55515ff26da272056f837d29abc74aedcaa3ba104"
+    },
+    {
+      "file": ".agents/skills/design-system/references/tailwind-integration.md",
+      "sha256": "6d01092db1479dbd2060567b4232bb2b4bc16e89730ab07e1f87a3e7f5c406b9"
+    },
+    {
+      "file": ".agents/skills/design-system/references/token-architecture.md",
+      "sha256": "925f4049c4c4313d9fd5df98cdfd52004112aca49fba1664ad85e76bc9dce4d3"
+    },
+    {
+      "file": ".agents/skills/design-system/scripts/embed-tokens.cjs",
+      "sha256": "23a9ce214e3c0d2fb4c5442b3bf1222c66721f7988a181ab29dcb549a5e5f511"
+    },
+    {
+      "file": ".agents/skills/design-system/scripts/fetch-background.py",
+      "sha256": "cecedad0a9054e6e65f31ab7ba7d07eb6af2179e237c5632bc962dad69fd6d66"
+    },
+    {
+      "file": ".agents/skills/design-system/scripts/generate-slide.py",
+      "sha256": "0463c98efea54870816925015fe5819e42a29aaba57408c2c38bacb33e2605b9"
+    },
+    {
+      "file": ".agents/skills/design-system/scripts/generate-tokens.cjs",
+      "sha256": "aac8a0f4ec4dccf0d371f9ee5a9111e44977bb0cad7e40a3754aba5571aa1231"
+    },
+    {
+      "file": ".agents/skills/design-system/scripts/html-token-validator.py",
+      "sha256": "9556a65e7aacda23388478294ee9a5cb84b315d964fbbf754aa0dcdbcfee58e6"
+    },
+    {
+      "file": ".agents/skills/design-system/scripts/search-slides.py",
+      "sha256": "fded9548bc1bbe1303da67fabe34006c6a7c57934c9d171ea3dc3eb5f6eee010"
+    },
+    {
+      "file": ".agents/skills/design-system/scripts/slide-token-validator.py",
+      "sha256": "66da5da5e8e659d405a89b342e13dd1e469e79726c46002d9d2368c3c7aaf945"
+    },
+    {
+      "file": ".agents/skills/design-system/scripts/slide_search_core.py",
+      "sha256": "2464050ae338eb50728086046b644845fa7ae943f32efead3908fdbe1473edbe"
+    },
+    {
+      "file": ".agents/skills/design-system/scripts/tests/test_validate_tokens.py",
+      "sha256": "a32f34a9e89542a341b6ff3ee4392494b48dea622b22b99652d3cf0c1a1ee966"
+    },
+    {
+      "file": ".agents/skills/design-system/scripts/validate-tokens.cjs",
+      "sha256": "65f03a29290b9029d8cc27537701f226de7bcffc303b3bc361648fadfa09b77d"
+    },
+    {
+      "file": ".agents/skills/design-system/templates/design-tokens-starter.json",
+      "sha256": "5444f477b06bab9c72e2cc289d4a9104efef653391c9639972bcb712d5f2d81e"
+    },
+    {
+      "file": ".agents/skills/design/SKILL.md",
+      "sha256": "413f4ab913d07f7fd92acbadc25d71aad63443be0c40d11234944aea688603b6"
+    },
+    {
+      "file": ".agents/skills/design/data/cip/deliverables.csv",
+      "sha256": "229912f35c2f5a790508ddd62270cc7a92a84694027025ea5a30f1fb5ba84b70"
+    },
+    {
+      "file": ".agents/skills/design/data/cip/industries.csv",
+      "sha256": "729b1dea6d6f39b0bc22a1e659584e7ca5cead75841146d599c9f8dc00d4da46"
+    },
+    {
+      "file": ".agents/skills/design/data/cip/mockup-contexts.csv",
+      "sha256": "15d61cef16e6746d5aa665976f4de8074fedb64bfc5c7313a40eec1112a1d499"
+    },
+    {
+      "file": ".agents/skills/design/data/cip/styles.csv",
+      "sha256": "4e7f9e209bc90b60df62fd9843a1a73b365e54161dbd820b82817a8e512af4c4"
+    },
+    {
+      "file": ".agents/skills/design/data/icon/styles.csv",
+      "sha256": "a4aa7d326ffe1e50961eb70e25a6351f45c0247cd245461fa1a27cdc72f903b4"
+    },
+    {
+      "file": ".agents/skills/design/data/logo/colors.csv",
+      "sha256": "d60218f0705bb0f0b892a10468a5c8d9a44eef3d0262ef8df8970ba3fbab567a"
+    },
+    {
+      "file": ".agents/skills/design/data/logo/industries.csv",
+      "sha256": "e58dda4b9d28851f70914f82c1d2a2cff626a991ca41076f64122f33cc8a6525"
+    },
+    {
+      "file": ".agents/skills/design/data/logo/styles.csv",
+      "sha256": "ea08bdfb7aa557f08d1b6299222423f948700f8e4029321acb58c8f83197bdf2"
+    },
+    {
+      "file": ".agents/skills/design/references/banner-sizes-and-styles.md",
+      "sha256": "c8906fb1073a576ee8c680d9bc8586249cbc4ed36690da960d65a1c9c37143b7"
+    },
+    {
+      "file": ".agents/skills/design/references/cip-deliverable-guide.md",
+      "sha256": "1424e120b967288e2334f24fcfa5cdc7f238420326a7444f4c5597efecfabc41"
+    },
+    {
+      "file": ".agents/skills/design/references/cip-design.md",
+      "sha256": "47a3b2e445bc07185edd0cd24ba8a417229baf86717dcdff7c4e403adbceb3f1"
+    },
+    {
+      "file": ".agents/skills/design/references/cip-prompt-engineering.md",
+      "sha256": "4bf3a0c858f38c230e43e872857b72d9eb692e066e8de5920da75aac733e753c"
+    },
+    {
+      "file": ".agents/skills/design/references/cip-style-guide.md",
+      "sha256": "f3e15408cd981e93804440c1159c12e02d001bc37a3945f455b3fc13729ed4e1"
+    },
+    {
+      "file": ".agents/skills/design/references/design-routing.md",
+      "sha256": "32914a913f4f20d4cb1e497e5a87cfc04b71af4e6d75db72ecf50e4f060201c8"
+    },
+    {
+      "file": ".agents/skills/design/references/icon-design.md",
+      "sha256": "39281931d070918b4e51ecd71054da99493cabe06a07dfa8f1f682e48637c83f"
+    },
+    {
+      "file": ".agents/skills/design/references/logo-color-psychology.md",
+      "sha256": "3fd0e93e24c3b2ea7f3be778e8f2d03b1c62c7c6eab3ade478c8fca332bff287"
+    },
+    {
+      "file": ".agents/skills/design/references/logo-design.md",
+      "sha256": "2e845fe165c845fd9582c1d74204fa31de607380982a6ea0b5f8db4e293afa3a"
+    },
+    {
+      "file": ".agents/skills/design/references/logo-prompt-engineering.md",
+      "sha256": "e50f55bf323263eb27b4cd4c5172383a787fb894581d5d2befb3f6e0180b253e"
+    },
+    {
+      "file": ".agents/skills/design/references/logo-style-guide.md",
+      "sha256": "611baa841eedab101f45c113c6bfbd4d7e16e859c9d6ebd2cf941827a6e8dd15"
+    },
+    {
+      "file": ".agents/skills/design/references/slides-copywriting-formulas.md",
+      "sha256": "03733d5916ab771834745550045b736deeb94a08226f2b200f7953009c35b219"
+    },
+    {
+      "file": ".agents/skills/design/references/slides-create.md",
+      "sha256": "792d647a5d4f87d765cf417f7ac54dd0b2fc4d229cc23ea9df56282d4c1ee086"
+    },
+    {
+      "file": ".agents/skills/design/references/slides-html-template.md",
+      "sha256": "fd5b051a37365fc6059c75bb388ec6f64daf1bd9ae938b287b6d762dc83c0c35"
+    },
+    {
+      "file": ".agents/skills/design/references/slides-layout-patterns.md",
+      "sha256": "0a967ca3bd829d3234e6f1802bade6c76447fabbaddbc8117c41adbae7dfb6df"
+    },
+    {
+      "file": ".agents/skills/design/references/slides-strategies.md",
+      "sha256": "27ee3e53ffa0ea679ec83ebeacb0bcfbce498df57277e99f574b9c139dc44286"
+    },
+    {
+      "file": ".agents/skills/design/references/slides.md",
+      "sha256": "5630d5daec947ff58ab1ac97c7a1ee77a21cf6f5dce5155535b65d291691979f"
+    },
+    {
+      "file": ".agents/skills/design/references/social-photos-design.md",
+      "sha256": "2544c143ff3a4471a775e2271797a3871480f94de91b267178da92e8952192a0"
+    },
+    {
+      "file": ".agents/skills/design/scripts/cip/core.py",
+      "sha256": "78a78a51f12d2382b2854414df395dc62b68532626ef724ddd5de713507911e4"
+    },
+    {
+      "file": ".agents/skills/design/scripts/cip/generate.py",
+      "sha256": "2745040c9b534cf4113d2f7f4d7a52bc96a9fbfa12204c4f8460be4e15449069"
+    },
+    {
+      "file": ".agents/skills/design/scripts/cip/render-html.py",
+      "sha256": "a49a89a017ea4a2c492438055f05dfba3dfb4f91563f5f913359939beeaeccab"
+    },
+    {
+      "file": ".agents/skills/design/scripts/cip/search.py",
+      "sha256": "6619fbbe71983003a858c5eb79bc59c607b342610a1178b6976c687c2932161b"
+    },
+    {
+      "file": ".agents/skills/design/scripts/icon/generate.py",
+      "sha256": "1a6be99dc233f6d9f8b558c26148203418be5b47c677cd83e48e41e78e38780c"
+    },
+    {
+      "file": ".agents/skills/design/scripts/logo/core.py",
+      "sha256": "4f8b36ffe538e5995d0e0b740053a0899a1adf445ffdf484bd47f94e71ade8d0"
+    },
+    {
+      "file": ".agents/skills/design/scripts/logo/generate.py",
+      "sha256": "6e4358f21cd85fec51c8d01b03e3696d6db180815309d7e10a19c623d4d4462c"
+    },
+    {
+      "file": ".agents/skills/design/scripts/logo/search.py",
+      "sha256": "693b3a1824831f120d4c60ed72477847604da1f6b654343381f8e9d3800a28f2"
+    },
+    {
+      "file": ".agents/skills/slides/SKILL.md",
+      "sha256": "2b90bdaf63f231919a01f4962f374ecd84af101a7e7545f8d9c68e049025accb"
+    },
+    {
+      "file": ".agents/skills/slides/references/copywriting-formulas.md",
+      "sha256": "03733d5916ab771834745550045b736deeb94a08226f2b200f7953009c35b219"
+    },
+    {
+      "file": ".agents/skills/slides/references/create.md",
+      "sha256": "792d647a5d4f87d765cf417f7ac54dd0b2fc4d229cc23ea9df56282d4c1ee086"
+    },
+    {
+      "file": ".agents/skills/slides/references/html-template.md",
+      "sha256": "fd5b051a37365fc6059c75bb388ec6f64daf1bd9ae938b287b6d762dc83c0c35"
+    },
+    {
+      "file": ".agents/skills/slides/references/layout-patterns.md",
+      "sha256": "0a967ca3bd829d3234e6f1802bade6c76447fabbaddbc8117c41adbae7dfb6df"
+    },
+    {
+      "file": ".agents/skills/slides/references/slide-strategies.md",
+      "sha256": "27ee3e53ffa0ea679ec83ebeacb0bcfbce498df57277e99f574b9c139dc44286"
+    },
+    {
+      "file": ".agents/skills/ui-styling/LICENSE.txt",
+      "sha256": "58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd"
+    },
+    {
+      "file": ".agents/skills/ui-styling/SKILL.md",
+      "sha256": "f8b6c3832d2af51f67b3932e3c4a79bcd8a8596cc61ce1547a686fc951e5c62d"
+    },
+    {
+      "file": ".agents/skills/ui-styling/references/canvas-design-system.md",
+      "sha256": "f5de85ff39d9f3a8275c4164b921ba72d5e1d34b8d7a9243d9ee34b3870a4f5f"
+    },
+    {
+      "file": ".agents/skills/ui-styling/references/shadcn-accessibility.md",
+      "sha256": "a22cd4ccf82b635b2b2c4f12416a0c4f7edcd825d219d6089450fa797a0d9511"
+    },
+    {
+      "file": ".agents/skills/ui-styling/references/shadcn-components.md",
+      "sha256": "79c4f91cbf68993a43fa3a95889c35db73de45bdd3dfd83a6830863c01aa598a"
+    },
+    {
+      "file": ".agents/skills/ui-styling/references/shadcn-theming.md",
+      "sha256": "d17d641474221123ff0e0288043ca2f2dab3ac96908a19eed28d82f9e58865ed"
+    },
+    {
+      "file": ".agents/skills/ui-styling/references/tailwind-customization.md",
+      "sha256": "4c5adeed6263a274f74f6eb2c816ca420fd6ef4f35683582988bacd404799afe"
+    },
+    {
+      "file": ".agents/skills/ui-styling/references/tailwind-responsive.md",
+      "sha256": "8d00ae620df26daea4623c7bf996d6e612e09d359305fcfa2b40cab757ed840c"
+    },
+    {
+      "file": ".agents/skills/ui-styling/references/tailwind-utilities.md",
+      "sha256": "aba1c40ef84f43beea142ae310371e332541f39d973df90a71f1854823effda1"
+    },
+    {
+      "file": ".agents/skills/ui-styling/scripts/requirements.txt",
+      "sha256": "09402d2d274248e18bb5fd0a0267fd7cbf99b7a2440e73e87f054aa8f259f9da"
+    },
+    {
+      "file": ".agents/skills/ui-styling/scripts/shadcn_add.py",
+      "sha256": "0c11d28ce9f12217df2c3306f24ae1f73527d5116db63707ab55cbe1a8bcf28c"
+    },
+    {
+      "file": ".agents/skills/ui-styling/scripts/tailwind_config_gen.py",
+      "sha256": "2e264ec871499681aecd6111f60743fba31b5ceb7e9ccb2b71b7346039285f89"
+    },
+    {
+      "file": ".agents/skills/ui-styling/scripts/tests/coverage-ui.json",
+      "sha256": "33bdc1f5998db9a38cac8e6128a82711f8f8b65fbb3dcb0c1680ae260441cbce"
+    },
+    {
+      "file": ".agents/skills/ui-styling/scripts/tests/requirements.txt",
+      "sha256": "80846c98ee02a7e9651ec4eee6709f840b785646b469aad5284ab7ab9b344f17"
+    },
+    {
+      "file": ".agents/skills/ui-styling/scripts/tests/test_shadcn_add.py",
+      "sha256": "35f60ac5d74c4a7f950854a0337883c3e8dd812c58fcf6c5153876e43a6effa2"
+    },
+    {
+      "file": ".agents/skills/ui-styling/scripts/tests/test_tailwind_config_gen.py",
+      "sha256": "4efa59fdbe318d55e6a452d85401db5d1aa4504f93739878bb40d8bb504af585"
+    },
+    {
+      "file": ".agents/skills/ui-ux-pro-max/SKILL.md",
+      "sha256": "e5baf9400d4347e5ed3eb1f6b99cd0b9ba545b8b0e507aabb2b87397bbf73ea1"
+    },
+    {
+      "file": ".agents/skills/ui-ux-pro-max/data/app-interface.csv",
+      "sha256": "331e7cf2c0b222d80c566c5f255c63cb339f65bfd02e471a720f28e4864a9f08"
+    },
+    {
+      "file": ".agents/skills/ui-ux-pro-max/data/catalog-summary.json",
+      "sha256": "65fe0b64480a8a827738297d0a64ca55c627d4afcb774fe4555c59cea8dd6905"
+    },
+    {
+      "file": ".agents/skills/ui-ux-pro-max/data/charts.csv",
+      "sha256": "4115cf1120680f2cedef0676cb648f30c7ef4699e2a947535d4113e71ed3b12a"
+    },
+    {
+      "file": ".agents/skills/ui-ux-pro-max/data/colors.csv",
+      "sha256": "8162429222bce22df62b564085946a30d07cc9722c58d0a3a494bd0d1d00841c"
+    },
+    {
+      "file": ".agents/skills/ui-ux-pro-max/data/data-provenance.json",
+      "sha256": "e82fb33ed49375a300e93d9c11ccd1c1493c999e84ee7ee295e527634786e2e0"
+    },
+    {
+      "file": ".agents/skills/ui-ux-pro-max/data/google-font-licenses.json",
+      "sha256": "35688523f2955795caa1a47c53b83099e60c1708461476f9cc3a050cf3b0148a"
+    },
+    {
+      "file": ".agents/skills/ui-ux-pro-max/data/google-fonts.csv",
+      "sha256": "1c8c3b2ea1faf6a1012da463756def8b3889db33f2226f0343bb4daa80307d03"
+    },
+    {
+      "file": ".agents/skills/ui-ux-pro-max/data/icons.csv",
+      "sha256": "50816c6012030178195a16ee481ebf58b47bd985d70e8ec58886cc83f6eddafc"
+    },
+    {
+      "file": ".agents/skills/ui-ux-pro-max/data/landing.csv",
+      "sha256": "9a2edd3bb676c2a58f00ade7a062e285222d4297bfd847c8d5b056f0dbbf52d0"
+    },
+    {
+      "file": ".agents/skills/ui-ux-pro-max/data/motion.csv",
+      "sha256": "381affe8df8ea1f66fbbda2598827f9f54299107bbe6a1b4e9b68f6b62091ceb"
+    },
+    {
+      "file": ".agents/skills/ui-ux-pro-max/data/phosphor-icons-upstream.json",
+      "sha256": "2399325233b277b5c97a80e6a5e8941154f5d057beee4e7613db87c87d700236"
+    },
+    {
+      "file": ".agents/skills/ui-ux-pro-max/data/products.csv",
+      "sha256": "42473f75e8dde5987bdf89ce55d8c168091b80a356cae691dd60247d80720b70"
+    },
+    {
+      "file": ".agents/skills/ui-ux-pro-max/data/react-performance.csv",
+      "sha256": "3d925802539abac5afeb63ae8aa1960b7229ad271b3a47caed40ab2d97ad0734"
+    },
+    {
+      "file": ".agents/skills/ui-ux-pro-max/data/stacks/angular.csv",
+      "sha256": "704be83f2bad30c7e6de01afb113ffa01e0c458762f48b7102f31ba2367b5553"
+    },
+    {
+      "file": ".agents/skills/ui-ux-pro-max/data/stacks/astro.csv",
+      "sha256": "2c2f55fadaafc05e04cc321c8194a1a28b656e6757fe2ba316f41b16428299c6"
+    },
+    {
+      "file": ".agents/skills/ui-ux-pro-max/data/stacks/avalonia.csv",
+      "sha256": "442fca14675a020683473e7e49f08abb27b9df0765c80efe54aef61f1a4ac258"
+    },
+    {
+      "file": ".agents/skills/ui-ux-pro-max/data/stacks/flutter.csv",
+      "sha256": "64dba0ac17349f28bce517a0f5f48c54d9ed2e487ec0c0258303463b382f41a0"
+    },
+    {
+      "file": ".agents/skills/ui-ux-pro-max/data/stacks/html-tailwind.csv",
+      "sha256": "d05a581d20af57b8ca0104a6d31d90a07c437d500662a96c3029fc2f9a4678ee"
+    },
+    {
+      "file": ".agents/skills/ui-ux-pro-max/data/stacks/javafx.csv",
+      "sha256": "2e819b8d5abdd23ad4dae0991650fdb57af497aabd68b37463aa9c442944c869"
+    },
+    {
+      "file": ".agents/skills/ui-ux-pro-max/data/stacks/jetpack-compose.csv",
+      "sha256": "699de218b286948eaec7d15767b6e1350ee299167e49bf476d82e3ff58724e0a"
+    },
+    {
+      "file": ".agents/skills/ui-ux-pro-max/data/stacks/laravel.csv",
+      "sha256": "854ea4daa5fc61292d22235ad33b49ba3fe22423c3de8d3cb03758ffed3b59f9"
+    },
+    {
+      "file": ".agents/skills/ui-ux-pro-max/data/stacks/nextjs.csv",
+      "sha256": "ecd2c27b2ea0127d203ae726060efcdd7335b5e83f96b99e4f3befbbfeebd5a4"
+    },
+    {
+      "file": ".agents/skills/ui-ux-pro-max/data/stacks/nuxt-ui.csv",
+      "sha256": "c36ee8470926b4a0748d241363c71664c9969c2edbc62f7f72de0db73880fac6"
+    },
+    {
+      "file": ".agents/skills/ui-ux-pro-max/data/stacks/nuxtjs.csv",
+      "sha256": "3d9b54ed2d151bd9c86e9e5609b8a6f88a00c4c52fa601a30af96c49b2c4d176"
+    },
+    {
+      "file": ".agents/skills/ui-ux-pro-max/data/stacks/react-native.csv",
+      "sha256": "ba31dd9c0c04da6bc02a74448bf121f9c0728ae5ba3b4d47b487778b0a1135b5"
+    },
+    {
+      "file": ".agents/skills/ui-ux-pro-max/data/stacks/react.csv",
+      "sha256": "2d2b9c198e875106a30f7ee68341a9ee0033cad60a7e130cf23152783e08aeda"
+    },
+    {
+      "file": ".agents/skills/ui-ux-pro-max/data/stacks/shadcn.csv",
+      "sha256": "e56cfde5b74907836ac3582a4779d5b7f3d206a702ab81b8669a1b668c3eeb51"
+    },
+    {
+      "file": ".agents/skills/ui-ux-pro-max/data/stacks/svelte.csv",
+      "sha256": "f6e379ba802941ba26b01d4ffbe3cd39120f2587659a1d93851c707f66bc13db"
+    },
+    {
+      "file": ".agents/skills/ui-ux-pro-max/data/stacks/swiftui.csv",
+      "sha256": "bdd9231ff3ad658f4e7c063e1eb49df2fd09ac8d90631a86df899b39833b9623"
+    },
+    {
+      "file": ".agents/skills/ui-ux-pro-max/data/stacks/threejs.csv",
+      "sha256": "97542e0ba34915a0ff7578be20e1619495df47c95c8c1c39b83e3785e1de771f"
+    },
+    {
+      "file": ".agents/skills/ui-ux-pro-max/data/stacks/uno.csv",
+      "sha256": "a0474363e4225b5367214d5675fd3e075f137026f9500f0d04357882ef4f6d48"
+    },
+    {
+      "file": ".agents/skills/ui-ux-pro-max/data/stacks/uwp.csv",
+      "sha256": "c409f08c1fbba1f1029f1acaa554e7b4471cc85517a5751c9f2e62465badcd5c"
+    },
+    {
+      "file": ".agents/skills/ui-ux-pro-max/data/stacks/vue.csv",
+      "sha256": "b655f1ebb9dff2652d15981f31b1784c8a6d4759efd2815a14f3088257569f95"
+    },
+    {
+      "file": ".agents/skills/ui-ux-pro-max/data/stacks/winui.csv",
+      "sha256": "e676dc1c13ee6c205c40b0746f1335150a346c7a49a0616d2545bc3d2c930c85"
+    },
+    {
+      "file": ".agents/skills/ui-ux-pro-max/data/stacks/wpf.csv",
+      "sha256": "9781a9950b20333637b30a02e498b7efca21b618a3eeb8665836f3ac6e974da7"
+    },
+    {
+      "file": ".agents/skills/ui-ux-pro-max/data/styles.csv",
+      "sha256": "a93a4d9d7025856575d7b7583bda020be9043013432c5af7c58af9dbdfb206b7"
+    },
+    {
+      "file": ".agents/skills/ui-ux-pro-max/data/typography.csv",
+      "sha256": "321fc446e89024488ebae96dda93efc4d2307bd8bddb240857ad51364f6782c8"
+    },
+    {
+      "file": ".agents/skills/ui-ux-pro-max/data/ui-reasoning.csv",
+      "sha256": "f0774dd741cecdad5eec842034bd6d5e9ea50e9f220a1910069748daa0bb8e9a"
+    },
+    {
+      "file": ".agents/skills/ui-ux-pro-max/data/ux-guidelines.csv",
+      "sha256": "ff81ec613f70ba9fc3fcce52dbe4ae35d44b2079dbe6dc066d2d6e38c28facd5"
+    },
+    {
+      "file": ".agents/skills/ui-ux-pro-max/scripts/core.py",
+      "sha256": "e544826963efefce3c59b65e18d83d92a5baf571f05458025bf1fa9021eced42"
+    },
+    {
+      "file": ".agents/skills/ui-ux-pro-max/scripts/design_system.py",
+      "sha256": "6a94743c3362c9c7e6d1450b94f4014d9ea752e7b4e151f6f0bdb217e0544bf7"
+    },
+    {
+      "file": ".agents/skills/ui-ux-pro-max/scripts/reasoning_contract.py",
+      "sha256": "b8bac1af82aa280d3e06f00aabaeac4337e632996b07fed874e2b6ee6e9c5913"
+    },
+    {
+      "file": ".agents/skills/ui-ux-pro-max/scripts/search.py",
+      "sha256": "8373e2dd2d560d9853ec116140de0e0d5bee45a6abe5e041173c84e1c36a7f87"
+    },
+    {
+      "file": ".agents/skills/ui-ux-pro-max/scripts/tests/fixtures/catalogs/google-api.json",
+      "sha256": "22d8dc81a7d6827b7e8b64b53e7d184210fb9759e8e294e0d5133c81cc460176"
+    },
+    {
+      "file": ".agents/skills/ui-ux-pro-max/scripts/tests/fixtures/catalogs/google-catalog.json",
+      "sha256": "c608ad5c4084ebc50a4bbbfb69ea2456c01fd5519c457e18410fffd250ae948f"
+    },
+    {
+      "file": ".agents/skills/ui-ux-pro-max/scripts/tests/fixtures/catalogs/google-existing.csv",
+      "sha256": "4e0761b839dc6b2187a370e82eddc0aed8a7ff10c09e28dd814bb3656dac595b"
+    },
+    {
+      "file": ".agents/skills/ui-ux-pro-max/scripts/tests/fixtures/catalogs/google-metadata.json",
+      "sha256": "30bffc29ae348416a2de2f9c6c418e768e4578f136b0f4bac5d2f70124f2e9ba"
+    },
+    {
+      "file": ".agents/skills/ui-ux-pro-max/scripts/tests/fixtures/catalogs/google-overrides.json",
+      "sha256": "6243a48a4619986768c4628e2d0c98ff195beba71ba9be5df8f0c52fc6d90c0b"
+    },
+    {
+      "file": ".agents/skills/ui-ux-pro-max/scripts/tests/fixtures/catalogs/icons-curated.csv",
+      "sha256": "68362c9a700c13b96f000784a0198c1c7e117a7088a01c85744e44233038fe9d"
+    },
+    {
+      "file": ".agents/skills/ui-ux-pro-max/scripts/tests/fixtures/catalogs/phosphor-core.json",
+      "sha256": "ae4d0bb076240824e1b643c2270d1f8cc0952a69502ec1e622b7dedd85b930bb"
+    },
+    {
+      "file": ".agents/skills/ui-ux-pro-max/scripts/tests/fixtures/catalogs/phosphor-package.json",
+      "sha256": "500588c757d6de03e3d7e69b27a8b8b1f88ccf6bb0333e4c1e9b0d6a4f112475"
+    },
+    {
+      "file": ".agents/skills/ui-ux-pro-max/scripts/tests/fixtures/catalogs/phosphor-react-exports.json",
+      "sha256": "d79f2ee0afdbc2f87776733e145df3538a16a25d7c2fba0056bb48295dad0ded"
+    },
+    {
+      "file": ".agents/skills/ui-ux-pro-max/scripts/tests/fixtures/catalogs/phosphor-react-package.json",
+      "sha256": "1c57a1d76bcc0cdd3632d4c18b9c0e79576b4591df39831c9607e5d0eb4f2cec"
+    },
+    {
+      "file": ".agents/skills/ui-ux-pro-max/scripts/tests/fixtures/relevance-baseline.json",
+      "sha256": "38398452985116e74e31bd6bccca0f4decd1bbfe4eebc1ac99f7a1836baaf77f"
+    },
+    {
+      "file": ".agents/skills/ui-ux-pro-max/scripts/tests/fixtures/relevance-cases.json",
+      "sha256": "e77d36eebbf6ddc2860946a02cdb659351da6c09f2688f1ed30939a418099646"
+    },
+    {
+      "file": ".agents/skills/ui-ux-pro-max/scripts/tests/fixtures/relevance-thresholds.json",
+      "sha256": "9d738e11c6b82fecc8d0946e7b38515518ded5ed3294a7eb19a021c4edb5b57d"
+    },
+    {
+      "file": ".agents/skills/ui-ux-pro-max/scripts/tests/test_catalog_refresh.py",
+      "sha256": "3e2ca5d12702318f641ae62d0c14f22a3bcc84d84e79b863c0e947d475604adb"
+    },
+    {
+      "file": ".agents/skills/ui-ux-pro-max/scripts/tests/test_core.py",
+      "sha256": "3527fe2f4b852f69f07c17ddc0d615d9a6e025c924e45a33985579a94a8d2118"
+    },
+    {
+      "file": ".agents/skills/ui-ux-pro-max/scripts/tests/test_core_data_quality.py",
+      "sha256": "3ffc6b4905c9ea26d7ac4527ab154d153584231aee71b2ae4bd017977fa09cc5"
+    },
+    {
+      "file": ".agents/skills/ui-ux-pro-max/scripts/tests/test_data_contracts.py",
+      "sha256": "0360d6e10080c0bca214f2b0bbad582ba50702a542ce21013351aca54938df3a"
+    },
+    {
+      "file": ".agents/skills/ui-ux-pro-max/scripts/tests/test_design_system_mode.py",
+      "sha256": "517ba1ba6195c94811126d1162139c51aff77fc68c3e320c7bb6c1e89e76bc9b"
+    },
+    {
+      "file": ".agents/skills/ui-ux-pro-max/scripts/tests/test_native_desktop_stack_freshness.py",
+      "sha256": "904f90bc6d364763673fa6067d98a4227d535760fa8b6d26abe22208176997ca"
+    },
+    {
+      "file": ".agents/skills/ui-ux-pro-max/scripts/tests/test_relevance_evaluator.py",
+      "sha256": "2fe56a4d6fe5fff15ff592274b0eeaba925146cefea6c0fa29d8f1b77c9aca1f"
+    },
+    {
+      "file": ".agents/skills/ui-ux-pro-max/scripts/tests/test_style_taxonomy.py",
+      "sha256": "cd14d0092e8a454d213aa104b53e4e70ba698491fa00fde9fdec5ca8a3d70011"
+    },
+    {
+      "file": ".agents/skills/ui-ux-pro-max/scripts/tests/test_text_layout_resilience.py",
+      "sha256": "b51d32ee8a15505b87cb81957fb2d1b385e041e8beb4463c311d236bfd29ebd4"
+    },
+    {
+      "file": ".agents/skills/ui-ux-pro-max/scripts/tests/test_web_stack_freshness.py",
+      "sha256": "becc5fa40e7516613d4e9930f226aa483e3796090c17cb16542c93d1927e680d"
+    },
+    {
+      "file": ".agents/skills/ui-ux-pro-max/scripts/validate_data.py",
+      "sha256": "718ad4cbb227436015c9c2bc80fc583d6ed738b01c1a940ef85e350780d99f58"
+    },
+    {
+      "file": ".gitignore",
+      "sha256": "72a3a019b963095c67eabf23e7da83efbeb9b441a6fbd4dd5551d2c96fc49bc3"
+    },
+    {
+      "file": ".playwright-mcp/brand-red-theme-check.png",
+      "sha256": "fe37efe081fc59054106debc89d368b5c65d278adbec70c701fcc39ec3e90238"
+    },
+    {
+      "file": ".playwright-mcp/campaign-badge-border-check.png",
+      "sha256": "eb7a96a2b1a7aa2788baed2fb1ae483a8e9633e6c45329db7a4a75e111a408ae"
+    },
+    {
+      "file": ".playwright-mcp/campaign-detail-layout-check.png",
+      "sha256": "eb7a96a2b1a7aa2788baed2fb1ae483a8e9633e6c45329db7a4a75e111a408ae"
+    },
+    {
+      "file": ".playwright-mcp/campaign-detail-quick-overview-layout.png",
+      "sha256": "eb7a96a2b1a7aa2788baed2fb1ae483a8e9633e6c45329db7a4a75e111a408ae"
+    },
+    {
+      "file": ".playwright-mcp/campaign-detail-summary-check.png",
+      "sha256": "eb7a96a2b1a7aa2788baed2fb1ae483a8e9633e6c45329db7a4a75e111a408ae"
+    },
+    {
+      "file": ".playwright-mcp/campaign-form-login-block.png",
+      "sha256": "9377786f140e5dec7273fd9ef134d84f31d0bcffae1cbadec3b84f5223fbde84"
+    },
+    {
+      "file": ".playwright-mcp/campaign-overview-sidebar-width.png",
+      "sha256": "eb7a96a2b1a7aa2788baed2fb1ae483a8e9633e6c45329db7a4a75e111a408ae"
+    },
+    {
+      "file": ".playwright-mcp/campaign-status-login-block.png",
+      "sha256": "9377786f140e5dec7273fd9ef134d84f31d0bcffae1cbadec3b84f5223fbde84"
+    },
+    {
+      "file": ".playwright-mcp/page-2026-11-25T14-17-42-406Z.yml",
+      "sha256": "911c0044121d70b480f8be8809df59c398c6d40bfe649b58ee0204b02a23d1f8"
+    },
+    {
+      "file": ".playwright-mcp/page-2026-11-25T17-38-19-741Z.yml",
+      "sha256": "911c0044121d70b480f8be8809df59c398c6d40bfe649b58ee0204b02a23d1f8"
+    },
+    {
+      "file": ".playwright-mcp/page-2026-11-25T18-03-59-883Z.yml",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": ".playwright-mcp/page-2026-11-25T18-29-58-276Z.yml",
+      "sha256": "911c0044121d70b480f8be8809df59c398c6d40bfe649b58ee0204b02a23d1f8"
+    },
+    {
+      "file": ".playwright-mcp/page-2026-11-26T03-22-24-859Z.yml",
+      "sha256": "c901b410bf3fb9c6de562ccf31f45df96df15771f74b4bcf65630dfcc5819e86"
+    },
+    {
+      "file": ".playwright-mcp/page-2026-11-26T04-03-30-986Z.yml",
+      "sha256": "fe06e0e1323220f1475b0e6f69216ac22f463241aadb806c6c3f490d7fe860b2"
+    },
+    {
+      "file": ".playwright-mcp/page-2026-11-26T14-45-38-947Z.yml",
+      "sha256": "d0518e00ab31a5112291e10d817c689d9127abd45fd19ba39295de7269f923fa"
+    },
+    {
+      "file": ".playwright-mcp/page-2026-11-26T14-56-30-028Z.yml",
+      "sha256": "eaf1c9d7864c352a8f7b2bb828e22d3c220cede26349669a7736dc58047860a7"
+    },
+    {
+      "file": ".playwright-mcp/page-2026-11-26T14-58-49-580Z.yml",
+      "sha256": "69adc740e809b2c6cfc870f9906c291e6f76769dd0ef2cb6ba9e083b6314e4d8"
+    },
+    {
+      "file": ".playwright-mcp/page-2026-11-26T15-01-19-380Z.yml",
+      "sha256": "935f362f9b0d65834b9aad3dd737a21616269cad4f4091009210737e4576b54c"
+    },
+    {
+      "file": ".playwright-mcp/page-2026-11-26T15-05-27-893Z.yml",
+      "sha256": "911c0044121d70b480f8be8809df59c398c6d40bfe649b58ee0204b02a23d1f8"
+    },
+    {
+      "file": ".playwright-mcp/page-2026-11-26T15-06-17-464Z.yml",
+      "sha256": "94178ca772eb85beee41cdbbd5ae0c51a05025f02032c9a7022ada660f6fd610"
+    },
+    {
+      "file": ".playwright-mcp/page-2026-11-26T15-08-34-312Z.yml",
+      "sha256": "eaf1c9d7864c352a8f7b2bb828e22d3c220cede26349669a7736dc58047860a7"
+    },
+    {
+      "file": ".playwright-mcp/page-2026-11-26T15-16-33-050Z.yml",
+      "sha256": "6f663c69e8c0446292aa6c6027db61a5f30812cdd128e7fac27065cd8a46ff44"
+    },
+    {
+      "file": ".playwright-mcp/page-2026-11-26T15-21-14-945Z.yml",
+      "sha256": "801881a96a26164b006033243737ca2ef972b7aeacf211dfbc26cb9ebd5c6baf"
+    },
+    {
+      "file": ".playwright-mcp/page-2026-11-26T15-26-59-040Z.yml",
+      "sha256": "3eeebf3b80cc5091fd1ff110e352f1ccdbd332c11b5bb73dd6d83f3277b368a5"
+    },
+    {
+      "file": ".playwright-mcp/page-2026-11-26T15-30-59-426Z.yml",
+      "sha256": "06f45441135965c3ef5a86a8de559b726d0c6086d1b916d15ee2f1f4c2b9b4e9"
+    },
+    {
+      "file": ".playwright-mcp/page-2026-11-26T15-33-47-568Z.yml",
+      "sha256": "66fcbf523a454d708b54ac4078056a727226bf09dd805235f8dd8f52f8ec6233"
+    },
+    {
+      "file": ".playwright-mcp/session-form-login-block.png",
+      "sha256": "9377786f140e5dec7273fd9ef134d84f31d0bcffae1cbadec3b84f5223fbde84"
+    },
+    {
+      "file": ".playwright-mcp/shared-badge-check.png",
+      "sha256": "eb7a96a2b1a7aa2788baed2fb1ae483a8e9633e6c45329db7a4a75e111a408ae"
+    },
+    {
+      "file": ".playwright-mcp/shared-tabs-focus-check.png",
+      "sha256": "eb7a96a2b1a7aa2788baed2fb1ae483a8e9633e6c45329db7a4a75e111a408ae"
+    },
+    {
+      "file": ".playwright-mcp/sidebar-footer-layout-check.png",
+      "sha256": "eb7a96a2b1a7aa2788baed2fb1ae483a8e9633e6c45329db7a4a75e111a408ae"
+    },
+    {
+      "file": ".playwright-mcp/sidebar-footer-role-check.png",
+      "sha256": "eb7a96a2b1a7aa2788baed2fb1ae483a8e9633e6c45329db7a4a75e111a408ae"
+    },
+    {
+      "file": ".playwright-mcp/sidebar-submenu-spacing-check.png",
+      "sha256": "eb7a96a2b1a7aa2788baed2fb1ae483a8e9633e6c45329db7a4a75e111a408ae"
+    },
+    {
+      "file": ".playwright-mcp/stat-card-selection-check.png",
+      "sha256": "eb7a96a2b1a7aa2788baed2fb1ae483a8e9633e6c45329db7a4a75e111a408ae"
+    },
+    {
+      "file": "AGENTS.md",
+      "sha256": "1d03e478070456f11b2ef51db321a8233080d628c866e86e76ad1d8ad58c4009"
+    },
+    {
+      "file": "BASE_SOURCE_GUIDE.md",
+      "sha256": "579d602126c7b22acd3cbe0cfdb0458c545ca915236e7d2504d4a44d311f6d3d"
+    },
+    {
+      "file": "README.md",
+      "sha256": "e491fd6bf5ba2061874f0e033a425267523f4dc3b37c739b6ec6e3df5c500f04"
+    },
+    {
+      "file": "backend/.dev-backups/quan_ly_dang_vien_dev_before_cccd_contract.dump",
+      "sha256": "c8662ab4c87f57ca10859a7bb6ab4f5bcce4378fe937172513fe46ee6cf9bd2b"
+    },
+    {
+      "file": "backend/.env.example",
+      "sha256": "041eefcb9e31060976ce0a01c651d0b6ab01184768e6acacd74f34dbf8d12bf0"
+    },
+    {
+      "file": "backend/AGENTS.md",
+      "sha256": "672137a1578e7630bd5a106c9940f385d27d82b2e18f6e6c30d44cc8e798b92c"
+    },
+    {
+      "file": "backend/compose.yaml",
+      "sha256": "4abf97ea9f3723ec289dc6008a3277890024a22b4206e73a97132291eeab75e8"
+    },
+    {
+      "file": "backend/package-lock.json",
+      "sha256": "11ce6cae27a77d24a37846fb3a72694b7e5214efd7be65be9ce434596d057e8e"
+    },
+    {
+      "file": "backend/package.json",
+      "sha256": "34bc112bc46266d8e49109b16d7508b360f88b2a039900ee6f91eb4e3773bef2"
+    },
+    {
+      "file": "backend/pnpm-lock.yaml",
+      "sha256": "54512fa7fa8c9d0596cbeee8609381382ddf4bdd54d24e7e5176cb0d91bfc282"
+    },
+    {
+      "file": "backend/pnpm-workspace.yaml",
+      "sha256": "70af0ad1b1b6f311a7c76c6a04c0bda60e81f8070142553d70546f8e59825137"
+    },
+    {
+      "file": "backend/prisma.config.ts",
+      "sha256": "cd979e0864821daeb7a3ec0b91f7fcfdc7c0297d9021ef6b1ba7f9dc31b66528"
+    },
+    {
+      "file": "backend/prisma/migrations/20261030230000_nen_tang/migration.sql",
+      "sha256": "177bfd7046c1fef1afbbb5a0579f436a9412ec925a8693653407fcd2d27dc6c1"
+    },
+    {
+      "file": "backend/prisma/migrations/20261031000000_create_core_data_model/migration.sql",
+      "sha256": "ecaea4c2dcd3d7d1d57c59576f61f3db5347751f20502c0d1ae2da0d11fab75e"
+    },
+    {
+      "file": "backend/prisma/migrations/20261031010000_protect_audit_log/migration.sql",
+      "sha256": "5992f09cff6dbebf148867ea329fdb5e70bb6545c246f36d3dc1125b2b6ee2d8"
+    },
+    {
+      "file": "backend/prisma/migrations/20261101000000_hieu_luc_ngay_gio_va_sua_loai_don_vi/migration.sql",
+      "sha256": "4c02d9af25093b1c8cd59b099b73967e0ede23778ae8b9e2ddaebae4d77a0491"
+    },
+    {
+      "file": "backend/prisma/migrations/20261101010000_quan_tri_toan_he_thong_va_don_vi_goc/migration.sql",
+      "sha256": "3e7a06bb777d51585fa36d9c055034dc2a5e8c1ae870fdfc164daf4b597dabbc"
+    },
+    {
+      "file": "backend/prisma/migrations/20261101020000_cho_phep_thu_hoi_ngoai_he_thong/migration.sql",
+      "sha256": "98fdc0403086eda5f4ab59e30ad7b3d68f41b73d1130c797c1542da914323ddb"
+    },
+    {
+      "file": "backend/prisma/migrations/20261102000000_admin_context_history_and_account_state/migration.sql",
+      "sha256": "46eacc0f7470ad00853aadcf651b978556724d2fe99c537a865d9ac3c89538cc"
+    },
+    {
+      "file": "backend/prisma/migrations/20261103000000_cccd_unique_plaintext/migration.sql",
+      "sha256": "4a2087b683c6d337479736c6a9c8e151424328a14e7832b05f6051ab1ef77595"
+    },
+    {
+      "file": "backend/prisma/migrations/20261103000000_member_profile_party_status/migration.sql",
+      "sha256": "9e7a21079cac792cb238e0e2c090b767c130742d3f4f16fb2bc34d6cc8a664de"
+    },
+    {
+      "file": "backend/prisma/migrations/20261103010000_member_profile_stitch_fields/migration.sql",
+      "sha256": "53f2b3a124b4ac469c318896e5c6b14a324e5e3962bac9cb7ca3cf0730e494af"
+    },
+    {
+      "file": "backend/prisma/migrations/20261104000000_member_profile_record_number/migration.sql",
+      "sha256": "fa894b67e6fdd6fd75d707a93aea1746c72d9ebacc316709f3b66fab4faf2ae9"
+    },
+    {
+      "file": "backend/prisma/migrations/20261104010000_profile_update_workflow/migration.sql",
+      "sha256": "b864e822f114fa113f5039e345d4fc61f6b6e35a056b9a87d4dc880ab9d5cf15"
+    },
+    {
+      "file": "backend/prisma/migrations/20261105000000_profile_update_campaign_management/migration.sql",
+      "sha256": "a39efcf22b2ad9456ab997a292eea4614cd8e97ad215f3ecf39c20af4856d108"
+    },
+    {
+      "file": "backend/prisma/migrations/20261105010000_member_profile_party_cohort/migration.sql",
+      "sha256": "8df86856b0fdc0796c7ace80ef5c9dec53ff17c649968e0cb5a04cea56d1faa3"
+    },
+    {
+      "file": "backend/prisma/migrations/20261105020000_school_year_management/migration.sql",
+      "sha256": "39da602304d775f73e5142a337c6d9941408ed284404eb674d5a5b95c5414ddf"
+    },
+    {
+      "file": "backend/prisma/migrations/20261106000000_remove_fixed_root_unit_code/migration.sql",
+      "sha256": "e459c080427cc785bda3b66d6b9ef049fbf87f013406f7cc4f2fc2e2d784d94a"
+    },
+    {
+      "file": "backend/prisma/migrations/20261108123435_member_profile_supplementary_records/migration.sql",
+      "sha256": "d86797ae77d45d68a07f41d68400692f7f92c632ccd4183d15b83e3307a2ce09"
+    },
+    {
+      "file": "backend/prisma/migrations/20261108160000_add_outside_membership_content/migration.sql",
+      "sha256": "97ea021eb0c245157a355080c8acfb74676b99602844e3bf77c7042b758b4f01"
+    },
+    {
+      "file": "backend/prisma/migrations/20261108180000_add_training_program_name/migration.sql",
+      "sha256": "0328db386e9d1306b077dd23126d26af8cf0c11e380d08dcd689c592e0418df7"
+    },
+    {
+      "file": "backend/prisma/migrations/20261110165554_resolution_learning_module/migration.sql",
+      "sha256": "7bf1de591671b17ca97592983b6875ced2d91ee99cbf2934e8a1136c38239495"
+    },
+    {
+      "file": "backend/prisma/migrations/20261111120000_separate_learning_attendance_configuration/migration.sql",
+      "sha256": "d996a1c0aea0ad276082f98cfed4c61dbe80aed69251cbe22f733c82506efa81"
+    },
+    {
+      "file": "backend/prisma/migrations/20261111150000_shared_business_catalogs/migration.sql",
+      "sha256": "b9259427aae888a3e925bb1a0ed53265ee14b426689db8b83c40224ea315a5d8"
+    },
+    {
+      "file": "backend/prisma/migrations/20261111190000_roster_confirmation_state/migration.sql",
+      "sha256": "ced1a38ca3d07feedee9389ca3ab4b615fe33f5b4ed0178e5f7142f87db2dc43"
+    },
+    {
+      "file": "backend/prisma/migrations/20261111200000_attendance_public_rate_limits/migration.sql",
+      "sha256": "094d3b9a6bcdf965543bb13e17d157632599f6b3c02af23ae3ff443ee5840c8a"
+    },
+    {
+      "file": "backend/prisma/migrations/20261111210000_attendance_request_cccd_encryption/migration.sql",
+      "sha256": "5221e2bff52bc90257323af868ca5e67290c1f4edbd5dc1021dd0332be5268bb"
+    },
+    {
+      "file": "backend/prisma/migrations/20261111230000_delete_attendance_requests/migration.sql",
+      "sha256": "c16a930853c354ec8fab46fe0ad580f0d98a8b055d24a54134d32bc689f4a23b"
+    },
+    {
+      "file": "backend/prisma/migrations/20261111233000_manual_attendance_nullable_birth_year/migration.sql",
+      "sha256": "8f7084bdefb95c117a26b6fefede73f41ef4bc4a2fba95d732ca7c10fc04951e"
+    },
+    {
+      "file": "backend/prisma/migrations/20261112000000_attendance_finalization_adjustments/migration.sql",
+      "sha256": "3ca8444113476bfc3e03004c3dc08be4ed0be1a44db2a619556fa9834d80a814"
+    },
+    {
+      "file": "backend/prisma/migrations/20261112160000_expand_attendance_cccd_plaintext/migration.sql",
+      "sha256": "4b4aa620d9dba441a692642ffb6e020d145a6c6d4b959ebc0a53c97da19beaf3"
+    },
+    {
+      "file": "backend/prisma/migrations/20261112170000_remove_attendance_cccd_ciphertext/migration.sql",
+      "sha256": "dd5dc6568c7d6fc529052e43ec1dd5acfcb7ce1e34a6891231b0638cf77de243"
+    },
+    {
+      "file": "backend/prisma/migrations/migration_lock.toml",
+      "sha256": "99836963713b4f5b269ad49af0ed3d7b0b2e336115c2f92dc9ac683d139d0900"
+    },
+    {
+      "file": "backend/prisma/schema.prisma",
+      "sha256": "1af421106e92a943a7bf794ba3c7cb7ec228e48b3ca25b7764868b336609c798"
+    },
+    {
+      "file": "backend/scripts/check-data-ownership.mjs",
+      "sha256": "67d932183bab9603d92cb5d64917a511bfba46bd391a7b510548611fa5a16752"
+    },
+    {
+      "file": "backend/scripts/check-module-boundaries.mjs",
+      "sha256": "d3259b65dc14048b6b435740396386efaba28256c40a0ab8111f8825181169a2"
+    },
+    {
+      "file": "backend/scripts/generate-api-inventory.mjs",
+      "sha256": "fe0df30aca975206466d2e7e3998d4f0ebdebdd360f5065aad20412e6b3d4c93"
+    },
+    {
+      "file": "backend/scripts/test-data-ownership.mjs",
+      "sha256": "27261783386c5198ac20fbe1c9e08768098c475740492006d70db737e202b648"
+    },
+    {
+      "file": "backend/scripts/test-module-boundaries.mjs",
+      "sha256": "a8f2b9a37827f4206db78c4f382eed9906d9d572195fc6952a5ec559960f04f3"
+    },
+    {
+      "file": "backend/scripts/trace-api-execution.mjs",
+      "sha256": "19fbc9e35be72c950511c23bb20c1b0fcf9f578e67e1a04e27b2b66fdb627363"
+    },
+    {
+      "file": "backend/src/app.config.ts",
+      "sha256": "f0d67b60ceaf17ed31b030089cbb3ff7badb73eaf67e8f16577d844e0c798179"
+    },
+    {
+      "file": "backend/src/app.module.ts",
+      "sha256": "c284808160cdbfe935aa2115a31b6fd5a7b2800758d74734a89d8c182f2b51e6"
+    },
+    {
+      "file": "backend/src/common/config/config.module.ts",
+      "sha256": "b4c86e82b2fc1a0f91de391a77ec09cffafa8c4725c28881308353ffc54b37f9"
+    },
+    {
+      "file": "backend/src/common/config/validate-config.ts",
+      "sha256": "dfa0104ba9eeeceeb9358b527b4a96d36321c427f021af2a6742fdf3f16be770"
+    },
+    {
+      "file": "backend/src/common/errors/http-exception.filter.ts",
+      "sha256": "a67819480682c045b6b53176330c7dda93f0177aa280734bcd019ed364f45edb"
+    },
+    {
+      "file": "backend/src/common/logging/request-logging.middleware.ts",
+      "sha256": "3e98ffa69cc945cc0d2f4332998c217d380fd687f90ebbfa811ba0645ce21f78"
+    },
+    {
+      "file": "backend/src/common/private-storage/index.ts",
+      "sha256": "406aee3d2d89ff2cd64412be6bde46a35bc3576cb4aa718dd57ccef7dcdd4715"
+    },
+    {
+      "file": "backend/src/common/private-storage/private-file-storage.service.ts",
+      "sha256": "f8dc5c983891cdc89705a94fa285663a1e3a242233fc30724e3d83f3f4ed7bf6"
+    },
+    {
+      "file": "backend/src/common/private-storage/private-storage.module.ts",
+      "sha256": "3777d9dac34a3c301297ed3e74079aba76741a55ff6fdc29d5f89bd4e47ea513"
+    },
+    {
+      "file": "backend/src/infrastructure/database/database.module.ts",
+      "sha256": "db6ef40ff4e5768ae30052d2477a53131773dc7de5e50d3d7f613895de2302d5"
+    },
+    {
+      "file": "backend/src/infrastructure/database/prisma.service.ts",
+      "sha256": "be218b572baf221eaa184ceac2005bffe40523a4a192486f94ef3027ed914e64"
+    },
+    {
+      "file": "backend/src/main.ts",
+      "sha256": "85cf543c785c325328d9f49129a2d44ef5969a77454a61ed04a93e2b695abdbe"
+    },
+    {
+      "file": "backend/src/modules/cau-hinh-he-thong/README.md",
+      "sha256": "aa085fac94eae7eaaf76fd4b4348a402301bcbf973ad2547bca2d8e3cffed71a"
+    },
+    {
+      "file": "backend/src/modules/cau-hinh-he-thong/danh-muc-nghiep-vu.controller.ts",
+      "sha256": "6a949c37d6853aac9363bf1eb0352cb03e9d423a2db1433d5797028844fa8d59"
+    },
+    {
+      "file": "backend/src/modules/cau-hinh-he-thong/danh-muc-nghiep-vu.dto.ts",
+      "sha256": "b32a8c3b2b5798807aab250a88f061a725837bd8cd07ddbf9022538103289e8b"
+    },
+    {
+      "file": "backend/src/modules/cau-hinh-he-thong/danh-muc-nghiep-vu.module.ts",
+      "sha256": "7cb4b19b4eb1e6ff831f2e5974657d7f0e15b3af68b36d25e32b6357f4307535"
+    },
+    {
+      "file": "backend/src/modules/cau-hinh-he-thong/danh-muc-nghiep-vu.service.ts",
+      "sha256": "c8539997e85c1d37a912edd9649226ebb26a70c8bc7cd7ba45abaaa4882f1188"
+    },
+    {
+      "file": "backend/src/modules/cau-hinh-he-thong/index.ts",
+      "sha256": "a7039fb1c67315c9f99a690b6d66f83e391bedde5dad3ada1f31b9091806b49f"
+    },
+    {
+      "file": "backend/src/modules/data-transfer/README.md",
+      "sha256": "2a4f9686a673f9e8c8e421e128a6df1fbeb78a8d1fb472ad42ea441b6ff9736c"
+    },
+    {
+      "file": "backend/src/modules/data-transfer/data-transfer.module.ts",
+      "sha256": "e83d630a0823550544ba237e5a7bd89588a3b1fb1c9637f2ecaf8b95053d0164"
+    },
+    {
+      "file": "backend/src/modules/data-transfer/data-transfer.service.ts",
+      "sha256": "f489e5cd6d590dda7e17c83a0c3824eaeb511bdbf98c8c691d9acb2cbc50fea7"
+    },
+    {
+      "file": "backend/src/modules/data-transfer/index.ts",
+      "sha256": "e6207809fb559f784442a65c74835af5ab4deffd2221bc7b27153c5d35923b98"
+    },
+    {
+      "file": "backend/src/modules/health/README.md",
+      "sha256": "ae60c42df657f718550f738e0baf7264b0cc38273e442a2063d26a611867c534"
+    },
+    {
+      "file": "backend/src/modules/health/health.controller.ts",
+      "sha256": "7e050896c04c913d5415080e5875b5cfbbf5261b7dc631d7b8528b7f03bc2704"
+    },
+    {
+      "file": "backend/src/modules/health/health.module.ts",
+      "sha256": "326f5eecf6bb049c17d3a85d8d4a5e40b04ec8831e630983a7390199fe65cafc"
+    },
+    {
+      "file": "backend/src/modules/ho-so-dang-vien/README.md",
+      "sha256": "e1c4f4014f6a4eb0966dd6f28c252071a3ffcae2b7cca154228bbf27c8d4a302"
+    },
+    {
+      "file": "backend/src/modules/ho-so-dang-vien/cap-nhat-ho-so.dto.ts",
+      "sha256": "6b73e7e82816d087d42fefe43bee71d8d6223c7427e248c5417003df14126c55"
+    },
+    {
+      "file": "backend/src/modules/ho-so-dang-vien/cap-nhat-ho-so.service.ts",
+      "sha256": "062b082c0dd6913486f05cb7b60a98aae7ee727514e3d9f3485f18bce1a421f3"
+    },
+    {
+      "file": "backend/src/modules/ho-so-dang-vien/chuan-hoa-nhap-ho-so.ts",
+      "sha256": "aa3e8e8a0b23dd99e2bcdc78e48aae7afc9e4204a4d09787d7e125daec939a25"
+    },
+    {
+      "file": "backend/src/modules/ho-so-dang-vien/cot-nhap-ho-so.ts",
+      "sha256": "ae611e7316ac1c21a2aa0e43af4e928bc4ffc63761df728e74ecf5a02d20e271"
+    },
+    {
+      "file": "backend/src/modules/ho-so-dang-vien/ho-so-dang-vien.controller.ts",
+      "sha256": "dc3770d235d5141638ff29b5dc6095559398e376b4da4f804c03aa6da1c3ecb9"
+    },
+    {
+      "file": "backend/src/modules/ho-so-dang-vien/ho-so-dang-vien.dto.ts",
+      "sha256": "e4fa3498761775ed1fbe5dee7383d7922963e6942b832b68f8e0fbcdb8155b25"
+    },
+    {
+      "file": "backend/src/modules/ho-so-dang-vien/ho-so-dang-vien.module.ts",
+      "sha256": "c1943e96559aa05679bfb8a0d3ea1f8447fb68393a81a3fa740ed56c6d2c29ac"
+    },
+    {
+      "file": "backend/src/modules/ho-so-dang-vien/ho-so-dang-vien.service.ts",
+      "sha256": "14de5880d96ade76a82c8e6a76eee1bea9ef10fc4b914842e9627369f21b615d"
+    },
+    {
+      "file": "backend/src/modules/ho-so-dang-vien/lam-sach-van-ban-giau-dinh-dang.ts",
+      "sha256": "0abfbe7b4be9023c9b84cffedaa1edb7e0a7abd94c967fbace3da41177c1e911"
+    },
+    {
+      "file": "backend/src/modules/ho-so-dang-vien/tai-lieu-ho-so.service.ts",
+      "sha256": "dd1197c7195f9e464e963c53687b32be0a51928c70fb6cabbb325448075f32a3"
+    },
+    {
+      "file": "backend/src/modules/hoc-tap-nghi-quyet/README.md",
+      "sha256": "0288cbf5b060a558e0d2f5f774edad2ed062c04a52257af7ca8f467ad6d48a53"
+    },
+    {
+      "file": "backend/src/modules/hoc-tap-nghi-quyet/diem-danh/bao-mat-diem-danh.service.ts",
+      "sha256": "ec190a079952c11661ba91864eaa04dc8d895bf89b68b30eabab90889238fcf6"
+    },
+    {
+      "file": "backend/src/modules/hoc-tap-nghi-quyet/diem-danh/chot-diem-danh.dto.ts",
+      "sha256": "9a9ed47cccff9c96fb7d81244f381f0802c40198514f483f82cbec8704abd3c7"
+    },
+    {
+      "file": "backend/src/modules/hoc-tap-nghi-quyet/diem-danh/chot-diem-danh.service.ts",
+      "sha256": "cfd235026bbf3b0e9b9f70354efb43c344ad8cf419d8410dfeca0f8511de838d"
+    },
+    {
+      "file": "backend/src/modules/hoc-tap-nghi-quyet/diem-danh/diem-danh-thu-cong.dto.ts",
+      "sha256": "d34e47f3a8e3e281ba31c6cc913f04d81c726b675e5908769d5147b2f9a9d4a7"
+    },
+    {
+      "file": "backend/src/modules/hoc-tap-nghi-quyet/diem-danh/diem-danh-thu-cong.service.ts",
+      "sha256": "c76319589284b2a99685e3108d9525714f0864f7d2ca59ec0dc87cad78e48e4b"
+    },
+    {
+      "file": "backend/src/modules/hoc-tap-nghi-quyet/diem-danh/diem-danh.controller.ts",
+      "sha256": "106c2aa3785d527eccb33caf00cbe8542835281b9f53921dd874e6f88d220522"
+    },
+    {
+      "file": "backend/src/modules/hoc-tap-nghi-quyet/diem-danh/diem-danh.dto.ts",
+      "sha256": "20215d3484a7fb04d9859a847132c87c11afce1aca3aa7f1ea7134498c1a4d93"
+    },
+    {
+      "file": "backend/src/modules/hoc-tap-nghi-quyet/diem-danh/gioi-han-tan-suat-diem-danh.middleware.ts",
+      "sha256": "fa49f09c365aa00349e813ac9a23cbeac1d8f53acf55c020f66bfcd85c9507ca"
+    },
+    {
+      "file": "backend/src/modules/hoc-tap-nghi-quyet/diem-danh/truong-xuat-du-lieu-diem-danh.ts",
+      "sha256": "8eae683dd78e3ee2a4961e83f3609030bfec4febd1c0432eeb2b3019991474be"
+    },
+    {
+      "file": "backend/src/modules/hoc-tap-nghi-quyet/diem-danh/van-hanh-diem-danh.service.ts",
+      "sha256": "9f47c0e14c0e67494bead7e80387987fc0ecd50839ffcc3dd3685ff23e83a782"
+    },
+    {
+      "file": "backend/src/modules/hoc-tap-nghi-quyet/diem-danh/xuat-du-lieu-diem-danh.controller.ts",
+      "sha256": "9a063ae1f913d4682a78796367202345ba575035b6593c80a748ce4e84a30401"
+    },
+    {
+      "file": "backend/src/modules/hoc-tap-nghi-quyet/diem-danh/xuat-du-lieu-diem-danh.dto.ts",
+      "sha256": "a625e8bab77831e3d863a40cc4c6eb7cb2145bf5e1dcb7b19943b5318190a02a"
+    },
+    {
+      "file": "backend/src/modules/hoc-tap-nghi-quyet/diem-danh/xuat-du-lieu-diem-danh.service.ts",
+      "sha256": "489e7a2fc807c7c56b3f2d3be99db90733545ee4b8ef65d4e9582ff0da732849"
+    },
+    {
+      "file": "backend/src/modules/hoc-tap-nghi-quyet/diem-danh/yeu-cau-diem-danh.dto.ts",
+      "sha256": "976f34e9fa4b4ce26494e52d99914ac8468f9c6a562306276b3f005263433496"
+    },
+    {
+      "file": "backend/src/modules/hoc-tap-nghi-quyet/diem-danh/yeu-cau-diem-danh.service.ts",
+      "sha256": "f7639827aa97a37fb0367f523a80396faf2472e954ea09f2a0f46f271c0421cf"
+    },
+    {
+      "file": "backend/src/modules/hoc-tap-nghi-quyet/dot-hoc/dot-hoc.controller.ts",
+      "sha256": "a1294cbf8e8b88039f40645efb04b331fac8be811afc7666613642ba7e29f425"
+    },
+    {
+      "file": "backend/src/modules/hoc-tap-nghi-quyet/dot-hoc/dot-hoc.dto.ts",
+      "sha256": "9c8de0a5079a623182bc9ac158e7e639f2c50fd38d68cab4ae3b2379ba7283b5"
+    },
+    {
+      "file": "backend/src/modules/hoc-tap-nghi-quyet/dot-hoc/dot-hoc.service.ts",
+      "sha256": "edf35dbdaa42b7d936f1f56639be81d0e2c592a8d9a8f5d68ae2c3077b0cc3ac"
+    },
+    {
+      "file": "backend/src/modules/hoc-tap-nghi-quyet/dot-hoc/lich-trinh-vong-doi-dot-hoc.ts",
+      "sha256": "4d693c0ff0c0fa856d49bf0e0769b91b0dabd79ff7b7fd14227a45d675faf18c"
+    },
+    {
+      "file": "backend/src/modules/hoc-tap-nghi-quyet/hoc-tap-ca-nhan/hoc-tap-ca-nhan.controller.ts",
+      "sha256": "d858435e6a47a3bd18abe831ad796d5d0b60727cc2b2e5d2ecb75014caba7896"
+    },
+    {
+      "file": "backend/src/modules/hoc-tap-nghi-quyet/hoc-tap-ca-nhan/hoc-tap-ca-nhan.dto.ts",
+      "sha256": "c22051a687d12bd2ceb1d8c863d1d4816db38710e9184302e70fee273a914c34"
+    },
+    {
+      "file": "backend/src/modules/hoc-tap-nghi-quyet/hoc-tap-ca-nhan/hoc-tap-ca-nhan.service.ts",
+      "sha256": "19d504d72c9780b78778296efe1492970502f768a074a8fe6da32d4b00f0588d"
+    },
+    {
+      "file": "backend/src/modules/hoc-tap-nghi-quyet/hoc-tap-nghi-quyet.module.ts",
+      "sha256": "c63556a8889e059460534e18913930d5fa6a67ae04594d05ca730cbdb7f9cdec"
+    },
+    {
+      "file": "backend/src/modules/hoc-tap-nghi-quyet/tai-lieu/bo-loc-tai-len-tai-lieu.filter.ts",
+      "sha256": "d870a6f58cf89aa516e568d586a16b0d7b4a902425b1d2defd75bd95a1caff77"
+    },
+    {
+      "file": "backend/src/modules/hoc-tap-nghi-quyet/tai-lieu/tai-lieu-hoc-tap.controller.ts",
+      "sha256": "ba1967811fbc9f776395e5deac1fe03e68fffccf6164be8c0797297119eba585"
+    },
+    {
+      "file": "backend/src/modules/hoc-tap-nghi-quyet/tai-lieu/tai-lieu-hoc-tap.service.ts",
+      "sha256": "070cb5dc3a7452195f0459941a7cfde056b2532552b200d31bc928c6c50570f8"
+    },
+    {
+      "file": "backend/src/modules/hoc-tap-nghi-quyet/thong-ke/thong-ke.controller.ts",
+      "sha256": "a246bc0eb83b9cc0e87eef3e722eab83f9c63a08a865d7462d010a9cfcd868f0"
+    },
+    {
+      "file": "backend/src/modules/hoc-tap-nghi-quyet/thong-ke/thong-ke.dto.ts",
+      "sha256": "363e40b451cb29b31e918fe8b373d2e6e28e0e734b7a2aef13c25e4cb7b47ef8"
+    },
+    {
+      "file": "backend/src/modules/hoc-tap-nghi-quyet/thong-ke/thong-ke.service.ts",
+      "sha256": "a1fd508db1c86a3813a255388080400598e3c28dae9971f029518f26d8526d67"
+    },
+    {
+      "file": "backend/src/modules/nam-hoc/README.md",
+      "sha256": "43fc6203a780c56ddebdec46b759976321b81f6ffe2f724f33b47a7300dcb7bc"
+    },
+    {
+      "file": "backend/src/modules/nam-hoc/nam-hoc.controller.ts",
+      "sha256": "9597e9bfa2ae7877d031b3c1c10826dd6a1e0b50bd0c909bc6f028d9ed17f11f"
+    },
+    {
+      "file": "backend/src/modules/nam-hoc/nam-hoc.dto.ts",
+      "sha256": "c789e24cc8d4b3abd3a4e3a34b4d6bd74495f0b17453611423803359fdc812d4"
+    },
+    {
+      "file": "backend/src/modules/nam-hoc/nam-hoc.module.ts",
+      "sha256": "74cf6f457714092469dfc7bafa936ac717f31b59cd35ab48cc8f65fa934d492f"
+    },
+    {
+      "file": "backend/src/modules/nam-hoc/nam-hoc.service.ts",
+      "sha256": "c3bb670c79e20da1028a5fc7b31f9dac6ef15b4c138197ff3e219565730ae66a"
+    },
+    {
+      "file": "backend/src/modules/nhat-ky-he-thong/README.md",
+      "sha256": "4b1279c626592a620a4dc6d7ebfa6f964918996f094110f431dbedbd67ab9276"
+    },
+    {
+      "file": "backend/src/modules/nhat-ky-he-thong/nhat-ky-he-thong.controller.ts",
+      "sha256": "5157f519e4d2ba1edf85a49e86d5ada3d00a9618651be7719a62cc758a0ece3e"
+    },
+    {
+      "file": "backend/src/modules/nhat-ky-he-thong/nhat-ky-he-thong.dto.ts",
+      "sha256": "8e486fa68138f89a8b997dcfb692fe6631dafec8e461a1fb674d9d089447bb35"
+    },
+    {
+      "file": "backend/src/modules/nhat-ky-he-thong/nhat-ky-he-thong.module.ts",
+      "sha256": "d11fac95c5250b365db1db36c1ced1572bee72f12cfc14bc2bb1bb22b4c67dc4"
+    },
+    {
+      "file": "backend/src/modules/nhat-ky-he-thong/nhat-ky-he-thong.service.ts",
+      "sha256": "ec5f7330d9ea788c83e6b695bd450105c04891925264069655a374dd884cbdc8"
+    },
+    {
+      "file": "backend/src/modules/phan-quyen/README.md",
+      "sha256": "74ec14fbb25f4fb81096b564f433c58f88093f9cfd1dddb4e6e10dfa1bf0a93f"
+    },
+    {
+      "file": "backend/src/modules/phan-quyen/chinh-sach-quan-tri-he-thong.ts",
+      "sha256": "4a043b2fba941b1f577143215b6841dc6c298a1f3d2d8ee1889fd316244286ec"
+    },
+    {
+      "file": "backend/src/modules/phan-quyen/danh-muc-quyen.ts",
+      "sha256": "b252aded23025a191f7ecdcded99546ef5510958d85c428091abd881c95fea9b"
+    },
+    {
+      "file": "backend/src/modules/phan-quyen/index.ts",
+      "sha256": "5fdb6f90df5a249fd6f8f7fbbc3549d26597733f1debff369ef3d72492c6cef3"
+    },
+    {
+      "file": "backend/src/modules/phan-quyen/phan-quyen.guard.ts",
+      "sha256": "aa6d159e869e340c33e1a253337267d391827dfe85837fd724c4041b54dc44f8"
+    },
+    {
+      "file": "backend/src/modules/phan-quyen/phan-quyen.module.ts",
+      "sha256": "2ecd37b8a297e94eb6ad2daa224a32af6be1136f1eb98c4c571effa94d470866"
+    },
+    {
+      "file": "backend/src/modules/phan-quyen/phan-quyen.service.ts",
+      "sha256": "b5d308fe3b54f1f2fe8e0ab1b7e940818e5f5608af37b869d11728a944d830ec"
+    },
+    {
+      "file": "backend/src/modules/phan-quyen/phan-quyen.types.ts",
+      "sha256": "1d40561e511af45f6c257bbe40aa105c6b2045fa4502bc5fa95881909f991635"
+    },
+    {
+      "file": "backend/src/modules/phan-quyen/quan-tri-phan-quyen.controller.ts",
+      "sha256": "e2bbc3176ee3c6727d7157cb32eac3ff6515b2064332528d510058ec4d31084c"
+    },
+    {
+      "file": "backend/src/modules/phan-quyen/quan-tri-phan-quyen.dto.ts",
+      "sha256": "cd67d2283f096ed96300b93a64c114da16311c477d6c7a02a3d80f98e05f8297"
+    },
+    {
+      "file": "backend/src/modules/phan-quyen/quan-tri-phan-quyen.service.ts",
+      "sha256": "8b08aacfd2e01c2a553f760821a0ce19b1863e996fd3d102d01760259a1bcacd"
+    },
+    {
+      "file": "backend/src/modules/phan-quyen/yeu-cau-quyen.decorator.ts",
+      "sha256": "094135bad688ff600a3c58634888a950eaf10c47079ace775866a78905e482f9"
+    },
+    {
+      "file": "backend/src/modules/tai-khoan/README.md",
+      "sha256": "a55bcb1004d85444b72664f05fcea885a57e41865112d6dbf0500f930ea134ad"
+    },
+    {
+      "file": "backend/src/modules/tai-khoan/tai-khoan.controller.ts",
+      "sha256": "1f9bbb2e8ab7ac13d2adc39eeeeb7874f8c43b5ed7ce260da9fa2dc6d98aa02a"
+    },
+    {
+      "file": "backend/src/modules/tai-khoan/tai-khoan.dto.ts",
+      "sha256": "b34cd88ffd938f0dcca599217aba88a5b3ea80bdccf8543bcf4c439d388f5edf"
+    },
+    {
+      "file": "backend/src/modules/tai-khoan/tai-khoan.module.ts",
+      "sha256": "81579b8899517ce34886af7f64c616fb6cf7ed7669505c6e2800e169f7a1ac2b"
+    },
+    {
+      "file": "backend/src/modules/tai-khoan/tai-khoan.service.ts",
+      "sha256": "6ef41f7941418987d54f80e6a3e2f1b3937068c22d22e145c88b4afec4abc7fa"
+    },
+    {
+      "file": "backend/src/modules/to-chuc/README.md",
+      "sha256": "08a3bd6778bfc8ff1818b3a9b3a6e8db82c574caaaf5a7bbda4104dae87a2905"
+    },
+    {
+      "file": "backend/src/modules/to-chuc/to-chuc.controller.ts",
+      "sha256": "9eba7fe3b3a33630c45fc9d4ceef412ea095029aa1398ba3fa2bc37821b25155"
+    },
+    {
+      "file": "backend/src/modules/to-chuc/to-chuc.dto.ts",
+      "sha256": "c2e98209902fbfbc51d804dd963dd52b155836bb8a18e14890b86b6e69836b43"
+    },
+    {
+      "file": "backend/src/modules/to-chuc/to-chuc.module.ts",
+      "sha256": "a5e1d6f004417992da64278ab3850c661fc755abf6b2f1e0227823b1f08836fa"
+    },
+    {
+      "file": "backend/src/modules/to-chuc/to-chuc.service.ts",
+      "sha256": "c8834e567dfa54f293dcb05d9ad1e3481b335b901a7472b3d70999fa51fd0898"
+    },
+    {
+      "file": "backend/src/modules/xac-thuc/README.md",
+      "sha256": "e47b62a9a83b0f539539fcf204af3ed1f36a6ac5487223557deac45cbfc98bf9"
+    },
+    {
+      "file": "backend/src/modules/xac-thuc/bam-mat-khau.ts",
+      "sha256": "589e2cecefcff3a60b8c76a3f982ec71cd6c47406e62f55b46c4957bc9b90758"
+    },
+    {
+      "file": "backend/src/modules/xac-thuc/index.ts",
+      "sha256": "aacc5686141c1b4985311991b069f37c84fef20a3d8f05308a39bc14d6b7aa81"
+    },
+    {
+      "file": "backend/src/modules/xac-thuc/xac-thuc.controller.ts",
+      "sha256": "05e97268bfff12fede4782cd95fe31ebc5bc7db026a8e5425ab29a5522811550"
+    },
+    {
+      "file": "backend/src/modules/xac-thuc/xac-thuc.dto.ts",
+      "sha256": "ed2b3660e4c56717b234805c555ae3c42d2fce4d10a6ed749bed6d7dece7d210"
+    },
+    {
+      "file": "backend/src/modules/xac-thuc/xac-thuc.guard.ts",
+      "sha256": "150938e897667dd11f23cd8865105779ec30619ba1be92dadbd67c77f683b79f"
+    },
+    {
+      "file": "backend/src/modules/xac-thuc/xac-thuc.module.ts",
+      "sha256": "7e4c055378e4f96c5f8d3ec3c1960dd646535fddc385853e8a4ae8c977b0e860"
+    },
+    {
+      "file": "backend/src/modules/xac-thuc/xac-thuc.service.ts",
+      "sha256": "f90959e300055b56ccfab68b8e0071e2ca42cc371f4cc7dd58273e8b1d439460"
+    },
+    {
+      "file": "backend/src/modules/xac-thuc/xac-thuc.types.ts",
+      "sha256": "738d0aa3b20be7cd6fc8cbebd8def7ca89c4a4f3c214e1c8120d0b0bcfa48ef2"
+    },
+    {
+      "file": "backend/src/scripts/bootstrap-admin.ts",
+      "sha256": "18f80b7efa57d48f3fc0e355817bd8da9f5f5b0aadd3c0d845f851b64babd730"
+    },
+    {
+      "file": "backend/src/scripts/initialize-resolution-learning-catalogs.ts",
+      "sha256": "5cb2ae2e0d8d0b35cda97d00aea537531dfaa83724bcfbf1485cb241933aef96"
+    },
+    {
+      "file": "backend/src/scripts/initialize-root-organization.ts",
+      "sha256": "3837faf4f82ad7ff0a29849d9df6d8d40cfe1c987add8321e21d10b29edcf7bf"
+    },
+    {
+      "file": "backend/src/scripts/manage-system-administrator.ts",
+      "sha256": "3e9fc73d4635d2cbd5d3094ec18c0403a4643d5a6a52e30982c27d838ca272f0"
+    },
+    {
+      "file": "backend/src/scripts/sync-permissions.ts",
+      "sha256": "167faac466a8d8fa12cbfa7c209908ebe6f3297f7f9e563f8bf7bf4f971912ae"
+    },
+    {
+      "file": "backend/test/accounts-import.postgres.integration.spec.ts",
+      "sha256": "0fe2f0f583ade57ca2a0d724d7df2ca5490446555c2f9e1f8a9b0634f20bf84f"
+    },
+    {
+      "file": "backend/test/accounts-import.service.spec.ts",
+      "sha256": "4f68c5c6fb086c4229e89f684f0aa5aa8e5e2b7731c7513a178633bb823b518a"
+    },
+    {
+      "file": "backend/test/attendance-finalization.service.spec.ts",
+      "sha256": "f86f324b210e6cd5f0a14bf056dc1f90cadf1b24364eb4419ef66ddde528d65d"
+    },
+    {
+      "file": "backend/test/attendance-manual.service.spec.ts",
+      "sha256": "2758485e328ce2eaf607963f4c29c6f31075a44bebf6c462d7179ad6f449dc07"
+    },
+    {
+      "file": "backend/test/attendance-operations.service.spec.ts",
+      "sha256": "a4a2de316c310e7a333688e0ae416c37598506da259a7ff10d4017045750c23b"
+    },
+    {
+      "file": "backend/test/attendance-public-request.service.spec.ts",
+      "sha256": "e8e2007b04631bf63b7f6cd51e68c907e214b6d380c3f4487f563765cc2688cf"
+    },
+    {
+      "file": "backend/test/attendance-rate-limit.middleware.spec.ts",
+      "sha256": "f0922074896023b84da026ae74d8157c2d3ca896c835173698413e7517afe030"
+    },
+    {
+      "file": "backend/test/attendance-requests.service.spec.ts",
+      "sha256": "4937a230491d54ce9821425a38473d8d150b588978fb0b2e824ee9109559d591"
+    },
+    {
+      "file": "backend/test/attendance-security.service.spec.ts",
+      "sha256": "42c2d1a4f1f131325c373ba85f66d43fcc52d29bed1966ca60e60110d07157d3"
+    },
+    {
+      "file": "backend/test/attendance-self.service.spec.ts",
+      "sha256": "05e3d329d53fcffa2779f0a9cf8aa8ce07930ab0d18d0db92b125ce9c54ebf50"
+    },
+    {
+      "file": "backend/test/attendance.controller.integration.spec.ts",
+      "sha256": "1780a11a798111f7143d2fe3f596eef70335ef258bd16169ecd821bb820ba4ba"
+    },
+    {
+      "file": "backend/test/authorization-admin.service.spec.ts",
+      "sha256": "8f44f3df17966b600b5a62ae9777b5cc3082f5ffbda2ef78902bfa7f1fd9296b"
+    },
+    {
+      "file": "backend/test/authorization.service.spec.ts",
+      "sha256": "8dbefe6f507a1b48b78c9f4f5d2bf126838e941915c355678895da02db5b46ac"
+    },
+    {
+      "file": "backend/test/business-catalogs.service.spec.ts",
+      "sha256": "a9a008fcea6b533a71d0fb39740a4481c2ccc4fdde020806bc1b28b5498c8309"
+    },
+    {
+      "file": "backend/test/campaign-lifecycle.scheduler.spec.ts",
+      "sha256": "79ad676036701d1e1aaf3bc9f2afd13d35996411eeeae5687ddd9960988d511a"
+    },
+    {
+      "file": "backend/test/config-validation.spec.ts",
+      "sha256": "8a7db1a5433cb98b4459c7488b877e09c9cf70c544bd466f3b2f5e11fd2291e1"
+    },
+    {
+      "file": "backend/test/data-transfer.service.spec.ts",
+      "sha256": "473a6a7d42b1e5236f333b47cf5c80248bf003f31dadc446f12859dc3a46155b"
+    },
+    {
+      "file": "backend/test/disposable-db.spec.ts",
+      "sha256": "8423ea38cbe826b9a548ed334911b878defee62566fe3adbd2d02a201b4af5d4"
+    },
+    {
+      "file": "backend/test/disposable-db.ts",
+      "sha256": "390b4e73b6b0488195ed5c1d3731f3672d70d52b40f042bd6920f6c7cb0f9e0a"
+    },
+    {
+      "file": "backend/test/health.e2e-spec.ts",
+      "sha256": "5b6df61504b6677578d6931f09ee6dcf081902d217b1bc0f81098e03bbfad059"
+    },
+    {
+      "file": "backend/test/http-exception.filter.spec.ts",
+      "sha256": "ac6a9d9f0f93a78915fed660a9fdf4088714a2c3186184015c713e090aae9dbd"
+    },
+    {
+      "file": "backend/test/member-profile-delete.service.spec.ts",
+      "sha256": "f93c00cc23a4962944e09732c356c48695e6198fde675f33f2b2cec30346b0d8"
+    },
+    {
+      "file": "backend/test/member-profile-documents.storage-regression.spec.ts",
+      "sha256": "34234b2e0658b06d3a250c74f82bc5b1ae78b6a21ca6a6d01a799999d5f4bc1a"
+    },
+    {
+      "file": "backend/test/member-profile-import-template.service.spec.ts",
+      "sha256": "1409364b2b9ffe6c755e27a0059e1bb4fd0949706ec50b8013bbab26d52f7cb5"
+    },
+    {
+      "file": "backend/test/member-profile-updates.service.spec.ts",
+      "sha256": "ae8555056484d17755678dff813e375ad955b3dbfa3e12b2e9e20b3b8e4f7027"
+    },
+    {
+      "file": "backend/test/member-profiles.controller.spec.ts",
+      "sha256": "7eb5943627fadf5b4b00bdd8df41191b449020c20d53333c67e8a63bd948eefc"
+    },
+    {
+      "file": "backend/test/member-profiles.postgres.integration.spec.ts",
+      "sha256": "cb4d18952f159f9fb01e0a2b2956cd5b22683d4cf51627d9968ba5914d2abfa2"
+    },
+    {
+      "file": "backend/test/member-profiles.service.spec.ts",
+      "sha256": "946668bb40847b3bfdbc272838d5d1242c1c8207c76a69e016358b658d53bae0"
+    },
+    {
+      "file": "backend/test/organizations.service.spec.ts",
+      "sha256": "cc195b4284b5f6ae659e2641958e20544468dedb8d6e0e8602ecdb81158c4224"
+    },
+    {
+      "file": "backend/test/permission-catalog.resolution-learning.spec.ts",
+      "sha256": "ea64933ec3177c6a832fa07d5c995b929ffc4198431f5adb872b2eee26993bbb"
+    },
+    {
+      "file": "backend/test/resolution-learning.attendance-export.controller.integration.spec.ts",
+      "sha256": "f3b5b45cea35bcd4f5e1776de82ae63c727e1a8c1bf022ddf9b0c9e472f343a0"
+    },
+    {
+      "file": "backend/test/resolution-learning.attendance-export.service.spec.ts",
+      "sha256": "28d37106df1ff5d927f027cec9d3f642f47be5788dc2742e40f6e30305882012"
+    },
+    {
+      "file": "backend/test/resolution-learning.controller.integration.spec.ts",
+      "sha256": "ac7d73798cb70d1c7f65126de01cce65917a904c8065ba58f6c89817cdae189b"
+    },
+    {
+      "file": "backend/test/resolution-learning.files.controller.integration.spec.ts",
+      "sha256": "bf5103bbcd2ea918ca07af6c317382d3832237f03a719d305ba2ba1587e80cd4"
+    },
+    {
+      "file": "backend/test/resolution-learning.files.service.spec.ts",
+      "sha256": "2495e71a7a39d2220e61995b6dc1a21c9851362b5ac3ceb4b41342bd8e8b4582"
+    },
+    {
+      "file": "backend/test/resolution-learning.management.service.spec.ts",
+      "sha256": "da1d6cb4d0caf3566f0f38b037c0cc9951123aa8bc13f68bcd838225370a2d08"
+    },
+    {
+      "file": "backend/test/resolution-learning.pagination.spec.ts",
+      "sha256": "963ee87871f43b69e0c20310841ac3cbdbdd824b94c0d55d396e96dee8bb59f7"
+    },
+    {
+      "file": "backend/test/resolution-learning.personal.controller.integration.spec.ts",
+      "sha256": "353d6bcd7518e8aff2d24f450d053573686e18536e54e6e8098455bd01b342df"
+    },
+    {
+      "file": "backend/test/resolution-learning.personal.service.spec.ts",
+      "sha256": "1b26e06f6d8eb470d7b4ec98275a9755277f5675fab2de6b8c5a40d134e53996"
+    },
+    {
+      "file": "backend/test/resolution-learning.roster.service.spec.ts",
+      "sha256": "d3fed2e54678d120b07b2485b1bf469a0b1dcae7197f113a4ad4b60b329162c2"
+    },
+    {
+      "file": "backend/test/resolution-learning.service.spec.ts",
+      "sha256": "f486251806a001ea9ecff4d65a3637cb3c57f1eacc22825d5f4b45db22a21980"
+    },
+    {
+      "file": "backend/test/resolution-learning.statistics.controller.integration.spec.ts",
+      "sha256": "8fa32fecc2d14cdcc45e719d5ea043d35448d559e42c625589161e51ff281bfe"
+    },
+    {
+      "file": "backend/test/resolution-learning.statistics.postgres.integration.spec.ts",
+      "sha256": "62e1937f15eff1bd7fdb1baf466945dac24962016e100b0e47b0c2f9573b2f13"
+    },
+    {
+      "file": "backend/test/resolution-learning.statistics.service.spec.ts",
+      "sha256": "e36152d44bbefd0a1e1ddae6b449585d687fd99c375b7e74bab9e49d3fb54e46"
+    },
+    {
+      "file": "backend/test/rich-text-sanitizer.spec.ts",
+      "sha256": "1aa9e6826872e5604bad4a26c9e46ae9b0bda4c58af1ab8c83ff6b886bce0d7f"
+    },
+    {
+      "file": "backend/test/school-years.http.integration.spec.ts",
+      "sha256": "36090cc5bea0d63808bd712e4f3d1e9115461ebd484b9610b3d780e8f10ccc3b"
+    },
+    {
+      "file": "backend/test/school-years.service.spec.ts",
+      "sha256": "0b0ebb5f3a9dfa2d82086bdadba0e38223a15ba83a2f0876dc7ffeebbc3261da"
+    },
+    {
+      "file": "backend/test/seed-browser-account.ts",
+      "sha256": "0872fe6a720b1f8704f3ed1429d1f5ae8ae1ef6d6b8776268a9605f87b71d011"
+    },
+    {
+      "file": "backend/test/setup.ts",
+      "sha256": "c795d92a2c4189ec686f4b7b053ff0501679bc1889c54def882923f856c15b28"
+    },
+    {
+      "file": "backend/test/system-administrator.policy.spec.ts",
+      "sha256": "0dea15ffaacc100b19cbd4e77450c134e144adab56787823e0a7fb75825c6719"
+    },
+    {
+      "file": "backend/test/system-logs.service.spec.ts",
+      "sha256": "a382f2a341a9e365bb14744eb696cd17ca073e5de35c9973a31e2b558630a095"
+    },
+    {
+      "file": "backend/tsconfig.build.json",
+      "sha256": "d68e192b7eb26648d8f1e109b216f5ff4028f3d1174db68ab32635c1e71eff41"
+    },
+    {
+      "file": "backend/tsconfig.json",
+      "sha256": "c549d8bd8bcba38bdeb16c3774053e6c13ded00a395fd4bfefe38b549deec13e"
+    },
+    {
+      "file": "backend/vitest.config.mts",
+      "sha256": "ebc841567dbb2cadb95e40b228bffd7c081c02ea861df22d79913edb3607d317"
+    },
+    {
+      "file": "docs/AI_CONTEXT.md",
+      "sha256": "8e95d185c3cc3b2fc5cad6c998495d811ee94933e1e5d282ff4e88fef6580764"
+    },
+    {
+      "file": "docs/SESSION_HANDOFF.md",
+      "sha256": "95e185ac87866decb8005426c14362a5d3607a435dc3a2a86a8927798c16622b"
+    },
+    {
+      "file": "docs/THIET_KE_API_PHAN_QUYEN.md",
+      "sha256": "0f2a3637e95139f1517382d9c9f80eef6ba106cf0d4a95051dd21a1e3293d027"
+    },
+    {
+      "file": "docs/THIET_KE_API_TO_CHUC.md",
+      "sha256": "da6f8257b1bf0e9e6f494733d80da2be9fd4fd57978ad383d35b6f145367b1a3"
+    },
+    {
+      "file": "docs/THIET_KE_CSDL_TONG_THE.md",
+      "sha256": "22b22ad1eceded548c9b087fa32b236686b9c69a858b97596192de0a7eac06eb"
+    },
+    {
+      "file": "docs/THIET_KE_HO_SO_DANG_VIEN.md",
+      "sha256": "5ba0261cc7c1288a02553ff1532100a87229f0809f5c58d6571fbb367b1e6a41"
+    },
+    {
+      "file": "docs/THIET_KE_KY_THUAT_HOC_TAP_NGHI_QUYET_DIEM_DANH.md",
+      "sha256": "9f28594ff1f2b33192293098b61e9e11c4a14a2f64e16055f3d250876339b342"
+    },
+    {
+      "file": "docs/THIET_KE_MA_TRAN_QUYEN.md",
+      "sha256": "bc3f2aa350a8505c118f085658e6d43484c556675e554c817e7966764960fa05"
+    },
+    {
+      "file": "docs/adr/0001-kien-truc-nen-tang.md",
+      "sha256": "5d25919fb2df9732579285eb93e4c72c8f395b44f0e799f6f19e2dd3cfbe52d1"
+    },
+    {
+      "file": "docs/architecture.md",
+      "sha256": "7298d2f50bc13845844803f8c3d8239e10451d7f25c7c16aaf8afdfd4a312e41"
+    },
+    {
+      "file": "docs/architecture/adr/0001-viet-hoa-ten-ma-nguon-nghiep-vu.md",
+      "sha256": "1f519185f9b429576ad7d85cf01e8d74228a673eb696f082166e582f4b6017ec"
+    },
+    {
+      "file": "docs/architecture/api-contract-inventory.md",
+      "sha256": "f0e3fe91db5e4fbedc3ebeac3f8d9fedca10d10dcfb8a85cbe5eb3dfc7f62e5d"
+    },
+    {
+      "file": "docs/architecture/g4-manifest.json",
+      "sha256": "b1ebb6794e257ba1af5a818c1dc26b636121104fc6d6b17f25ab11d6f77d2475"
+    },
+    {
+      "file": "docs/architecture/g5-api-execution-traces.json",
+      "sha256": "63da65d3bc5be96770d9c3d05364ba76ab7a071fbaf5ea1403966b1676b1af23"
+    },
+    {
+      "file": "docs/architecture/g5-api-reviewed.md",
+      "sha256": "add9ddd497b465e73dfaecb2f674f6c3e67761f70d63d0288b8addd7f223dbb4"
+    },
+    {
+      "file": "docs/architecture/g6-paths.tsv",
+      "sha256": "b9885b21df19fce5106cb1e61de1be90390e57cffa7cf29a7d974a9dd2c86c53"
+    },
+    {
+      "file": "docs/architecture/g6-symbol-renames.tsv",
+      "sha256": "869916f76ac08513652c5f8e37d4db571879144b5d85303630dd79cdc704c507"
+    },
+    {
+      "file": "docs/architecture/g7-manifest-delta.tsv",
+      "sha256": "b430f463fa91c2a95f4db091b50d9c1a1e41c318e87abd2d74072fbce575e9ed"
+    },
+    {
+      "file": "docs/architecture/ke-hoach-giai-doan-4-7.md",
+      "sha256": "130d2e84ec1a94515b30d900788241e328b3284d93a5981500575b0ad8588d70"
+    },
+    {
+      "file": "docs/architecture/module-boundaries.md",
+      "sha256": "62c880bfe9436fb40c01c8274f044035bc9c855bc1481e627b1b2edebd341493"
+    },
+    {
+      "file": "docs/architecture/quality-gate.md",
+      "sha256": "b2f670f1bb2e7412da88b70d4103384c5dd017ee82e6cb490a593cf5937ad169"
+    },
+    {
+      "file": "docs/architecture/source-tree.md",
+      "sha256": "3da90e6a71082609aca3039f1ffa610740d78cd7f4fb95715fc6b9b49ed64490"
+    },
+    {
+      "file": "docs/architecture/v1-acceptance.md",
+      "sha256": "21dd1136fe3fc25041a5430a00007530d422b3143b9756c3f885e380dbb0bea4"
+    },
+    {
+      "file": "docs/architecture/v4-identifiers.tsv",
+      "sha256": "7562cce6413a7eb5eda16d5e777c3c05e4d59cf5121e166d202129bebf497de3"
+    },
+    {
+      "file": "docs/architecture/v4-source-review.tsv",
+      "sha256": "b898c90c66db024a6e6f952f71fbce34e6d8a8215bfa568120c80592eb6621ad"
+    },
+    {
+      "file": "docs/design-system.md",
+      "sha256": "412c125270bda71eb6a804b5852609809989a890123daadc08ef6a5c8765850b"
+    },
+    {
+      "file": "docs/sidebar-module-conventions.md",
+      "sha256": "40baddb507463a337c02ae195263a1f1666fba010e766131fd5225fae51cd6d8"
+    },
+    {
+      "file": "frontend-architecture-refactor-login.png",
+      "sha256": "fa72ac7e9fd46098a587c18745f6e480eeac1ce727e38d49304ce0758d5b61dc"
+    },
+    {
+      "file": "frontend/.env.example",
+      "sha256": "6e66eb0262b799cc0144801adbd7e437a599240689516ccf178040435d5504e9"
+    },
+    {
+      "file": "frontend/.oxlintrc.json",
+      "sha256": "3f46d4038fd69c0011da897b887d747e3d66f0bbda8b523a54891fbd473d67ef"
+    },
+    {
+      "file": "frontend/.prettierrc.json",
+      "sha256": "c1dccb468ed98842763f5dd6abaf80a61b8f2cab9a3a9acad5de8de3821b8933"
+    },
+    {
+      "file": "frontend/AGENTS.md",
+      "sha256": "e5b9abd51df7b0382a2db8bc9ead445e0fb48477be4a8a0664502a8d90ab4861"
+    },
+    {
+      "file": "frontend/components.json",
+      "sha256": "6315347bc3f940beaced565acb504221e713febe304ae0760d88fa70fdf9b51b"
+    },
+    {
+      "file": "frontend/e2e/authorized.spec.ts",
+      "sha256": "a46bc949f5b8d4c0bfafc89b5b955982f5c35cf6147aec26087f8ace6c31282c"
+    },
+    {
+      "file": "frontend/e2e/fixtures/rich-text-editor.html",
+      "sha256": "26664b456f090e1c92c881ff9183c79d7d6ceac0f08b17864b2903154b6af6ed"
+    },
+    {
+      "file": "frontend/e2e/fixtures/rich-text-editor.tsx",
+      "sha256": "3d4ba0e0205a4c8cf93e0fc5a01dd63f280c51a4aa3c5336b9fe979df92b55b3"
+    },
+    {
+      "file": "frontend/e2e/navigation.spec.ts",
+      "sha256": "798fd546e155e5b4ece7f038e6b7ee210e1fc63b3501d901071c5d51e7d938d9"
+    },
+    {
+      "file": "frontend/e2e/rich-text-editor.spec.ts",
+      "sha256": "4b1e5dd7b700469860d68af5c292229e62104575a781fff4e15bc4d2f62944c5"
+    },
+    {
+      "file": "frontend/eslint.config.js",
+      "sha256": "d9926d1cf0125e4f43cdfab3f1b3e57c85e249b0fd3aab871cd16c2e277b0045"
+    },
+    {
+      "file": "frontend/index.html",
+      "sha256": "2005e0ff63e696776f08ed4b741ce27a5cddaf34ef356b11579920fa9ac959b1"
+    },
+    {
+      "file": "frontend/package-lock.json",
+      "sha256": "ab9f43d793a15704555d62294adc83569ce0b7d2385ac122c2832f6e9c0ec5e0"
+    },
+    {
+      "file": "frontend/package.json",
+      "sha256": "944a966c7dd52bdfe82eb17e546de84306af97608bddad60937d1a7ba601a00b"
+    },
+    {
+      "file": "frontend/playwright.config.ts",
+      "sha256": "024b291dabf8bdee14a9bc873589fd00bcf6461263670b87a9424fc56bde762a"
+    },
+    {
+      "file": "frontend/public/LOGO_CO_DANG.png",
+      "sha256": "70d45699f1a1838cc8a49f8fc5af477d971267cd596b726f9168db58f6344f84"
+    },
+    {
+      "file": "frontend/public/favicon.svg",
+      "sha256": "61bc9a161de58248288e6905425d7180f0624c2865007b97d763fdac12043a66"
+    },
+    {
+      "file": "frontend/public/icons.svg",
+      "sha256": "7ca2d67c9c3aebf50cdc8709ee8aacf8cdb8cc7ea6325ea94939caef5da1c53d"
+    },
+    {
+      "file": "frontend/scripts/check-feature-boundaries.mjs",
+      "sha256": "52a2cccbdebf61c685913d5e9ef12a206db4d903ebfa94393c776760dbb81497"
+    },
+    {
+      "file": "frontend/scripts/copy-tinymce-assets.mjs",
+      "sha256": "5c14003b744b4be7a61f2ae568b2a6cc06d30adce368db254c9a7629723e1ed3"
+    },
+    {
+      "file": "frontend/scripts/test-feature-boundaries.mjs",
+      "sha256": "7853e97dc0dde31e2140f53a45a3d4506ee67a15233d4f6a603465f36477d32b"
+    },
+    {
+      "file": "frontend/src/App.tsx",
+      "sha256": "79ad16d859390756a35ceb09fca16977086ffdb79ed332aca5ec2f8bc445acb8"
+    },
+    {
+      "file": "frontend/src/app/providers/AppProviders.tsx",
+      "sha256": "3fa9c91b85b37cf6220fe18a2131be5fba974d4f6ecb70235d754a03464293e1"
+    },
+    {
+      "file": "frontend/src/app/router/router.tsx",
+      "sha256": "d122569e5e7c52e91418843b146c0bdba6914b6f715de90623a7eea9ee27a386"
+    },
+    {
+      "file": "frontend/src/app/styles/globals.css",
+      "sha256": "9317995def636f3fa6c6a55b3de8b7efb87de47faca4c66a2dbe79bd5011bc8e"
+    },
+    {
+      "file": "frontend/src/assets/hero.png",
+      "sha256": "881ffbcaafc212e49addad08846a5b82761355fa20624253af3477ba33262c5c"
+    },
+    {
+      "file": "frontend/src/assets/react.svg",
+      "sha256": "35ef61ed53b323ae94a16a8ec659b3d0af3880698791133f23b084085ab1c2e5"
+    },
+    {
+      "file": "frontend/src/assets/vite.svg",
+      "sha256": "2f1f6c6f90a0ef7422cbb4cfafcd8ad329c507a18afdc34cc21fa72179b9c54a"
+    },
+    {
+      "file": "frontend/src/core/api/client.ts",
+      "sha256": "9b5b46a6992fb87b17fc6294b83e57b9b7a5a76242d36ae24ab2d7ee581015e8"
+    },
+    {
+      "file": "frontend/src/core/auth/AuthProvider.tsx",
+      "sha256": "2296278a96e909a5ff0253f00fe1c008b5c418a74d135060e52fac0b8546e159"
+    },
+    {
+      "file": "frontend/src/core/auth/RequireAuth.tsx",
+      "sha256": "4a5b83d3dc024a6f8368bb32653f408ea325f786f78bd1648dea6ebb59c9a1a8"
+    },
+    {
+      "file": "frontend/src/core/auth/auth-context.ts",
+      "sha256": "0e554fa6a4a3f06350643f583040af96bbb73cff2401141fa3c33d73b552dbab"
+    },
+    {
+      "file": "frontend/src/core/auth/auth.api.ts",
+      "sha256": "294486cf2c78be361f81cab9e8c6f79944f64203f904b4bf3679c96c824f4469"
+    },
+    {
+      "file": "frontend/src/core/auth/auth.types.ts",
+      "sha256": "b7f23e2f285fcdbd9c5802bf899f472f4fa35cb9ecfef94e34ae509f9aece2d8"
+    },
+    {
+      "file": "frontend/src/core/auth/system-log-access.ts",
+      "sha256": "290253aa1d23fd741300c3f473e26807c95861e915427dee8b99108b3554dcfc"
+    },
+    {
+      "file": "frontend/src/core/config/app.config.ts",
+      "sha256": "f8dad9071f21b09e549d81738b29284ddd0ef2fae8550dc31bf6618b410739c6"
+    },
+    {
+      "file": "frontend/src/core/config/navigation.config.ts",
+      "sha256": "54c010238790a0e93b73450d766727462e1751504ce01283e08ff8c3a5215420"
+    },
+    {
+      "file": "frontend/src/features/ho-so-dang-vien/README.md",
+      "sha256": "d171041573819818b69f881cf8edce1c02d1b494d145ecaafd2db592b8eb064b"
+    },
+    {
+      "file": "frontend/src/features/ho-so-dang-vien/cap-nhat-ho-so/README.md",
+      "sha256": "2574753c20f6e0cec4cb4faeb7bff599fbadcfb592451151917cafa0bb38e120"
+    },
+    {
+      "file": "frontend/src/features/ho-so-dang-vien/cap-nhat-ho-so/api/cap-nhat-ho-so.api.ts",
+      "sha256": "fd378b6c4c0549fd3641a6b63cee607603a7b1064f2ee659e3c981bb130295a8"
+    },
+    {
+      "file": "frontend/src/features/ho-so-dang-vien/cap-nhat-ho-so/index.ts",
+      "sha256": "f3186953ab209aea15717e43a8ab66318a5edd68b158339ac763f68675e9c54d"
+    },
+    {
+      "file": "frontend/src/features/ho-so-dang-vien/cap-nhat-ho-so/pages/QuanLyCapNhatHoSoPage.tsx",
+      "sha256": "086f49aa5aed0eca4c1329ef2dc972abca3294639596123560142c136344e2a3"
+    },
+    {
+      "file": "frontend/src/features/ho-so-dang-vien/cap-nhat-ho-so/types/cap-nhat-ho-so.types.ts",
+      "sha256": "b8b30e324538db089f0c861dc9f750034bd559616964b58580c7656d45e19509"
+    },
+    {
+      "file": "frontend/src/features/ho-so-dang-vien/ho-so-ca-nhan/README.md",
+      "sha256": "38680716f6575f6f7bd134434c7f1457f9f2df9a5dbb75206f853cc90a0a12f0"
+    },
+    {
+      "file": "frontend/src/features/ho-so-dang-vien/ho-so-ca-nhan/api/ho-so-ca-nhan.api.ts",
+      "sha256": "f1214130a043d38826263062892459200c919a35fd570ce99920d2f5dc88b4db"
+    },
+    {
+      "file": "frontend/src/features/ho-so-dang-vien/ho-so-ca-nhan/components/AnhDaiDienCaNhan.tsx",
+      "sha256": "4e80f725e4834db3f6106c7c4c793e705f04825ed7c87dd5a35c4afc65a1027b"
+    },
+    {
+      "file": "frontend/src/features/ho-so-dang-vien/ho-so-ca-nhan/pages/DeNghiCapNhatHoSoCaNhanPage.tsx",
+      "sha256": "394f865b5a6acb4f9ff1c861c33a7af231222547d05e143fc8c9586bab48a362"
+    },
+    {
+      "file": "frontend/src/features/ho-so-dang-vien/ho-so-ca-nhan/pages/HoSoCaNhanPage.tsx",
+      "sha256": "85f9eb19030acaa51ee1bc642ca470d7b5240999f6f0445f923e1707191f60aa"
+    },
+    {
+      "file": "frontend/src/features/ho-so-dang-vien/index.ts",
+      "sha256": "992120d393d03a95868b1d358a2658a56da9bf8efd8269bd67a844b7ca252c92"
+    },
+    {
+      "file": "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/README.md",
+      "sha256": "40cbd4abf82408ee62541e672cfaafeddfdf946dad61b3d563414b8da8d321d2"
+    },
+    {
+      "file": "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/api/ho-so-dang-vien.api.ts",
+      "sha256": "7b4f522a32f0df86fb8c63c7ff60d7cbda7dcf8133a14770a4b56e554d35473b"
+    },
+    {
+      "file": "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/bieu-mau/components/BieuMauHoSoSheet.tsx",
+      "sha256": "353116a97bac436b58bcbae16744c26ec00276519215bdeb82f217579b0ea561"
+    },
+    {
+      "file": "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/chi-tiet/components/CacMucBoSungHoSo.tsx",
+      "sha256": "e66cb385fe3e22bc4ad826502326a4172d5c8a356e548fe684f35d929839e4e6"
+    },
+    {
+      "file": "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/chi-tiet/components/CacMucChiTietHoSo.tsx",
+      "sha256": "387c9e0bcc18ef461a3c8f3415e13904506d7c5e0233310f019d086309b68f51"
+    },
+    {
+      "file": "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/chi-tiet/pages/ChiTietHoSoDangVienPage.tsx",
+      "sha256": "09cead40f0f8aa699354a2009becb4dfa4c16179954652d6d5cf8324c21b527c"
+    },
+    {
+      "file": "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/components/AnhDaiDienHoSo.tsx",
+      "sha256": "1e8921ef8cccf5ecc95cb60874441de11c3478a9ad2db470fa5f854c759a0974"
+    },
+    {
+      "file": "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/components/TienDoHoanThienHoSo.tsx",
+      "sha256": "c9402ce3b22ad71714e80ab6b3b4c168e6d1c07ce4aa13285e287def47a4ff0e"
+    },
+    {
+      "file": "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/constants/ho-so-dang-vien.constants.ts",
+      "sha256": "68fc3798ffdd9d17e880f100622b324b950b757b66763e37c48c16e0bc91a79b"
+    },
+    {
+      "file": "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/danh-sach/pages/DanhSachHoSoDangVienPage.tsx",
+      "sha256": "b5e1a53dc676b6a57e63aeac99348956e7d89d076ff291c7f30f98881c316de7"
+    },
+    {
+      "file": "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/nhap-xuat/components/NhapDuLieuDialog.tsx",
+      "sha256": "7f6e15bb679f5f07ca612303a2209a64027cf2ed6bceba689d7efda973f7ccad"
+    },
+    {
+      "file": "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/nhap-xuat/components/NhapXuatHoSoDangVien.tsx",
+      "sha256": "9f605be1a83b16d6d21dd7c03e0462e5babc0a4b779bfb9b11fb777c45be6e59"
+    },
+    {
+      "file": "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/nhap-xuat/components/XuatDuLieuDialog.tsx",
+      "sha256": "3f42bef37a06d32caeb5bf54cea538fba339e1eea5e3527cbfc988c4fb1953ea"
+    },
+    {
+      "file": "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/nhap-xuat/hooks/useNhapHoSoDangVien.ts",
+      "sha256": "497269eda54b41a91570625c80844c1a458fff395943f81ffe21be70009259db"
+    },
+    {
+      "file": "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/nhap-xuat/hooks/useXuatHoSoDangVien.ts",
+      "sha256": "ea6f94066bc2073bc029a499541dd06cfe3b27bb9563c178b38686fc17735595"
+    },
+    {
+      "file": "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/services/bieu-mau-ho-so.service.ts",
+      "sha256": "12710a3c435ffc327afe4e6b203ad7a2af9d27915146e5d32b0506b5d32f7602"
+    },
+    {
+      "file": "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/services/hien-thi-ho-so.service.ts",
+      "sha256": "e49a912a5eaaced692613d2fe3dd820b44f45e5c95a4c625e87c9cbf46a9d02a"
+    },
+    {
+      "file": "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/services/hoan-thien-ho-so.service.ts",
+      "sha256": "09cc82dccc021f55aecf1c5614c61ca180502471c8000db955f7234afaed58a0"
+    },
+    {
+      "file": "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/types/ho-so-dang-vien.types.ts",
+      "sha256": "461f03a8fbcf5fb414d37f5d26085bac392466da02290093573ad06fb38d122d"
+    },
+    {
+      "file": "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/validation/ho-so-dang-vien.validation.ts",
+      "sha256": "4bfed46528171cb300cbb8d886e148a2ed91c71817173787f5841ab52a0fd0d3"
+    },
+    {
+      "file": "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/xoa/components/XacNhanXoaHoSoDialog.tsx",
+      "sha256": "e9fa04de9e36d3a5b1a3bdbb20f3d2db15822141accf06c316e373e9666aa88d"
+    },
+    {
+      "file": "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/xoa/hooks/useXoaHoSoDangVien.ts",
+      "sha256": "90cade389532c387106001ba87ccd741495695f2f67f2415003cc7cecee190b6"
+    },
+    {
+      "file": "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/api/buoi-hoc.api.ts",
+      "sha256": "0256d9cb73f18c95781013846dc4eeb1c4baa2317d0104bcaa77d5142fc8c4c6"
+    },
+    {
+      "file": "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/components/BieuMauBuoiHoc.tsx",
+      "sha256": "b6e40c911337a9dd2f90a045fa0b45eaa2ebc0a896de3dd2b86bbdb6a281d686"
+    },
+    {
+      "file": "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/ChiTietBuoiHocPage.tsx",
+      "sha256": "89fb653301fe4f5bbc2c7b602d2e07eb9189eccaf1c2f16e954c601d9a5b7fd5"
+    },
+    {
+      "file": "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/DanhSachBuoiHocPage.tsx",
+      "sha256": "4b0dbc3b378ea1fcffae8cb577f3d2bf51892287a23effdb5832dd2b76ea95f6"
+    },
+    {
+      "file": "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/services/bieu-mau-buoi-hoc.ts",
+      "sha256": "c5a1b9a77c42d801ac65130d897d6cda91a443e7790fac8c534f93c549c7bed2"
+    },
+    {
+      "file": "frontend/src/features/hoc-tap-nghi-quyet/diem-danh/pages/DiemDanhCongKhaiPage.tsx",
+      "sha256": "89a71b22f6d0bf58e69ec33ad4a407dbbb025f7c0c94af778079681f740dcac6"
+    },
+    {
+      "file": "frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/api/dot-hoc.api.ts",
+      "sha256": "ac15c7eef6c10a6a5f2f26dda6b2a5649812396ac5d5cf1c00a78e21d7a12b20"
+    },
+    {
+      "file": "frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/components/BangBuoiHocTrongDot.tsx",
+      "sha256": "e40fd7d2e9a9b65dff58aab9efc0c9261e0b032f5e207503a2c9dd00341c13d6"
+    },
+    {
+      "file": "frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/components/BangTaiLieuDotHoc.tsx",
+      "sha256": "da2c7500c29ca1c4f3d7071ddba3db48fd02f7bee58ae8f3577185916b5f58ba"
+    },
+    {
+      "file": "frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/components/BieuMauDotHoc.tsx",
+      "sha256": "c1be441981f80e2cdab03a4cbafe0131a758b863a23e135be0105f29d80d1437"
+    },
+    {
+      "file": "frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/components/DuongDanDotHoc.tsx",
+      "sha256": "a6b10c9cf078a4a701644d954e969f1fab7ed6367a0b450816f794db8a633ae1"
+    },
+    {
+      "file": "frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/pages/ChiTietDotHocPage.tsx",
+      "sha256": "14cf13d4d31aab886476001b1f743444d952a027ab814f13469996e4618761c2"
+    },
+    {
+      "file": "frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/pages/DanhSachDotHocPage.tsx",
+      "sha256": "8d237b5fb9fa4fd50fe80d420d67291e50cee27fa786b6927df424221235af0d"
+    },
+    {
+      "file": "frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/services/dinh-dang-dot-hoc.ts",
+      "sha256": "033d649b4d7bfaec970155b0b9ece788b406fc6475011a29897c1c0cd63bfb60"
+    },
+    {
+      "file": "frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/types/dot-hoc.ts",
+      "sha256": "397023549f20380cdeb95e15c9aead28011be6c179ce6813ebd9a68efeb096bc"
+    },
+    {
+      "file": "frontend/src/features/hoc-tap-nghi-quyet/thong-ke/pages/ThongKeDangPhatTrienPage.tsx",
+      "sha256": "ff6939fd55440e83eb09b9d7ebb60ccf8e693f4f1de1f0e56791beccfdff0b92"
+    },
+    {
+      "file": "frontend/src/features/nhat-ky-he-thong/api/nhat-ky-he-thong.api.ts",
+      "sha256": "17c60a7b3ce032fa6d015ad6b16e0f3c800d334f34a312fc7fdf2ff20bff694a"
+    },
+    {
+      "file": "frontend/src/features/nhat-ky-he-thong/hooks/useNhatKyHeThong.ts",
+      "sha256": "0cc4fa44457a5ba1f7cb5dd0b03a93dfea4c6a1121fd7ab96a101d0d3d944ef1"
+    },
+    {
+      "file": "frontend/src/features/nhat-ky-he-thong/pages/NhatKyHeThongPage.tsx",
+      "sha256": "648f5aa0539637e2b4803e3f4830b9a334c8d159ebddf01d9fc30fee5fc0693d"
+    },
+    {
+      "file": "frontend/src/features/nhat-ky-he-thong/types/nhat-ky-he-thong.ts",
+      "sha256": "761aec6033c7cd7e9ff3da5809ec667c6a4afe58aa4f9d78628c0926702d12f1"
+    },
+    {
+      "file": "frontend/src/features/phan-quyen/components/TieuDePhanQuyen.tsx",
+      "sha256": "55169b771cfd1cdcbc317afcbdbaf3bb42111b855dc680c282b2354dd231e966"
+    },
+    {
+      "file": "frontend/src/features/phan-quyen/danh-muc-quyen/pages/DanhMucQuyenPage.tsx",
+      "sha256": "6c31d7ab90d2962a3a06541d845e2b14b0e476ce966530e34dfa4c4c52f964e4"
+    },
+    {
+      "file": "frontend/src/features/phan-quyen/phan-cong/pages/PhanCongTaiKhoanPage.tsx",
+      "sha256": "b0de36799f5179c88d1175dcd289b66b0f1d30d622edf9263f1cde4a912cc33b"
+    },
+    {
+      "file": "frontend/src/features/phan-quyen/phan-cong/services/dinh-dang-phan-cong.ts",
+      "sha256": "7d989abc0bbd60832a07b2f6f11dd32dd44c3ca8ab41bb9dfd09de25fc26fecf"
+    },
+    {
+      "file": "frontend/src/features/phan-quyen/types/phan-quyen.types.ts",
+      "sha256": "3bc722262a27d8c34a1d2389823d037917de6832472e96fb3c888b04c56aa9ad"
+    },
+    {
+      "file": "frontend/src/features/phan-quyen/vai-tro/pages/ChiTietVaiTroPage.tsx",
+      "sha256": "671ee9fa2184de08678276807d69701985f0a7cbbe31e16645594b73a2204ccc"
+    },
+    {
+      "file": "frontend/src/features/phan-quyen/vai-tro/pages/DanhSachVaiTroPage.tsx",
+      "sha256": "73aa4562731750b29d88e76c1071582e324f3ad48ce67c04624cc13ac1da7cfa"
+    },
+    {
+      "file": "frontend/src/features/tai-khoan/api/tai-khoan.api.ts",
+      "sha256": "a5c79de9d86d742b092eddd3069df19da006adb4986054b7ca4000488d5e88c2"
+    },
+    {
+      "file": "frontend/src/features/tai-khoan/index.ts",
+      "sha256": "b4ab38c23f90f494f71f040355dcce6af8e46df936194d1b4fbe981ee25b9555"
+    },
+    {
+      "file": "frontend/src/features/tai-khoan/nhap-du-lieu/components/BangDongNhapTaiKhoan.tsx",
+      "sha256": "1aaf296f32b50fc0843342ed4fbb3d99d98370d1b86807a872ae535b594b8ccd"
+    },
+    {
+      "file": "frontend/src/features/tai-khoan/nhap-du-lieu/components/NhapTaiKhoanDialog.tsx",
+      "sha256": "38a19ec836861e7e567f863f0808c4d7cbd54c4afa19ea99c95f1986d2be222f"
+    },
+    {
+      "file": "frontend/src/features/tai-khoan/quan-ly/components/CacSheetTaiKhoan.tsx",
+      "sha256": "247992b0bdbe483069abc7b3a139ae9819faffaba22dc098be9f226636de0288"
+    },
+    {
+      "file": "frontend/src/features/tai-khoan/quan-ly/pages/QuanLyTaiKhoanPage.tsx",
+      "sha256": "5a1a2be940c2ca1dbeb818693932ef954ca2b3092786ea84e5dd6c1b1f02f196"
+    },
+    {
+      "file": "frontend/src/features/tai-khoan/types/tai-khoan.models.ts",
+      "sha256": "fad7fedb7afe0d149ddcd143486c1ce1bd710affe86a28ae5fe86fe9c75e4cf2"
+    },
+    {
+      "file": "frontend/src/layouts/admin-layout/AdminLayout.tsx",
+      "sha256": "bd4f30b93680e29c8d03d26351b53373fddd322ea422deed64b33c343fb3ab0f"
+    },
+    {
+      "file": "frontend/src/layouts/admin-layout/AppSidebar.tsx",
+      "sha256": "ffd9ef202b5cb1b1504a679b1a318f629146df9c6a00ad446fae72ba85e56968"
+    },
+    {
+      "file": "frontend/src/layouts/admin-layout/UserDropdown.tsx",
+      "sha256": "cace749cd9c0e0f022ffaa7618124cd4871efa34796eca748843d186ab247b31"
+    },
+    {
+      "file": "frontend/src/layouts/admin-layout/admin-header.api.ts",
+      "sha256": "010ca1322fb0bd9eda5a8b8760e979e93b64d18eff1e960c80709a67be9afd20"
+    },
+    {
+      "file": "frontend/src/main.tsx",
+      "sha256": "b5d151b8e11ad747f8ba1ee4a40b1ab790502f07cb6017f563c996181ebc95d9"
+    },
+    {
+      "file": "frontend/src/shared/components/ConfirmDialog.tsx",
+      "sha256": "cec7bce17a98115931686ae27e88abeb49891b75b9d2bb4c7c36855d7b001f9c"
+    },
+    {
+      "file": "frontend/src/shared/components/DataTable.tsx",
+      "sha256": "6f37c1289ebd1c7599beee64e67a96fa2dd4ad9c2ee59457ecc4e0883f76e4fc"
+    },
+    {
+      "file": "frontend/src/shared/components/EmptyState.tsx",
+      "sha256": "83cbbf03e396772db0036fecec71868de203bb4f068de87c7b095abf5a8a8000"
+    },
+    {
+      "file": "frontend/src/shared/components/LoadingState.tsx",
+      "sha256": "ed66be9c431f4d6ded8270b69a568213860ba7d02cd5d8fe6f0eeb0af87e7d56"
+    },
+    {
+      "file": "frontend/src/shared/components/NotFoundPage.tsx",
+      "sha256": "1b6224a1bc94d56ea3e08a0d62d0fe354c0923afdcbf86368073cae879c62dc0"
+    },
+    {
+      "file": "frontend/src/shared/components/OrganizationUnitPicker.tsx",
+      "sha256": "b275e93f964c15c0257ebc0d8bb398c609a2ad2b254c38db8878d953e32fdf4f"
+    },
+    {
+      "file": "frontend/src/shared/components/PageContainer.tsx",
+      "sha256": "d28b665f36cfc4ad2b656881edae11f3ee2ad786f9c08bb7c7bbb5010d4d4a4a"
+    },
+    {
+      "file": "frontend/src/shared/components/PageHeader.tsx",
+      "sha256": "a257195df8a24a6b8cb66947249cbc119809641a52554dcfe4601766dc364960"
+    },
+    {
+      "file": "frontend/src/shared/components/ProfileAvatar.tsx",
+      "sha256": "560ce73c97e75eee83ab64ba2d4bd5240f5ceabbfcc5d7967b8da5c499cab3d1"
+    },
+    {
+      "file": "frontend/src/shared/components/RichTextContent.tsx",
+      "sha256": "df75e584f5b84e973251db5056a52a517918e36b64333768934a1c0a24aff1d5"
+    },
+    {
+      "file": "frontend/src/shared/components/RichTextEditor.tsx",
+      "sha256": "f83df02fb56d14b04072637130f462c9eec8a4943fc06f78b042903869d4c8b9"
+    },
+    {
+      "file": "frontend/src/shared/components/RouteErrorPage.tsx",
+      "sha256": "2ca6f467ceb619fbc0dfe7e6172fba0918ca32e1163d327d2c863c681f4246d1"
+    },
+    {
+      "file": "frontend/src/shared/components/StandardSheet.tsx",
+      "sha256": "3124cab42f26c8f1bb185c44123ff62ec34f6bf5fed41fc027c468362a0e5cac"
+    },
+    {
+      "file": "frontend/src/shared/components/StatisticCard.tsx",
+      "sha256": "31d4b0760920a71e03223157cbd35d34927ccac43464baa8fac3d8cf5d2af722"
+    },
+    {
+      "file": "frontend/src/shared/components/data-transfer/ExportFieldSelector.tsx",
+      "sha256": "8be706f9400732917c1094e4f266f0e71dd68c09373e243a7e9b7509ded1dd12"
+    },
+    {
+      "file": "frontend/src/shared/components/data-transfer/ImportStepProgress.tsx",
+      "sha256": "320d72c240d76b930c9eff52bb7f3ec66350a2262abcf338abad96b315695532"
+    },
+    {
+      "file": "frontend/src/shared/components/data-transfer/ImportSummaryCard.tsx",
+      "sha256": "837f5f1d05c0dc0b530953b3b6191a73062adc92850b0bb579e8df1ce06d3f85"
+    },
+    {
+      "file": "frontend/src/shared/components/date-time/DatePicker.tsx",
+      "sha256": "2a52452c179abf8aef1e47f386012e1f23559270ab5685fe5e40b63e1c9f610d"
+    },
+    {
+      "file": "frontend/src/shared/components/date-time/DateRangePicker.tsx",
+      "sha256": "d6efb15d3b986f33619917d838f5c5386f927f47d547694b60dfebd54c2dee98"
+    },
+    {
+      "file": "frontend/src/shared/components/date-time/DateTimePicker.tsx",
+      "sha256": "cfe625d6a7eb5972a5e95be2e03e4be27b79cdd171a6cc9da7c79e345571f27f"
+    },
+    {
+      "file": "frontend/src/shared/components/date-time/DateTimeRangePicker.tsx",
+      "sha256": "89496deddaddbdb79eda1b5dd2c9fc4e84886ca24830af58b36e957b2e57bab0"
+    },
+    {
+      "file": "frontend/src/shared/components/date-time/MonthPicker.tsx",
+      "sha256": "4b8f67cbdd7df9053152ac817bcf94f7f972bcb9ffc46479cfedbd3ce155030c"
+    },
+    {
+      "file": "frontend/src/shared/components/date-time/YearPicker.tsx",
+      "sha256": "b60284393df4b3641e31ca038ee8c04b29a8685df1eaa80306b78b93e6e5c448"
+    },
+    {
+      "file": "frontend/src/shared/components/date-time/components/PickerTrigger.tsx",
+      "sha256": "8c39811c7d6ae28628b69f07c42ea943367d983dbf2bd8db6dd61cad90fef8d1"
+    },
+    {
+      "file": "frontend/src/shared/components/date-time/components/RangeCalendar.tsx",
+      "sha256": "9c542efc28b94de8711440563067309b9738d87b4bef74180975fc9a536352d6"
+    },
+    {
+      "file": "frontend/src/shared/components/date-time/components/TimeSelector.tsx",
+      "sha256": "fd6d281c29f78a214a97f83357d83af0f4580cb2cb92786a605035581a07b919"
+    },
+    {
+      "file": "frontend/src/shared/components/date-time/index.ts",
+      "sha256": "d5cca71ffbe20c4168343ef4066a9d0a3f03fe06eaaa158c3e0e3d6a07065b34"
+    },
+    {
+      "file": "frontend/src/shared/components/date-time/lib/date-utils.ts",
+      "sha256": "119c1ef995badab1c60a56ff4ded7dcb4f55c787b6c5d0dd1578710f0101a056"
+    },
+    {
+      "file": "frontend/src/shared/components/date-time/types.ts",
+      "sha256": "9c2abeb6b6febcce7feb8aee814066685c902923ac5bd11f7afbb8f007d36720"
+    },
+    {
+      "file": "frontend/src/shared/components/theme-provider.tsx",
+      "sha256": "ed6b06b9cf38ef72b26a8e472dc7f781fe44383a9cc18edaadf02b35f691f995"
+    },
+    {
+      "file": "frontend/src/shared/components/ui/accordion.tsx",
+      "sha256": "8be83ff9ed96c00f4adea42021535a2b77aff7cf627ba9bc152f718e7cf625ec"
+    },
+    {
+      "file": "frontend/src/shared/components/ui/alert-dialog.tsx",
+      "sha256": "02524022160ac86a5bf79b3a9a72f34488e14297b5984ca6113ce02e0de9f9dd"
+    },
+    {
+      "file": "frontend/src/shared/components/ui/alert.tsx",
+      "sha256": "c289a67e2ab8d9778234d2c0db35411c931be5bee306cba40075d36857d179d2"
+    },
+    {
+      "file": "frontend/src/shared/components/ui/aspect-ratio.tsx",
+      "sha256": "b1c157886236782cb92d8fbcd4749532aaf6d8aabefd6e157ca40358f902f407"
+    },
+    {
+      "file": "frontend/src/shared/components/ui/attachment.tsx",
+      "sha256": "354754d9f653bdc1ec5e941840c833365b4139a7b6a7eec555c518f319004ad2"
+    },
+    {
+      "file": "frontend/src/shared/components/ui/avatar.tsx",
+      "sha256": "8f91617eefb1b74e0fb752873dd095754c8d08cf6387735e7ac18f4ad8cdcec1"
+    },
+    {
+      "file": "frontend/src/shared/components/ui/badge.tsx",
+      "sha256": "76702716dec12a276b430d97ccec71f085faf74a656e4b42799916d19db492c1"
+    },
+    {
+      "file": "frontend/src/shared/components/ui/breadcrumb.tsx",
+      "sha256": "3d8ff1e86b33aaa7cb09ac6fed21d1a4d39ce3c58912bfe74b50506e49a4cca0"
+    },
+    {
+      "file": "frontend/src/shared/components/ui/bubble.tsx",
+      "sha256": "df1e461e33e835b7f69296939c2325e8cd76941b5ec69375d80d639793c5c4e2"
+    },
+    {
+      "file": "frontend/src/shared/components/ui/button-group.tsx",
+      "sha256": "091ec904f13238034383fbd806b5778056c7bfead45fe47246c09e7d871e0440"
+    },
+    {
+      "file": "frontend/src/shared/components/ui/button.tsx",
+      "sha256": "27dacb64ce5a3c2825fdfc26b1651953ba522808cb547d17e96322fc1f84bcaf"
+    },
+    {
+      "file": "frontend/src/shared/components/ui/calendar.tsx",
+      "sha256": "eaa52251766e1f1a7225ee08e75fe45d7cbb0b56b2fdc4344c28131e6ad9de03"
+    },
+    {
+      "file": "frontend/src/shared/components/ui/card.tsx",
+      "sha256": "1bc0af48254c2da80d46382bd118ad6af9a606c30c4570f31e5d2017ce37d147"
+    },
+    {
+      "file": "frontend/src/shared/components/ui/carousel.tsx",
+      "sha256": "4e864dd90339ffd9a5c7f417add9000e0202fae1fb41f1a8bc77f6bdd9c12aff"
+    },
+    {
+      "file": "frontend/src/shared/components/ui/chart.tsx",
+      "sha256": "9b7bc6f35a021c37921678a9ca7a73e3cdbf69e0a02358019e14a52d23f46639"
+    },
+    {
+      "file": "frontend/src/shared/components/ui/checkbox.tsx",
+      "sha256": "b678eb697683c77268fd18e576858d56934603d28e0d76a37ae52679f90686b6"
+    },
+    {
+      "file": "frontend/src/shared/components/ui/collapsible.tsx",
+      "sha256": "0c43a9ec76064b037b6b38dc8bdfe0dd93817b0a438b49c57d832fc74236d779"
+    },
+    {
+      "file": "frontend/src/shared/components/ui/combobox.tsx",
+      "sha256": "492ae9df1ac4e4668aaa3d3bd98deab610232b549c3cd7e94540e77e096d2ef3"
+    },
+    {
+      "file": "frontend/src/shared/components/ui/command.tsx",
+      "sha256": "bc82153b06e0e42d2bca077e829835d43a1d92aa965bf2791b737fad29235171"
+    },
+    {
+      "file": "frontend/src/shared/components/ui/context-menu.tsx",
+      "sha256": "674445eaa0232db233f6a26dbc5f96504991a182a7db9458e6f08038036452d9"
+    },
+    {
+      "file": "frontend/src/shared/components/ui/dialog.tsx",
+      "sha256": "96defd0ade8833500c4d1ee38567104fc3e5f819e6bda1e53b9c86621a935391"
+    },
+    {
+      "file": "frontend/src/shared/components/ui/direction.tsx",
+      "sha256": "cf4e22f59e0c253b9249835ae11a9d755558a9d02a86316f41ff29dbd6d62406"
+    },
+    {
+      "file": "frontend/src/shared/components/ui/drawer.tsx",
+      "sha256": "63f04fe50a4bf29b56b0f5e2944c6efe980b895f589923659cc2e8ecc90b16c6"
+    },
+    {
+      "file": "frontend/src/shared/components/ui/dropdown-menu.tsx",
+      "sha256": "1de0dd058adbd00b84226e8b85c6ce2bd2014f15d8de2a1ed9da507ef8b7e104"
+    },
+    {
+      "file": "frontend/src/shared/components/ui/empty.tsx",
+      "sha256": "54f529ccf72c18c4b5abd5586a7cf1f2a4c8d207aac366029d66ed095cb2965d"
+    },
+    {
+      "file": "frontend/src/shared/components/ui/field.tsx",
+      "sha256": "a955312f79d992d851de8c4f46d441c7f697140c054760e1a7895c320fdf0b4e"
+    },
+    {
+      "file": "frontend/src/shared/components/ui/hover-card.tsx",
+      "sha256": "497d153d1a8f52a0e0d08ec7689a721b34016732ffbee09f864bed800933d5cf"
+    },
+    {
+      "file": "frontend/src/shared/components/ui/input-group.tsx",
+      "sha256": "b67d7884a3a855a47f684d128087c0ed3b2dfb1088e83f7e7b1a7baec022d921"
+    },
+    {
+      "file": "frontend/src/shared/components/ui/input-otp.tsx",
+      "sha256": "9f81898aeaabbb104cc22ffda551a333eb22608c543c4800412e2faaa802e311"
+    },
+    {
+      "file": "frontend/src/shared/components/ui/input.tsx",
+      "sha256": "6a1ca7e6102eca6ed295c5cbe90f1db97b14bc29740055f8143b8849a759afe3"
+    },
+    {
+      "file": "frontend/src/shared/components/ui/item.tsx",
+      "sha256": "c52b705a1005b06ecbbc80797843b35f2c969e5a367e53f9c7da9546ec138a43"
+    },
+    {
+      "file": "frontend/src/shared/components/ui/kbd.tsx",
+      "sha256": "b0870c2d7e9f56089487de4425b255db46856c392a3f77ed1ca221226251f7ca"
+    },
+    {
+      "file": "frontend/src/shared/components/ui/label.tsx",
+      "sha256": "56a281a63f68d215c7ca294c4918d55de2d3ef4578f0e60b01dd4aee6049f46a"
+    },
+    {
+      "file": "frontend/src/shared/components/ui/marker.tsx",
+      "sha256": "036277635df058b8dc6e6dbe5cb738bc595e5035b885be42c60f904263725424"
+    },
+    {
+      "file": "frontend/src/shared/components/ui/menubar.tsx",
+      "sha256": "8749ac5ba74e605239151affa614eaee6d203a4ce7b752df33604a1e8d6c9486"
+    },
+    {
+      "file": "frontend/src/shared/components/ui/message-scroller.tsx",
+      "sha256": "b3f50fb7433896b48adeca8abb2425c2932fc637cc7dca0c2f178d99b79de5ba"
+    },
+    {
+      "file": "frontend/src/shared/components/ui/message.tsx",
+      "sha256": "64e9ae0f9d1e268b0ed7b738a53d374d273fe1e7e2dd7b35ad7417e50a9bbe6c"
+    },
+    {
+      "file": "frontend/src/shared/components/ui/navigation-menu.tsx",
+      "sha256": "fbe81d7c358df0d21e49b03174ef53be7d66226a3dce1a97ff3d4a260ed833a3"
+    },
+    {
+      "file": "frontend/src/shared/components/ui/pagination.tsx",
+      "sha256": "6e1825a4812bf4d25147951db5ad5178ee5775842a458269c609421faa105976"
+    },
+    {
+      "file": "frontend/src/shared/components/ui/popover.tsx",
+      "sha256": "3f99d3add6c9fa4f03721e81297ee10e1310785ee1d9d9d4c82a114d84ab0757"
+    },
+    {
+      "file": "frontend/src/shared/components/ui/progress.tsx",
+      "sha256": "2fd80f85a29486fb12a4a007d33f423beb62376d741a58fc2b5520b1286ca89c"
+    },
+    {
+      "file": "frontend/src/shared/components/ui/radio-group.tsx",
+      "sha256": "cfc4f99ee68be2fbbd70de3ffad82e1462d5e8e0bb0aecfd190a4f5115325862"
+    },
+    {
+      "file": "frontend/src/shared/components/ui/resizable.tsx",
+      "sha256": "c13e27dbc57110cc8c960ba342903ca05db8355c4c4c5ff51795a22312c362f9"
+    },
+    {
+      "file": "frontend/src/shared/components/ui/scroll-area.tsx",
+      "sha256": "8b73bb9be51300079c7f561bafbe43ee10f6f464cf39c8c1b25123cd4edb94dd"
+    },
+    {
+      "file": "frontend/src/shared/components/ui/select.tsx",
+      "sha256": "d0f85e532c34c9ed327bacd5436e34a05b2d1493b9af9d56bf1f256067c45349"
+    },
+    {
+      "file": "frontend/src/shared/components/ui/separator.tsx",
+      "sha256": "5e895bd0debaf402767dce69eb8c15317184663e1ce21e06fae443789072a7de"
+    },
+    {
+      "file": "frontend/src/shared/components/ui/sheet.tsx",
+      "sha256": "b4b2216588cec063b6d6d3686fa4718ce9c080dec8d2cdbf2990aa5c1d7649b6"
+    },
+    {
+      "file": "frontend/src/shared/components/ui/sidebar.tsx",
+      "sha256": "9f07bad86332d8f16de8ae115058778f8acdb3c75b0d2f96faa70b0ac50cb33e"
+    },
+    {
+      "file": "frontend/src/shared/components/ui/skeleton.tsx",
+      "sha256": "be16563ad5b21996d44eedbe91650ce76211f9ff2522b067873d67c8c3f93565"
+    },
+    {
+      "file": "frontend/src/shared/components/ui/slider.tsx",
+      "sha256": "22e24f22db1e73109f212bad5e82a5b24d1a96ca5abeef84f16ebb5b1965c9bf"
+    },
+    {
+      "file": "frontend/src/shared/components/ui/sonner.tsx",
+      "sha256": "b8e9920bacaf7c34c5c06540a45c645c8ed3b3a5c2ae8e9b8392571ccdc25236"
+    },
+    {
+      "file": "frontend/src/shared/components/ui/spinner.tsx",
+      "sha256": "5d040fc49cb54c0296070644053b5a8840ddbfca89a430546bf308df3fffad65"
+    },
+    {
+      "file": "frontend/src/shared/components/ui/switch.tsx",
+      "sha256": "a5cfb74d015f1ccfb9fb2432291d6d3c25be88dc4e98e52d8466d4c256c6f5f0"
+    },
+    {
+      "file": "frontend/src/shared/components/ui/table.tsx",
+      "sha256": "4e5f074835d816adc479cec09dba9233ddb3259f185ae28c25b5e03afdbfb4e5"
+    },
+    {
+      "file": "frontend/src/shared/components/ui/tabs.tsx",
+      "sha256": "5ad3ee86b2085e78eae3253fc9d09e7567d57df21904ce2cc0b62d8accc457a6"
+    },
+    {
+      "file": "frontend/src/shared/components/ui/textarea.tsx",
+      "sha256": "5cafcfeeee29534f449387a16b585f5923d2faab1a0cdc50a874416b175f59ce"
+    },
+    {
+      "file": "frontend/src/shared/components/ui/toggle.tsx",
+      "sha256": "28ae7d72730890a3ba6c668fd511c63a358ad26534c2c25d5922748d47e1fa99"
+    },
+    {
+      "file": "frontend/src/shared/components/ui/tooltip.tsx",
+      "sha256": "eb6fc54395c1771551b08c60c8b79a079d83cf1f487cab3d27d6d96ab1e2c36a"
+    },
+    {
+      "file": "frontend/src/shared/hooks/use-mobile.ts",
+      "sha256": "86cd781770e3b67544538f3816f55e219d43a0ecca79665fd748e9979e0b10ee"
+    },
+    {
+      "file": "frontend/src/shared/lib/rich-text.ts",
+      "sha256": "74e2d8a41756cdbd5bc2c892ba7dabaed404b2c2d536de2a17951389cc52e836"
+    },
+    {
+      "file": "frontend/src/shared/lib/utils.ts",
+      "sha256": "c762f05ab41ef7bf407e67bbb13627f4626d0f3d8aac172c2013e5a267ab5cf7"
+    },
+    {
+      "file": "frontend/tests/accounts-import.test.tsx",
+      "sha256": "e4558392ee2a5b9865e7a63f8a2ae92f988723fb83a8c6c1ba01c77163ad550e"
+    },
+    {
+      "file": "frontend/tests/accounts-stat-filters.test.tsx",
+      "sha256": "0816859c0bee17d84bbbebcb4f5a7fbbe781f457215b4791e826e48189b1d2f3"
+    },
+    {
+      "file": "frontend/tests/admin-layout-header.test.tsx",
+      "sha256": "a5eb520e157c363423cc569413fce810c4af1f287bef42522262d253b92e6893"
+    },
+    {
+      "file": "frontend/tests/dashboard.test.tsx",
+      "sha256": "e0e7d016d4f0ee05b9104814f2533bc4ca25873fe35e9a52298f80f6696c35eb"
+    },
+    {
+      "file": "frontend/tests/date-time-components.test.tsx",
+      "sha256": "3496a184d90183988144b45d1344d0fc1f87f376cbf93dc847a46c8f34b89df8"
+    },
+    {
+      "file": "frontend/tests/member-profile-delete.test.tsx",
+      "sha256": "62885020f9ac452b877aec2ef5ccaac0cb374f95838090072091e2f0fa1fdb86"
+    },
+    {
+      "file": "frontend/tests/member-profile-detail.test.tsx",
+      "sha256": "3c11997faead5866e69d75dae9765d63e06dfeafc300d9e3959e4a45c5db2288"
+    },
+    {
+      "file": "frontend/tests/member-profile-updates.test.tsx",
+      "sha256": "d396c85078092a6e78a9d441c200ab15c930d0fdae52b4cfa57592d6f3bc5638"
+    },
+    {
+      "file": "frontend/tests/member-profiles-import-export.test.tsx",
+      "sha256": "abb1ee24142dfa6f790f800c998837fad11060c21e6055010fb9dabf0b01f348"
+    },
+    {
+      "file": "frontend/tests/member-profiles-pagination.test.tsx",
+      "sha256": "d268c081ead68a06689ec9a297061e563da7109c8d63e20c8f80adc95835aedc"
+    },
+    {
+      "file": "frontend/tests/member-profiles.validation.test.ts",
+      "sha256": "649a79a9403a566b2a62b9707b54118f2a2c1180915aec922b247459d8b16afa"
+    },
+    {
+      "file": "frontend/tests/my-member-profile.test.tsx",
+      "sha256": "c74b1fcadf25f278e3744675d0801289cd1770fda18726f74e6e849fd94a8981"
+    },
+    {
+      "file": "frontend/tests/my-profile-update-page.test.tsx",
+      "sha256": "5125ba3f806b209864ff5eb6af05f7255e79752fb284ea7cf14e07a16e17da80"
+    },
+    {
+      "file": "frontend/tests/profile-completion.test.ts",
+      "sha256": "2e35368c7bcf7b127211e8e5e543962027f0ef1b5d37d042b712a2cdd973bf18"
+    },
+    {
+      "file": "frontend/tests/profile-form.service.test.ts",
+      "sha256": "132ddf1f8298256b333a696fe71ad398b4639c3a951cb333b6ce403325c1463f"
+    },
+    {
+      "file": "frontend/tests/resolution-learning-campaign-format.test.ts",
+      "sha256": "bfcd16509e56c6c6f330dcec90e42f43421624c73a94f8f9b2fca387d0099494"
+    },
+    {
+      "file": "frontend/tests/resolution-learning-campaigns.test.tsx",
+      "sha256": "f42fd4d32b576da4c3b31d7e831fa09c7181c5c7e4d9c77bf33edcf63f29a914"
+    },
+    {
+      "file": "frontend/tests/resolution-learning-navigation.test.tsx",
+      "sha256": "1b488f7987e87d1885160959f0674e706823506f251651a5f471122bee1e7730"
+    },
+    {
+      "file": "frontend/tests/resolution-learning-public-attendance.test.tsx",
+      "sha256": "ff4cd5f7e37176c7f1033e6f3e618aabde1081257f3fa94ffa65740edf836838"
+    },
+    {
+      "file": "frontend/tests/resolution-learning-session-form.test.tsx",
+      "sha256": "2bde6f8d8ba6953b0682820942d6ba5a6a6d4413f0de39fc8747fa937325796b"
+    },
+    {
+      "file": "frontend/tests/rich-text-editor.test.tsx",
+      "sha256": "1e0aca7e58d533031ad030699b07cd05b01c8b35697bd69a099b3fec97df057f"
+    },
+    {
+      "file": "frontend/tests/rich-text.test.ts",
+      "sha256": "5911ec60aaec388c4a3fb2edff2655c15b229db5cdddf3ae0aa05ac920855927"
+    },
+    {
+      "file": "frontend/tests/school-years.test.tsx",
+      "sha256": "ea4dcd65248f7c9a1cdfb524c8719656481cdb97d6f1b88ec3c7d628f7eabd93"
+    },
+    {
+      "file": "frontend/tests/setup.ts",
+      "sha256": "c24141e58e91db8b10860af00ceac49ac5c5db81883598af7b5b3517b5226b75"
+    },
+    {
+      "file": "frontend/tests/sidebar-collapsible.test.tsx",
+      "sha256": "7fb83c0e9c0e21281ff31325c9a2cae909381b71e3bc9b10acc0ac3ed42d17e2"
+    },
+    {
+      "file": "frontend/tests/system-log-access.test.ts",
+      "sha256": "e1e5a86b6da79f984b93f686bfda397620934dcde5c725628c0331a28a3fd29e"
+    },
+    {
+      "file": "frontend/tests/system-logs.test.tsx",
+      "sha256": "3acfbdbb62242116485084fd903e6a5cd37f7f5eb58535d085516d31faed90ba"
+    },
+    {
+      "file": "frontend/tests/tabs.test.tsx",
+      "sha256": "4adf466880be029b2ce6f2836f5ef291653ee8e50f6e0e963aa3778beff0ec9c"
+    },
+    {
+      "file": "frontend/tsconfig.app.json",
+      "sha256": "ce67da37c4a3ede72e5c28c4cdb3fac41bbe82df8789fe1747463778ba253360"
+    },
+    {
+      "file": "frontend/tsconfig.json",
+      "sha256": "cb4711dbf03d8e31dbb985179dbdbb83f23bd0d74862cb96928f76560c366a33"
+    },
+    {
+      "file": "frontend/tsconfig.node.json",
+      "sha256": "a9e6c7f6fd3ec455a6fe1d4fbb83091e774b62fe116008ab6d8c5e1e88af4629"
+    },
+    {
+      "file": "frontend/vite.config.ts",
+      "sha256": "4a754a46ab6c27821b3e40885826fa894f05052d6b760b082af44ac71ab0ec9e"
+    },
+    {
+      "file": "frontend/vitest.config.ts",
+      "sha256": "8e95837c86a1836382bb5ce6ddb1d2b5ccc576518ed87d09f6535144719952a2"
+    },
+    {
+      "file": "scripts/quality-check.ps1",
+      "sha256": "0a2209838a41132eabbe4deec3fa539f72272e01a91c3caec443858519a2648e"
+    },
+    {
+      "file": "scripts/test-postgres-disposable.ps1",
+      "sha256": "841b5e63e340bcda2c7bb331bd98a813d5e01c6e36cde8e97d1159602f999bf3"
+    }
+  ]
+}

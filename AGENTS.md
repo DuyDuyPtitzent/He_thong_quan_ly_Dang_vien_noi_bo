@@ -12,6 +12,7 @@
 | Nhiệm vụ | Tài liệu nên đọc |
 |---|---|
 | Sửa/tạo giao diện hoặc feature | `README.md`, `docs/architecture.md`, các file trong feature liên quan |
+| Quy tắc bố cục, màu sắc và ngoại lệ UI từng màn hình | `docs/ui-rules/README.md` (mục lục luật), `docs/design-system.md` (component/token chung) |
 | Route, menu, layout, provider | `frontend/src/app/`, `frontend/src/layouts/`, `frontend/src/core/config/` liên quan |
 | API giao diện | `frontend/src/core/` liên quan và `frontend/.env.example` |
 | API, auth máy chủ, cấu hình | `backend/src/` liên quan và `backend/.env.example`; không giả định auth hiện tại đã sẵn sàng production |
@@ -19,6 +20,11 @@
 | Cấu trúc/tài sản source nền | Mục tương ứng trong `BASE_SOURCE_GUIDE.md`; xác nhận lại bằng code hiện tại |
 
 ## Nguyên tắc dự án
+
+- Bộ luật Architecture V1.0 áp dụng bắt buộc cho mọi sửa code và thêm chức năng: Feature-first + Layered, Miền → Chức năng → Lớp ở Frontend; Modular Monolith, module/public API/data ownership/transaction boundaries ở Backend; ADR-0001, SOLID/DRY/KISS/YAGNI, architecture fitness tests và Quality Gate hiện hành. Không tự mở một mô hình kiến trúc mới.
+- Quyết định truy cập căn cứ phiên hợp lệ, Assignment đang chọn và còn hiệu lực, Permission từ ma trận, Scope, tài nguyên đích và policy đặc biệt đã được duyệt. Không suy quyền từ tên vai trò/chức danh (ví dụ quản trị chi bộ); chỉ giữ các policy quản trị hệ thống đặc biệt đã được duyệt tại nguồn hiện hành.
+- Early return, no-op, trả dữ liệu có sẵn, cache hit và nhánh đặc biệt đều phải kiểm quyền trước khi trả dữ liệu nghiệp vụ. Kiểm Permission và Scope trên cùng Assignment; không hợp quyền giữa các Assignment để mở rộng phạm vi. UI permission không thay kiểm tra server.
+- Chủ dự án phê duyệt sửa AC-01 (no-op trạng thái tổ chức); AC-02 (Scope ghi danh mục) và AC-03 (target rỗng của guard/service) được hoãn sang nhiệm vụ riêng, chưa chấp nhận policy. Không áp dụng luật trên bằng cách tự đổi helper toàn cục, suy target từ body cho mọi endpoint hoặc âm thầm đổi hai policy hoãn. Xem `docs/architecture/authorization-rules.md` và technical debt register.
 
 - Khi thêm code, xác định miền nghiệp vụ và chức năng con trước, rồi chọn lớp API/component/hook/service/type/validation phù hợp. Frontend tuân theo Miền → Chức năng → Lớp, các hợp đồng dùng chung đặt tại tổ tiên chung thấp nhất thực sự có consumer. Backend đặt điều phối transaction ở module sở hữu invariant và ghi dữ liệu. Đọc thêm AGENTS của từng hệ thống trước khi sửa.
 - Rà dependency qua public API, imports/exports/DI, relative/alias/dynamic imports, scripts và scheduler. Review data ownership gồm Prisma trực tiếp, nested write, raw SQL, transaction xuyên module và tác động storage. Ghi ngoại lệ theo trách nhiệm thực tế cùng kiểm thử rollback/Scope.
@@ -28,7 +34,7 @@
 - Frontend đặt trong `frontend/`, Backend đặt trong `backend/`; tài liệu kiến trúc và hướng dẫn phát triển đặt tại repository root.
 - Tên thư mục nghiệp vụ dùng tiếng Việt không dấu, `kebab-case`; tên file Backend nghiệp vụ dùng tiếng Việt không dấu và giữ hậu tố NestJS (`*.module.ts`, `*.controller.ts`, `*.service.ts`); tên file React Component dùng tiếng Việt không dấu, `PascalCase`. Identifier nghiệp vụ tự định nghĩa (class, component, function, method, variable, interface, type, constant) dùng tiếng Việt không dấu; React Hook giữ tiền tố `use`. Giữ nguyên tên thư mục kỹ thuật, API framework/thư viện và component nền tảng shadcn/ui. Bảo toàn identifier có ảnh hưởng API contract, serialization, reflection, injection token, OpenAPI, dữ liệu lưu trữ hoặc lifecycle framework.
 - Đồng bộ định danh dữ liệu: tên model, enum, trường và quan hệ trong `backend/prisma/schema.prisma`, cùng tên bảng/cột/giá trị PostgreSQL, dùng tiếng Việt không dấu. Prisma dùng `PascalCase` cho model/enum và `camelCase` cho trường/quan hệ. Giữ `@map`/`@@map` đúng với tên vật lý hiện hữu; không đổi schema trong đợt refactor chỉ đổi tên mã nguồn.
-- Tác vụ Backend: đọc `backend/package.json`, `backend/prisma/schema.prisma` và module liên quan. Backend hiện có cấu hình/sức khỏe, schema 20 bảng, xác thực, RBAC Permission + Assignment + Scope, quản trị phân quyền, tổ chức, năm học, danh mục nghiệp vụ, tài khoản, hồ sơ/cập nhật hồ sơ, học tập nghị quyết/điểm danh/tài liệu và nhật ký hệ thống. Không tự giả định độ đầy đủ theo roadmap hoặc readiness production; xác minh route/service/test của chức năng cụ thể. Không có dữ liệu tổ chức/PTIT được tạo theo đặc tả.
+- Tác vụ Backend: đọc `backend/package.json`, `backend/prisma/schema.prisma` và module liên quan. Backend hiện có cấu hình/sức khỏe, schema 44 model Prisma, xác thực, RBAC Permission + Assignment + Scope, quản trị phân quyền, tổ chức, năm học, danh mục nghiệp vụ, tài khoản, hồ sơ/cập nhật hồ sơ, học tập nghị quyết/điểm danh/tài liệu và nhật ký hệ thống. Không tự giả định độ đầy đủ theo roadmap hoặc readiness production; xác minh route/service/test của chức năng cụ thể. Không có dữ liệu tổ chức/PTIT được tạo theo đặc tả.
 
 - Repository hiện có React admin frontend và Backend NestJS/Prisma/PostgreSQL; database phát triển đã có schema nhưng chưa có dữ liệu PTIT theo đặc tả. Không tự giả định auth hiện tại đã sẵn sàng production.
 - Giữ nghiệp vụ giao diện trong `frontend/src/features/<feature>/`; `app` lắp ghép route/provider, `core` giữ hạ tầng ứng dụng, `layouts` giữ khung, `shared` chỉ chứa thứ thật sự dùng chung.

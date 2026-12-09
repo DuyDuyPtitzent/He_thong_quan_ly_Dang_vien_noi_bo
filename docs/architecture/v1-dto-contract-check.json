@@ -1,0 +1,20 @@
+{
+  "baseline": "f2ecc65",
+  "baselineDtoFiles": 17,
+  "currentDtoFiles": 17,
+  "classes": 83,
+  "fieldNamesOptionalityValidationDecoratorsDefaultsEqual": true,
+  "verifiedInternalAliases": [
+    [
+      "editableProfileFields",
+      "cacTruongHoSoDuocSua"
+    ],
+    [
+      "sanitizeRejectionHtml",
+      "lamSachHtmlLyDoTuChoi"
+    ]
+  ],
+  "allowlistInitializerEqual": true,
+  "sanitizerModuleEqualAfterIdentifierNormalization": true,
+  "limits": "Static DTO property/decorator/default comparison, normalizing only the two explicit internal aliases after checking their definitions. Does not compare all response schemas or HTTP exception snapshots."
+}

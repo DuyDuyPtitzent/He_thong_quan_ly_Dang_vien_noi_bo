@@ -1,6 +1,6 @@
 const normalizeLabel = (value: string) => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').replace(/\s+/g, ' ').trim().toLocaleLowerCase('vi-VN')
 
-const memberStatusLabels: Record<string, string> = {
+const nhanTrangThaiDangVien: Record<string, string> = {
   'du bi': 'DU_BI',
   'chinh thuc': 'CHINH_THUC',
   'da ra khoi dang': 'DA_RA_KHOI_DANG',
@@ -10,7 +10,7 @@ const memberStatusLabels: Record<string, string> = {
 export function chuanHoaTrangThaiDangVien(value: string) {
   const normalized = normalizeLabel(value)
   if (['DU_BI', 'CHINH_THUC', 'DA_RA_KHOI_DANG', 'TU_TRAN'].includes(value.trim().toLocaleUpperCase('vi-VN'))) return value.trim().toLocaleUpperCase('vi-VN')
-  return memberStatusLabels[normalized]
+  return nhanTrangThaiDangVien[normalized]
 }
 
 /** Convert spreadsheet dates to date-only ISO values without local/UTC timezone shifts. */
@@ -32,10 +32,10 @@ export function chuanHoaNgayExcel(value: string | Date | number, excelSerial = f
   if (vietnamese) parts = [Number(vietnamese[3]), Number(vietnamese[2]), Number(vietnamese[1])]
   else if (iso) parts = [Number(iso[1]), Number(iso[2]), Number(iso[3])]
   if (!parts) return undefined
-  const [year, month, day] = parts
-  const date = new Date(Date.UTC(year, month - 1, day))
-  if (date.getUTCFullYear() !== year || date.getUTCMonth() !== month - 1 || date.getUTCDate() !== day) return undefined
-  return `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`
+  const [namHoc, month, day] = parts
+  const date = new Date(Date.UTC(namHoc, month - 1, day))
+  if (date.getUTCFullYear() !== namHoc || date.getUTCMonth() !== month - 1 || date.getUTCDate() !== day) return undefined
+  return `${namHoc}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`
 }
 
 export function thongBaoLoiNhapHoSo(field: string, constraints: Record<string, string>) {

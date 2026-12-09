@@ -1,0 +1,505 @@
+- generic:
+  - generic:
+    - generic [aria-hidden]:
+      - generic:
+        - generic:
+          - generic:
+            - generic: Hệ thống Quản lý Công tác Đảng Nội bộ
+            - generic:
+              - generic:
+                - generic: Tổng quan
+                - generic:
+                  - list:
+                    - listitem:
+                      - link:
+                        - /url: /
+                        - generic: Tổng quan
+              - generic:
+                - generic: Quản lý Đảng viên
+                - generic:
+                  - list:
+                    - listitem:
+                      - link:
+                        - /url: /ho-so-dang-vien
+                        - generic: Hồ sơ Đảng viên
+                    - listitem:
+                      - link:
+                        - /url: /ho-so-cua-toi
+                        - generic: Hồ sơ của tôi
+                    - listitem:
+                      - link:
+                        - /url: /cap-nhat-ho-so
+                        - generic: Cập nhật hồ sơ
+              - generic:
+                - generic: Học tập nghị quyết
+                - generic:
+                  - list:
+                    - listitem:
+                      - button:
+                        - generic: Học tập nghị quyết
+              - generic:
+                - generic: Học tập của tôi
+                - generic:
+                  - list:
+                    - listitem:
+                      - button:
+                        - generic: Học tập của tôi
+              - generic:
+                - generic: Tổ chức và danh mục
+                - generic:
+                  - list:
+                    - listitem:
+                      - link:
+                        - /url: /to-chuc
+                        - generic: Cơ cấu tổ chức
+                    - listitem:
+                      - link:
+                        - /url: /nam-hoc
+                        - generic: Quản lý năm học
+              - generic:
+                - generic: Quản trị hệ thống
+                - generic:
+                  - list:
+                    - listitem:
+                      - link:
+                        - /url: /tai-khoan
+                        - generic: Quản lý tài khoản
+                    - listitem:
+                      - link:
+                        - /url: /phan-quyen-tai-khoan
+                        - generic: Phân quyền tài khoản
+                    - listitem:
+                      - link:
+                        - /url: /quan-tri-phan-quyen/vai-tro
+                        - generic: Ma trận phân quyền
+                    - listitem:
+                      - button:
+                        - generic: Cài đặt hệ thống
+              - generic:
+                - generic: Thống kê và báo cáo
+                - generic:
+                  - list:
+                    - listitem:
+                      - button [disabled]:
+                        - generic: Báo cáo, thống kê (Đang phát triển)
+            - generic:
+              - button:
+                - generic:
+                  - generic: Chánh văn phòng Đảng ủy
+                  - generic: Đảng ủy Học viện Công nghệ Bưu chính Viễn thông và đơn vị trực thuộc
+              - button:
+                - generic: Toggle Sidebar
+            - button
+      - main:
+        - generic:
+          - generic:
+            - button:
+              - generic: Toggle Sidebar
+            - generic: Đảng ủy Học viện Công nghệ Bưu chính Viễn thông
+          - generic:
+            - button
+            - button
+            - button:
+              - generic: "N"
+              - generic:
+                - generic: NGUYỄN NGỌC DUY
+                - generic: Chánh văn phòng Đảng ủy
+        - main:
+          - generic:
+            - navigation:
+              - list:
+                - listitem:
+                  - link:
+                    - /url: /
+                    - generic: Trang chủ
+                - listitem [aria-hidden]
+                - listitem:
+                  - link:
+                    - /url: /quan-tri-phan-quyen/vai-tro
+                    - text: Cấu hình hệ thống
+                - listitem [aria-hidden]
+                - listitem:
+                  - link [disabled]: Cấu hình phân quyền
+            - generic:
+              - generic:
+                - heading [level=1]: Cấu hình phân quyền
+                - paragraph: Quản lý vai trò, quyền được giao và phạm vi áp dụng trong hệ thống.
+            - generic:
+              - tablist:
+                - tab [selected]: Quản lý vai trò
+                - tab [disabled]: Ma trận
+                - tab: Danh mục quyền
+          - generic:
+            - generic:
+              - generic:
+                - generic:
+                  - generic:
+                    - paragraph: Tổng vai trò
+                    - paragraph: "8"
+              - generic:
+                - generic:
+                  - generic:
+                    - paragraph: Đang hoạt động
+                    - paragraph: "8"
+              - generic:
+                - generic:
+                  - generic:
+                    - paragraph: Ngừng hoạt động
+                    - paragraph: "0"
+              - generic:
+                - generic:
+                  - generic:
+                    - paragraph: Vai trò hệ thống
+                    - paragraph: "2"
+            - generic:
+              - generic:
+                - generic:
+                  - generic:
+                    - generic: Quản lý vai trò
+                    - generic: Vai trò tập hợp quyền; phạm vi và thời hạn được thiết lập khi giao vai trò cho tài khoản.
+                  - generic:
+                    - button: Làm mới
+                    - button: Tạo vai trò
+                - generic:
+                  - generic:
+                    - textbox:
+                      - /placeholder: Tìm theo tên hoặc mã vai trò...
+                  - combobox:
+                    - generic: Mọi trạng thái
+              - generic:
+                - generic:
+                  - generic:
+                    - table:
+                      - rowgroup:
+                        - row:
+                          - columnheader: STT
+                          - columnheader: Tên vai trò
+                          - columnheader: Mã vai trò
+                          - columnheader: Số quyền
+                          - columnheader: Số tài khoản
+                          - columnheader: Trạng thái
+                          - columnheader: Thao tác
+                      - rowgroup:
+                        - row:
+                          - cell: "1"
+                          - cell: Bí Thư Chi Bộ
+                          - cell: BI_THU_CHI_BO
+                          - cell: "46"
+                          - cell: "0"
+                          - cell:
+                            - generic: Đang hoạt động
+                          - cell:
+                            - button
+                        - row:
+                          - cell: "2"
+                          - cell: Chánh văn phòng Đảng ủy
+                          - cell: CHANH_VAN_PHONG_DANG_UY
+                          - cell: "108"
+                          - cell: "2"
+                          - cell:
+                            - generic: Đang hoạt động
+                          - cell:
+                            - button
+                        - row:
+                          - cell: "3"
+                          - cell: Đảng Viên
+                          - cell: DANG_VIEN
+                          - cell: "22"
+                          - cell: "4"
+                          - cell:
+                            - generic: Đang hoạt động
+                          - cell:
+                            - button
+                        - row:
+                          - cell: "4"
+                          - cell: Phó Bí Thư
+                          - cell: PHO_BI_THU
+                          - cell: "0"
+                          - cell: "0"
+                          - cell:
+                            - generic: Đang hoạt động
+                          - cell:
+                            - button
+                        - row:
+                          - cell: "5"
+                          - cell: Quản trị khởi tạo 24 giờ
+                          - cell: QUAN_TRI_KHOI_TAO_24H
+                          - cell: "66"
+                          - cell: "1"
+                          - cell:
+                            - generic:
+                              - generic: Đang hoạt động
+                              - generic: Hệ thống
+                          - cell:
+                            - button
+                        - row:
+                          - cell: "6"
+                          - cell: Quản trị viên toàn hệ thống
+                          - cell: QUAN_TRI_VIEN_TOAN_HE_THONG
+                          - cell: "108"
+                          - cell: "1"
+                          - cell:
+                            - generic:
+                              - generic: Đang hoạt động
+                              - generic: Hệ thống
+                          - cell:
+                            - button
+                        - row:
+                          - cell: "7"
+                          - cell: Tổ Trưởng
+                          - cell: TO_TRUONG
+                          - cell: "0"
+                          - cell: "0"
+                          - cell:
+                            - generic: Đang hoạt động
+                          - cell:
+                            - button
+                        - row:
+                          - cell: "8"
+                          - cell: Trợ lý công tác Đảng
+                          - cell: TRO_LY_CONG_TAC_DANG
+                          - cell: "0"
+                          - cell: "0"
+                          - cell:
+                            - generic: Đang hoạt động
+                          - cell:
+                            - button
+                - generic:
+                  - generic:
+                    - generic: Hiển thị 1–8 trong 8 vai trò
+                    - generic: Số dòng
+                    - combobox:
+                      - generic: "10"
+                  - generic:
+                    - button [disabled]: Trước
+                    - generic: Trang 1 / 1
+                    - button [disabled]: Sau
+    - region "Notifications alt+T"
+  - dialog "Bí Thư Chi Bộ" [ref=f4e118]:
+    - generic [ref=f4e119]:
+      - heading "Bí Thư Chi Bộ" [level=2] [ref=f4e120]
+      - paragraph [ref=f4e125]: Thông tin vai trò, quyền được cấp và tài khoản đang được phân công.
+    - generic [ref=f4e126]:
+      - generic [ref=f4e127]:
+        - heading "Thông tin vai trò" [level=3] [ref=f4e128]
+        - generic [ref=f4e129]:
+          - generic [ref=f4e130]:
+            - paragraph [ref=f4e131]: Tên vai trò
+            - paragraph [ref=f4e132]: Bí Thư Chi Bộ
+          - generic [ref=f4e133]:
+            - paragraph [ref=f4e134]: Mã vai trò
+            - paragraph [ref=f4e135]: BI_THU_CHI_BO
+          - generic [ref=f4e136]:
+            - paragraph [ref=f4e137]: Trạng thái
+            - paragraph [ref=f4e138]: Đang hoạt động
+          - generic [ref=f4e139]:
+            - paragraph [ref=f4e140]: Loại vai trò
+            - paragraph [ref=f4e141]: Vai trò nghiệp vụ
+          - generic [ref=f4e142]:
+            - paragraph [ref=f4e143]: Số quyền
+            - paragraph [ref=f4e144]: "46"
+          - generic [ref=f4e145]:
+            - paragraph [ref=f4e146]: Số tài khoản được phân công
+            - paragraph [ref=f4e147]: "0"
+          - generic [ref=f4e149]:
+            - paragraph [ref=f4e150]: Mô tả
+            - paragraph [ref=f4e151]: Chưa có mô tả.
+      - generic [ref=f4e152]:
+        - generic [ref=f4e153]:
+          - heading "Danh sách quyền được cấp" [level=3] [ref=f4e154]
+          - generic [ref=f4e155]: "46"
+        - list [ref=f4e156]:
+          - listitem [ref=f4e157]:
+            - generic [ref=f4e161]:
+              - generic [ref=f4e162]: Đề nghị sửa thông tin cá nhân
+              - text: HO_SO_CA_NHAN_SUA
+          - listitem [ref=f4e163]:
+            - generic [ref=f4e167]:
+              - generic [ref=f4e168]: Xem hồ sơ cá nhân
+              - text: HO_SO_CA_NHAN_XEM
+          - listitem [ref=f4e169]:
+            - generic [ref=f4e173]:
+              - generic [ref=f4e174]: Sửa thông tin cơ bản
+              - text: HO_SO_DANG_VIEN_SUA_THONG_TIN_CO_BAN
+          - listitem [ref=f4e175]:
+            - generic [ref=f4e179]:
+              - generic [ref=f4e180]: Tạo hồ sơ Đảng viên
+              - text: HO_SO_DANG_VIEN_TAO
+          - listitem [ref=f4e181]:
+            - generic [ref=f4e185]:
+              - generic [ref=f4e186]: Xem danh sách hồ sơ
+              - text: HO_SO_DANG_VIEN_XEM_DANH_SACH
+          - listitem [ref=f4e187]:
+            - generic [ref=f4e191]:
+              - generic [ref=f4e192]: Xem tổng quan hồ sơ
+              - text: HO_SO_DANG_VIEN_XEM_TONG_QUAN
+          - listitem [ref=f4e193]:
+            - generic [ref=f4e197]:
+              - generic [ref=f4e198]: Xóa hồ sơ Đảng viên
+              - text: HO_SO_DANG_VIEN_XOA
+          - listitem [ref=f4e199]:
+            - generic [ref=f4e203]:
+              - generic [ref=f4e204]: Đề nghị sửa địa chỉ
+              - text: HO_SO_DIA_CHI_SUA
+          - listitem [ref=f4e205]:
+            - generic [ref=f4e209]:
+              - generic [ref=f4e210]: Xem địa chỉ
+              - text: HO_SO_DIA_CHI_XEM
+          - listitem [ref=f4e211]:
+            - generic [ref=f4e215]:
+              - generic [ref=f4e216]: Sửa thông tin sinh viên
+              - text: HO_SO_SINH_VIEN_SUA
+          - listitem [ref=f4e217]:
+            - generic [ref=f4e221]:
+              - generic [ref=f4e222]: Xem thông tin sinh viên
+              - text: HO_SO_SINH_VIEN_XEM
+          - listitem [ref=f4e223]:
+            - generic [ref=f4e227]:
+              - generic [ref=f4e228]: Xem lịch sử hồ sơ
+              - text: HO_SO_XEM_LICH_SU_THAY_DOI
+          - listitem [ref=f4e229]:
+            - generic [ref=f4e233]:
+              - generic [ref=f4e234]: Xuất dữ liệu hồ sơ
+              - text: HO_SO_XUAT_DU_LIEU
+          - listitem [ref=f4e235]:
+            - generic [ref=f4e239]:
+              - generic [ref=f4e240]: Khóa hoặc mở khóa tài khoản
+              - text: TAI_KHOAN_KHOA_MO_KHOA
+          - listitem [ref=f4e241]:
+            - generic [ref=f4e245]:
+              - generic [ref=f4e246]: Liên kết tài khoản với hồ sơ
+              - text: TAI_KHOAN_LIEN_KET_HO_SO
+          - listitem [ref=f4e247]:
+            - generic [ref=f4e251]:
+              - generic [ref=f4e252]: Sửa thông tin tài khoản
+              - text: TAI_KHOAN_SUA_THONG_TIN
+          - listitem [ref=f4e253]:
+            - generic [ref=f4e257]:
+              - generic [ref=f4e258]: Tạo tài khoản
+              - text: TAI_KHOAN_TAO
+          - listitem [ref=f4e259]:
+            - generic [ref=f4e263]:
+              - generic [ref=f4e264]: Thu hồi phiên đăng nhập
+              - text: TAI_KHOAN_THU_HOI_PHIEN
+          - listitem [ref=f4e265]:
+            - generic [ref=f4e269]:
+              - generic [ref=f4e270]: Xem tài khoản
+              - text: TAI_KHOAN_XEM
+          - listitem [ref=f4e271]:
+            - generic [ref=f4e275]:
+              - generic [ref=f4e276]: Sửa chức vụ
+              - text: CHUC_VU_SUA
+          - listitem [ref=f4e277]:
+            - generic [ref=f4e281]:
+              - generic [ref=f4e282]: Tạo chức vụ
+              - text: CHUC_VU_TAO
+          - listitem [ref=f4e283]:
+            - generic [ref=f4e287]:
+              - generic [ref=f4e288]: Xem chức vụ
+              - text: CHUC_VU_XEM
+          - listitem [ref=f4e289]:
+            - generic [ref=f4e293]:
+              - generic [ref=f4e294]: Xóa chức vụ
+              - text: CHUC_VU_XOA
+          - listitem [ref=f4e295]:
+            - generic [ref=f4e299]:
+              - generic [ref=f4e300]: Sửa phân công vai trò
+              - text: PHAN_CONG_VAI_TRO_SUA
+          - listitem [ref=f4e301]:
+            - generic [ref=f4e305]:
+              - generic [ref=f4e306]: Tạo phân công vai trò
+              - text: PHAN_CONG_VAI_TRO_TAO
+          - listitem [ref=f4e307]:
+            - generic [ref=f4e311]:
+              - generic [ref=f4e312]: Thu hồi phân công vai trò
+              - text: PHAN_CONG_VAI_TRO_THU_HOI
+          - listitem [ref=f4e313]:
+            - generic [ref=f4e317]:
+              - generic [ref=f4e318]: Xem phân công vai trò
+              - text: PHAN_CONG_VAI_TRO_XEM
+          - listitem [ref=f4e319]:
+            - generic [ref=f4e323]:
+              - generic [ref=f4e324]: Đổi đơn vị cấp trên
+              - text: TO_CHUC_DOI_DON_VI_CHA
+          - listitem [ref=f4e325]:
+            - generic [ref=f4e329]:
+              - generic [ref=f4e330]: Đổi trạng thái đơn vị
+              - text: TO_CHUC_DOI_TRANG_THAI
+          - listitem [ref=f4e331]:
+            - generic [ref=f4e335]:
+              - generic [ref=f4e336]: Khôi phục đơn vị
+              - text: TO_CHUC_KHOI_PHUC
+          - listitem [ref=f4e337]:
+            - generic [ref=f4e341]:
+              - generic [ref=f4e342]: Sửa lịch sử tổ chức
+              - text: TO_CHUC_SUA_LICH_SU
+          - listitem [ref=f4e343]:
+            - generic [ref=f4e347]:
+              - generic [ref=f4e348]: Sửa loại đơn vị
+              - text: TO_CHUC_SUA_LOAI
+          - listitem [ref=f4e349]:
+            - generic [ref=f4e353]:
+              - generic [ref=f4e354]: Sửa thông tin đơn vị
+              - text: TO_CHUC_SUA_THONG_TIN
+          - listitem [ref=f4e355]:
+            - generic [ref=f4e359]:
+              - generic [ref=f4e360]: Tạo đơn vị
+              - text: TO_CHUC_TAO
+          - listitem [ref=f4e361]:
+            - generic [ref=f4e365]:
+              - generic [ref=f4e366]: Xem đơn vị
+              - text: TO_CHUC_XEM
+          - listitem [ref=f4e367]:
+            - generic [ref=f4e371]:
+              - generic [ref=f4e372]: Xem lịch sử tổ chức
+              - text: TO_CHUC_XEM_LICH_SU
+          - listitem [ref=f4e373]:
+            - generic [ref=f4e377]:
+              - generic [ref=f4e378]: Xóa đơn vị
+              - text: TO_CHUC_XOA
+          - listitem [ref=f4e379]:
+            - generic [ref=f4e383]:
+              - generic [ref=f4e384]: Gán quyền vào vai trò
+              - text: VAI_TRO_GAN_QUYEN
+          - listitem [ref=f4e385]:
+            - generic [ref=f4e389]:
+              - generic [ref=f4e390]: Sửa vai trò
+              - text: VAI_TRO_SUA
+          - listitem [ref=f4e391]:
+            - generic [ref=f4e395]:
+              - generic [ref=f4e396]: Tạo vai trò
+              - text: VAI_TRO_TAO
+          - listitem [ref=f4e397]:
+            - generic [ref=f4e401]:
+              - generic [ref=f4e402]: Xem vai trò
+              - text: VAI_TRO_XEM
+          - listitem [ref=f4e403]:
+            - generic [ref=f4e407]:
+              - generic [ref=f4e408]: Xóa vai trò
+              - text: VAI_TRO_XOA
+          - listitem [ref=f4e409]:
+            - generic [ref=f4e413]:
+              - generic [ref=f4e414]: Duyệt yêu cầu cập nhật hồ sơ
+              - text: HO_SO_CA_NHAN_DUYET_CAP_NHAT
+          - listitem [ref=f4e415]:
+            - generic [ref=f4e419]:
+              - generic [ref=f4e420]: Mở đợt cập nhật hồ sơ
+              - text: HO_SO_CA_NHAN_MO_DOT_CAP_NHAT
+          - listitem [ref=f4e421]:
+            - generic [ref=f4e425]:
+              - generic [ref=f4e426]: Đề nghị cập nhật hồ sơ cá nhân
+              - text: HO_SO_CA_NHAN_TU_CAP_NHAT
+          - listitem [ref=f4e427]:
+            - generic [ref=f4e431]:
+              - generic [ref=f4e432]: Xem yêu cầu cập nhật hồ sơ
+              - text: HO_SO_CA_NHAN_XEM_YEU_CAU_CAP_NHAT
+      - generic [ref=f4e433]:
+        - generic [ref=f4e434]:
+          - heading "Tài khoản được phân công" [level=3] [ref=f4e435]
+          - generic [ref=f4e436]: "0"
+        - paragraph [ref=f4e437]: Không có tài khoản nào đang được phân công trong phạm vi xem hiện tại.
+    - generic [ref=f4e438]:
+      - button "Đóng" [active] [ref=f4e439]
+      - link "Mở ma trận quyền" [ref=f4e440] [cursor=pointer]:
+        - /url: /quan-tri-phan-quyen/vai-tro/727023ae-4811-413a-98d0-e6e9700b5411
+    - button "Close" [ref=f4e441]

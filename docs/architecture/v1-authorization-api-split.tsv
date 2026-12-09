@@ -1,0 +1,6 @@
+truoc	sau	trach_nhiem
+frontend/src/features/phan-quyen/api/phan-quyen.api.ts	frontend/src/features/phan-quyen/danh-muc-quyen/api/danh-muc-quyen.api.ts	danh-muc-quyen
+frontend/src/features/phan-quyen/api/phan-quyen.api.ts	frontend/src/features/phan-quyen/vai-tro/api/vai-tro.api.ts	vai-tro
+frontend/src/features/phan-quyen/api/phan-quyen.api.ts	frontend/src/features/phan-quyen/phan-cong/api/phan-cong.api.ts	phan-cong
+frontend/src/features/phan-quyen/api/phan-quyen.api.ts	frontend/src/features/phan-quyen/services/nhom-quyen.ts	biến đổi nhóm quyền thuần
+frontend/src/features/phan-quyen/api/phan-quyen.api.ts	frontend/src/features/phan-quyen/phan-cong/services/cay-don-vi.ts	biến đổi cây tổ chức thuần

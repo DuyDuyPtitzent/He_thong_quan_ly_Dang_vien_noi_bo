@@ -1,0 +1,54 @@
+[
+  {
+    "file": "frontend/src/features/phat-trien/components/MucThuVienNgayGio.tsx",
+    "line": 18,
+    "kind": "VariableDeclaration",
+    "before": "year",
+    "target": "namHoc",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/phat-trien/components/MucThuVienNgayGio.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/phat-trien/components/MucThuVienNgayGio.tsx"
+    ],
+    "references": 3
+  },
+  {
+    "file": "frontend/src/features/phat-trien/components/MucThuVienNgayGio.tsx",
+    "line": 18,
+    "kind": "VariableDeclaration",
+    "before": "setYear",
+    "target": "datNamHoc",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/phat-trien/components/MucThuVienNgayGio.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/phat-trien/components/MucThuVienNgayGio.tsx"
+    ],
+    "references": 2
+  },
+  {
+    "file": "frontend/src/features/phat-trien/components/MucThuVienNgayGio.tsx",
+    "line": 23,
+    "kind": "VariableDeclaration",
+    "before": "previews",
+    "target": "cacMauXemTruoc",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/phat-trien/components/MucThuVienNgayGio.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/phat-trien/components/MucThuVienNgayGio.tsx"
+    ],
+    "references": 2
+  },
+  {
+    "file": "frontend/src/features/phat-trien/pages/ThuVienThanhPhanPage.tsx",
+    "line": 138,
+    "kind": "FunctionDeclaration",
+    "before": "Preview",
+    "target": "Preview",
+    "category": "KY_THUAT",
+    "reason": "Component trình diễn primitive tại thư viện phát triển, nhận children ReactNode; không mang nghiệp vụ Đảng viên.",
+    "consumers": [
+      "frontend/src/features/phat-trien/pages/ThuVienThanhPhanPage.tsx"
+    ],
+    "references": 2
+  }
+]

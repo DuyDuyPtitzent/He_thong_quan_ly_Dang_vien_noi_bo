@@ -1,0 +1,356 @@
+- generic:
+  - generic:
+    - generic [aria-hidden]:
+      - generic:
+        - generic:
+          - generic:
+            - generic: Hệ thống Quản lý Công tác Đảng Nội bộ
+            - generic:
+              - generic:
+                - generic: Tổng quan
+                - generic:
+                  - list:
+                    - listitem:
+                      - link:
+                        - /url: /
+                        - generic: Tổng quan
+              - generic:
+                - generic: Quản lý Đảng viên
+                - generic:
+                  - list:
+                    - listitem:
+                      - link:
+                        - /url: /ho-so-dang-vien
+                        - generic: Hồ sơ Đảng viên
+                    - listitem:
+                      - link:
+                        - /url: /ho-so-cua-toi
+                        - generic: Hồ sơ của tôi
+                    - listitem:
+                      - link:
+                        - /url: /cap-nhat-ho-so
+                        - generic: Cập nhật hồ sơ
+              - generic:
+                - generic: Học tập nghị quyết
+                - generic:
+                  - list:
+                    - listitem:
+                      - button:
+                        - generic: Học tập nghị quyết
+              - generic:
+                - generic: Học tập của tôi
+                - generic:
+                  - list:
+                    - listitem:
+                      - button:
+                        - generic: Học tập của tôi
+              - generic:
+                - generic: Tổ chức và danh mục
+                - generic:
+                  - list:
+                    - listitem:
+                      - link:
+                        - /url: /to-chuc
+                        - generic: Cơ cấu tổ chức
+                    - listitem:
+                      - link:
+                        - /url: /nam-hoc
+                        - generic: Quản lý năm học
+              - generic:
+                - generic: Quản trị hệ thống
+                - generic:
+                  - list:
+                    - listitem:
+                      - link:
+                        - /url: /tai-khoan
+                        - generic: Quản lý tài khoản
+                    - listitem:
+                      - link:
+                        - /url: /phan-quyen-tai-khoan
+                        - generic: Phân quyền tài khoản
+                    - listitem:
+                      - link:
+                        - /url: /quan-tri-phan-quyen/vai-tro
+                        - generic: Ma trận phân quyền
+                    - listitem:
+                      - button:
+                        - generic: Cài đặt hệ thống
+              - generic:
+                - generic: Thống kê và báo cáo
+                - generic:
+                  - list:
+                    - listitem:
+                      - button [disabled]:
+                        - generic: Báo cáo, thống kê (Đang phát triển)
+            - generic:
+              - button:
+                - generic:
+                  - generic: Chánh văn phòng Đảng ủy
+                  - generic: Đảng ủy Học viện Công nghệ Bưu chính Viễn thông và đơn vị trực thuộc
+              - button:
+                - generic: Toggle Sidebar
+            - button
+      - main:
+        - generic:
+          - generic:
+            - button:
+              - generic: Toggle Sidebar
+            - generic: Đảng ủy Học viện Công nghệ Bưu chính Viễn thông
+          - generic:
+            - button
+            - button
+            - button:
+              - generic: "N"
+              - generic:
+                - generic: NGUYỄN NGỌC DUY
+                - generic: Chánh văn phòng Đảng ủy
+        - main:
+          - main:
+            - navigation:
+              - list:
+                - listitem:
+                  - link:
+                    - /url: /
+                    - text: Trang chủ
+                - listitem [aria-hidden]
+                - listitem:
+                  - link [disabled]: Hồ sơ Đảng viên
+            - generic:
+              - generic:
+                - generic:
+                  - heading [level=1]: Quản lý hồ sơ Đảng viên
+                  - paragraph: Quản lý, tra cứu và cập nhật thông tin Đảng viên trong phạm vi được phân quyền.
+              - generic:
+                - generic:
+                  - button: Làm mới
+                  - button: Thêm Đảng viên
+                  - button: Nhập dữ liệu
+                  - button: Xuất dữ liệu
+            - generic:
+              - generic:
+                - generic:
+                  - generic:
+                    - paragraph: Tổng số Đảng viên
+                    - paragraph: "179"
+              - generic:
+                - generic:
+                  - generic:
+                    - paragraph: Đảng viên chính thức
+                    - paragraph: "178"
+              - generic:
+                - generic:
+                  - generic:
+                    - paragraph: Đảng viên dự bị
+                    - paragraph: "1"
+              - generic:
+                - generic:
+                  - generic:
+                    - paragraph: Đảng viên đang sinh hoạt
+                    - paragraph: "179"
+            - generic:
+              - generic:
+                - generic:
+                  - generic:
+                    - textbox:
+                      - /placeholder: Tìm họ tên, mã hồ sơ hoặc số CCCD
+                  - combobox:
+                    - generic: Tất cả Chi bộ
+                  - combobox:
+                    - generic: Tất cả Tổ
+                  - combobox:
+                    - generic: Tất cả trạng thái
+                - generic:
+                  - generic:
+                    - table:
+                      - rowgroup:
+                        - row:
+                          - columnheader: STT
+                          - columnheader:
+                            - checkbox
+                          - columnheader: Mã hồ sơ
+                          - columnheader: Họ và tên
+                          - columnheader: Ngày sinh
+                          - columnheader: Số CCCD
+                          - columnheader: Chi bộ
+                          - columnheader: Tổ
+                          - columnheader: Trạng thái Đảng viên
+                          - columnheader: Ngày vào Đảng
+                          - columnheader: Tài khoản
+                          - columnheader: Thao tác
+                      - rowgroup:
+                        - row:
+                          - cell: "1"
+                          - cell:
+                            - checkbox
+                          - cell: DV0160
+                          - cell: BÙI KIM THÀNH CHUNG
+                          - cell: 19/4/2007
+                          - cell: "033207009963"
+                          - cell: Chi bộ Phòng Chính Trị và Công Tác Sinh Viên
+                          - cell: —
+                          - cell:
+                            - generic: Chính thức
+                          - cell: 5/6/2025
+                          - cell: Đã liên kết
+                          - cell:
+                            - button [expanded]
+                        - row:
+                          - cell: "2"
+                          - cell:
+                            - checkbox
+                          - cell: DV0092
+                          - cell: BÙI NGỌC TRUNG
+                          - cell: 21/4/2008
+                          - cell: "025208010624"
+                          - cell: Chi bộ Phòng Chính Trị và Công Tác Sinh Viên
+                          - cell: —
+                          - cell:
+                            - generic: Chính thức
+                          - cell: 19/5/2026
+                          - cell: Đã liên kết
+                          - cell:
+                            - button
+                        - row:
+                          - cell: "3"
+                          - cell:
+                            - checkbox
+                          - cell: DV0093
+                          - cell: BÙI PHẠM HOÀNG LONG
+                          - cell: 11/4/2008
+                          - cell: "025208007471"
+                          - cell: Chi bộ Phòng Chính Trị và Công Tác Sinh Viên
+                          - cell: —
+                          - cell:
+                            - generic: Chính thức
+                          - cell: 19/5/2026
+                          - cell: Đã liên kết
+                          - cell:
+                            - button
+                        - row:
+                          - cell: "4"
+                          - cell:
+                            - checkbox
+                          - cell: DV0016
+                          - cell: BÙI THÁI GIANG
+                          - cell: 1/5/2007
+                          - cell: "024207013356"
+                          - cell: Chi bộ Phòng Chính Trị và Công Tác Sinh Viên
+                          - cell: —
+                          - cell:
+                            - generic: Chính thức
+                          - cell: 30/6/2025
+                          - cell: Đã liên kết
+                          - cell:
+                            - button
+                        - row:
+                          - cell: "5"
+                          - cell:
+                            - checkbox
+                          - cell: DV0030
+                          - cell: CAO QUANG PHÚC
+                          - cell: 10/4/2005
+                          - cell: "031205001466"
+                          - cell: Chi bộ Phòng Chính Trị và Công Tác Sinh Viên
+                          - cell: —
+                          - cell:
+                            - generic: Chính thức
+                          - cell: 29/5/2023
+                          - cell: Đã liên kết
+                          - cell:
+                            - button
+                        - row:
+                          - cell: "6"
+                          - cell:
+                            - checkbox
+                          - cell: DV0073
+                          - cell: CHU MINH QUÂN
+                          - cell: 17/1/2006
+                          - cell: "040206017884"
+                          - cell: Chi bộ Phòng Chính Trị và Công Tác Sinh Viên
+                          - cell: —
+                          - cell:
+                            - generic: Chính thức
+                          - cell: 22/6/2024
+                          - cell: Đã liên kết
+                          - cell:
+                            - button
+                        - row:
+                          - cell: "7"
+                          - cell:
+                            - checkbox
+                          - cell: DV0147
+                          - cell: CHU THANH THẢO
+                          - cell: 4/4/2007
+                          - cell: "001307049717"
+                          - cell: Chi bộ Phòng Chính Trị và Công Tác Sinh Viên
+                          - cell: —
+                          - cell:
+                            - generic: Chính thức
+                          - cell: 7/5/2025
+                          - cell: Đã liên kết
+                          - cell:
+                            - button
+                        - row:
+                          - cell: "8"
+                          - cell:
+                            - checkbox
+                          - cell: DV0066
+                          - cell: CÔNG THỊ THÙY DUNG
+                          - cell: 17/4/2007
+                          - cell: "038307011575"
+                          - cell: Chi bộ Phòng Chính Trị và Công Tác Sinh Viên
+                          - cell: —
+                          - cell:
+                            - generic: Chính thức
+                          - cell: 23/5/2025
+                          - cell: Đã liên kết
+                          - cell:
+                            - button
+                        - row:
+                          - cell: "9"
+                          - cell:
+                            - checkbox
+                          - cell: DV0137
+                          - cell: DƯƠNG HẢI ĐĂNG
+                          - cell: 1/1/2008
+                          - cell: "024208009757"
+                          - cell: Chi bộ Phòng Chính Trị và Công Tác Sinh Viên
+                          - cell: —
+                          - cell:
+                            - generic: Chính thức
+                          - cell: 9/3/2026
+                          - cell: Đã liên kết
+                          - cell:
+                            - button
+                        - row:
+                          - cell: "10"
+                          - cell:
+                            - checkbox
+                          - cell: DV0136
+                          - cell: GIÁP THÀNH CAO
+                          - cell: 2/4/2007
+                          - cell: "024207003835"
+                          - cell: Chi bộ Phòng Chính Trị và Công Tác Sinh Viên
+                          - cell: —
+                          - cell:
+                            - generic: Chính thức
+                          - cell: 9/6/2025
+                          - cell: Đã liên kết
+                          - cell:
+                            - button
+                - generic:
+                  - generic:
+                    - generic: Tổng số 179 kết quả
+                    - generic:
+                      - generic: Số dòng mỗi trang
+                      - combobox:
+                        - generic: "10"
+                  - generic:
+                    - button [disabled]: Trang trước
+                    - generic: Trang 1 / 18
+                    - button: Trang sau
+    - region "Notifications alt+T"
+  - menu "Thao tác với BÙI KIM THÀNH CHUNG" [active] [ref=f3e424]:
+    - menuitem "Xem chi tiết" [ref=f3e425]
+    - menuitem "Chỉnh sửa hồ sơ" [ref=f3e426]
+    - menuitem "Xóa hồ sơ" [ref=f3e427]

@@ -1,15 +1,15 @@
 import { NestFactory } from '@nestjs/core'
 import { UngDungModule } from '../app.module'
 import { DichVuPrisma } from '../infrastructure/database/prisma.service'
-import { permissionCatalog, permissionMetadata } from '../modules/phan-quyen'
+import { danhMucQuyen, sieuDuLieuQuyen } from '../modules/phan-quyen'
 
 async function main() {
   const app = await NestFactory.createApplicationContext(UngDungModule, { logger: false })
   try {
     const prisma = app.get(DichVuPrisma)
     await prisma.$transaction(async (tx) => {
-      for (const maDinhDanh of permissionCatalog) {
-        const metadata = permissionMetadata[maDinhDanh]
+      for (const maDinhDanh of danhMucQuyen) {
+        const metadata = sieuDuLieuQuyen[maDinhDanh]
         await tx.quyen.upsert({
           where: { maDinhDanh },
           create: { maDinhDanh, ten: metadata.ten, moTa: metadata.moTa },
@@ -17,7 +17,7 @@ async function main() {
         })
       }
     })
-    process.stdout.write(`Đã đồng bộ metadata cho ${permissionCatalog.length} Permission hệ thống.\n`)
+    process.stdout.write(`Đã đồng bộ metadata cho ${danhMucQuyen.length} Permission hệ thống.\n`)
   } finally {
     await app.close()
   }

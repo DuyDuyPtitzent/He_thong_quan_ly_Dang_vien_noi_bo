@@ -1,0 +1,1478 @@
+{
+  "modules/xac-thuc/xac-thuc.controller.ts": [
+    {
+      "source": "modules/xac-thuc/xac-thuc.controller.ts:1",
+      "declaration": "import {\n  Body,\n  Controller,\n  Get,\n  Headers,\n  HttpCode,\n  Inject,\n  Patch,\n  Post,\n  Req,\n  Res,\n  UseGuards,\n} from '@nestjs/common'"
+    },
+    {
+      "source": "modules/xac-thuc/xac-thuc.controller.ts:14",
+      "declaration": "import type { Request, Response } from 'express'"
+    },
+    {
+      "source": "modules/xac-thuc/xac-thuc.controller.ts:15",
+      "declaration": "import { CapNhatThongTinTaiKhoanCuaToiDto, ChonPhanCongDangHoatDongDto, DangNhapDto, DoiMatKhauDto } from './xac-thuc.dto'"
+    },
+    {
+      "source": "modules/xac-thuc/xac-thuc.controller.ts:16",
+      "declaration": "import { XacThucGuard } from './xac-thuc.guard'"
+    },
+    {
+      "source": "modules/xac-thuc/xac-thuc.controller.ts:17",
+      "declaration": "import { XacThucService, type ThongTinYeuCau } from './xac-thuc.service'"
+    },
+    {
+      "source": "modules/xac-thuc/xac-thuc.controller.ts:18",
+      "declaration": "import type { YeuCauDaXacThuc } from './xac-thuc.types'"
+    }
+  ],
+  "modules/xac-thuc/xac-thuc.service.ts": [
+    {
+      "source": "modules/xac-thuc/xac-thuc.service.ts:1",
+      "declaration": "import {\n  ForbiddenException,\n  ConflictException,\n  Inject,\n  Injectable,\n  NotFoundException,\n  UnauthorizedException,\n} from '@nestjs/common'"
+    },
+    {
+      "source": "modules/xac-thuc/xac-thuc.service.ts:9",
+      "declaration": "import { ConfigService } from '@nestjs/config'"
+    },
+    {
+      "source": "modules/xac-thuc/xac-thuc.service.ts:10",
+      "declaration": "import { createHash, randomBytes, randomUUID } from 'node:crypto'"
+    },
+    {
+      "source": "modules/xac-thuc/xac-thuc.service.ts:11",
+      "declaration": "import { DichVuPrisma } from '../../infrastructure/database/prisma.service'"
+    },
+    {
+      "source": "modules/xac-thuc/xac-thuc.service.ts:12",
+      "declaration": "import { Prisma } from '../../infrastructure/database/generated/prisma/client'"
+    },
+    {
+      "source": "modules/xac-thuc/xac-thuc.service.ts:13",
+      "declaration": "import { CapNhatThongTinTaiKhoanCuaToiDto, DangNhapDto, DoiMatKhauDto } from './xac-thuc.dto'"
+    },
+    {
+      "source": "modules/xac-thuc/xac-thuc.service.ts:14",
+      "declaration": "import { BamMatKhauService } from './bam-mat-khau'"
+    },
+    {
+      "source": "modules/xac-thuc/xac-thuc.service.ts:16",
+      "declaration": "const tenCookiePhien = 'phien_dang_nhap'"
+    },
+    {
+      "source": "modules/xac-thuc/xac-thuc.service.ts:17",
+      "declaration": "const trangThaiTaiKhoanHoatDong = 'DANG_HOAT_DONG'"
+    },
+    {
+      "source": "modules/xac-thuc/xac-thuc.service.ts:18",
+      "declaration": "const bamGia = `scrypt$16384$8$1$${Buffer.alloc(16).toString('base64url')}$${Buffer.alloc(64).toString('base64url')}`"
+    }
+  ],
+  "modules/xac-thuc/bam-mat-khau.ts": [
+    {
+      "source": "modules/xac-thuc/bam-mat-khau.ts:1",
+      "declaration": "import { Injectable } from '@nestjs/common'"
+    },
+    {
+      "source": "modules/xac-thuc/bam-mat-khau.ts:2",
+      "declaration": "import { randomBytes, scrypt as hamScrypt, timingSafeEqual } from 'node:crypto'"
+    },
+    {
+      "source": "modules/xac-thuc/bam-mat-khau.ts:3",
+      "declaration": "import type { ScryptOptions } from 'node:crypto'"
+    },
+    {
+      "source": "modules/xac-thuc/bam-mat-khau.ts:5",
+      "declaration": "const doDaiKhoa = 64"
+    },
+    {
+      "source": "modules/xac-thuc/bam-mat-khau.ts:6",
+      "declaration": "const thamSoN = 16_384"
+    },
+    {
+      "source": "modules/xac-thuc/bam-mat-khau.ts:7",
+      "declaration": "const thamSoR = 8"
+    },
+    {
+      "source": "modules/xac-thuc/bam-mat-khau.ts:8",
+      "declaration": "const thamSoP = 1"
+    }
+  ],
+  "modules/phan-quyen/quan-tri-phan-quyen.controller.ts": [
+    {
+      "source": "modules/phan-quyen/quan-tri-phan-quyen.controller.ts:1",
+      "declaration": "import { Body, Controller, Delete, Get, Inject, Param, Patch, Post, Query, Req, UseGuards } from '@nestjs/common'"
+    },
+    {
+      "source": "modules/phan-quyen/quan-tri-phan-quyen.controller.ts:2",
+      "declaration": "import type { YeuCauDaXacThuc } from '../xac-thuc'"
+    },
+    {
+      "source": "modules/phan-quyen/quan-tri-phan-quyen.controller.ts:3",
+      "declaration": "import { XacThucGuard } from '../xac-thuc'"
+    },
+    {
+      "source": "modules/phan-quyen/quan-tri-phan-quyen.controller.ts:4",
+      "declaration": "import { CapNhatQuyenVaiTroDto, LocPhanCongVaiTroDto, SuaPhanCongVaiTroDto, SuaVaiTroDto, TaoPhanCongVaiTroDto, TaoVaiTroDto, ThuHoiPhanCongVaiTroDto, TimTaiKhoanPhanQuyenDto } from './quan-tri-phan-quyen.dto'"
+    },
+    {
+      "source": "modules/phan-quyen/quan-tri-phan-quyen.controller.ts:5",
+      "declaration": "import { QuanTriPhanQuyenService } from './quan-tri-phan-quyen.service'"
+    }
+  ],
+  "modules/phan-quyen/quan-tri-phan-quyen.service.ts": [
+    {
+      "source": "modules/phan-quyen/quan-tri-phan-quyen.service.ts:1",
+      "declaration": "import { ConflictException, ForbiddenException, Inject, Injectable, NotFoundException } from '@nestjs/common'"
+    },
+    {
+      "source": "modules/phan-quyen/quan-tri-phan-quyen.service.ts:2",
+      "declaration": "import { randomUUID } from 'node:crypto'"
+    },
+    {
+      "source": "modules/phan-quyen/quan-tri-phan-quyen.service.ts:3",
+      "declaration": "import { Prisma } from '../../infrastructure/database/generated/prisma/client'"
+    },
+    {
+      "source": "modules/phan-quyen/quan-tri-phan-quyen.service.ts:4",
+      "declaration": "import { DichVuPrisma } from '../../infrastructure/database/prisma.service'"
+    },
+    {
+      "source": "modules/phan-quyen/quan-tri-phan-quyen.service.ts:5",
+      "declaration": "import type { TaiKhoanDaXacThuc } from '../xac-thuc'"
+    },
+    {
+      "source": "modules/phan-quyen/quan-tri-phan-quyen.service.ts:6",
+      "declaration": "import { PhanQuyenService } from './phan-quyen.service'"
+    },
+    {
+      "source": "modules/phan-quyen/quan-tri-phan-quyen.service.ts:7",
+      "declaration": "import { maVaiTroQuanTriHeThong } from './chinh-sach-quan-tri-he-thong'"
+    },
+    {
+      "source": "modules/phan-quyen/quan-tri-phan-quyen.service.ts:8",
+      "declaration": "import { CapNhatQuyenVaiTroDto, SuaPhanCongVaiTroDto, SuaVaiTroDto, TaoPhanCongVaiTroDto, TaoVaiTroDto, TimTaiKhoanPhanQuyenDto } from './quan-tri-phan-quyen.dto'"
+    },
+    {
+      "source": "modules/phan-quyen/quan-tri-phan-quyen.service.ts:9",
+      "declaration": "import { sieuDuLieuQuyen } from './danh-muc-quyen'"
+    },
+    {
+      "source": "modules/phan-quyen/quan-tri-phan-quyen.service.ts:11",
+      "declaration": "const active = 'DANG_HOAT_DONG'"
+    },
+    {
+      "source": "modules/phan-quyen/quan-tri-phan-quyen.service.ts:12",
+      "declaration": "const forbidden = () => new ForbiddenException({ maLoi: 'KHONG_DU_THAM_QUYEN_CAP_QUYEN', thongBao: 'Không được cấp quyền hoặc phạm vi vượt thẩm quyền.' })"
+    }
+  ],
+  "modules/phan-quyen/phan-quyen.service.ts": [
+    {
+      "source": "modules/phan-quyen/phan-quyen.service.ts:1",
+      "declaration": "import { ForbiddenException, Inject, Injectable } from '@nestjs/common'"
+    },
+    {
+      "source": "modules/phan-quyen/phan-quyen.service.ts:2",
+      "declaration": "import { DichVuPrisma } from '../../infrastructure/database/prisma.service'"
+    },
+    {
+      "source": "modules/phan-quyen/phan-quyen.service.ts:3",
+      "declaration": "import type { YeuCauPhamVi } from './phan-quyen.types'"
+    },
+    {
+      "source": "modules/phan-quyen/phan-quyen.service.ts:4",
+      "declaration": "import { maVaiTroQuanTriHeThong } from './chinh-sach-quan-tri-he-thong'"
+    },
+    {
+      "source": "modules/phan-quyen/phan-quyen.service.ts:6",
+      "declaration": "const trangThaiHoatDong = 'DANG_HOAT_DONG'"
+    },
+    {
+      "source": "modules/phan-quyen/phan-quyen.service.ts:7",
+      "declaration": "const phamViDanhMucDungChung = new Set(['CAY_DON_VI', 'DON_VI_CHI_DINH', 'TOAN_HE_THONG'])"
+    }
+  ],
+  "modules/to-chuc/to-chuc.controller.ts": [
+    {
+      "source": "modules/to-chuc/to-chuc.controller.ts:1",
+      "declaration": "import { Body, Controller, Delete, Get, Inject, Param, Patch, Post, Query, Req, UseGuards } from '@nestjs/common'"
+    },
+    {
+      "source": "modules/to-chuc/to-chuc.controller.ts:2",
+      "declaration": "import { XacThucGuard } from '../xac-thuc'"
+    },
+    {
+      "source": "modules/to-chuc/to-chuc.controller.ts:3",
+      "declaration": "import { RequirePermission } from '../phan-quyen'"
+    },
+    {
+      "source": "modules/to-chuc/to-chuc.controller.ts:4",
+      "declaration": "import type { YeuCauDaXacThuc } from '../xac-thuc'"
+    },
+    {
+      "source": "modules/to-chuc/to-chuc.controller.ts:5",
+      "declaration": "import { CapNhatTrangThaiDonViDto, CayDonViDto, DanhSachDonViDto, DoiQuanHeChaDto, DoiTenDonViDto, SuaDonViDto, TaoDonViDto } from './to-chuc.dto'"
+    },
+    {
+      "source": "modules/to-chuc/to-chuc.controller.ts:6",
+      "declaration": "import { ToChucService } from './to-chuc.service'"
+    }
+  ],
+  "modules/to-chuc/to-chuc.service.ts": [
+    {
+      "source": "modules/to-chuc/to-chuc.service.ts:1",
+      "declaration": "import {\n  ConflictException, ForbiddenException, Inject, Injectable, NotFoundException,\n} from '@nestjs/common'"
+    },
+    {
+      "source": "modules/to-chuc/to-chuc.service.ts:4",
+      "declaration": "import { randomUUID } from 'node:crypto'"
+    },
+    {
+      "source": "modules/to-chuc/to-chuc.service.ts:5",
+      "declaration": "import { Prisma } from '../../infrastructure/database/generated/prisma/client'"
+    },
+    {
+      "source": "modules/to-chuc/to-chuc.service.ts:6",
+      "declaration": "import { DichVuPrisma } from '../../infrastructure/database/prisma.service'"
+    },
+    {
+      "source": "modules/to-chuc/to-chuc.service.ts:7",
+      "declaration": "import { PhanQuyenService } from '../phan-quyen'"
+    },
+    {
+      "source": "modules/to-chuc/to-chuc.service.ts:8",
+      "declaration": "import type { TaiKhoanDaXacThuc } from '../xac-thuc'"
+    },
+    {
+      "source": "modules/to-chuc/to-chuc.service.ts:9",
+      "declaration": "import { CapNhatTrangThaiDonViDto, DoiQuanHeChaDto, DoiTenDonViDto, DanhSachDonViDto, SuaDonViDto, TaoDonViDto, trangThaiDonViHopLe } from './to-chuc.dto'"
+    },
+    {
+      "source": "modules/to-chuc/to-chuc.service.ts:11",
+      "declaration": "const cacQuyen = {\n  read: 'TO_CHUC_XEM', create: 'TO_CHUC_TAO', edit: 'TO_CHUC_SUA_THONG_TIN',\n  editType: 'TO_CHUC_SUA_LOAI', changeParent: 'TO_CHUC_DOI_DON_VI_CHA',\n  history: 'TO_CHUC_XEM_LICH_SU', delete: 'TO_CHUC_XOA', changeStatus: 'TO_CHUC_DOI_TRANG_THAI',\n  restore: 'TO_CHUC_KHOI_PHUC',\n} as const"
+    }
+  ],
+  "modules/health/health.controller.ts": [
+    {
+      "source": "modules/health/health.controller.ts:1",
+      "declaration": "import { Controller, Get, Inject, ServiceUnavailableException } from '@nestjs/common'"
+    },
+    {
+      "source": "modules/health/health.controller.ts:2",
+      "declaration": "import { DichVuPrisma } from '../../infrastructure/database/prisma.service'"
+    }
+  ],
+  "infrastructure/database/prisma.service.ts": [
+    {
+      "source": "infrastructure/database/prisma.service.ts:1",
+      "declaration": "import { Inject, Injectable, OnModuleDestroy } from '@nestjs/common'"
+    },
+    {
+      "source": "infrastructure/database/prisma.service.ts:2",
+      "declaration": "import { ConfigService } from '@nestjs/config'"
+    },
+    {
+      "source": "infrastructure/database/prisma.service.ts:3",
+      "declaration": "import { PrismaPg } from '@prisma/adapter-pg'"
+    },
+    {
+      "source": "infrastructure/database/prisma.service.ts:4",
+      "declaration": "import { PrismaClient } from './generated/prisma/client'"
+    }
+  ],
+  "modules/tai-khoan/tai-khoan.controller.ts": [
+    {
+      "source": "modules/tai-khoan/tai-khoan.controller.ts:1",
+      "declaration": "import { BadRequestException, Body, Controller, Delete, Get, Headers, Inject, Param, Patch, Post, Query, Req, Res, UploadedFile, UseGuards, UseInterceptors } from '@nestjs/common'"
+    },
+    {
+      "source": "modules/tai-khoan/tai-khoan.controller.ts:2",
+      "declaration": "import { FileInterceptor } from '@nestjs/platform-express'"
+    },
+    {
+      "source": "modules/tai-khoan/tai-khoan.controller.ts:3",
+      "declaration": "import type { Request } from 'express'"
+    },
+    {
+      "source": "modules/tai-khoan/tai-khoan.controller.ts:4",
+      "declaration": "import type { Response } from 'express'"
+    },
+    {
+      "source": "modules/tai-khoan/tai-khoan.controller.ts:5",
+      "declaration": "import type { YeuCauDaXacThuc } from '../xac-thuc'"
+    },
+    {
+      "source": "modules/tai-khoan/tai-khoan.controller.ts:6",
+      "declaration": "import { XacThucGuard } from '../xac-thuc'"
+    },
+    {
+      "source": "modules/tai-khoan/tai-khoan.controller.ts:7",
+      "declaration": "import { DanhSachTaiKhoanDto, DoiTrangThaiTaiKhoanDto, LienKetHoSoDto, SuaTaiKhoanDto, TaoTaiKhoanDto, TimHoSoChuaLienKetDto } from './tai-khoan.dto'"
+    },
+    {
+      "source": "modules/tai-khoan/tai-khoan.controller.ts:8",
+      "declaration": "import { TaiKhoanService } from './tai-khoan.service'"
+    }
+  ],
+  "modules/tai-khoan/tai-khoan.service.ts": [
+    {
+      "source": "modules/tai-khoan/tai-khoan.service.ts:1",
+      "declaration": "import { BadRequestException, ConflictException, ForbiddenException, Inject, Injectable, NotFoundException } from '@nestjs/common'"
+    },
+    {
+      "source": "modules/tai-khoan/tai-khoan.service.ts:2",
+      "declaration": "import ExcelJS from 'exceljs'"
+    },
+    {
+      "source": "modules/tai-khoan/tai-khoan.service.ts:3",
+      "declaration": "import { validate } from 'class-validator'"
+    },
+    {
+      "source": "modules/tai-khoan/tai-khoan.service.ts:4",
+      "declaration": "import { plainToInstance } from 'class-transformer'"
+    },
+    {
+      "source": "modules/tai-khoan/tai-khoan.service.ts:5",
+      "declaration": "import { randomUUID } from 'node:crypto'"
+    },
+    {
+      "source": "modules/tai-khoan/tai-khoan.service.ts:6",
+      "declaration": "import { Prisma } from '../../infrastructure/database/generated/prisma/client'"
+    },
+    {
+      "source": "modules/tai-khoan/tai-khoan.service.ts:7",
+      "declaration": "import { DichVuPrisma } from '../../infrastructure/database/prisma.service'"
+    },
+    {
+      "source": "modules/tai-khoan/tai-khoan.service.ts:8",
+      "declaration": "import { BamMatKhauService } from '../xac-thuc'"
+    },
+    {
+      "source": "modules/tai-khoan/tai-khoan.service.ts:9",
+      "declaration": "import type { TaiKhoanDaXacThuc } from '../xac-thuc'"
+    },
+    {
+      "source": "modules/tai-khoan/tai-khoan.service.ts:10",
+      "declaration": "import { PhanQuyenService } from '../phan-quyen'"
+    },
+    {
+      "source": "modules/tai-khoan/tai-khoan.service.ts:11",
+      "declaration": "import { DataTransferService } from '../data-transfer'"
+    },
+    {
+      "source": "modules/tai-khoan/tai-khoan.service.ts:12",
+      "declaration": "import { demQuanTriVienToanHeThongHopLe, khoaKiemTraQuanTriVienCuoi, maVaiTroQuanTriHeThong } from '../phan-quyen'"
+    },
+    {
+      "source": "modules/tai-khoan/tai-khoan.service.ts:13",
+      "declaration": "import { DanhSachTaiKhoanDto, DoiTrangThaiTaiKhoanDto, LienKetHoSoDto, SuaTaiKhoanDto, TaoTaiKhoanDto, TimHoSoChuaLienKetDto } from './tai-khoan.dto'"
+    },
+    {
+      "source": "modules/tai-khoan/tai-khoan.service.ts:15",
+      "declaration": "const statusValues = ['DANG_HOAT_DONG', 'TAM_KHOA', 'NGUNG_HOAT_DONG'] as const"
+    },
+    {
+      "source": "modules/tai-khoan/tai-khoan.service.ts:16",
+      "declaration": "const nowFilter = (now: Date) => ({ ngayHieuLucTu: { lte: now }, OR: [{ ngayHieuLucDen: null }, { ngayHieuLucDen: { gt: now } }] })"
+    },
+    {
+      "source": "modules/tai-khoan/tai-khoan.service.ts:17",
+      "declaration": "const boLocPhanCongHieuLuc = (now: Date) => ({ ...nowFilter(now), thuHoiLuc: null })"
+    }
+  ],
+  "modules/data-transfer/data-transfer.service.ts": [
+    {
+      "source": "modules/data-transfer/data-transfer.service.ts:1",
+      "declaration": "import { BadRequestException, Injectable } from '@nestjs/common'"
+    },
+    {
+      "source": "modules/data-transfer/data-transfer.service.ts:2",
+      "declaration": "import ExcelJS from 'exceljs'"
+    },
+    {
+      "source": "modules/data-transfer/data-transfer.service.ts:3",
+      "declaration": "import JSZip from 'jszip'"
+    },
+    {
+      "source": "modules/data-transfer/data-transfer.service.ts:5",
+      "declaration": "export const DATA_TRANSFER_VERSION = '1.0'"
+    }
+  ],
+  "modules/phan-quyen/chinh-sach-quan-tri-he-thong.ts": [
+    {
+      "source": "modules/phan-quyen/chinh-sach-quan-tri-he-thong.ts:1",
+      "declaration": "import { ConflictException } from '@nestjs/common'"
+    },
+    {
+      "source": "modules/phan-quyen/chinh-sach-quan-tri-he-thong.ts:2",
+      "declaration": "import type { Prisma } from '../../infrastructure/database/generated/prisma/client'"
+    },
+    {
+      "source": "modules/phan-quyen/chinh-sach-quan-tri-he-thong.ts:3",
+      "declaration": "import { danhMucQuyen, type MaQuyen } from './danh-muc-quyen'"
+    },
+    {
+      "source": "modules/phan-quyen/chinh-sach-quan-tri-he-thong.ts:5",
+      "declaration": "export const maVaiTroQuanTriHeThong = 'QUAN_TRI_VIEN_TOAN_HE_THONG'"
+    },
+    {
+      "source": "modules/phan-quyen/chinh-sach-quan-tri-he-thong.ts:6",
+      "declaration": "export const moTaVaiTroQuanTriHeThong = 'Được cấp toàn bộ Permission trong danh mục hệ thống; thao tác vẫn ghi nhật ký và tuân thủ ràng buộc an toàn.'"
+    },
+    {
+      "source": "modules/phan-quyen/chinh-sach-quan-tri-he-thong.ts:10",
+      "declaration": "export const cacMaQuyenQuanTriHeThongQuanLyThuCong: readonly MaQuyen[] = ['NHAT_KY_XOA']"
+    },
+    {
+      "source": "modules/phan-quyen/chinh-sach-quan-tri-he-thong.ts:11",
+      "declaration": "export const cacMaQuyenQuanTriHeThong: readonly MaQuyen[] = danhMucQuyen.filter(\n  (code) => !cacMaQuyenQuanTriHeThongQuanLyThuCong.includes(code),\n)"
+    }
+  ],
+  "modules/ho-so-dang-vien/ho-so-dang-vien.controller.ts": [
+    {
+      "source": "modules/ho-so-dang-vien/ho-so-dang-vien.controller.ts:1",
+      "declaration": "import { Body, Controller, Delete, Get, Headers, Inject, Param, ParseUUIDPipe, Patch, Post, Query, Req, Res, UploadedFile, UseGuards, UseInterceptors } from '@nestjs/common'"
+    },
+    {
+      "source": "modules/ho-so-dang-vien/ho-so-dang-vien.controller.ts:2",
+      "declaration": "import type { Request, Response } from 'express'"
+    },
+    {
+      "source": "modules/ho-so-dang-vien/ho-so-dang-vien.controller.ts:3",
+      "declaration": "import type { YeuCauDaXacThuc } from '../xac-thuc'"
+    },
+    {
+      "source": "modules/ho-so-dang-vien/ho-so-dang-vien.controller.ts:4",
+      "declaration": "import { XacThucGuard } from '../xac-thuc'"
+    },
+    {
+      "source": "modules/ho-so-dang-vien/ho-so-dang-vien.controller.ts:5",
+      "declaration": "import { RequirePermission } from '../phan-quyen'"
+    },
+    {
+      "source": "modules/ho-so-dang-vien/ho-so-dang-vien.controller.ts:6",
+      "declaration": "import { DanhSachHoSoDto, SuaHoSoDto, TaoChuyenSinhHoatNgoaiDto, TaoDaoTaoDangDto, TaoHoSoDto, TaoTaiLieuHoSoDto } from './ho-so-dang-vien.dto'"
+    },
+    {
+      "source": "modules/ho-so-dang-vien/ho-so-dang-vien.controller.ts:7",
+      "declaration": "import { HoSoDangVienService } from './ho-so-dang-vien.service'"
+    },
+    {
+      "source": "modules/ho-so-dang-vien/ho-so-dang-vien.controller.ts:8",
+      "declaration": "import { TaiLieuHoSoService } from './tai-lieu-ho-so.service'"
+    },
+    {
+      "source": "modules/ho-so-dang-vien/ho-so-dang-vien.controller.ts:9",
+      "declaration": "import { YeuCauCapNhatHoSoService } from './cap-nhat-ho-so.service'"
+    },
+    {
+      "source": "modules/ho-so-dang-vien/ho-so-dang-vien.controller.ts:10",
+      "declaration": "import { DanhSachDotCapNhatDto, DanhSachYeuCauCapNhatDto, GuiYeuCauCapNhatDto, SuaDotCapNhatDto, TaoDotCapNhatDto, TuChoiYeuCauDto } from './cap-nhat-ho-so.dto'"
+    },
+    {
+      "source": "modules/ho-so-dang-vien/ho-so-dang-vien.controller.ts:11",
+      "declaration": "import { FileInterceptor } from '@nestjs/platform-express'"
+    }
+  ],
+  "modules/ho-so-dang-vien/ho-so-dang-vien.service.ts": [
+    {
+      "source": "modules/ho-so-dang-vien/ho-so-dang-vien.service.ts:1",
+      "declaration": "import { cacTruongNhapHoSo, tieuDeCotNhap, cacTruongNhapBatBuoc } from './cot-nhap-ho-so'"
+    },
+    {
+      "source": "modules/ho-so-dang-vien/ho-so-dang-vien.service.ts:2",
+      "declaration": "import { BadRequestException, ConflictException, ForbiddenException, HttpException, HttpStatus, Inject, Injectable, NotFoundException } from '@nestjs/common'"
+    },
+    {
+      "source": "modules/ho-so-dang-vien/ho-so-dang-vien.service.ts:3",
+      "declaration": "import { randomBytes, randomUUID } from 'node:crypto'"
+    },
+    {
+      "source": "modules/ho-so-dang-vien/ho-so-dang-vien.service.ts:4",
+      "declaration": "import ExcelJS from 'exceljs'"
+    },
+    {
+      "source": "modules/ho-so-dang-vien/ho-so-dang-vien.service.ts:5",
+      "declaration": "import { plainToInstance } from 'class-transformer'"
+    },
+    {
+      "source": "modules/ho-so-dang-vien/ho-so-dang-vien.service.ts:6",
+      "declaration": "import { validate } from 'class-validator'"
+    },
+    {
+      "source": "modules/ho-so-dang-vien/ho-so-dang-vien.service.ts:7",
+      "declaration": "import { Prisma } from '../../infrastructure/database/generated/prisma/client'"
+    },
+    {
+      "source": "modules/ho-so-dang-vien/ho-so-dang-vien.service.ts:8",
+      "declaration": "import { DichVuPrisma } from '../../infrastructure/database/prisma.service'"
+    },
+    {
+      "source": "modules/ho-so-dang-vien/ho-so-dang-vien.service.ts:9",
+      "declaration": "import { BamMatKhauService } from '../xac-thuc'"
+    },
+    {
+      "source": "modules/ho-so-dang-vien/ho-so-dang-vien.service.ts:10",
+      "declaration": "import type { TaiKhoanDaXacThuc } from '../xac-thuc'"
+    },
+    {
+      "source": "modules/ho-so-dang-vien/ho-so-dang-vien.service.ts:11",
+      "declaration": "import { PhanQuyenService } from '../phan-quyen'"
+    },
+    {
+      "source": "modules/ho-so-dang-vien/ho-so-dang-vien.service.ts:12",
+      "declaration": "import { demQuanTriVienToanHeThongHopLe, khoaKiemTraQuanTriVienCuoi, maVaiTroQuanTriHeThong } from '../phan-quyen'"
+    },
+    {
+      "source": "modules/ho-so-dang-vien/ho-so-dang-vien.service.ts:13",
+      "declaration": "import { DanhSachHoSoDto, SuaHoSoDto, TaoChuyenSinhHoatNgoaiDto, TaoDaoTaoDangDto, TaoHoSoDto } from './ho-so-dang-vien.dto'"
+    },
+    {
+      "source": "modules/ho-so-dang-vien/ho-so-dang-vien.service.ts:14",
+      "declaration": "import { DataTransferService } from '../data-transfer'"
+    },
+    {
+      "source": "modules/ho-so-dang-vien/ho-so-dang-vien.service.ts:15",
+      "declaration": "import { thongBaoLoiNhapHoSo, chuanHoaNgayExcel, chuanHoaTrangThaiDangVien } from './chuan-hoa-nhap-ho-so'"
+    },
+    {
+      "source": "modules/ho-so-dang-vien/ho-so-dang-vien.service.ts:17",
+      "declaration": "const hieuLuc = (now: Date) => ({ ngayHieuLucTu: { lte: now }, OR: [{ ngayHieuLucDen: null }, { ngayHieuLucDen: { gt: now } }] })"
+    },
+    {
+      "source": "modules/ho-so-dang-vien/ho-so-dang-vien.service.ts:18",
+      "declaration": "const uuidPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i"
+    },
+    {
+      "source": "modules/ho-so-dang-vien/ho-so-dang-vien.service.ts:19",
+      "declaration": "const dateOnly = (value?: string) => value ? new Date(`${value.slice(0, 10)}T00:00:00.000Z`) : undefined"
+    }
+  ],
+  "modules/ho-so-dang-vien/chuan-hoa-nhap-ho-so.ts": [
+    {
+      "source": "modules/ho-so-dang-vien/chuan-hoa-nhap-ho-so.ts:1",
+      "declaration": "const normalizeLabel = (value: string) => value.normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').replace(/đ/gi, 'd').replace(/\\s+/g, ' ').trim().toLocaleLowerCase('vi-VN')"
+    },
+    {
+      "source": "modules/ho-so-dang-vien/chuan-hoa-nhap-ho-so.ts:3",
+      "declaration": "const nhanTrangThaiDangVien: Record<string, string> = {\n  'du bi': 'DU_BI',\n  'chinh thuc': 'CHINH_THUC',\n  'da ra khoi dang': 'DA_RA_KHOI_DANG',\n  'tu tran': 'TU_TRAN',\n}"
+    }
+  ],
+  "modules/ho-so-dang-vien/cap-nhat-ho-so.service.ts": [
+    {
+      "source": "modules/ho-so-dang-vien/cap-nhat-ho-so.service.ts:1",
+      "declaration": "import { chuanHoaThayDoiHoSo, cacTruongDiaChiCapNhat } from './chuan-hoa-yeu-cau-cap-nhat'"
+    },
+    {
+      "source": "modules/ho-so-dang-vien/cap-nhat-ho-so.service.ts:2",
+      "declaration": "import { BadRequestException, ConflictException, ForbiddenException, Inject, Injectable, NotFoundException } from '@nestjs/common'"
+    },
+    {
+      "source": "modules/ho-so-dang-vien/cap-nhat-ho-so.service.ts:3",
+      "declaration": "import { ConfigService } from '@nestjs/config'"
+    },
+    {
+      "source": "modules/ho-so-dang-vien/cap-nhat-ho-so.service.ts:4",
+      "declaration": "import { randomUUID } from 'node:crypto'"
+    },
+    {
+      "source": "modules/ho-so-dang-vien/cap-nhat-ho-so.service.ts:5",
+      "declaration": "import { copyFile, mkdir, readFile, rm, writeFile } from 'node:fs/promises'"
+    },
+    {
+      "source": "modules/ho-so-dang-vien/cap-nhat-ho-so.service.ts:6",
+      "declaration": "import { basename, extname, isAbsolute, join, resolve } from 'node:path'"
+    },
+    {
+      "source": "modules/ho-so-dang-vien/cap-nhat-ho-so.service.ts:7",
+      "declaration": "import { Prisma } from '../../infrastructure/database/generated/prisma/client'"
+    },
+    {
+      "source": "modules/ho-so-dang-vien/cap-nhat-ho-so.service.ts:8",
+      "declaration": "import { DichVuPrisma } from '../../infrastructure/database/prisma.service'"
+    },
+    {
+      "source": "modules/ho-so-dang-vien/cap-nhat-ho-so.service.ts:9",
+      "declaration": "import type { TaiKhoanDaXacThuc } from '../xac-thuc'"
+    },
+    {
+      "source": "modules/ho-so-dang-vien/cap-nhat-ho-so.service.ts:10",
+      "declaration": "import { PhanQuyenService } from '../phan-quyen'"
+    },
+    {
+      "source": "modules/ho-so-dang-vien/cap-nhat-ho-so.service.ts:11",
+      "declaration": "import { cacTruongHoSoDuocSua, type DanhSachYeuCauCapNhatDto, type GuiYeuCauCapNhatDto, type SuaDotCapNhatDto, type TaoDotCapNhatDto, type TuChoiYeuCauDto } from './cap-nhat-ho-so.dto'"
+    },
+    {
+      "source": "modules/ho-so-dang-vien/cap-nhat-ho-so.service.ts:12",
+      "declaration": "import { lamSachHtmlLyDoTuChoi } from './lam-sach-van-ban-giau-dinh-dang'"
+    },
+    {
+      "source": "modules/ho-so-dang-vien/cap-nhat-ho-so.service.ts:14",
+      "declaration": "const quyen = {\n  open: 'HO_SO_CA_NHAN_MO_DOT_CAP_NHAT', submit: 'HO_SO_CA_NHAN_TU_CAP_NHAT',\n  list: 'HO_SO_CA_NHAN_XEM_YEU_CAU_CAP_NHAT', decide: 'HO_SO_CA_NHAN_DUYET_CAP_NHAT',\n} as const"
+    },
+    {
+      "source": "modules/ho-so-dang-vien/cap-nhat-ho-so.service.ts:18",
+      "declaration": "const personalFieldMap = {\n  'thongTinCaNhan.ngaySinh': 'ngaySinh', 'thongTinCaNhan.gioiTinh': 'gioiTinh',\n  'thongTinCaNhan.soCccd': 'soCccd', 'thongTinCaNhan.ngayCapCccd': 'ngayCapCccd',\n  'thongTinCaNhan.noiCapCccd': 'noiCapCccd', 'thongTinCaNhan.quocTich': 'quocTich',\n  'thongTinCaNhan.danToc': 'danToc', 'thongTinCaNhan.tonGiao': 'tonGiao',\n  'thongTinCaNhan.soDienThoai': 'soDienThoai', 'thongTinCaNhan.soDienThoaiBoNguoiNuoiDuong': 'soDienThoaiBoNguoiNuoiDuong',\n  'thongTinCaNhan.soDienThoaiMeNguoiNuoiDuong': 'soDienThoaiMeNguoiNuoiDuong', 'thongTinCaNhan.emailLienHe': 'emailLienHe',\n} as const"
+    }
+  ],
+  "modules/ho-so-dang-vien/lam-sach-van-ban-giau-dinh-dang.ts": [
+    {
+      "source": "modules/ho-so-dang-vien/lam-sach-van-ban-giau-dinh-dang.ts:1",
+      "declaration": "import sanitizeHtml from 'sanitize-html'"
+    },
+    {
+      "source": "modules/ho-so-dang-vien/lam-sach-van-ban-giau-dinh-dang.ts:3",
+      "declaration": "const sanitizeOptions: sanitizeHtml.IOptions = {\n  allowedTags: [\n    'a', 'b', 'blockquote', 'br', 'div', 'em', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6',\n    'hr', 'i', 'li', 'ol', 'p', 's', 'span', 'strong', 'sub', 'sup', 'table', 'tbody',\n    'td', 'tfoot', 'th', 'thead', 'tr', 'u', 'ul',\n  ],\n  allowedAttributes: {\n    a: ['href', 'title', 'target', 'rel'],\n    p: ['style'], div: ['style'], span: ['style'], blockquote: ['style'],\n    h1: ['style'], h2: ['style'], h3: ['style'], h4: ['style'], h5: ['style'], h6: ['style'],\n    ul: ['style'], ol: ['style'], li: ['style'],\n    table: ['style', 'border', 'cellpadding', 'cellspacing', 'width'],\n    td: ['colspan', 'rowspan', 'style', 'width', 'align'],\n    th: ['colspan', 'rowspan', 'scope', 'style', 'width', 'align'],\n  },\n  allowedStyles: {\n    '*': {\n      color: [/^#[0-9a-f]{3,8}$/i, /^rgba?\\([\\d\\s.,%]+\\)$/i, /^hsla?\\([\\d\\s.,%deg]+\\)$/i],\n      'background-color': [/^#[0-9a-f]{3,8}$/i, /^rgba?\\([\\d\\s.,%]+\\)$/i, /^hsla?\\([\\d\\s.,%deg]+\\)$/i],\n      'font-size': [/^\\d+(?:\\.\\d+)?(?:pt|px|em|rem|%)$/i],\n      'font-family': [/^[\\w\\s,'\"-]{1,80}$/],\n      'text-align': [/^(?:left|right|center|justify)$/i],\n      'text-decoration': [/^(?:underline|line-through|none)$/i],\n      'font-weight': [/^(?:bold|normal|[1-9]00)$/i],\n      'font-style': [/^(?:italic|normal)$/i],\n      'margin-left': [/^\\d+(?:\\.\\d+)?(?:pt|px|em|rem)$/i],\n    },\n  },\n  allowedSchemes: ['http', 'https', 'mailto'],\n  allowProtocolRelative: false,\n  transformTags: { a: sanitizeHtml.simpleTransform('a', { rel: 'noopener noreferrer' }) },\n}"
+    }
+  ],
+  "modules/ho-so-dang-vien/chuan-hoa-yeu-cau-cap-nhat.ts": [
+    {
+      "source": "modules/ho-so-dang-vien/chuan-hoa-yeu-cau-cap-nhat.ts:1",
+      "declaration": "import { BadRequestException } from \"@nestjs/common\";"
+    },
+    {
+      "source": "modules/ho-so-dang-vien/chuan-hoa-yeu-cau-cap-nhat.ts:2",
+      "declaration": "import { cacTruongHoSoDuocSua } from \"./cap-nhat-ho-so.dto\";"
+    },
+    {
+      "source": "modules/ho-so-dang-vien/chuan-hoa-yeu-cau-cap-nhat.ts:4",
+      "declaration": "export const cacTruongDiaChiCapNhat = [\n  \"phanLoaiNoiSinh\",\n  \"quocGia\",\n  \"tinhThanhPho\",\n  \"quanHuyen\",\n  \"xaPhuong\",\n  \"diaChiChiTiet\",\n] as const;"
+    },
+    {
+      "source": "modules/ho-so-dang-vien/chuan-hoa-yeu-cau-cap-nhat.ts:13",
+      "declaration": "const loiDuLieu = (message: string) =>\n  new BadRequestException({ maLoi: \"DU_LIEU_KHONG_HOP_LE\", thongBao: message });"
+    }
+  ],
+  "modules/ho-so-dang-vien/tai-lieu-ho-so.service.ts": [
+    {
+      "source": "modules/ho-so-dang-vien/tai-lieu-ho-so.service.ts:1",
+      "declaration": "import { BadRequestException, Inject, Injectable, NotFoundException } from '@nestjs/common'"
+    },
+    {
+      "source": "modules/ho-so-dang-vien/tai-lieu-ho-so.service.ts:2",
+      "declaration": "import { randomUUID } from 'node:crypto'"
+    },
+    {
+      "source": "modules/ho-so-dang-vien/tai-lieu-ho-so.service.ts:3",
+      "declaration": "import { basename } from 'node:path'"
+    },
+    {
+      "source": "modules/ho-so-dang-vien/tai-lieu-ho-so.service.ts:4",
+      "declaration": "import { Prisma } from '../../infrastructure/database/generated/prisma/client'"
+    },
+    {
+      "source": "modules/ho-so-dang-vien/tai-lieu-ho-so.service.ts:5",
+      "declaration": "import { DichVuPrisma } from '../../infrastructure/database/prisma.service'"
+    },
+    {
+      "source": "modules/ho-so-dang-vien/tai-lieu-ho-so.service.ts:6",
+      "declaration": "import type { TaiKhoanDaXacThuc } from '../xac-thuc'"
+    },
+    {
+      "source": "modules/ho-so-dang-vien/tai-lieu-ho-so.service.ts:7",
+      "declaration": "import { PhanQuyenService } from '../phan-quyen'"
+    },
+    {
+      "source": "modules/ho-so-dang-vien/tai-lieu-ho-so.service.ts:8",
+      "declaration": "import { PrivateFileStorageService } from '../../common/private-storage'"
+    },
+    {
+      "source": "modules/ho-so-dang-vien/tai-lieu-ho-so.service.ts:9",
+      "declaration": "import type { TaoTaiLieuHoSoDto } from './ho-so-dang-vien.dto'"
+    },
+    {
+      "source": "modules/ho-so-dang-vien/tai-lieu-ho-so.service.ts:11",
+      "declaration": "const MAX_BYTES = 10 * 1024 * 1024"
+    },
+    {
+      "source": "modules/ho-so-dang-vien/tai-lieu-ho-so.service.ts:12",
+      "declaration": "const MIME_EXT: Record<string, string> = { 'application/pdf': '.pdf', 'image/jpeg': '.jpg', 'image/png': '.png' }"
+    },
+    {
+      "source": "modules/ho-so-dang-vien/tai-lieu-ho-so.service.ts:13",
+      "declaration": "const allowedTypes = new Set(['ANH_CCCD_VNEID', 'QUYET_DINH_KET_NAP', 'GIAY_CHUNG_NHAN_DANG_VIEN_MOI'])"
+    },
+    {
+      "source": "modules/ho-so-dang-vien/tai-lieu-ho-so.service.ts:14",
+      "declaration": "const reservedTypeLabels = new Set([...allowedTypes, 'Ảnh CCCD từ VNeID', 'Quyết định kết nạp', 'Giấy chứng nhận lớp Đảng viên mới'].map((item) => item.toLocaleLowerCase('vi')))"
+    }
+  ],
+  "common/private-storage/private-file-storage.service.ts": [
+    {
+      "source": "common/private-storage/private-file-storage.service.ts:1",
+      "declaration": "import { createHash, randomUUID } from 'node:crypto'"
+    },
+    {
+      "source": "common/private-storage/private-file-storage.service.ts:2",
+      "declaration": "import { createReadStream } from 'node:fs'"
+    },
+    {
+      "source": "common/private-storage/private-file-storage.service.ts:3",
+      "declaration": "import { lstat, mkdir, readFile, unlink, writeFile } from 'node:fs/promises'"
+    },
+    {
+      "source": "common/private-storage/private-file-storage.service.ts:4",
+      "declaration": "import { ConfigService } from '@nestjs/config'"
+    },
+    {
+      "source": "common/private-storage/private-file-storage.service.ts:5",
+      "declaration": "import { ForbiddenException, Inject, Injectable } from '@nestjs/common'"
+    },
+    {
+      "source": "common/private-storage/private-file-storage.service.ts:6",
+      "declaration": "import { isAbsolute, relative, resolve, sep } from 'node:path'"
+    },
+    {
+      "source": "common/private-storage/private-file-storage.service.ts:8",
+      "declaration": "const EXTENSIONS = ['pdf', 'jpg', 'png'] as const"
+    }
+  ],
+  "modules/nam-hoc/nam-hoc.controller.ts": [
+    {
+      "source": "modules/nam-hoc/nam-hoc.controller.ts:1",
+      "declaration": "import { Body, Controller, Delete, Get, Inject, Param, ParseUUIDPipe, Patch, Post, Query, Req, UseGuards } from '@nestjs/common'"
+    },
+    {
+      "source": "modules/nam-hoc/nam-hoc.controller.ts:2",
+      "declaration": "import { XacThucGuard } from '../xac-thuc'"
+    },
+    {
+      "source": "modules/nam-hoc/nam-hoc.controller.ts:3",
+      "declaration": "import type { YeuCauDaXacThuc } from '../xac-thuc'"
+    },
+    {
+      "source": "modules/nam-hoc/nam-hoc.controller.ts:4",
+      "declaration": "import { DanhSachNamHocDto, SuaNamHocDto, TaoNamHocDto } from './nam-hoc.dto'"
+    },
+    {
+      "source": "modules/nam-hoc/nam-hoc.controller.ts:5",
+      "declaration": "import { NamHocService } from './nam-hoc.service'"
+    }
+  ],
+  "modules/nam-hoc/nam-hoc.service.ts": [
+    {
+      "source": "modules/nam-hoc/nam-hoc.service.ts:1",
+      "declaration": "import { BadRequestException, ConflictException, Inject, Injectable, NotFoundException } from '@nestjs/common'"
+    },
+    {
+      "source": "modules/nam-hoc/nam-hoc.service.ts:2",
+      "declaration": "import { randomUUID } from 'node:crypto'"
+    },
+    {
+      "source": "modules/nam-hoc/nam-hoc.service.ts:3",
+      "declaration": "import { Prisma } from '../../infrastructure/database/generated/prisma/client'"
+    },
+    {
+      "source": "modules/nam-hoc/nam-hoc.service.ts:4",
+      "declaration": "import { DichVuPrisma } from '../../infrastructure/database/prisma.service'"
+    },
+    {
+      "source": "modules/nam-hoc/nam-hoc.service.ts:5",
+      "declaration": "import { PhanQuyenService } from '../phan-quyen'"
+    },
+    {
+      "source": "modules/nam-hoc/nam-hoc.service.ts:6",
+      "declaration": "import type { TaiKhoanDaXacThuc } from '../xac-thuc'"
+    },
+    {
+      "source": "modules/nam-hoc/nam-hoc.service.ts:7",
+      "declaration": "import type { DanhSachNamHocDto, SuaNamHocDto, TaoNamHocDto } from './nam-hoc.dto'"
+    },
+    {
+      "source": "modules/nam-hoc/nam-hoc.service.ts:9",
+      "declaration": "const quyen = { xem: 'NAM_HOC_XEM', tao: 'NAM_HOC_TAO', sua: 'NAM_HOC_SUA', xoa: 'NAM_HOC_XOA' } as const"
+    }
+  ],
+  "modules/nhat-ky-he-thong/nhat-ky-he-thong.controller.ts": [
+    {
+      "source": "modules/nhat-ky-he-thong/nhat-ky-he-thong.controller.ts:1",
+      "declaration": "import { Body, Controller, Get, Inject, Param, ParseUUIDPipe, Post, Query, Req, UseGuards } from '@nestjs/common'"
+    },
+    {
+      "source": "modules/nhat-ky-he-thong/nhat-ky-he-thong.controller.ts:2",
+      "declaration": "import type { YeuCauDaXacThuc } from '../xac-thuc'"
+    },
+    {
+      "source": "modules/nhat-ky-he-thong/nhat-ky-he-thong.controller.ts:3",
+      "declaration": "import { XacThucGuard } from '../xac-thuc'"
+    },
+    {
+      "source": "modules/nhat-ky-he-thong/nhat-ky-he-thong.controller.ts:4",
+      "declaration": "import { DanhSachNhatKyDto, XemTruocXoaNhatKyDto } from './nhat-ky-he-thong.dto'"
+    },
+    {
+      "source": "modules/nhat-ky-he-thong/nhat-ky-he-thong.controller.ts:5",
+      "declaration": "import { NhatKyHeThongService } from './nhat-ky-he-thong.service'"
+    }
+  ],
+  "modules/nhat-ky-he-thong/nhat-ky-he-thong.service.ts": [
+    {
+      "source": "modules/nhat-ky-he-thong/nhat-ky-he-thong.service.ts:1",
+      "declaration": "import { BadRequestException, ForbiddenException, Inject, Injectable, NotFoundException } from '@nestjs/common'"
+    },
+    {
+      "source": "modules/nhat-ky-he-thong/nhat-ky-he-thong.service.ts:2",
+      "declaration": "import { Prisma } from '../../infrastructure/database/generated/prisma/client'"
+    },
+    {
+      "source": "modules/nhat-ky-he-thong/nhat-ky-he-thong.service.ts:3",
+      "declaration": "import { DichVuPrisma } from '../../infrastructure/database/prisma.service'"
+    },
+    {
+      "source": "modules/nhat-ky-he-thong/nhat-ky-he-thong.service.ts:4",
+      "declaration": "import type { TaiKhoanDaXacThuc } from '../xac-thuc'"
+    },
+    {
+      "source": "modules/nhat-ky-he-thong/nhat-ky-he-thong.service.ts:5",
+      "declaration": "import { PhanQuyenService } from '../phan-quyen'"
+    },
+    {
+      "source": "modules/nhat-ky-he-thong/nhat-ky-he-thong.service.ts:6",
+      "declaration": "import type { DanhSachNhatKyDto, XemTruocXoaNhatKyDto } from './nhat-ky-he-thong.dto'"
+    },
+    {
+      "source": "modules/nhat-ky-he-thong/nhat-ky-he-thong.service.ts:8",
+      "declaration": "const securityActions = ['DANG_NHAP', 'DANG_XUAT', 'DOI_MAT_KHAU', 'TAI_KHOAN_DOI_TRANG_THAI', 'TAI_KHOAN_KHOA_DO_XOA_HO_SO_LIEN_KET', 'TAI_KHOAN_THU_HOI_PHIEN']"
+    },
+    {
+      "source": "modules/nhat-ky-he-thong/nhat-ky-he-thong.service.ts:9",
+      "declaration": "const actionLabel: Record<string, string> = {\n  DANG_NHAP: 'Đăng nhập', DANG_XUAT: 'Đăng xuất', DOI_MAT_KHAU: 'Đổi mật khẩu', TAI_KHOAN_DOI_TRANG_THAI: 'Thay đổi trạng thái tài khoản', TAI_KHOAN_KHOA_DO_XOA_HO_SO_LIEN_KET: 'Khóa tài khoản khi xóa hồ sơ', TAI_KHOAN_THU_HOI_PHIEN: 'Thu hồi phiên đăng nhập',\n  HO_SO_DANG_VIEN_TAO: 'Tạo hồ sơ Đảng viên', HO_SO_DANG_VIEN_SUA: 'Cập nhật hồ sơ Đảng viên', HO_SO_DANG_VIEN_XOA: 'Xóa hồ sơ Đảng viên', HO_SO_DANG_VIEN_NHAP_HANG_LOAT: 'Nhập hồ sơ hàng loạt', HO_SO_DANG_VIEN_XUAT_DU_LIEU: 'Xuất hồ sơ Đảng viên',\n  TAI_KHOAN_TAO: 'Tạo tài khoản', TAI_KHOAN_TAO_KEM_HO_SO: 'Tạo tài khoản cùng hồ sơ', TAI_KHOAN_SUA: 'Cập nhật tài khoản', TAI_KHOAN_XOA: 'Xóa tài khoản', TAI_KHOAN_LIEN_KET_HO_SO: 'Liên kết hồ sơ', TAI_KHOAN_TU_CAP_NHAT_THONG_TIN: 'Tự cập nhật thông tin tài khoản',\n  VAI_TRO_TAO: 'Tạo vai trò', VAI_TRO_SUA: 'Cập nhật vai trò', VAI_TRO_XOA: 'Xóa vai trò', VAI_TRO_GAN_QUYEN: 'Cập nhật quyền vai trò', PHAN_CONG_VAI_TRO_TAO: 'Gán vai trò', PHAN_CONG_VAI_TRO_SUA: 'Sửa phân công vai trò', PHAN_CONG_VAI_TRO_THU_HOI: 'Thu hồi vai trò',\n  TO_CHUC_TAO: 'Tạo đơn vị', TO_CHUC_SUA: 'Cập nhật đơn vị', TO_CHUC_DOI_TRANG_THAI: 'Thay đổi trạng thái đơn vị', TO_CHUC_KHOI_PHUC: 'Khôi phục đơn vị', TO_CHUC_DOI_TEN: 'Đổi tên đơn vị', TO_CHUC_DOI_DON_VI_CHA: 'Thay đổi đơn vị cấp trên', TO_CHUC_XOA: 'Xóa đơn vị',\n  NAM_HOC_TAO: 'Tạo năm học', NAM_HOC_SUA: 'Cập nhật năm học', NAM_HOC_XOA: 'Xóa năm học',\n  HO_SO_CA_NHAN_GUI_YEU_CAU: 'Gửi yêu cầu cập nhật hồ sơ', HO_SO_CA_NHAN_DUYET_YEU_CAU: 'Duyệt yêu cầu cập nhật', HO_SO_CA_NHAN_AP_DUNG_YEU_CAU: 'Áp dụng thay đổi hồ sơ', HO_SO_CA_NHAN_TU_CHOI_YEU_CAU: 'Từ chối yêu cầu cập nhật', HO_SO_CA_NHAN_HUY_YEU_CAU: 'Hủy yêu cầu cập nhật',\n  HO_SO_CA_NHAN_TAO_NHAP_DOT: 'Tạo đợt cập nhật bản nháp', HO_SO_CA_NHAN_TAO_VA_KICH_HOAT_DOT: 'Tạo và mở đợt cập nhật', HO_SO_CA_NHAN_MO_DOT_CAP_NHAT: 'Mở đợt cập nhật', HO_SO_CA_NHAN_SUA_DOT: 'Sửa đợt cập nhật', HO_SO_CA_NHAN_KICH_HOAT_DOT: 'Kích hoạt đợt cập nhật', HO_SO_CA_NHAN_KET_THUC_SOM_DOT: 'Kết thúc sớm đợt cập nhật', HO_SO_CA_NHAN_XOA_DOT: 'Xóa đợt cập nhật', HO_SO_CA_NHAN_TU_CAP_NHAT: 'Gửi cập nhật hồ sơ cá nhân', HO_SO_CA_NHAN_SUA: 'Cập nhật hồ sơ cá nhân',\n}"
+    }
+  ],
+  "modules/cau-hinh-he-thong/danh-muc-nghiep-vu.controller.ts": [
+    {
+      "source": "modules/cau-hinh-he-thong/danh-muc-nghiep-vu.controller.ts:1",
+      "declaration": "import { Body, Controller, Get, Inject, Param, Patch, Post, Query, Req, UseGuards } from '@nestjs/common'"
+    },
+    {
+      "source": "modules/cau-hinh-he-thong/danh-muc-nghiep-vu.controller.ts:2",
+      "declaration": "import { XacThucGuard } from '../xac-thuc'"
+    },
+    {
+      "source": "modules/cau-hinh-he-thong/danh-muc-nghiep-vu.controller.ts:3",
+      "declaration": "import type { YeuCauDaXacThuc } from '../xac-thuc'"
+    },
+    {
+      "source": "modules/cau-hinh-he-thong/danh-muc-nghiep-vu.controller.ts:4",
+      "declaration": "import { DanhSachGiaTriDanhMucDto, DanhSachNhomDanhMucDto, SuaGiaTriDanhMucDto, SuaNhomDanhMucDto, TaoGiaTriDanhMucDto, TaoNhomDanhMucDto } from './danh-muc-nghiep-vu.dto'"
+    },
+    {
+      "source": "modules/cau-hinh-he-thong/danh-muc-nghiep-vu.controller.ts:5",
+      "declaration": "import { DanhMucNghiepVuService } from './danh-muc-nghiep-vu.service'"
+    }
+  ],
+  "modules/cau-hinh-he-thong/danh-muc-nghiep-vu.service.ts": [
+    {
+      "source": "modules/cau-hinh-he-thong/danh-muc-nghiep-vu.service.ts:1",
+      "declaration": "import { BadRequestException, ConflictException, ForbiddenException, Inject, Injectable, NotFoundException } from '@nestjs/common'"
+    },
+    {
+      "source": "modules/cau-hinh-he-thong/danh-muc-nghiep-vu.service.ts:2",
+      "declaration": "import { randomUUID } from 'node:crypto'"
+    },
+    {
+      "source": "modules/cau-hinh-he-thong/danh-muc-nghiep-vu.service.ts:3",
+      "declaration": "import { Prisma } from '../../infrastructure/database/generated/prisma/client'"
+    },
+    {
+      "source": "modules/cau-hinh-he-thong/danh-muc-nghiep-vu.service.ts:4",
+      "declaration": "import { DichVuPrisma } from '../../infrastructure/database/prisma.service'"
+    },
+    {
+      "source": "modules/cau-hinh-he-thong/danh-muc-nghiep-vu.service.ts:5",
+      "declaration": "import { PhanQuyenService } from '../phan-quyen'"
+    },
+    {
+      "source": "modules/cau-hinh-he-thong/danh-muc-nghiep-vu.service.ts:6",
+      "declaration": "import type { TaiKhoanDaXacThuc } from '../xac-thuc'"
+    },
+    {
+      "source": "modules/cau-hinh-he-thong/danh-muc-nghiep-vu.service.ts:7",
+      "declaration": "import type { DanhSachGiaTriDanhMucDto, DanhSachNhomDanhMucDto, SuaGiaTriDanhMucDto, SuaNhomDanhMucDto, TaoGiaTriDanhMucDto, TaoNhomDanhMucDto } from './danh-muc-nghiep-vu.dto'"
+    },
+    {
+      "source": "modules/cau-hinh-he-thong/danh-muc-nghiep-vu.service.ts:9",
+      "declaration": "const P = { xem: 'CAU_HINH_DANH_MUC_XEM', tao: 'CAU_HINH_DANH_MUC_TAO', sua: 'CAU_HINH_DANH_MUC_SUA', taoBuoi: 'HOC_TAP_NGHI_QUYET_BUOI_TAO' } as const"
+    },
+    {
+      "source": "modules/cau-hinh-he-thong/danh-muc-nghiep-vu.service.ts:10",
+      "declaration": "const maNhomHinhThucBuoiHoc = 'HINH_THUC_BUOI_HOC_NGHI_QUYET'"
+    },
+    {
+      "source": "modules/cau-hinh-he-thong/danh-muc-nghiep-vu.service.ts:11",
+      "declaration": "const scopeXemDanhMuc = ['CAY_DON_VI', 'DON_VI_CHI_DINH', 'TOAN_HE_THONG'] as const"
+    },
+    {
+      "source": "modules/cau-hinh-he-thong/danh-muc-nghiep-vu.service.ts:12",
+      "declaration": "const scopeSuaDanhMuc = ['TOAN_HE_THONG'] as const"
+    }
+  ],
+  "modules/hoc-tap-nghi-quyet/dot-hoc/dot-hoc.controller.ts": [
+    {
+      "source": "modules/hoc-tap-nghi-quyet/dot-hoc/dot-hoc.controller.ts:1",
+      "declaration": "import { Body, Controller, Delete, Get, Inject, Param, ParseUUIDPipe, Patch, Post, Query, Req, UseGuards } from '@nestjs/common'"
+    },
+    {
+      "source": "modules/hoc-tap-nghi-quyet/dot-hoc/dot-hoc.controller.ts:2",
+      "declaration": "import { XacThucGuard } from '../../xac-thuc'"
+    },
+    {
+      "source": "modules/hoc-tap-nghi-quyet/dot-hoc/dot-hoc.controller.ts:3",
+      "declaration": "import type { YeuCauDaXacThuc } from '../../xac-thuc'"
+    },
+    {
+      "source": "modules/hoc-tap-nghi-quyet/dot-hoc/dot-hoc.controller.ts:4",
+      "declaration": "import { ChuyenTrangThaiHocTapDto, DanhSachBuoiHocDto, DanhSachHocTapDto, DanhSachThamGiaDto, HoSoNgoaiLeDto, SuaBuoiHocDto, SuaDotHocDto, SuaPhanCongNhiemVuDto, TaoBuoiHocDto, TaoDotHocDto, TaoPhanCongNhiemVuDto, XacNhanDanhSachDuKienDto } from './dot-hoc.dto'"
+    },
+    {
+      "source": "modules/hoc-tap-nghi-quyet/dot-hoc/dot-hoc.controller.ts:5",
+      "declaration": "import { HocTapNghiQuyetService } from './dot-hoc.service'"
+    }
+  ],
+  "modules/hoc-tap-nghi-quyet/dot-hoc/dot-hoc.service.ts": [
+    {
+      "source": "modules/hoc-tap-nghi-quyet/dot-hoc/dot-hoc.service.ts:1",
+      "declaration": "import { BadRequestException, ConflictException, ForbiddenException, Inject, Injectable, NotFoundException } from '@nestjs/common'"
+    },
+    {
+      "source": "modules/hoc-tap-nghi-quyet/dot-hoc/dot-hoc.service.ts:2",
+      "declaration": "import { randomUUID } from 'node:crypto'"
+    },
+    {
+      "source": "modules/hoc-tap-nghi-quyet/dot-hoc/dot-hoc.service.ts:3",
+      "declaration": "import { Prisma } from '../../../infrastructure/database/generated/prisma/client'"
+    },
+    {
+      "source": "modules/hoc-tap-nghi-quyet/dot-hoc/dot-hoc.service.ts:4",
+      "declaration": "import { DichVuPrisma } from '../../../infrastructure/database/prisma.service'"
+    },
+    {
+      "source": "modules/hoc-tap-nghi-quyet/dot-hoc/dot-hoc.service.ts:5",
+      "declaration": "import { PhanQuyenService } from '../../phan-quyen'"
+    },
+    {
+      "source": "modules/hoc-tap-nghi-quyet/dot-hoc/dot-hoc.service.ts:6",
+      "declaration": "import type { TaiKhoanDaXacThuc } from '../../xac-thuc'"
+    },
+    {
+      "source": "modules/hoc-tap-nghi-quyet/dot-hoc/dot-hoc.service.ts:7",
+      "declaration": "import { DanhMucNghiepVuService } from '../../cau-hinh-he-thong'"
+    },
+    {
+      "source": "modules/hoc-tap-nghi-quyet/dot-hoc/dot-hoc.service.ts:8",
+      "declaration": "import type { DanhSachBuoiHocDto, DanhSachHocTapDto, DanhSachThamGiaDto, SuaBuoiHocDto, SuaDotHocDto, SuaPhanCongNhiemVuDto, TaoBuoiHocDto, TaoDotHocDto, TaoPhanCongNhiemVuDto } from './dot-hoc.dto'"
+    },
+    {
+      "source": "modules/hoc-tap-nghi-quyet/dot-hoc/dot-hoc.service.ts:10",
+      "declaration": "const Q = {\n  dotXem: 'HOC_TAP_NGHI_QUYET_DOT_XEM', dotTao: 'HOC_TAP_NGHI_QUYET_DOT_TAO', dotSua: 'HOC_TAP_NGHI_QUYET_DOT_SUA', dotKetThuc: 'HOC_TAP_NGHI_QUYET_DOT_KET_THUC', dotKichHoat: 'HOC_TAP_NGHI_QUYET_DOT_KICH_HOAT',\n  buoiXem: 'HOC_TAP_NGHI_QUYET_BUOI_XEM', buoiTao: 'HOC_TAP_NGHI_QUYET_BUOI_TAO', buoiSua: 'HOC_TAP_NGHI_QUYET_BUOI_SUA', buoiQuanLy: 'HOC_TAP_NGHI_QUYET_BUOI_QUAN_LY',\n  danhSachXem: 'HOC_TAP_NGHI_QUYET_DANH_SACH_XEM', diemDanhXem: 'HOC_TAP_NGHI_QUYET_DIEM_DANH_XEM', tepTaiXuong: 'HOC_TAP_TEP_TAI_XUONG',\n  danhSachQuanLy: 'HOC_TAP_NGHI_QUYET_DANH_SACH_QUAN_LY', ngoaiLeBoSung: 'HOC_TAP_NGHI_QUYET_NGOAI_LE_BO_SUNG', phanCongQuanLy: 'HOC_TAP_NGHI_QUYET_PHAN_CONG_QUAN_LY',\n} as const"
+    },
+    {
+      "source": "modules/hoc-tap-nghi-quyet/dot-hoc/dot-hoc.service.ts:16",
+      "declaration": "const ketThuc = new Set(['DA_KET_THUC', 'DA_HUY'])"
+    }
+  ],
+  "modules/hoc-tap-nghi-quyet/diem-danh/diem-danh.controller.ts": [
+    {
+      "source": "modules/hoc-tap-nghi-quyet/diem-danh/diem-danh.controller.ts:1",
+      "declaration": "import { BadRequestException, Body, Controller, Delete, Get, Header, Headers, HttpCode, HttpStatus, Inject, Param, ParseUUIDPipe, Post, Put, Query, Req, UseGuards } from '@nestjs/common'"
+    },
+    {
+      "source": "modules/hoc-tap-nghi-quyet/diem-danh/diem-danh.controller.ts:2",
+      "declaration": "import { XacThucGuard } from '../../xac-thuc'"
+    },
+    {
+      "source": "modules/hoc-tap-nghi-quyet/diem-danh/diem-danh.controller.ts:3",
+      "declaration": "import type { YeuCauDaXacThuc } from '../../xac-thuc'"
+    },
+    {
+      "source": "modules/hoc-tap-nghi-quyet/diem-danh/diem-danh.controller.ts:4",
+      "declaration": "import { GuiYeuCauCongKhaiDto, TaoLienKetBieuMauDto, TokenDiemDanhDto } from './diem-danh.dto'"
+    },
+    {
+      "source": "modules/hoc-tap-nghi-quyet/diem-danh/diem-danh.controller.ts:5",
+      "declaration": "import { DanhSachKetQuaThuCongDto, DongKetQuaThuCongDto, GhiKetQuaThuCongLoDto, NoiDungKetQuaThuCongDto, XacNhanChotDiemDanhDto } from './diem-danh-thu-cong.dto'"
+    },
+    {
+      "source": "modules/hoc-tap-nghi-quyet/diem-danh/diem-danh.controller.ts:6",
+      "declaration": "import { DiemDanhThuCongService } from './diem-danh-thu-cong.service'"
+    },
+    {
+      "source": "modules/hoc-tap-nghi-quyet/diem-danh/diem-danh.controller.ts:7",
+      "declaration": "import { ChotDiemDanhService } from './chot-diem-danh.service'"
+    },
+    {
+      "source": "modules/hoc-tap-nghi-quyet/diem-danh/diem-danh.controller.ts:8",
+      "declaration": "import { LichSuDiemDanhQueryDto } from './chot-diem-danh.dto'"
+    },
+    {
+      "source": "modules/hoc-tap-nghi-quyet/diem-danh/diem-danh.controller.ts:9",
+      "declaration": "import { VanHanhDiemDanhService } from './van-hanh-diem-danh.service'"
+    },
+    {
+      "source": "modules/hoc-tap-nghi-quyet/diem-danh/diem-danh.controller.ts:10",
+      "declaration": "import { DanhSachYeuCauDiemDanhDto, XuLyYeuCauDiemDanhDto, XacMinhYeuCauDiemDanhDto } from './yeu-cau-diem-danh.dto'"
+    },
+    {
+      "source": "modules/hoc-tap-nghi-quyet/diem-danh/diem-danh.controller.ts:11",
+      "declaration": "import { XuLyYeuCauDiemDanhService } from './yeu-cau-diem-danh.service'"
+    }
+  ],
+  "modules/hoc-tap-nghi-quyet/diem-danh/van-hanh-diem-danh.service.ts": [
+    {
+      "source": "modules/hoc-tap-nghi-quyet/diem-danh/van-hanh-diem-danh.service.ts:1",
+      "declaration": "import { BadRequestException, ConflictException, ForbiddenException, Inject, Injectable, NotFoundException } from '@nestjs/common'"
+    },
+    {
+      "source": "modules/hoc-tap-nghi-quyet/diem-danh/van-hanh-diem-danh.service.ts:2",
+      "declaration": "import { ConfigService } from '@nestjs/config'"
+    },
+    {
+      "source": "modules/hoc-tap-nghi-quyet/diem-danh/van-hanh-diem-danh.service.ts:3",
+      "declaration": "import { randomUUID } from 'node:crypto'"
+    },
+    {
+      "source": "modules/hoc-tap-nghi-quyet/diem-danh/van-hanh-diem-danh.service.ts:4",
+      "declaration": "import { Prisma } from '../../../infrastructure/database/generated/prisma/client'"
+    },
+    {
+      "source": "modules/hoc-tap-nghi-quyet/diem-danh/van-hanh-diem-danh.service.ts:5",
+      "declaration": "import { DichVuPrisma } from '../../../infrastructure/database/prisma.service'"
+    },
+    {
+      "source": "modules/hoc-tap-nghi-quyet/diem-danh/van-hanh-diem-danh.service.ts:6",
+      "declaration": "import { PhanQuyenService } from '../../phan-quyen'"
+    },
+    {
+      "source": "modules/hoc-tap-nghi-quyet/diem-danh/van-hanh-diem-danh.service.ts:7",
+      "declaration": "import type { TaiKhoanDaXacThuc } from '../../xac-thuc'"
+    },
+    {
+      "source": "modules/hoc-tap-nghi-quyet/diem-danh/van-hanh-diem-danh.service.ts:8",
+      "declaration": "import { BaoMatDiemDanhService, type MucDichTokenDiemDanh } from './bao-mat-diem-danh.service'"
+    },
+    {
+      "source": "modules/hoc-tap-nghi-quyet/diem-danh/van-hanh-diem-danh.service.ts:9",
+      "declaration": "import type { GuiYeuCauCongKhaiDto, TaoLienKetBieuMauDto, TokenDiemDanhDto } from './diem-danh.dto'"
+    },
+    {
+      "source": "modules/hoc-tap-nghi-quyet/diem-danh/van-hanh-diem-danh.service.ts:11",
+      "declaration": "const QUYEN_DIEM_DANH = {\r\n  xem: 'HOC_TAP_NGHI_QUYET_DIEM_DANH_XEM',\r\n  moDong: 'HOC_TAP_NGHI_QUYET_DIEM_DANH_DONG_MO',\r\n  taoLienKet: 'TAO_LIEN_KET_BIEU_MAU',\r\n  tuDiemDanh: 'HOC_TAP_NGHI_QUYET_TU_DIEM_DANH',\r\n} as const"
+    },
+    {
+      "source": "modules/hoc-tap-nghi-quyet/diem-danh/van-hanh-diem-danh.service.ts:17",
+      "declaration": "const closed = new Set(['DA_KET_THUC', 'DA_HUY'])"
+    },
+    {
+      "source": "modules/hoc-tap-nghi-quyet/diem-danh/van-hanh-diem-danh.service.ts:18",
+      "declaration": "const fixedForm = [\r\n  { ma: 'hoVaTen', ten: 'Họ và tên', batBuoc: true, kieu: 'text' },\r\n  { ma: 'maChiBo', ten: 'Chi bộ', batBuoc: true, kieu: 'select' },\r\n  { ma: 'namSinh', ten: 'Năm sinh', batBuoc: true, kieu: 'year' },\r\n  { ma: 'cccd', ten: 'CCCD', batBuoc: false, kieu: 'text' },\r\n] as const"
+    }
+  ],
+  "modules/hoc-tap-nghi-quyet/diem-danh/bao-mat-diem-danh.service.ts": [
+    {
+      "source": "modules/hoc-tap-nghi-quyet/diem-danh/bao-mat-diem-danh.service.ts:1",
+      "declaration": "import { Inject, Injectable, ServiceUnavailableException } from '@nestjs/common'"
+    },
+    {
+      "source": "modules/hoc-tap-nghi-quyet/diem-danh/bao-mat-diem-danh.service.ts:2",
+      "declaration": "import { ConfigService } from '@nestjs/config'"
+    },
+    {
+      "source": "modules/hoc-tap-nghi-quyet/diem-danh/bao-mat-diem-danh.service.ts:3",
+      "declaration": "import { createHmac, timingSafeEqual } from 'node:crypto'"
+    },
+    {
+      "source": "modules/hoc-tap-nghi-quyet/diem-danh/bao-mat-diem-danh.service.ts:4",
+      "declaration": "import type { Prisma } from '../../../infrastructure/database/generated/prisma/client'"
+    },
+    {
+      "source": "modules/hoc-tap-nghi-quyet/diem-danh/bao-mat-diem-danh.service.ts:5",
+      "declaration": "import { DichVuPrisma } from '../../../infrastructure/database/prisma.service'"
+    }
+  ],
+  "modules/hoc-tap-nghi-quyet/diem-danh/yeu-cau-diem-danh.service.ts": [
+    {
+      "source": "modules/hoc-tap-nghi-quyet/diem-danh/yeu-cau-diem-danh.service.ts:1",
+      "declaration": "import { BadRequestException, ConflictException, ForbiddenException, Inject, Injectable, NotFoundException } from '@nestjs/common'"
+    },
+    {
+      "source": "modules/hoc-tap-nghi-quyet/diem-danh/yeu-cau-diem-danh.service.ts:2",
+      "declaration": "import { randomUUID } from 'node:crypto'"
+    },
+    {
+      "source": "modules/hoc-tap-nghi-quyet/diem-danh/yeu-cau-diem-danh.service.ts:3",
+      "declaration": "import { Prisma } from '../../../infrastructure/database/generated/prisma/client'"
+    },
+    {
+      "source": "modules/hoc-tap-nghi-quyet/diem-danh/yeu-cau-diem-danh.service.ts:4",
+      "declaration": "import { DichVuPrisma } from '../../../infrastructure/database/prisma.service'"
+    },
+    {
+      "source": "modules/hoc-tap-nghi-quyet/diem-danh/yeu-cau-diem-danh.service.ts:5",
+      "declaration": "import { PhanQuyenService } from '../../phan-quyen'"
+    },
+    {
+      "source": "modules/hoc-tap-nghi-quyet/diem-danh/yeu-cau-diem-danh.service.ts:6",
+      "declaration": "import type { TaiKhoanDaXacThuc } from '../../xac-thuc'"
+    },
+    {
+      "source": "modules/hoc-tap-nghi-quyet/diem-danh/yeu-cau-diem-danh.service.ts:7",
+      "declaration": "import type { DanhSachYeuCauDiemDanhDto, XuLyYeuCauDiemDanhDto, XacMinhYeuCauDiemDanhDto } from './yeu-cau-diem-danh.dto'"
+    },
+    {
+      "source": "modules/hoc-tap-nghi-quyet/diem-danh/yeu-cau-diem-danh.service.ts:9",
+      "declaration": "const P = { xem: 'HOC_TAP_NGHI_QUYET_DIEM_DANH_XEM', xacMinh: 'HOC_TAP_NGHI_QUYET_DIEM_DANH_XAC_MINH', pheDuyet: 'HOC_TAP_NGHI_QUYET_DIEM_DANH_PHE_DUYET', xoa: 'HOC_TAP_NGHI_QUYET_YEU_CAU_DIEM_DANH_XOA' } as const"
+    },
+    {
+      "source": "modules/hoc-tap-nghi-quyet/diem-danh/yeu-cau-diem-danh.service.ts:10",
+      "declaration": "const requestContext = { include: { buoiHoc: { include: { phamVi: { select: { maDonVi: true } } } }, hoSo: { select: { ma: true, maHoSoNoiBo: true, hoVaTen: true, trangThai: true, trangThaiDangVien: true } }, nguoiXacMinh: { select: { ma: true, tenDangNhap: true, hoSoDangVien: { select: { hoVaTen: true } } } }, nguoiXuLy: { select: { ma: true, tenDangNhap: true, hoSoDangVien: { select: { hoVaTen: true } } } } } } satisfies Prisma.YeuCauDiemDanhDefaultArgs"
+    }
+  ],
+  "modules/hoc-tap-nghi-quyet/diem-danh/diem-danh-thu-cong.service.ts": [
+    {
+      "source": "modules/hoc-tap-nghi-quyet/diem-danh/diem-danh-thu-cong.service.ts:1",
+      "declaration": "import { ConflictException, ForbiddenException, Inject, Injectable, NotFoundException } from '@nestjs/common'"
+    },
+    {
+      "source": "modules/hoc-tap-nghi-quyet/diem-danh/diem-danh-thu-cong.service.ts:2",
+      "declaration": "import { randomUUID } from 'node:crypto'"
+    },
+    {
+      "source": "modules/hoc-tap-nghi-quyet/diem-danh/diem-danh-thu-cong.service.ts:3",
+      "declaration": "import { Prisma } from '../../../infrastructure/database/generated/prisma/client'"
+    },
+    {
+      "source": "modules/hoc-tap-nghi-quyet/diem-danh/diem-danh-thu-cong.service.ts:4",
+      "declaration": "import { DichVuPrisma } from '../../../infrastructure/database/prisma.service'"
+    },
+    {
+      "source": "modules/hoc-tap-nghi-quyet/diem-danh/diem-danh-thu-cong.service.ts:5",
+      "declaration": "import { PhanQuyenService } from '../../phan-quyen'"
+    },
+    {
+      "source": "modules/hoc-tap-nghi-quyet/diem-danh/diem-danh-thu-cong.service.ts:6",
+      "declaration": "import type { TaiKhoanDaXacThuc } from '../../xac-thuc'"
+    },
+    {
+      "source": "modules/hoc-tap-nghi-quyet/diem-danh/diem-danh-thu-cong.service.ts:7",
+      "declaration": "import type { DanhSachKetQuaThuCongDto, DongKetQuaThuCongDto, GhiKetQuaThuCongLoDto } from './diem-danh-thu-cong.dto'"
+    },
+    {
+      "source": "modules/hoc-tap-nghi-quyet/diem-danh/diem-danh-thu-cong.service.ts:9",
+      "declaration": "const P_XEM = 'HOC_TAP_NGHI_QUYET_DIEM_DANH_XEM'"
+    },
+    {
+      "source": "modules/hoc-tap-nghi-quyet/diem-danh/diem-danh-thu-cong.service.ts:10",
+      "declaration": "const P_SUA = 'HOC_TAP_NGHI_QUYET_DIEM_DANH_THU_CONG'"
+    },
+    {
+      "source": "modules/hoc-tap-nghi-quyet/diem-danh/diem-danh-thu-cong.service.ts:11",
+      "declaration": "const P_DIEU_CHINH = 'HOC_TAP_NGHI_QUYET_DIEM_DANH_DIEU_CHINH'"
+    },
+    {
+      "source": "modules/hoc-tap-nghi-quyet/diem-danh/diem-danh-thu-cong.service.ts:12",
+      "declaration": "const pending = ['CHO_XAC_MINH', 'CHO_PHE_DUYET'] as const"
+    }
+  ],
+  "modules/hoc-tap-nghi-quyet/diem-danh/chot-diem-danh.service.ts": [
+    {
+      "source": "modules/hoc-tap-nghi-quyet/diem-danh/chot-diem-danh.service.ts:1",
+      "declaration": "import { ConflictException, ForbiddenException, HttpException, Inject, Injectable, InternalServerErrorException, NotFoundException } from '@nestjs/common'"
+    },
+    {
+      "source": "modules/hoc-tap-nghi-quyet/diem-danh/chot-diem-danh.service.ts:2",
+      "declaration": "import { randomUUID } from 'node:crypto'"
+    },
+    {
+      "source": "modules/hoc-tap-nghi-quyet/diem-danh/chot-diem-danh.service.ts:3",
+      "declaration": "import { Prisma } from '../../../infrastructure/database/generated/prisma/client'"
+    },
+    {
+      "source": "modules/hoc-tap-nghi-quyet/diem-danh/chot-diem-danh.service.ts:4",
+      "declaration": "import { DichVuPrisma } from '../../../infrastructure/database/prisma.service'"
+    },
+    {
+      "source": "modules/hoc-tap-nghi-quyet/diem-danh/chot-diem-danh.service.ts:5",
+      "declaration": "import { PhanQuyenService } from '../../phan-quyen'"
+    },
+    {
+      "source": "modules/hoc-tap-nghi-quyet/diem-danh/chot-diem-danh.service.ts:6",
+      "declaration": "import type { TaiKhoanDaXacThuc } from '../../xac-thuc'"
+    },
+    {
+      "source": "modules/hoc-tap-nghi-quyet/diem-danh/chot-diem-danh.service.ts:7",
+      "declaration": "import { BaoMatDiemDanhService } from './bao-mat-diem-danh.service'"
+    },
+    {
+      "source": "modules/hoc-tap-nghi-quyet/diem-danh/chot-diem-danh.service.ts:8",
+      "declaration": "import type { LichSuDiemDanhQueryDto } from './chot-diem-danh.dto'"
+    },
+    {
+      "source": "modules/hoc-tap-nghi-quyet/diem-danh/chot-diem-danh.service.ts:9",
+      "declaration": "import type { XacNhanChotDiemDanhDto } from './diem-danh-thu-cong.dto'"
+    },
+    {
+      "source": "modules/hoc-tap-nghi-quyet/diem-danh/chot-diem-danh.service.ts:11",
+      "declaration": "const P = { xem: 'HOC_TAP_NGHI_QUYET_DIEM_DANH_XEM', chot: 'HOC_TAP_NGHI_QUYET_DIEM_DANH_CHOT' } as const"
+    },
+    {
+      "source": "modules/hoc-tap-nghi-quyet/diem-danh/chot-diem-danh.service.ts:12",
+      "declaration": "const pendingStates = ['CHO_XAC_MINH', 'CHO_PHE_DUYET'] as const"
+    }
+  ],
+  "modules/hoc-tap-nghi-quyet/thong-ke/thong-ke.controller.ts": [
+    {
+      "source": "modules/hoc-tap-nghi-quyet/thong-ke/thong-ke.controller.ts:1",
+      "declaration": "import { Controller, Get, Inject, Param, ParseUUIDPipe, Query, Req, UseGuards } from '@nestjs/common'"
+    },
+    {
+      "source": "modules/hoc-tap-nghi-quyet/thong-ke/thong-ke.controller.ts:2",
+      "declaration": "import { XacThucGuard } from '../../xac-thuc'"
+    },
+    {
+      "source": "modules/hoc-tap-nghi-quyet/thong-ke/thong-ke.controller.ts:3",
+      "declaration": "import type { YeuCauDaXacThuc } from '../../xac-thuc'"
+    },
+    {
+      "source": "modules/hoc-tap-nghi-quyet/thong-ke/thong-ke.controller.ts:4",
+      "declaration": "import { MucDoThamGiaQueryDto, ThongKeDotQueryDto, ThongKeHocTapQueryDto } from './thong-ke.dto'"
+    },
+    {
+      "source": "modules/hoc-tap-nghi-quyet/thong-ke/thong-ke.controller.ts:5",
+      "declaration": "import { ThongKeHocTapNghiQuyetService } from './thong-ke.service'"
+    }
+  ],
+  "modules/hoc-tap-nghi-quyet/thong-ke/thong-ke.service.ts": [
+    {
+      "source": "modules/hoc-tap-nghi-quyet/thong-ke/thong-ke.service.ts:1",
+      "declaration": "import { BadRequestException, ForbiddenException, Inject, Injectable, NotFoundException } from '@nestjs/common'"
+    },
+    {
+      "source": "modules/hoc-tap-nghi-quyet/thong-ke/thong-ke.service.ts:2",
+      "declaration": "import { Prisma } from '../../../infrastructure/database/generated/prisma/client'"
+    },
+    {
+      "source": "modules/hoc-tap-nghi-quyet/thong-ke/thong-ke.service.ts:3",
+      "declaration": "import { DichVuPrisma } from '../../../infrastructure/database/prisma.service'"
+    },
+    {
+      "source": "modules/hoc-tap-nghi-quyet/thong-ke/thong-ke.service.ts:4",
+      "declaration": "import { PhanQuyenService } from '../../phan-quyen'"
+    },
+    {
+      "source": "modules/hoc-tap-nghi-quyet/thong-ke/thong-ke.service.ts:5",
+      "declaration": "import type { TaiKhoanDaXacThuc } from '../../xac-thuc'"
+    },
+    {
+      "source": "modules/hoc-tap-nghi-quyet/thong-ke/thong-ke.service.ts:6",
+      "declaration": "import type { MucDoThamGiaQueryDto, ThongKeDotQueryDto, ThongKeHocTapQueryDto } from './thong-ke.dto'"
+    },
+    {
+      "source": "modules/hoc-tap-nghi-quyet/thong-ke/thong-ke.service.ts:8",
+      "declaration": "const quyen = 'HOC_TAP_NGHI_QUYET_THONG_KE_XEM'"
+    }
+  ],
+  "modules/hoc-tap-nghi-quyet/hoc-tap-ca-nhan/hoc-tap-ca-nhan.controller.ts": [
+    {
+      "source": "modules/hoc-tap-nghi-quyet/hoc-tap-ca-nhan/hoc-tap-ca-nhan.controller.ts:1",
+      "declaration": "import { Controller, Get, Inject, Param, ParseUUIDPipe, Query, Req, UseGuards } from '@nestjs/common'"
+    },
+    {
+      "source": "modules/hoc-tap-nghi-quyet/hoc-tap-ca-nhan/hoc-tap-ca-nhan.controller.ts:2",
+      "declaration": "import { XacThucGuard } from '../../xac-thuc'"
+    },
+    {
+      "source": "modules/hoc-tap-nghi-quyet/hoc-tap-ca-nhan/hoc-tap-ca-nhan.controller.ts:3",
+      "declaration": "import type { YeuCauDaXacThuc } from '../../xac-thuc'"
+    },
+    {
+      "source": "modules/hoc-tap-nghi-quyet/hoc-tap-ca-nhan/hoc-tap-ca-nhan.controller.ts:4",
+      "declaration": "import { LichHocCaNhanQueryDto, LichSuThamGiaCaNhanQueryDto } from './hoc-tap-ca-nhan.dto'"
+    },
+    {
+      "source": "modules/hoc-tap-nghi-quyet/hoc-tap-ca-nhan/hoc-tap-ca-nhan.controller.ts:5",
+      "declaration": "import { HocTapCaNhanService } from './hoc-tap-ca-nhan.service'"
+    }
+  ],
+  "modules/hoc-tap-nghi-quyet/hoc-tap-ca-nhan/hoc-tap-ca-nhan.service.ts": [
+    {
+      "source": "modules/hoc-tap-nghi-quyet/hoc-tap-ca-nhan/hoc-tap-ca-nhan.service.ts:1",
+      "declaration": "import { BadRequestException, ForbiddenException, Inject, Injectable, NotFoundException } from '@nestjs/common'"
+    },
+    {
+      "source": "modules/hoc-tap-nghi-quyet/hoc-tap-ca-nhan/hoc-tap-ca-nhan.service.ts:2",
+      "declaration": "import { Prisma } from '../../../infrastructure/database/generated/prisma/client'"
+    },
+    {
+      "source": "modules/hoc-tap-nghi-quyet/hoc-tap-ca-nhan/hoc-tap-ca-nhan.service.ts:3",
+      "declaration": "import { DichVuPrisma } from '../../../infrastructure/database/prisma.service'"
+    },
+    {
+      "source": "modules/hoc-tap-nghi-quyet/hoc-tap-ca-nhan/hoc-tap-ca-nhan.service.ts:4",
+      "declaration": "import { PhanQuyenService } from '../../phan-quyen'"
+    },
+    {
+      "source": "modules/hoc-tap-nghi-quyet/hoc-tap-ca-nhan/hoc-tap-ca-nhan.service.ts:5",
+      "declaration": "import type { TaiKhoanDaXacThuc } from '../../xac-thuc'"
+    },
+    {
+      "source": "modules/hoc-tap-nghi-quyet/hoc-tap-ca-nhan/hoc-tap-ca-nhan.service.ts:6",
+      "declaration": "import type { LichHocCaNhanQueryDto, LichSuThamGiaCaNhanQueryDto } from './hoc-tap-ca-nhan.dto'"
+    },
+    {
+      "source": "modules/hoc-tap-nghi-quyet/hoc-tap-ca-nhan/hoc-tap-ca-nhan.service.ts:8",
+      "declaration": "const quyen = 'HOC_TAP_NGHI_QUYET_CA_NHAN_XEM'"
+    },
+    {
+      "source": "modules/hoc-tap-nghi-quyet/hoc-tap-ca-nhan/hoc-tap-ca-nhan.service.ts:9",
+      "declaration": "const maLoiKhongThuocPhamVi = { maLoi: 'BUOI_KHONG_THUOC_PHAM_VI_CA_NHAN', thongBao: 'Không tìm thấy buổi học trong lịch cá nhân của bạn.' }"
+    }
+  ],
+  "modules/hoc-tap-nghi-quyet/diem-danh/xuat-du-lieu-diem-danh.controller.ts": [
+    {
+      "source": "modules/hoc-tap-nghi-quyet/diem-danh/xuat-du-lieu-diem-danh.controller.ts:1",
+      "declaration": "import { Body, Controller, Get, Header, HttpStatus, Inject, Post, Req, Res, UseGuards } from '@nestjs/common'"
+    },
+    {
+      "source": "modules/hoc-tap-nghi-quyet/diem-danh/xuat-du-lieu-diem-danh.controller.ts:2",
+      "declaration": "import type { Response } from 'express'"
+    },
+    {
+      "source": "modules/hoc-tap-nghi-quyet/diem-danh/xuat-du-lieu-diem-danh.controller.ts:3",
+      "declaration": "import { XacThucGuard } from '../../xac-thuc'"
+    },
+    {
+      "source": "modules/hoc-tap-nghi-quyet/diem-danh/xuat-du-lieu-diem-danh.controller.ts:4",
+      "declaration": "import type { YeuCauDaXacThuc } from '../../xac-thuc'"
+    },
+    {
+      "source": "modules/hoc-tap-nghi-quyet/diem-danh/xuat-du-lieu-diem-danh.controller.ts:5",
+      "declaration": "import { XuatKetQuaDiemDanhDto } from './xuat-du-lieu-diem-danh.dto'"
+    },
+    {
+      "source": "modules/hoc-tap-nghi-quyet/diem-danh/xuat-du-lieu-diem-danh.controller.ts:6",
+      "declaration": "import { XuatKetQuaDiemDanhService } from './xuat-du-lieu-diem-danh.service'"
+    }
+  ],
+  "modules/hoc-tap-nghi-quyet/diem-danh/xuat-du-lieu-diem-danh.service.ts": [
+    {
+      "source": "modules/hoc-tap-nghi-quyet/diem-danh/xuat-du-lieu-diem-danh.service.ts:1",
+      "declaration": "import { BadRequestException, ConflictException, ForbiddenException, Inject, Injectable, NotFoundException } from '@nestjs/common'"
+    },
+    {
+      "source": "modules/hoc-tap-nghi-quyet/diem-danh/xuat-du-lieu-diem-danh.service.ts:2",
+      "declaration": "import { randomUUID } from 'node:crypto'"
+    },
+    {
+      "source": "modules/hoc-tap-nghi-quyet/diem-danh/xuat-du-lieu-diem-danh.service.ts:3",
+      "declaration": "import { Prisma } from '../../../infrastructure/database/generated/prisma/client'"
+    },
+    {
+      "source": "modules/hoc-tap-nghi-quyet/diem-danh/xuat-du-lieu-diem-danh.service.ts:4",
+      "declaration": "import { DichVuPrisma } from '../../../infrastructure/database/prisma.service'"
+    },
+    {
+      "source": "modules/hoc-tap-nghi-quyet/diem-danh/xuat-du-lieu-diem-danh.service.ts:5",
+      "declaration": "import { DataTransferService } from '../../data-transfer'"
+    },
+    {
+      "source": "modules/hoc-tap-nghi-quyet/diem-danh/xuat-du-lieu-diem-danh.service.ts:6",
+      "declaration": "import { PhanQuyenService } from '../../phan-quyen'"
+    },
+    {
+      "source": "modules/hoc-tap-nghi-quyet/diem-danh/xuat-du-lieu-diem-danh.service.ts:7",
+      "declaration": "import type { TaiKhoanDaXacThuc } from '../../xac-thuc'"
+    },
+    {
+      "source": "modules/hoc-tap-nghi-quyet/diem-danh/xuat-du-lieu-diem-danh.service.ts:8",
+      "declaration": "import { CAC_TRUONG_XUAT_DIEM_DANH, QUYEN_XUAT_DIEM_DANH, type TruongXuatDiemDanh } from './truong-xuat-du-lieu-diem-danh'"
+    },
+    {
+      "source": "modules/hoc-tap-nghi-quyet/diem-danh/xuat-du-lieu-diem-danh.service.ts:9",
+      "declaration": "import type { XuatKetQuaDiemDanhDto } from './xuat-du-lieu-diem-danh.dto'"
+    },
+    {
+      "source": "modules/hoc-tap-nghi-quyet/diem-danh/xuat-du-lieu-diem-danh.service.ts:23",
+      "declaration": "const labels: Record<string, string> = {\n  NHAP: 'Bản nháp', DA_LEN_LICH: 'Đã lên lịch', DANG_DIEN_RA: 'Đang diễn ra', DA_KET_THUC: 'Đã kết thúc', DA_HUY: 'Đã hủy',\n  TRONG_DANH_SACH: 'Trong danh sách', DA_LOAI: 'Đã loại', CO_MAT: 'Có mặt', VANG_CO_PHEP: 'Vắng có phép', VANG_KHONG_PHEP: 'Vắng không phép',\n}"
+    }
+  ],
+  "modules/hoc-tap-nghi-quyet/tai-lieu/tai-lieu-hoc-tap.controller.ts": [
+    {
+      "source": "modules/hoc-tap-nghi-quyet/tai-lieu/tai-lieu-hoc-tap.controller.ts:1",
+      "declaration": "import { Controller, Delete, Get, Inject, Param, ParseUUIDPipe, Post, Req, Res, UploadedFile, UseFilters, UseGuards, UseInterceptors } from '@nestjs/common'"
+    },
+    {
+      "source": "modules/hoc-tap-nghi-quyet/tai-lieu/tai-lieu-hoc-tap.controller.ts:2",
+      "declaration": "import { FileInterceptor } from '@nestjs/platform-express'"
+    },
+    {
+      "source": "modules/hoc-tap-nghi-quyet/tai-lieu/tai-lieu-hoc-tap.controller.ts:3",
+      "declaration": "import type { Response } from 'express'"
+    },
+    {
+      "source": "modules/hoc-tap-nghi-quyet/tai-lieu/tai-lieu-hoc-tap.controller.ts:4",
+      "declaration": "import type { Readable } from 'node:stream'"
+    },
+    {
+      "source": "modules/hoc-tap-nghi-quyet/tai-lieu/tai-lieu-hoc-tap.controller.ts:5",
+      "declaration": "import type { YeuCauDaXacThuc } from '../../xac-thuc'"
+    },
+    {
+      "source": "modules/hoc-tap-nghi-quyet/tai-lieu/tai-lieu-hoc-tap.controller.ts:6",
+      "declaration": "import { XacThucGuard } from '../../xac-thuc'"
+    },
+    {
+      "source": "modules/hoc-tap-nghi-quyet/tai-lieu/tai-lieu-hoc-tap.controller.ts:7",
+      "declaration": "import { TepDinhKemHocTapService } from './tai-lieu-hoc-tap.service'"
+    },
+    {
+      "source": "modules/hoc-tap-nghi-quyet/tai-lieu/tai-lieu-hoc-tap.controller.ts:8",
+      "declaration": "import { TepTaiLenExceptionFilter } from './bo-loc-tai-len-tai-lieu.filter'"
+    }
+  ],
+  "modules/hoc-tap-nghi-quyet/tai-lieu/tai-lieu-hoc-tap.service.ts": [
+    {
+      "source": "modules/hoc-tap-nghi-quyet/tai-lieu/tai-lieu-hoc-tap.service.ts:1",
+      "declaration": "import { BadRequestException, ConflictException, ForbiddenException, Inject, Injectable, Logger, NotFoundException, ServiceUnavailableException } from '@nestjs/common'"
+    },
+    {
+      "source": "modules/hoc-tap-nghi-quyet/tai-lieu/tai-lieu-hoc-tap.service.ts:2",
+      "declaration": "import { createHash, randomUUID } from 'node:crypto'"
+    },
+    {
+      "source": "modules/hoc-tap-nghi-quyet/tai-lieu/tai-lieu-hoc-tap.service.ts:3",
+      "declaration": "import { Prisma } from '../../../infrastructure/database/generated/prisma/client'"
+    },
+    {
+      "source": "modules/hoc-tap-nghi-quyet/tai-lieu/tai-lieu-hoc-tap.service.ts:4",
+      "declaration": "import { DichVuPrisma } from '../../../infrastructure/database/prisma.service'"
+    },
+    {
+      "source": "modules/hoc-tap-nghi-quyet/tai-lieu/tai-lieu-hoc-tap.service.ts:5",
+      "declaration": "import type { TaiKhoanDaXacThuc } from '../../xac-thuc'"
+    },
+    {
+      "source": "modules/hoc-tap-nghi-quyet/tai-lieu/tai-lieu-hoc-tap.service.ts:6",
+      "declaration": "import { PhanQuyenService } from '../../phan-quyen'"
+    },
+    {
+      "source": "modules/hoc-tap-nghi-quyet/tai-lieu/tai-lieu-hoc-tap.service.ts:7",
+      "declaration": "import { PrivateFileStorageService } from '../../../common/private-storage'"
+    },
+    {
+      "source": "modules/hoc-tap-nghi-quyet/tai-lieu/tai-lieu-hoc-tap.service.ts:9",
+      "declaration": "const Q = { upload: 'HOC_TAP_TEP_TAI_LEN', download: 'HOC_TAP_TEP_TAI_XUONG', delete: 'HOC_TAP_TEP_XOA' } as const"
+    },
+    {
+      "source": "modules/hoc-tap-nghi-quyet/tai-lieu/tai-lieu-hoc-tap.service.ts:10",
+      "declaration": "const MAX_BYTES = 10 * 1024 * 1024"
+    },
+    {
+      "source": "modules/hoc-tap-nghi-quyet/tai-lieu/tai-lieu-hoc-tap.service.ts:11",
+      "declaration": "const MIME_BY_SIGNATURE = [\n  { mime: 'application/pdf', extension: 'pdf', matches: (b: Buffer) => b.length >= 5 && b.subarray(0, 5).toString('ascii') === '%PDF-' },\n  { mime: 'image/jpeg', extension: 'jpg', matches: (b: Buffer) => b.length >= 3 && b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff },\n  { mime: 'image/png', extension: 'png', matches: (b: Buffer) => b.length >= 8 && b.subarray(0, 8).equals(Buffer.from([137, 80, 78, 71, 13, 10, 26, 10])) },\n] as const"
+    },
+    {
+      "source": "modules/hoc-tap-nghi-quyet/tai-lieu/tai-lieu-hoc-tap.service.ts:16",
+      "declaration": "const SELECT_METADATA = { ma: true, tenTepGoc: true, kieuNoiDung: true, kichThuoc: true, ngayTao: true, trangThai: true } as const"
+    }
+  ]
+}

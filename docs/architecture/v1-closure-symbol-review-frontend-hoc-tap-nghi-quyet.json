@@ -1,0 +1,1976 @@
+[
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/api/buoi-hoc.api.ts",
+    "line": 30,
+    "kind": "Parameter",
+    "before": "profileId",
+    "target": "maHoSo",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/api/buoi-hoc.api.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/api/buoi-hoc.api.ts"
+    ],
+    "references": 2
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/api/buoi-hoc.api.ts",
+    "line": 31,
+    "kind": "Parameter",
+    "before": "profileId",
+    "target": "maHoSo",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/api/buoi-hoc.api.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/api/buoi-hoc.api.ts"
+    ],
+    "references": 2
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/api/buoi-hoc.api.ts",
+    "line": 37,
+    "kind": "Parameter",
+    "before": "assignmentId",
+    "target": "maPhanCong",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/api/buoi-hoc.api.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/api/buoi-hoc.api.ts"
+    ],
+    "references": 2
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/api/buoi-hoc.api.ts",
+    "line": 38,
+    "kind": "Parameter",
+    "before": "assignmentId",
+    "target": "maPhanCong",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/api/buoi-hoc.api.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/api/buoi-hoc.api.ts"
+    ],
+    "references": 2
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/api/buoi-hoc.api.ts",
+    "line": 40,
+    "kind": "Parameter",
+    "before": "profileId",
+    "target": "maHoSo",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/api/buoi-hoc.api.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/api/buoi-hoc.api.ts"
+    ],
+    "references": 2
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/api/buoi-hoc.api.ts",
+    "line": 42,
+    "kind": "Parameter",
+    "before": "profileId",
+    "target": "maHoSo",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/api/buoi-hoc.api.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/api/buoi-hoc.api.ts"
+    ],
+    "references": 2
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/components/BieuMauBuoiHoc.tsx",
+    "line": 32,
+    "kind": "PropertySignature",
+    "before": "responsibleAccountIds",
+    "target": "cacMaTaiKhoanPhuTrach",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/components/BieuMauBuoiHoc.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/components/BieuMauBuoiHoc.tsx"
+    ],
+    "references": 8
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/components/BieuMauBuoiHoc.tsx",
+    "line": 41,
+    "kind": "PropertySignature",
+    "before": "responsibleAccountIds",
+    "target": "cacMaTaiKhoanPhuTrach",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/components/BieuMauBuoiHoc.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/components/BieuMauBuoiHoc.tsx",
+      "frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/pages/ChiTietDotHocPage.tsx",
+      "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/DanhSachBuoiHocPage.tsx",
+      "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/ChiTietBuoiHocPage.tsx"
+    ],
+    "references": 5
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/components/BieuMauBuoiHoc.tsx",
+    "line": 43,
+    "kind": "Parameter",
+    "before": "session",
+    "target": "buoiHoc",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/components/BieuMauBuoiHoc.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/components/BieuMauBuoiHoc.tsx"
+    ],
+    "references": 20
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/components/BieuMauBuoiHoc.tsx",
+    "line": 43,
+    "kind": "Parameter",
+    "before": "campaign",
+    "target": "dotHoc",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/components/BieuMauBuoiHoc.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/components/BieuMauBuoiHoc.tsx"
+    ],
+    "references": 2
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/components/BieuMauBuoiHoc.tsx",
+    "line": 65,
+    "kind": "PropertySignature",
+    "before": "session",
+    "target": "buoiHoc",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/components/BieuMauBuoiHoc.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/components/BieuMauBuoiHoc.tsx",
+      "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/ChiTietBuoiHocPage.tsx",
+      "frontend/tests/resolution-learning-session-form.test.tsx"
+    ],
+    "references": 4
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/components/BieuMauBuoiHoc.tsx",
+    "line": 66,
+    "kind": "PropertySignature",
+    "before": "campaign",
+    "target": "dotHoc",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/components/BieuMauBuoiHoc.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/components/BieuMauBuoiHoc.tsx",
+      "frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/pages/ChiTietDotHocPage.tsx",
+      "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/DanhSachBuoiHocPage.tsx",
+      "frontend/tests/resolution-learning-session-form.test.tsx"
+    ],
+    "references": 6
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/components/BieuMauBuoiHoc.tsx",
+    "line": 67,
+    "kind": "PropertySignature",
+    "before": "campaigns",
+    "target": "cacDotHoc",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/components/BieuMauBuoiHoc.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/components/BieuMauBuoiHoc.tsx",
+      "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/DanhSachBuoiHocPage.tsx"
+    ],
+    "references": 3
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/components/BieuMauBuoiHoc.tsx",
+    "line": 68,
+    "kind": "PropertySignature",
+    "before": "campaignId",
+    "target": "maDotHoc",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/components/BieuMauBuoiHoc.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/components/BieuMauBuoiHoc.tsx",
+      "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/DanhSachBuoiHocPage.tsx"
+    ],
+    "references": 3
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/components/BieuMauBuoiHoc.tsx",
+    "line": 80,
+    "kind": "Parameter",
+    "before": "session",
+    "target": "buoiHoc",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/components/BieuMauBuoiHoc.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/components/BieuMauBuoiHoc.tsx"
+    ],
+    "references": 27
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/components/BieuMauBuoiHoc.tsx",
+    "line": 80,
+    "kind": "Parameter",
+    "before": "campaign",
+    "target": "dotHoc",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/components/BieuMauBuoiHoc.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/components/BieuMauBuoiHoc.tsx"
+    ],
+    "references": 5
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/components/BieuMauBuoiHoc.tsx",
+    "line": 80,
+    "kind": "Parameter",
+    "before": "campaigns",
+    "target": "cacDotHoc",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/components/BieuMauBuoiHoc.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/components/BieuMauBuoiHoc.tsx"
+    ],
+    "references": 3
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/components/BieuMauBuoiHoc.tsx",
+    "line": 80,
+    "kind": "Parameter",
+    "before": "campaignId",
+    "target": "maDotHoc",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/components/BieuMauBuoiHoc.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/components/BieuMauBuoiHoc.tsx"
+    ],
+    "references": 2
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/components/BieuMauBuoiHoc.tsx",
+    "line": 83,
+    "kind": "VariableDeclaration",
+    "before": "campaignOptions",
+    "target": "cacLuaChonDotHoc",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/components/BieuMauBuoiHoc.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/components/BieuMauBuoiHoc.tsx"
+    ],
+    "references": 5
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/components/BieuMauBuoiHoc.tsx",
+    "line": 87,
+    "kind": "VariableDeclaration",
+    "before": "accountSearch",
+    "target": "tuKhoaTaiKhoan",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/components/BieuMauBuoiHoc.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/components/BieuMauBuoiHoc.tsx"
+    ],
+    "references": 8
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/components/BieuMauBuoiHoc.tsx",
+    "line": 87,
+    "kind": "VariableDeclaration",
+    "before": "setAccountSearch",
+    "target": "datTuKhoaTaiKhoan",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/components/BieuMauBuoiHoc.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/components/BieuMauBuoiHoc.tsx"
+    ],
+    "references": 3
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/components/BieuMauBuoiHoc.tsx",
+    "line": 90,
+    "kind": "VariableDeclaration",
+    "before": "accountLabels",
+    "target": "nhanTaiKhoan",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/components/BieuMauBuoiHoc.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/components/BieuMauBuoiHoc.tsx"
+    ],
+    "references": 3
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/components/BieuMauBuoiHoc.tsx",
+    "line": 90,
+    "kind": "VariableDeclaration",
+    "before": "setAccountLabels",
+    "target": "datNhanTaiKhoan",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/components/BieuMauBuoiHoc.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/components/BieuMauBuoiHoc.tsx"
+    ],
+    "references": 5
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/components/BieuMauBuoiHoc.tsx",
+    "line": 92,
+    "kind": "VariableDeclaration",
+    "before": "permissions",
+    "target": "cacQuyen",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/components/BieuMauBuoiHoc.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/components/BieuMauBuoiHoc.tsx"
+    ],
+    "references": 3
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/components/BieuMauBuoiHoc.tsx",
+    "line": 93,
+    "kind": "VariableDeclaration",
+    "before": "canSearchAccounts",
+    "target": "coTheTimTaiKhoan",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/components/BieuMauBuoiHoc.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/components/BieuMauBuoiHoc.tsx"
+    ],
+    "references": 3
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/components/BieuMauBuoiHoc.tsx",
+    "line": 94,
+    "kind": "VariableDeclaration",
+    "before": "canManageAssignments",
+    "target": "coTheQuanLyPhanCong",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/components/BieuMauBuoiHoc.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/components/BieuMauBuoiHoc.tsx"
+    ],
+    "references": 5
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/components/BieuMauBuoiHoc.tsx",
+    "line": 95,
+    "kind": "VariableDeclaration",
+    "before": "assignmentQuery",
+    "target": "truyVanPhanCong",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/components/BieuMauBuoiHoc.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/components/BieuMauBuoiHoc.tsx"
+    ],
+    "references": 5
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/components/BieuMauBuoiHoc.tsx",
+    "line": 100,
+    "kind": "VariableDeclaration",
+    "before": "accountOptions",
+    "target": "cacLuaChonTaiKhoan",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/components/BieuMauBuoiHoc.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/components/BieuMauBuoiHoc.tsx"
+    ],
+    "references": 7
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/components/BieuMauBuoiHoc.tsx",
+    "line": 130,
+    "kind": "Parameter",
+    "before": "account",
+    "target": "taiKhoan",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/components/BieuMauBuoiHoc.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/components/BieuMauBuoiHoc.tsx"
+    ],
+    "references": 4
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/components/BieuMauBuoiHoc.tsx",
+    "line": 137,
+    "kind": "VariableDeclaration",
+    "before": "sessionRangeValid",
+    "target": "khoangBuoiHocHopLe",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/components/BieuMauBuoiHoc.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/components/BieuMauBuoiHoc.tsx"
+    ],
+    "references": 4
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/components/BieuMauBuoiHoc.tsx",
+    "line": 138,
+    "kind": "VariableDeclaration",
+    "before": "attendanceRangeValid",
+    "target": "khoangDiemDanhHopLe",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/components/BieuMauBuoiHoc.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/components/BieuMauBuoiHoc.tsx"
+    ],
+    "references": 4
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/components/BieuMauBuoiHoc.tsx",
+    "line": 146,
+    "kind": "VariableDeclaration",
+    "before": "responsibleAccountIds",
+    "target": "cacMaTaiKhoanPhuTrach",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/components/BieuMauBuoiHoc.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/components/BieuMauBuoiHoc.tsx"
+    ],
+    "references": 3
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/components/BieuMauBuoiHoc.tsx",
+    "line": 162,
+    "kind": "Parameter",
+    "before": "account",
+    "target": "taiKhoan",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/components/BieuMauBuoiHoc.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/components/BieuMauBuoiHoc.tsx"
+    ],
+    "references": 7
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/components/BieuMauBuoiHoc.tsx",
+    "line": 227,
+    "kind": "Parameter",
+    "before": "account",
+    "target": "taiKhoan",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/components/BieuMauBuoiHoc.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/components/BieuMauBuoiHoc.tsx"
+    ],
+    "references": 10
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/ChiTietBuoiHocPage.tsx",
+    "line": 29,
+    "kind": "VariableDeclaration",
+    "before": "assignmentTasks",
+    "target": "cacNhiemVuPhanCong",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/ChiTietBuoiHocPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/ChiTietBuoiHocPage.tsx"
+    ],
+    "references": 3
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/ChiTietBuoiHocPage.tsx",
+    "line": 37,
+    "kind": "VariableDeclaration",
+    "before": "permissions",
+    "target": "cacQuyen",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/ChiTietBuoiHocPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/ChiTietBuoiHocPage.tsx"
+    ],
+    "references": 4
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/ChiTietBuoiHocPage.tsx",
+    "line": 40,
+    "kind": "VariableDeclaration",
+    "before": "rosterPage",
+    "target": "trangDanhSach",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/ChiTietBuoiHocPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/ChiTietBuoiHocPage.tsx"
+    ],
+    "references": 12
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/ChiTietBuoiHocPage.tsx",
+    "line": 40,
+    "kind": "VariableDeclaration",
+    "before": "setRosterPage",
+    "target": "datTrangDanhSach",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/ChiTietBuoiHocPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/ChiTietBuoiHocPage.tsx"
+    ],
+    "references": 7
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/ChiTietBuoiHocPage.tsx",
+    "line": 41,
+    "kind": "VariableDeclaration",
+    "before": "rosterSearchInput",
+    "target": "giaTriTimDanhSach",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/ChiTietBuoiHocPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/ChiTietBuoiHocPage.tsx"
+    ],
+    "references": 4
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/ChiTietBuoiHocPage.tsx",
+    "line": 41,
+    "kind": "VariableDeclaration",
+    "before": "setRosterSearchInput",
+    "target": "datGiaTriTimDanhSach",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/ChiTietBuoiHocPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/ChiTietBuoiHocPage.tsx"
+    ],
+    "references": 2
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/ChiTietBuoiHocPage.tsx",
+    "line": 42,
+    "kind": "VariableDeclaration",
+    "before": "rosterSearch",
+    "target": "tuKhoaDanhSach",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/ChiTietBuoiHocPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/ChiTietBuoiHocPage.tsx"
+    ],
+    "references": 4
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/ChiTietBuoiHocPage.tsx",
+    "line": 42,
+    "kind": "VariableDeclaration",
+    "before": "setRosterSearch",
+    "target": "datTuKhoaDanhSach",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/ChiTietBuoiHocPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/ChiTietBuoiHocPage.tsx"
+    ],
+    "references": 2
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/ChiTietBuoiHocPage.tsx",
+    "line": 43,
+    "kind": "VariableDeclaration",
+    "before": "rosterStatus",
+    "target": "trangThaiDanhSach",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/ChiTietBuoiHocPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/ChiTietBuoiHocPage.tsx"
+    ],
+    "references": 6
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/ChiTietBuoiHocPage.tsx",
+    "line": 43,
+    "kind": "VariableDeclaration",
+    "before": "setRosterStatus",
+    "target": "datTrangThaiDanhSach",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/ChiTietBuoiHocPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/ChiTietBuoiHocPage.tsx"
+    ],
+    "references": 2
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/ChiTietBuoiHocPage.tsx",
+    "line": 45,
+    "kind": "VariableDeclaration",
+    "before": "newProfileId",
+    "target": "maHoSoBoSung",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/ChiTietBuoiHocPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/ChiTietBuoiHocPage.tsx"
+    ],
+    "references": 4
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/ChiTietBuoiHocPage.tsx",
+    "line": 45,
+    "kind": "VariableDeclaration",
+    "before": "setNewProfileId",
+    "target": "datMaHoSoBoSung",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/ChiTietBuoiHocPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/ChiTietBuoiHocPage.tsx"
+    ],
+    "references": 3
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/ChiTietBuoiHocPage.tsx",
+    "line": 46,
+    "kind": "VariableDeclaration",
+    "before": "accountId",
+    "target": "maTaiKhoan",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/ChiTietBuoiHocPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/ChiTietBuoiHocPage.tsx"
+    ],
+    "references": 4
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/ChiTietBuoiHocPage.tsx",
+    "line": 46,
+    "kind": "VariableDeclaration",
+    "before": "setAccountId",
+    "target": "datMaTaiKhoan",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/ChiTietBuoiHocPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/ChiTietBuoiHocPage.tsx"
+    ],
+    "references": 3
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/ChiTietBuoiHocPage.tsx",
+    "line": 47,
+    "kind": "VariableDeclaration",
+    "before": "accountSearch",
+    "target": "tuKhoaTaiKhoan",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/ChiTietBuoiHocPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/ChiTietBuoiHocPage.tsx"
+    ],
+    "references": 6
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/ChiTietBuoiHocPage.tsx",
+    "line": 47,
+    "kind": "VariableDeclaration",
+    "before": "setAccountSearch",
+    "target": "datTuKhoaTaiKhoan",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/ChiTietBuoiHocPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/ChiTietBuoiHocPage.tsx"
+    ],
+    "references": 2
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/ChiTietBuoiHocPage.tsx",
+    "line": 51,
+    "kind": "VariableDeclaration",
+    "before": "preview",
+    "target": "xemTruoc",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/ChiTietBuoiHocPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/ChiTietBuoiHocPage.tsx"
+    ],
+    "references": 5
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/ChiTietBuoiHocPage.tsx",
+    "line": 51,
+    "kind": "VariableDeclaration",
+    "before": "setPreview",
+    "target": "datXemTruoc",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/ChiTietBuoiHocPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/ChiTietBuoiHocPage.tsx"
+    ],
+    "references": 2
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/ChiTietBuoiHocPage.tsx",
+    "line": 55,
+    "kind": "VariableDeclaration",
+    "before": "selectedAttendance",
+    "target": "diemDanhDaChon",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/ChiTietBuoiHocPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/ChiTietBuoiHocPage.tsx"
+    ],
+    "references": 7
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/ChiTietBuoiHocPage.tsx",
+    "line": 55,
+    "kind": "VariableDeclaration",
+    "before": "setSelectedAttendance",
+    "target": "datDiemDanhDaChon",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/ChiTietBuoiHocPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/ChiTietBuoiHocPage.tsx"
+    ],
+    "references": 6
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/ChiTietBuoiHocPage.tsx",
+    "line": 60,
+    "kind": "VariableDeclaration",
+    "before": "windowQuery",
+    "target": "truyVanDotCapNhat",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/ChiTietBuoiHocPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/ChiTietBuoiHocPage.tsx"
+    ],
+    "references": 13
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/ChiTietBuoiHocPage.tsx",
+    "line": 63,
+    "kind": "VariableDeclaration",
+    "before": "roster",
+    "target": "danhSachThamGia",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/ChiTietBuoiHocPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/ChiTietBuoiHocPage.tsx"
+    ],
+    "references": 8
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/ChiTietBuoiHocPage.tsx",
+    "line": 66,
+    "kind": "VariableDeclaration",
+    "before": "assignments",
+    "target": "cacPhanCong",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/ChiTietBuoiHocPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/ChiTietBuoiHocPage.tsx"
+    ],
+    "references": 6
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/ChiTietBuoiHocPage.tsx",
+    "line": 67,
+    "kind": "VariableDeclaration",
+    "before": "accountOptions",
+    "target": "cacLuaChonTaiKhoan",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/ChiTietBuoiHocPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/ChiTietBuoiHocPage.tsx"
+    ],
+    "references": 4
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/ChiTietBuoiHocPage.tsx",
+    "line": 69,
+    "kind": "VariableDeclaration",
+    "before": "rosterHistory",
+    "target": "lichSuDanhSach",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/ChiTietBuoiHocPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/ChiTietBuoiHocPage.tsx"
+    ],
+    "references": 5
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/ChiTietBuoiHocPage.tsx",
+    "line": 70,
+    "kind": "VariableDeclaration",
+    "before": "attendanceHistory",
+    "target": "lichSuDiemDanh",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/ChiTietBuoiHocPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/ChiTietBuoiHocPage.tsx"
+    ],
+    "references": 5
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/ChiTietBuoiHocPage.tsx",
+    "line": 87,
+    "kind": "VariableDeclaration",
+    "before": "updateSession",
+    "target": "capNhatBuoiHoc",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/ChiTietBuoiHocPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/ChiTietBuoiHocPage.tsx"
+    ],
+    "references": 3
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/ChiTietBuoiHocPage.tsx",
+    "line": 88,
+    "kind": "VariableDeclaration",
+    "before": "responsibleAccountIds",
+    "target": "cacMaTaiKhoanPhuTrach",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/ChiTietBuoiHocPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/ChiTietBuoiHocPage.tsx"
+    ],
+    "references": 2
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/ChiTietBuoiHocPage.tsx",
+    "line": 88,
+    "kind": "VariableDeclaration",
+    "before": "sessionValues",
+    "target": "cacGiaTriBuoiHoc",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/ChiTietBuoiHocPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/ChiTietBuoiHocPage.tsx"
+    ],
+    "references": 2
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/ChiTietBuoiHocPage.tsx",
+    "line": 89,
+    "kind": "VariableDeclaration",
+    "before": "canManageAssignments",
+    "target": "coTheQuanLyPhanCong",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/ChiTietBuoiHocPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/ChiTietBuoiHocPage.tsx"
+    ],
+    "references": 3
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/ChiTietBuoiHocPage.tsx",
+    "line": 90,
+    "kind": "VariableDeclaration",
+    "before": "currentAssignments",
+    "target": "cacPhanCongHienTai",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/ChiTietBuoiHocPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/ChiTietBuoiHocPage.tsx"
+    ],
+    "references": 2
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/ChiTietBuoiHocPage.tsx",
+    "line": 92,
+    "kind": "VariableDeclaration",
+    "before": "assignmentSync",
+    "target": "dongBoPhanCong",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/ChiTietBuoiHocPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/ChiTietBuoiHocPage.tsx"
+    ],
+    "references": 2
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/ChiTietBuoiHocPage.tsx",
+    "line": 96,
+    "kind": "Parameter",
+    "before": "assignmentSync",
+    "target": "dongBoPhanCong",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/ChiTietBuoiHocPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/ChiTietBuoiHocPage.tsx"
+    ],
+    "references": 5
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/ChiTietBuoiHocPage.tsx",
+    "line": 99,
+    "kind": "VariableDeclaration",
+    "before": "addMember",
+    "target": "boSungNguoiThamGia",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/ChiTietBuoiHocPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/ChiTietBuoiHocPage.tsx"
+    ],
+    "references": 3
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/ChiTietBuoiHocPage.tsx",
+    "line": 100,
+    "kind": "VariableDeclaration",
+    "before": "assignmentMutation",
+    "target": "thaoTacPhanCong",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/ChiTietBuoiHocPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/ChiTietBuoiHocPage.tsx"
+    ],
+    "references": 3
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/ChiTietBuoiHocPage.tsx",
+    "line": 110,
+    "kind": "VariableDeclaration",
+    "before": "rosterRows",
+    "target": "cacDongDanhSach",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/ChiTietBuoiHocPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/ChiTietBuoiHocPage.tsx"
+    ],
+    "references": 5
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/ChiTietBuoiHocPage.tsx",
+    "line": 111,
+    "kind": "VariableDeclaration",
+    "before": "activeAttendanceRows",
+    "target": "cacDongDiemDanhHienHanh",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/ChiTietBuoiHocPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/ChiTietBuoiHocPage.tsx"
+    ],
+    "references": 4
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/ChiTietBuoiHocPage.tsx",
+    "line": 112,
+    "kind": "VariableDeclaration",
+    "before": "toggleAttendance",
+    "target": "doiTrangThaiDiemDanh",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/ChiTietBuoiHocPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/ChiTietBuoiHocPage.tsx"
+    ],
+    "references": 2
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/ChiTietBuoiHocPage.tsx",
+    "line": 112,
+    "kind": "Parameter",
+    "before": "profileId",
+    "target": "maHoSo",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/ChiTietBuoiHocPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/ChiTietBuoiHocPage.tsx"
+    ],
+    "references": 3
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/ChiTietBuoiHocPage.tsx",
+    "line": 121,
+    "kind": "VariableDeclaration",
+    "before": "attendanceColumns",
+    "target": "cacCotDiemDanh",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/ChiTietBuoiHocPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/ChiTietBuoiHocPage.tsx"
+    ],
+    "references": 2
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/ChiTietBuoiHocPage.tsx",
+    "line": 136,
+    "kind": "VariableDeclaration",
+    "before": "session",
+    "target": "buoiHoc",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/ChiTietBuoiHocPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/ChiTietBuoiHocPage.tsx"
+    ],
+    "references": 22
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/ChiTietBuoiHocPage.tsx",
+    "line": 156,
+    "kind": "Parameter",
+    "before": "account",
+    "target": "taiKhoan",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/ChiTietBuoiHocPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/ChiTietBuoiHocPage.tsx"
+    ],
+    "references": 6
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/DanhSachBuoiHocPage.tsx",
+    "line": 29,
+    "kind": "VariableDeclaration",
+    "before": "permission",
+    "target": "quyen",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/DanhSachBuoiHocPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/DanhSachBuoiHocPage.tsx"
+    ],
+    "references": 3
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/DanhSachBuoiHocPage.tsx",
+    "line": 48,
+    "kind": "VariableDeclaration",
+    "before": "canSessions",
+    "target": "coTheXemBuoiHoc",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/DanhSachBuoiHocPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/DanhSachBuoiHocPage.tsx"
+    ],
+    "references": 4
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/DanhSachBuoiHocPage.tsx",
+    "line": 50,
+    "kind": "VariableDeclaration",
+    "before": "assignment",
+    "target": "phanCong",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/DanhSachBuoiHocPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/DanhSachBuoiHocPage.tsx"
+    ],
+    "references": 6
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/DanhSachBuoiHocPage.tsx",
+    "line": 60,
+    "kind": "VariableDeclaration",
+    "before": "sessionFormOpen",
+    "target": "moBieuMauBuoi",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/DanhSachBuoiHocPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/DanhSachBuoiHocPage.tsx"
+    ],
+    "references": 2
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/DanhSachBuoiHocPage.tsx",
+    "line": 64,
+    "kind": "VariableDeclaration",
+    "before": "campaigns",
+    "target": "cacDotHoc",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/DanhSachBuoiHocPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/DanhSachBuoiHocPage.tsx"
+    ],
+    "references": 9
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/DanhSachBuoiHocPage.tsx",
+    "line": 65,
+    "kind": "VariableDeclaration",
+    "before": "organization",
+    "target": "donViToChuc",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/DanhSachBuoiHocPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/DanhSachBuoiHocPage.tsx"
+    ],
+    "references": 4
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/DanhSachBuoiHocPage.tsx",
+    "line": 71,
+    "kind": "VariableDeclaration",
+    "before": "createSession",
+    "target": "taoBuoiHoc",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/DanhSachBuoiHocPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/DanhSachBuoiHocPage.tsx"
+    ],
+    "references": 3
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/DanhSachBuoiHocPage.tsx",
+    "line": 72,
+    "kind": "VariableDeclaration",
+    "before": "responsibleAccountIds",
+    "target": "cacMaTaiKhoanPhuTrach",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/DanhSachBuoiHocPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/DanhSachBuoiHocPage.tsx"
+    ],
+    "references": 3
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/DanhSachBuoiHocPage.tsx",
+    "line": 72,
+    "kind": "VariableDeclaration",
+    "before": "sessionInput",
+    "target": "duLieuBuoiHoc",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/DanhSachBuoiHocPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/DanhSachBuoiHocPage.tsx"
+    ],
+    "references": 2
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/DanhSachBuoiHocPage.tsx",
+    "line": 74,
+    "kind": "VariableDeclaration",
+    "before": "assignmentSync",
+    "target": "dongBoPhanCong",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/DanhSachBuoiHocPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/DanhSachBuoiHocPage.tsx"
+    ],
+    "references": 2
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/DanhSachBuoiHocPage.tsx",
+    "line": 78,
+    "kind": "Parameter",
+    "before": "assignmentSync",
+    "target": "dongBoPhanCong",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/DanhSachBuoiHocPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/DanhSachBuoiHocPage.tsx"
+    ],
+    "references": 5
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/DanhSachBuoiHocPage.tsx",
+    "line": 79,
+    "kind": "VariableDeclaration",
+    "before": "sessionList",
+    "target": "danhSachBuoiHoc",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/DanhSachBuoiHocPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/DanhSachBuoiHocPage.tsx"
+    ],
+    "references": 13
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/DanhSachBuoiHocPage.tsx",
+    "line": 83,
+    "kind": "Parameter",
+    "before": "session",
+    "target": "buoiHoc",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/DanhSachBuoiHocPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/DanhSachBuoiHocPage.tsx"
+    ],
+    "references": 3
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/DanhSachBuoiHocPage.tsx",
+    "line": 88,
+    "kind": "VariableDeclaration",
+    "before": "attendance",
+    "target": "diemDanh",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/DanhSachBuoiHocPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/DanhSachBuoiHocPage.tsx"
+    ],
+    "references": 10
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/services/bieu-mau-buoi-hoc.ts",
+    "line": 16,
+    "kind": "FunctionDeclaration",
+    "before": "isValidSessionSchedule",
+    "target": "kiemTraLichBuoiHopLe",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/services/bieu-mau-buoi-hoc.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/services/bieu-mau-buoi-hoc.ts",
+      "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/components/BieuMauBuoiHoc.tsx",
+      "frontend/tests/resolution-learning-session-form.test.tsx"
+    ],
+    "references": 8
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/services/bieu-mau-buoi-hoc.ts",
+    "line": 22,
+    "kind": "Parameter",
+    "before": "sessionStart",
+    "target": "batDauBuoi",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/services/bieu-mau-buoi-hoc.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/services/bieu-mau-buoi-hoc.ts"
+    ],
+    "references": 2
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/services/bieu-mau-buoi-hoc.ts",
+    "line": 22,
+    "kind": "Parameter",
+    "before": "sessionEnd",
+    "target": "ketThucBuoi",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/services/bieu-mau-buoi-hoc.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/services/bieu-mau-buoi-hoc.ts"
+    ],
+    "references": 2
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/services/bieu-mau-buoi-hoc.ts",
+    "line": 23,
+    "kind": "VariableDeclaration",
+    "before": "sessionFrom",
+    "target": "batDauBuoi",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/services/bieu-mau-buoi-hoc.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/services/bieu-mau-buoi-hoc.ts"
+    ],
+    "references": 4
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/services/bieu-mau-buoi-hoc.ts",
+    "line": 24,
+    "kind": "VariableDeclaration",
+    "before": "sessionTo",
+    "target": "ketThucBuoi",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/services/bieu-mau-buoi-hoc.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/services/bieu-mau-buoi-hoc.ts"
+    ],
+    "references": 4
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/services/bieu-mau-buoi-hoc.ts",
+    "line": 37,
+    "kind": "Parameter",
+    "before": "sessionId",
+    "target": "maBuoiHoc",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/services/bieu-mau-buoi-hoc.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/services/bieu-mau-buoi-hoc.ts"
+    ],
+    "references": 3
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/services/bieu-mau-buoi-hoc.ts",
+    "line": 39,
+    "kind": "Parameter",
+    "before": "desiredAccountIds",
+    "target": "cacMaTaiKhoanCanCo",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/services/bieu-mau-buoi-hoc.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/services/bieu-mau-buoi-hoc.ts"
+    ],
+    "references": 2
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/diem-danh/pages/DiemDanhCongKhaiPage.tsx",
+    "line": 23,
+    "kind": "VariableDeclaration",
+    "before": "birthYear",
+    "target": "namSinh",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/diem-danh/pages/DiemDanhCongKhaiPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/diem-danh/pages/DiemDanhCongKhaiPage.tsx"
+    ],
+    "references": 4
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/diem-danh/pages/DiemDanhCongKhaiPage.tsx",
+    "line": 23,
+    "kind": "VariableDeclaration",
+    "before": "setBirthYear",
+    "target": "datNamSinh",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/diem-danh/pages/DiemDanhCongKhaiPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/diem-danh/pages/DiemDanhCongKhaiPage.tsx"
+    ],
+    "references": 2
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/api/dot-hoc.api.ts",
+    "line": 13,
+    "kind": "MethodDeclaration",
+    "before": "sessions",
+    "target": "cacBuoiHoc",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/api/dot-hoc.api.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/api/dot-hoc.api.ts",
+      "frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/pages/ChiTietDotHocPage.tsx"
+    ],
+    "references": 3
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/api/dot-hoc.api.ts",
+    "line": 15,
+    "kind": "MethodDeclaration",
+    "before": "sessionTypeCatalog",
+    "target": "danhMucHinhThucBuoi",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/api/dot-hoc.api.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/api/dot-hoc.api.ts",
+      "frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/pages/ChiTietDotHocPage.tsx",
+      "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/DanhSachBuoiHocPage.tsx",
+      "frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/ChiTietBuoiHocPage.tsx"
+    ],
+    "references": 4
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/api/dot-hoc.api.ts",
+    "line": 16,
+    "kind": "MethodDeclaration",
+    "before": "years",
+    "target": "cacNamHoc",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/api/dot-hoc.api.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/api/dot-hoc.api.ts",
+      "frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/pages/DanhSachDotHocPage.tsx",
+      "frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/pages/ChiTietDotHocPage.tsx"
+    ],
+    "references": 3
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/components/BangBuoiHocTrongDot.tsx",
+    "line": 10,
+    "kind": "VariableDeclaration",
+    "before": "sessionStatus",
+    "target": "trangThaiBuoiHoc",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/components/BangBuoiHocTrongDot.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/components/BangBuoiHocTrongDot.tsx"
+    ],
+    "references": 2
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/components/BieuMauDotHoc.tsx",
+    "line": 23,
+    "kind": "Parameter",
+    "before": "campaign",
+    "target": "dotHoc",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/components/BieuMauDotHoc.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/components/BieuMauDotHoc.tsx"
+    ],
+    "references": 16
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/components/BieuMauDotHoc.tsx",
+    "line": 23,
+    "kind": "Parameter",
+    "before": "years",
+    "target": "cacNamHoc",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/components/BieuMauDotHoc.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/components/BieuMauDotHoc.tsx"
+    ],
+    "references": 2
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/components/BieuMauDotHoc.tsx",
+    "line": 23,
+    "kind": "Parameter",
+    "before": "yearsError",
+    "target": "loiNamHoc",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/components/BieuMauDotHoc.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/components/BieuMauDotHoc.tsx"
+    ],
+    "references": 4
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/components/BieuMauDotHoc.tsx",
+    "line": 24,
+    "kind": "PropertySignature",
+    "before": "campaign",
+    "target": "dotHoc",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/components/BieuMauDotHoc.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/components/BieuMauDotHoc.tsx",
+      "frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/pages/DanhSachDotHocPage.tsx",
+      "frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/pages/ChiTietDotHocPage.tsx"
+    ],
+    "references": 4
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/components/BieuMauDotHoc.tsx",
+    "line": 24,
+    "kind": "PropertySignature",
+    "before": "years",
+    "target": "cacNamHoc",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/components/BieuMauDotHoc.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/components/BieuMauDotHoc.tsx",
+      "frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/pages/DanhSachDotHocPage.tsx",
+      "frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/pages/ChiTietDotHocPage.tsx"
+    ],
+    "references": 4
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/components/BieuMauDotHoc.tsx",
+    "line": 25,
+    "kind": "PropertySignature",
+    "before": "yearsError",
+    "target": "loiNamHoc",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/components/BieuMauDotHoc.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/components/BieuMauDotHoc.tsx",
+      "frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/pages/DanhSachDotHocPage.tsx",
+      "frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/pages/ChiTietDotHocPage.tsx"
+    ],
+    "references": 4
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/components/BieuMauDotHoc.tsx",
+    "line": 30,
+    "kind": "VariableDeclaration",
+    "before": "accountSearch",
+    "target": "tuKhoaTaiKhoan",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/components/BieuMauDotHoc.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/components/BieuMauDotHoc.tsx"
+    ],
+    "references": 7
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/components/BieuMauDotHoc.tsx",
+    "line": 30,
+    "kind": "VariableDeclaration",
+    "before": "setAccountSearch",
+    "target": "datTuKhoaTaiKhoan",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/components/BieuMauDotHoc.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/components/BieuMauDotHoc.tsx"
+    ],
+    "references": 3
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/components/BieuMauDotHoc.tsx",
+    "line": 35,
+    "kind": "VariableDeclaration",
+    "before": "canSearchAccounts",
+    "target": "coTheTimTaiKhoan",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/components/BieuMauDotHoc.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/components/BieuMauDotHoc.tsx"
+    ],
+    "references": 5
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/components/BieuMauDotHoc.tsx",
+    "line": 36,
+    "kind": "VariableDeclaration",
+    "before": "accountQuery",
+    "target": "truyVanTaiKhoan",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/components/BieuMauDotHoc.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/components/BieuMauDotHoc.tsx"
+    ],
+    "references": 5
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/components/BieuMauDotHoc.tsx",
+    "line": 53,
+    "kind": "Parameter",
+    "before": "account",
+    "target": "taiKhoan",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/components/BieuMauDotHoc.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/components/BieuMauDotHoc.tsx"
+    ],
+    "references": 3
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/components/BieuMauDotHoc.tsx",
+    "line": 74,
+    "kind": "Parameter",
+    "before": "year",
+    "target": "namHoc",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/components/BieuMauDotHoc.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/components/BieuMauDotHoc.tsx"
+    ],
+    "references": 5
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/components/BieuMauDotHoc.tsx",
+    "line": 96,
+    "kind": "Parameter",
+    "before": "account",
+    "target": "taiKhoan",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/components/BieuMauDotHoc.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/components/BieuMauDotHoc.tsx"
+    ],
+    "references": 10
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/pages/ChiTietDotHocPage.tsx",
+    "line": 30,
+    "kind": "TypeAliasDeclaration",
+    "before": "SessionState",
+    "target": "TrangThaiBuoiHoc",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/pages/ChiTietDotHocPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/pages/ChiTietDotHocPage.tsx"
+    ],
+    "references": 4
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/pages/ChiTietDotHocPage.tsx",
+    "line": 31,
+    "kind": "VariableDeclaration",
+    "before": "sessionStates",
+    "target": "cacTrangThaiBuoiHoc",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/pages/ChiTietDotHocPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/pages/ChiTietDotHocPage.tsx"
+    ],
+    "references": 5
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/pages/ChiTietDotHocPage.tsx",
+    "line": 32,
+    "kind": "VariableDeclaration",
+    "before": "sessionLabels",
+    "target": "nhanBuoiHoc",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/pages/ChiTietDotHocPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/pages/ChiTietDotHocPage.tsx"
+    ],
+    "references": 2
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/pages/ChiTietDotHocPage.tsx",
+    "line": 33,
+    "kind": "VariableDeclaration",
+    "before": "sessionBadgeStyles",
+    "target": "kieuNhanBuoiHoc",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/pages/ChiTietDotHocPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/pages/ChiTietDotHocPage.tsx"
+    ],
+    "references": 2
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/pages/ChiTietDotHocPage.tsx",
+    "line": 44,
+    "kind": "VariableDeclaration",
+    "before": "permissions",
+    "target": "cacQuyen",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/pages/ChiTietDotHocPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/pages/ChiTietDotHocPage.tsx"
+    ],
+    "references": 2
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/pages/ChiTietDotHocPage.tsx",
+    "line": 45,
+    "kind": "Parameter",
+    "before": "permission",
+    "target": "quyen",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/pages/ChiTietDotHocPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/pages/ChiTietDotHocPage.tsx"
+    ],
+    "references": 2
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/pages/ChiTietDotHocPage.tsx",
+    "line": 46,
+    "kind": "VariableDeclaration",
+    "before": "assignment",
+    "target": "phanCong",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/pages/ChiTietDotHocPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/pages/ChiTietDotHocPage.tsx"
+    ],
+    "references": 8
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/pages/ChiTietDotHocPage.tsx",
+    "line": 48,
+    "kind": "VariableDeclaration",
+    "before": "sessionPage",
+    "target": "trangBuoiHoc",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/pages/ChiTietDotHocPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/pages/ChiTietDotHocPage.tsx"
+    ],
+    "references": 5
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/pages/ChiTietDotHocPage.tsx",
+    "line": 48,
+    "kind": "VariableDeclaration",
+    "before": "setSessionPage",
+    "target": "datTrangBuoiHoc",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/pages/ChiTietDotHocPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/pages/ChiTietDotHocPage.tsx"
+    ],
+    "references": 3
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/pages/ChiTietDotHocPage.tsx",
+    "line": 50,
+    "kind": "VariableDeclaration",
+    "before": "sessionFormOpen",
+    "target": "moBieuMauBuoi",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/pages/ChiTietDotHocPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/pages/ChiTietDotHocPage.tsx"
+    ],
+    "references": 2
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/pages/ChiTietDotHocPage.tsx",
+    "line": 52,
+    "kind": "VariableDeclaration",
+    "before": "canViewSessions",
+    "target": "coTheXemCacBuoiHoc",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/pages/ChiTietDotHocPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/pages/ChiTietDotHocPage.tsx"
+    ],
+    "references": 6
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/pages/ChiTietDotHocPage.tsx",
+    "line": 53,
+    "kind": "VariableDeclaration",
+    "before": "sessions",
+    "target": "cacBuoiHoc",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/pages/ChiTietDotHocPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/pages/ChiTietDotHocPage.tsx"
+    ],
+    "references": 14
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/pages/ChiTietDotHocPage.tsx",
+    "line": 54,
+    "kind": "VariableDeclaration",
+    "before": "sessionCounts",
+    "target": "soLuongBuoiHoc",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/pages/ChiTietDotHocPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/pages/ChiTietDotHocPage.tsx"
+    ],
+    "references": 5
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/pages/ChiTietDotHocPage.tsx",
+    "line": 59,
+    "kind": "VariableDeclaration",
+    "before": "years",
+    "target": "cacNamHoc",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/pages/ChiTietDotHocPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/pages/ChiTietDotHocPage.tsx"
+    ],
+    "references": 3
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/pages/ChiTietDotHocPage.tsx",
+    "line": 60,
+    "kind": "VariableDeclaration",
+    "before": "organizationTree",
+    "target": "cayDonViToChuc",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/pages/ChiTietDotHocPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/pages/ChiTietDotHocPage.tsx"
+    ],
+    "references": 5
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/pages/ChiTietDotHocPage.tsx",
+    "line": 63,
+    "kind": "VariableDeclaration",
+    "before": "createSession",
+    "target": "taoBuoiHoc",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/pages/ChiTietDotHocPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/pages/ChiTietDotHocPage.tsx"
+    ],
+    "references": 3
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/pages/ChiTietDotHocPage.tsx",
+    "line": 64,
+    "kind": "VariableDeclaration",
+    "before": "responsibleAccountIds",
+    "target": "cacMaTaiKhoanPhuTrach",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/pages/ChiTietDotHocPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/pages/ChiTietDotHocPage.tsx"
+    ],
+    "references": 3
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/pages/ChiTietDotHocPage.tsx",
+    "line": 64,
+    "kind": "VariableDeclaration",
+    "before": "sessionInput",
+    "target": "duLieuBuoiHoc",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/pages/ChiTietDotHocPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/pages/ChiTietDotHocPage.tsx"
+    ],
+    "references": 2
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/pages/ChiTietDotHocPage.tsx",
+    "line": 66,
+    "kind": "VariableDeclaration",
+    "before": "assignmentSync",
+    "target": "dongBoPhanCong",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/pages/ChiTietDotHocPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/pages/ChiTietDotHocPage.tsx"
+    ],
+    "references": 2
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/pages/ChiTietDotHocPage.tsx",
+    "line": 70,
+    "kind": "Parameter",
+    "before": "assignmentSync",
+    "target": "dongBoPhanCong",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/pages/ChiTietDotHocPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/pages/ChiTietDotHocPage.tsx"
+    ],
+    "references": 5
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/pages/ChiTietDotHocPage.tsx",
+    "line": 87,
+    "kind": "VariableDeclaration",
+    "before": "campaign",
+    "target": "dotHoc",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/pages/ChiTietDotHocPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/pages/ChiTietDotHocPage.tsx"
+    ],
+    "references": 39
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/pages/ChiTietDotHocPage.tsx",
+    "line": 99,
+    "kind": "VariableDeclaration",
+    "before": "totalSessions",
+    "target": "tongSoBuoiHoc",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/pages/ChiTietDotHocPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/pages/ChiTietDotHocPage.tsx"
+    ],
+    "references": 11
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/pages/ChiTietDotHocPage.tsx",
+    "line": 100,
+    "kind": "VariableDeclaration",
+    "before": "completedSessions",
+    "target": "cacBuoiDaKetThuc",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/pages/ChiTietDotHocPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/pages/ChiTietDotHocPage.tsx"
+    ],
+    "references": 5
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/pages/DanhSachDotHocPage.tsx",
+    "line": 27,
+    "kind": "VariableDeclaration",
+    "before": "permissionCodes",
+    "target": "cacMaQuyen",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/pages/DanhSachDotHocPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/pages/DanhSachDotHocPage.tsx"
+    ],
+    "references": 6
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/pages/DanhSachDotHocPage.tsx",
+    "line": 31,
+    "kind": "VariableDeclaration",
+    "before": "permissions",
+    "target": "cacQuyen",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/pages/DanhSachDotHocPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/pages/DanhSachDotHocPage.tsx"
+    ],
+    "references": 2
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/pages/DanhSachDotHocPage.tsx",
+    "line": 32,
+    "kind": "Parameter",
+    "before": "permission",
+    "target": "quyen",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/pages/DanhSachDotHocPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/pages/DanhSachDotHocPage.tsx"
+    ],
+    "references": 2
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/pages/DanhSachDotHocPage.tsx",
+    "line": 40,
+    "kind": "VariableDeclaration",
+    "before": "year",
+    "target": "namHoc",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/pages/DanhSachDotHocPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/pages/DanhSachDotHocPage.tsx"
+    ],
+    "references": 5
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/pages/DanhSachDotHocPage.tsx",
+    "line": 40,
+    "kind": "VariableDeclaration",
+    "before": "setYear",
+    "target": "datNamHoc",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/pages/DanhSachDotHocPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/pages/DanhSachDotHocPage.tsx"
+    ],
+    "references": 3
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/pages/DanhSachDotHocPage.tsx",
+    "line": 45,
+    "kind": "VariableDeclaration",
+    "before": "assignmentId",
+    "target": "maPhanCong",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/pages/DanhSachDotHocPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/pages/DanhSachDotHocPage.tsx"
+    ],
+    "references": 5
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/pages/DanhSachDotHocPage.tsx",
+    "line": 47,
+    "kind": "VariableDeclaration",
+    "before": "yearsQuery",
+    "target": "truyVanNamHoc",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/pages/DanhSachDotHocPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/pages/DanhSachDotHocPage.tsx"
+    ],
+    "references": 5
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/pages/DanhSachDotHocPage.tsx",
+    "line": 53,
+    "kind": "VariableDeclaration",
+    "before": "yearOptions",
+    "target": "cacLuaChonNamHoc",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/pages/DanhSachDotHocPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/pages/DanhSachDotHocPage.tsx"
+    ],
+    "references": 2
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/pages/DanhSachDotHocPage.tsx",
+    "line": 58,
+    "kind": "Parameter",
+    "before": "campaign",
+    "target": "dotHoc",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/pages/DanhSachDotHocPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/pages/DanhSachDotHocPage.tsx"
+    ],
+    "references": 2
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/thong-ke/pages/ThongKeDangPhatTrienPage.tsx",
+    "line": 9,
+    "kind": "VariableDeclaration",
+    "before": "statisticsPermission",
+    "target": "quyenXemThongKe",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/thong-ke/pages/ThongKeDangPhatTrienPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/thong-ke/pages/ThongKeDangPhatTrienPage.tsx"
+    ],
+    "references": 2
+  },
+  {
+    "file": "frontend/src/features/hoc-tap-nghi-quyet/thong-ke/pages/ThongKeDangPhatTrienPage.tsx",
+    "line": 12,
+    "kind": "VariableDeclaration",
+    "before": "permissions",
+    "target": "cacQuyen",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/hoc-tap-nghi-quyet/thong-ke/pages/ThongKeDangPhatTrienPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/hoc-tap-nghi-quyet/thong-ke/pages/ThongKeDangPhatTrienPage.tsx"
+    ],
+    "references": 2
+  }
+]

@@ -1,0 +1,50 @@
+[
+  {
+    "file": "frontend/src/app/router/router.tsx",
+    "before": "ResolutionLearningDanhSachDotHocPage",
+    "target": "DanhSachDotHocPage",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Biến lazy route nội bộ; checker xác định declaration và JSX consumer; giữ nguyên path/import module.",
+    "references": 2
+  },
+  {
+    "file": "frontend/src/app/router/router.tsx",
+    "before": "ResolutionLearningChiTietDotHocPage",
+    "target": "ChiTietDotHocPage",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Biến lazy route nội bộ; checker xác định declaration và JSX consumer; giữ nguyên path/import module.",
+    "references": 2
+  },
+  {
+    "file": "frontend/src/app/router/router.tsx",
+    "before": "ResolutionLearningDanhSachBuoiHocPage",
+    "target": "DanhSachBuoiHocPage",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Biến lazy route nội bộ; checker xác định declaration và JSX consumer; giữ nguyên path/import module.",
+    "references": 2
+  },
+  {
+    "file": "frontend/src/app/router/router.tsx",
+    "before": "ResolutionLearningChiTietBuoiHocPage",
+    "target": "ChiTietBuoiHocPage",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Biến lazy route nội bộ; checker xác định declaration và JSX consumer; giữ nguyên path/import module.",
+    "references": 2
+  },
+  {
+    "file": "frontend/src/app/router/router.tsx",
+    "before": "ResolutionLearningDiemDanhCongKhaiPage",
+    "target": "DiemDanhCongKhaiPage",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Biến lazy route nội bộ; checker xác định declaration và JSX consumer; giữ nguyên path/import module.",
+    "references": 3
+  },
+  {
+    "file": "frontend/src/app/router/router.tsx",
+    "before": "ResolutionLearningThongKeDangPhatTrienPage",
+    "target": "ThongKeDangPhatTrienPage",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Biến lazy route nội bộ; checker xác định declaration và JSX consumer; giữ nguyên path/import module.",
+    "references": 2
+  }
+]

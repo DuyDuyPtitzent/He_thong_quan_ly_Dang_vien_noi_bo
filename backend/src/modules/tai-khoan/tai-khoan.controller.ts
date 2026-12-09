@@ -30,8 +30,8 @@ export class TaiKhoanController {
   }
 
   @Post('nhap-xuat/xac-nhan')
-  xacNhanNhap(@Req() request: YeuCauDaXacThuc, @Body('maPhienNhap') sessionId: string) {
-    return this.service.xacNhanNhap(request.taiKhoanDaXacThuc, sessionId, this.ip(request))
+  xacNhanNhap(@Req() request: YeuCauDaXacThuc, @Body('maPhienNhap') maPhienNhap: string) {
+    return this.service.xacNhanNhap(request.taiKhoanDaXacThuc, maPhienNhap, this.ip(request))
   }
 
   @Post('nhap-xuat/bao-cao-loi')

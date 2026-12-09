@@ -15,8 +15,8 @@ export class NamHocService {
     @Inject(PhanQuyenService) private readonly phanQuyen: PhanQuyenService,
   ) {}
 
-  private async check(actor: TaiKhoanDaXacThuc, permission: typeof quyen[keyof typeof quyen]) {
-    await this.phanQuyen.kiemTraQuyenDanhMucNamHoc(actor.maTaiKhoan, permission, actor.maPhien)
+  private async check(actor: TaiKhoanDaXacThuc, maQuyen: typeof quyen[keyof typeof quyen]) {
+    await this.phanQuyen.kiemTraQuyenDanhMucNamHoc(actor.maTaiKhoan, maQuyen, actor.maPhien)
   }
 
   async danhSach(actor: TaiKhoanDaXacThuc, query: DanhSachNamHocDto) {

@@ -41,10 +41,10 @@ describe('TaiKhoanService Excel import', () => {
     const buffer = await makeWorkbook('DOC_LAP', [['standalone01', 'person@example.edu.vn', 'correct-horse-battery', 'DANG_HOAT_DONG']])
     const preview = await service.kiemTraNhap(actor, { buffer, size: buffer.length, originalname: 'accounts.xlsx' }, 'DOC_LAP')
     expect(preview).toMatchObject({ tongSo: 1, hopLe: 1, soTaiKhoanDocLap: 1, loi: [] })
-    const sessions = (service as unknown as { importSessions: Map<string, { rows: { passwordHash: string; dto: Record<string, unknown> }[] }> }).importSessions
+    const sessions = (service as unknown as { cacPhienNhap: Map<string, { rows: { matKhauBam: string; dto: Record<string, unknown> }[] }> }).cacPhienNhap
     const session = [...sessions.values()][0]!
     expect(JSON.stringify(session)).not.toContain('correct-horse-battery')
-    expect(session.rows[0]?.passwordHash).toBe('hash:length-21')
+    expect(session.rows[0]?.matKhauBam).toBe('hash:length-21')
 
     await expect(service.xacNhanNhap(actor, preview.maPhienNhap!, null)).resolves.toMatchObject({
       tongSo: 1, soTaiKhoanLienKet: 0, soTaiKhoanDocLap: 1,
@@ -64,7 +64,7 @@ describe('TaiKhoanService Excel import', () => {
     expect(preview.loi.map(({ field, message }) => `${field}: ${message}`).join(' ')).toContain('Trạng thái ban đầu')
     expect(preview.loi.map(({ field, message }) => `${field}: ${message}`).join(' ')).toContain('Mật khẩu khởi tạo')
     expect(JSON.stringify(preview)).not.toContain(secret)
-    expect((service as unknown as { importSessions: Map<string, unknown> }).importSessions.size).toBe(0)
+    expect((service as unknown as { cacPhienNhap: Map<string, unknown> }).cacPhienNhap.size).toBe(0)
   })
 
   it('keeps valid rows valid when another row has errors and counts account type across every row', async () => {

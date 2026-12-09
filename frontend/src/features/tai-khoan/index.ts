@@ -5,7 +5,7 @@ export type {
   XemTruocNhapTaiKhoan,
   KetQuaNhapTaiKhoan,
   DongNhapTaiKhoan,
-} from './api/tai-khoan.api'
+} from './nhap-du-lieu/types/nhap-tai-khoan.types'
 export type { TaiKhoan } from './types/tai-khoan.models'
 export { StatusBadge } from './quan-ly/components/CacSheetTaiKhoan'
 export type { TrangThaiTaiKhoan } from './types/tai-khoan.models'

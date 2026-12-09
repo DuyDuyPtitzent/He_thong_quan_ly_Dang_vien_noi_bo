@@ -1,0 +1,41 @@
+[
+  {
+    "file": "frontend/src/features/nam-hoc/pages/NamHocPage.tsx",
+    "line": 28,
+    "kind": "VariableDeclaration",
+    "before": "currentAccount",
+    "target": "taiKhoanHienTai",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/nam-hoc/pages/NamHocPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/nam-hoc/pages/NamHocPage.tsx"
+    ],
+    "references": 4
+  },
+  {
+    "file": "frontend/src/features/nam-hoc/pages/NamHocPage.tsx",
+    "line": 29,
+    "kind": "VariableDeclaration",
+    "before": "permissions",
+    "target": "cacQuyen",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/nam-hoc/pages/NamHocPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/nam-hoc/pages/NamHocPage.tsx"
+    ],
+    "references": 2
+  },
+  {
+    "file": "frontend/src/features/nam-hoc/pages/NamHocPage.tsx",
+    "line": 30,
+    "kind": "VariableDeclaration",
+    "before": "activeAssignment",
+    "target": "phanCongDangHoatDong",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/nam-hoc/pages/NamHocPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/nam-hoc/pages/NamHocPage.tsx"
+    ],
+    "references": 2
+  }
+]

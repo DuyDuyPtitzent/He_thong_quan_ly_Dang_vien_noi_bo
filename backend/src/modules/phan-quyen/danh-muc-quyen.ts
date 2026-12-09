@@ -1,5 +1,5 @@
 /** Mã quyền do hệ thống quản lý theo ma trận đã duyệt. Danh mục này không tự tạo vai trò hay phân công vai trò. */
-export const permissionCatalog = [
+export const danhMucQuyen = [
   'TO_CHUC_XEM', 'TO_CHUC_TAO', 'TO_CHUC_SUA_THONG_TIN', 'TO_CHUC_SUA_LOAI',
   'TO_CHUC_DOI_DON_VI_CHA', 'TO_CHUC_XEM_LICH_SU', 'TO_CHUC_SUA_LICH_SU', 'TO_CHUC_DOI_TRANG_THAI',
   'TO_CHUC_KHOI_PHUC', 'TO_CHUC_XOA',
@@ -42,9 +42,9 @@ export const permissionCatalog = [
   'TAO_LIEN_KET_BIEU_MAU', 'HOC_TAP_NGHI_QUYET_CA_NHAN_XEM',
 ] as const
 
-export type MaPermission = (typeof permissionCatalog)[number]
+export type MaQuyen = (typeof danhMucQuyen)[number]
 
-export type PermissionMetadata = {
+export type SieuDuLieuQuyen = {
   ten: string
   moTa: string
   maNhom: string
@@ -52,19 +52,19 @@ export type PermissionMetadata = {
   tinhTrangApi: 'DA_CO_API' | 'CHUA_CO_API'
 }
 
-type PermissionEntry = readonly [MaPermission, string, string, PermissionMetadata['tinhTrangApi']?]
+type BanGhiQuyen = readonly [MaQuyen, string, string, SieuDuLieuQuyen['tinhTrangApi']?]
 
 function nhom(
   maNhom: string,
   tenNhom: string,
-  tinhTrangApi: PermissionMetadata['tinhTrangApi'],
-  entries: readonly PermissionEntry[],
-): Record<string, PermissionMetadata> {
+  tinhTrangApi: SieuDuLieuQuyen['tinhTrangApi'],
+  entries: readonly BanGhiQuyen[],
+): Record<string, SieuDuLieuQuyen> {
   return Object.fromEntries(entries.map(([code, ten, moTa, trangThai]) => [code, { ten, moTa, maNhom, tenNhom, tinhTrangApi: trangThai ?? tinhTrangApi }]))
 }
 
 /** Metadata hiển thị trên ma trận; khi API được triển khai, cập nhật trạng thái quyền tại đây cùng thay đổi endpoint. */
-export const permissionMetadata = ({
+export const sieuDuLieuQuyen = ({
   ...nhom('TO_CHUC', 'Tổ chức Đảng', 'DA_CO_API', [
     ['TO_CHUC_XEM', 'Xem đơn vị', 'Xem danh sách, sơ đồ cây và thông tin chi tiết của các đơn vị nằm trong phạm vi được giao.'],
     ['TO_CHUC_TAO', 'Tạo đơn vị', 'Thêm đơn vị mới đúng cấp Đảng ủy, Chi bộ hoặc Tổ; đơn vị phải có quan hệ cấp trên hợp lệ.'],
@@ -232,8 +232,8 @@ export const permissionMetadata = ({
   ...nhom('HOC_TAP_NGHI_QUYET_CA_NHAN', 'Học tập nghị quyết — Cá nhân', 'CHUA_CO_API', [
     ['HOC_TAP_NGHI_QUYET_CA_NHAN_XEM', 'Xem lịch học tập cá nhân', 'Xem lịch và kết quả của hồ sơ gắn với chính tài khoản; chỉ dùng Assignment Scope CA_NHAN.', 'DA_CO_API'],
   ]),
-} satisfies Record<string, PermissionMetadata>) as Record<MaPermission, PermissionMetadata>
+} satisfies Record<string, SieuDuLieuQuyen>) as Record<MaQuyen, SieuDuLieuQuyen>
 
-for (const code of permissionCatalog) {
-  if (!permissionMetadata[code]) throw new Error(`Thiếu nhãn và mô tả Permission: ${code}`)
+for (const code of danhMucQuyen) {
+  if (!sieuDuLieuQuyen[code]) throw new Error(`Thiếu nhãn và mô tả Permission: ${code}`)
 }

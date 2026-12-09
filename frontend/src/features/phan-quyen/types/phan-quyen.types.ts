@@ -1,4 +1,4 @@
-export type PermissionItem = {
+export type MucQuyen = {
   ma: string
   maDinhDanh: string
   ten: string
@@ -8,19 +8,19 @@ export type PermissionItem = {
   tinhTrangApi: 'DA_CO_API' | 'CHUA_CO_API'
 }
 
-export type RolePermission = {
+export type QuyenVaiTro = {
   maQuyen: string
   quyen: { ma: string; maDinhDanh: string; ten: string }
 }
 
-export type RoleItem = {
+export type MucVaiTro = {
   ma: string
   maDinhDanh: string
   ten: string
   moTa: string | null
   trangThai: string
   laVaiTroHeThong: boolean
-  quyen: RolePermission[]
+  quyen: QuyenVaiTro[]
   _count: { phanCong: number }
 }
 
@@ -32,16 +32,16 @@ export type LuaChonTaiKhoan = {
   chiBoHienTai?: string | null
 }
 
-export type OrganizationNode = {
+export type NutDonVi = {
   maDonVi: string
   maDinhDanh: string | null
   loaiDonVi: 'DANG_UY' | 'CHI_BO' | 'TO'
   tenDonVi: string | null
   trangThai: string
-  donViCon: OrganizationNode[]
+  donViCon: NutDonVi[]
 }
 
-export type AssignmentItem = {
+export type MucPhanCong = {
   maPhanCong: string
   maVaiTro: string
   tenVaiTro: string
@@ -65,7 +65,7 @@ export type AssignmentItem = {
   tenNguoiThuHoi?: string | null
 }
 
-export type AssignmentInput = {
+export type DuLieuTaoPhanCong = {
   maTaiKhoan: string
   maVaiTro: string
   loaiPhamVi: 'CAY_DON_VI' | 'DON_VI_CHI_DINH'
@@ -76,4 +76,4 @@ export type AssignmentInput = {
   lyDo: string
 }
 
-export type AssignmentUpdateInput = Omit<AssignmentInput, 'maTaiKhoan' | 'maVaiTro' | 'ngayHieuLucTu' | 'ngayHieuLucDen'> & { ngayHieuLucDen?: string | null }
+export type DuLieuSuaPhanCong = Omit<DuLieuTaoPhanCong, 'maTaiKhoan' | 'maVaiTro' | 'ngayHieuLucTu' | 'ngayHieuLucDen'> & { ngayHieuLucDen?: string | null }

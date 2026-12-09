@@ -5,7 +5,7 @@ export function flattenUnits(nodes: NutDonVi[], level = 0): FlatUnit[] {
   return nodes.flatMap((node) => [{ id: node.maDonVi, name: node.tenDonVi ?? 'Đơn vị chưa có tên', level, active: node.trangThai === 'DANG_HOAT_DONG' }, ...flattenUnits(node.donViCon ?? [], level + 1)])
 }
 
-export const campaignStatusLabels: Record<TrangThaiDotHoc, string> = {
+export const nhanTrangThaiDotHoc: Record<TrangThaiDotHoc, string> = {
   NHAP: 'Bản nháp', SAP_DIEN_RA: 'Sắp diễn ra', DANG_DIEN_RA: 'Đang diễn ra', DA_KET_THUC: 'Đã kết thúc', DA_HUY: 'Đã hủy',
 }
 export function formatDate(value?: string | null) { return value ? new Date(value).toLocaleDateString('vi-VN') : '—' }

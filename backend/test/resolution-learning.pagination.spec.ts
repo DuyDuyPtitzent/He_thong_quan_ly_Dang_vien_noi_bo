@@ -8,7 +8,8 @@ function setup() {
   const findMany = vi.fn().mockResolvedValue([])
   const count = vi.fn().mockResolvedValue(0)
   const prisma = {
-    dotHocNghiQuyet: { findMany, count },
+    dotHocNghiQuyet: { findMany, count, groupBy: vi.fn().mockResolvedValue([]) },
+    buoiHocNghiQuyet: { count: vi.fn().mockResolvedValue(0) },
     $transaction: vi.fn(async (queries: Promise<unknown>[]) => Promise.all(queries)),
   }
   const authorization = { layDonViTrongPhamVi: vi.fn().mockResolvedValue({ coQuyen: true, toanHeThong: true, maDonVi: [] }) }
@@ -42,7 +43,7 @@ describe('Resolution learning global session list scope', () => {
     const hiddenUnit = '00000000-0000-4000-8000-000000000013'
     const findMany = vi.fn().mockResolvedValue([{ ma: 'session', phamVi: [{ maDonVi: allowedUnit }, { maDonVi: hiddenUnit }], dotHoc: { ma: 'campaign-id', ten: 'Hidden campaign', phamVi: [{ maDonVi: hiddenUnit }] } }])
     const count = vi.fn().mockResolvedValue(1)
-    const prisma = { buoiHocNghiQuyet: { findMany, count }, $transaction: vi.fn(async (queries: Promise<unknown>[]) => Promise.all(queries)) }
+    const prisma = { $queryRaw: vi.fn().mockResolvedValue([{tongHop:{tongSo:1,dangMo:0,choDuyet:0,duKien:0,coMat:0,daDiemDanh:0},cacBuoi:[]}]), buoiHocNghiQuyet: { findMany, count }, $transaction: vi.fn(async (queries: Promise<unknown>[]) => Promise.all(queries)) }
     const authorization = { layDonViTrongPhamVi: vi.fn(async (_account: string, permission: string) => permission === 'HOC_TAP_NGHI_QUYET_BUOI_XEM' ? { coQuyen: true, toanHeThong: false, maDonVi: [allowedUnit] } : { coQuyen: false, toanHeThong: false, maDonVi: [] }) }
     const service = new HocTapNghiQuyetService(prisma as never, authorization as never, {} as never)
 

@@ -24,13 +24,13 @@ type Props = {
   onConfirmOpenChange: (open: boolean) => void
   editing: string | null
   save: { isPending: boolean; mutate: () => void }
-  can: (permission: string) => boolean
+  can: (quyen: string) => boolean
   form: HoSoInput
   setForm: Dispatch<SetStateAction<HoSoInput>>
   formErrors: LoiTruong
   setFormErrors: Dispatch<SetStateAction<LoiTruong>>
-  createAccount: boolean
-  setCreateAccount: (value: boolean) => void
+  taoTaiKhoan: boolean
+  datTaoTaiKhoan: (value: boolean) => void
   withStudent: boolean
   setWithStudent: (value: boolean) => void
   chiBo: DonViSinhHoat[]
@@ -39,7 +39,7 @@ type Props = {
   submitCreate: () => void
 }
 
-export function BieuMauHoSoSheet({ open, onOpenChange, confirmOpen, onConfirmOpenChange, editing, save, can, form, setForm, formErrors, setFormErrors, createAccount, setCreateAccount, withStudent, setWithStudent, chiBo, to, field, submitCreate }: Props) {
+export function BieuMauHoSoSheet({ open, onOpenChange, confirmOpen, onConfirmOpenChange, editing, save, can, form, setForm, formErrors, setFormErrors, taoTaiKhoan, datTaoTaiKhoan, withStudent, setWithStudent, chiBo, to, field, submitCreate }: Props) {
   const setOpen = onOpenChange
   const setConfirmOpen = onConfirmOpenChange
   return <>      <StandardSheet
@@ -114,7 +114,7 @@ export function BieuMauHoSoSheet({ open, onOpenChange, confirmOpen, onConfirmOpe
                 <div className="col-span-12 md:col-span-4">{field('khoaDangVien', 'Khóa Đảng viên')}</div>
                 <div className="col-span-12 md:col-span-4">{field('maHoSoNoiBo', 'Mã hồ sơ lưu trữ nội bộ', 'text', true)}</div>
                 <div className="col-span-12 md:col-span-6">
-                  {editing ? <div className="space-y-1.5"><Label htmlFor="ngaySinhHoatTu">Bắt đầu sinh hoạt tại đơn vị hiện tại</Label><DatePicker id="ngaySinhHoatTu" aria-label="Ngày bắt đầu sinh hoạt tại đơn vị hiện tại" className="h-10 bg-muted" value={form.ngaySinhHoatTu || undefined} disabled readOnly clearable={false} onChange={() => undefined} /></div> : field('ngaySinhHoatTu', 'Ngày bắt đầu sinh hoạt tại Chi bộ', 'date', true)}
+                  {editing ? <div className="space-y-1.5"><Label htmlFor="ngaySinhHoatTu">Bắt đầu sinh hoạt tại đơn vị hiện tại</Label><DatePicker id="ngaySinhHoatTu" aria-label="Ngày bắt đầu sinh hoạt tại đơn vị hiện tại" className="h-10 [&>button:first-child]:h-full" value={form.ngaySinhHoatTu || undefined} disabled readOnly clearable={false} onChange={() => undefined} /></div> : field('ngaySinhHoatTu', 'Ngày bắt đầu sinh hoạt tại Chi bộ', 'date', true)}
                 </div>
               </div>
             </FormSection>
@@ -130,7 +130,7 @@ export function BieuMauHoSoSheet({ open, onOpenChange, confirmOpen, onConfirmOpe
                       <Label className="font-normal"><RadioGroupItem value="NU" />Nữ</Label>
                     </RadioGroup>
                   </fieldset>
-                  {field('soCccd', 'Số CCCD / Mã định danh', 'text', !editing && createAccount)}
+                  {field('soCccd', 'Số CCCD / Mã định danh', 'text', !editing && taoTaiKhoan)}
                   {field('ngayCapCccd', 'Ngày cấp CCCD', 'date')}
                   {field('noiCapCccd', 'Nơi cấp')}
                   {field('danToc', 'Dân tộc')}
@@ -239,12 +239,12 @@ export function BieuMauHoSoSheet({ open, onOpenChange, confirmOpen, onConfirmOpe
               <section className="space-y-3">
                 <Label className="flex items-center gap-2 font-medium">
                   <Checkbox
-                    checked={createAccount}
-                    onCheckedChange={(checked) => setCreateAccount(checked === true)}
+                    checked={taoTaiKhoan}
+                    onCheckedChange={(checked) => datTaoTaiKhoan(checked === true)}
                   />
                   Đồng thời tạo tài khoản đăng nhập cho Đảng viên này
                 </Label>
-                {createAccount && (
+                {taoTaiKhoan && (
                   <div className="grid gap-3 sm:grid-cols-2">
                     <p className="text-sm text-muted-foreground sm:col-span-2">CCCD gồm 12 chữ số, bắt buộc để kiểm tra trùng hồ sơ và tài khoản trên toàn hệ thống.</p>
                     {(['tenDangNhap', 'email', 'matKhau'] as const).map((key) => (
@@ -320,7 +320,7 @@ export function BieuMauHoSoSheet({ open, onOpenChange, confirmOpen, onConfirmOpe
             </div>
             <div>
               <dt className="text-muted-foreground">Tạo tài khoản</dt>
-              <dd>{createAccount ? `Có — ${form.taiKhoanMoi?.tenDangNhap ?? ''}` : 'Không'}</dd>
+              <dd>{taoTaiKhoan ? `Có — ${form.taiKhoanMoi?.tenDangNhap ?? ''}` : 'Không'}</dd>
             </div>
           </dl>
           <AlertDialogFooter>

@@ -6,7 +6,7 @@ import { PhanQuyenService } from '../phan-quyen'
 import type { TaiKhoanDaXacThuc } from '../xac-thuc'
 import type { DanhSachGiaTriDanhMucDto, DanhSachNhomDanhMucDto, SuaGiaTriDanhMucDto, SuaNhomDanhMucDto, TaoGiaTriDanhMucDto, TaoNhomDanhMucDto } from './danh-muc-nghiep-vu.dto'
 
-const P = { xem: 'CAU_HINH_DANH_MUC_XEM', tao: 'CAU_HINH_DANH_MUC_TAO', sua: 'CAU_HINH_DANH_MUC_SUA', taoBuoi: 'HOC_TAP_NGHI_QUYET_BUOI_TAO' } as const
+const P = { xem: 'CAU_HINH_DANH_MUC_XEM', tao: 'CAU_HINH_DANH_MUC_TAO', sua: 'CAU_HINH_DANH_MUC_SUA', taoBuoi: 'HOC_TAP_NGHI_QUYET_BUOI_TAO', suaBuoi: 'HOC_TAP_NGHI_QUYET_BUOI_SUA' } as const
 const maNhomHinhThucBuoiHoc = 'HINH_THUC_BUOI_HOC_NGHI_QUYET'
 const scopeXemDanhMuc = ['CAY_DON_VI', 'DON_VI_CHI_DINH', 'TOAN_HE_THONG'] as const
 const scopeSuaDanhMuc = ['TOAN_HE_THONG'] as const
@@ -15,9 +15,9 @@ const scopeSuaDanhMuc = ['TOAN_HE_THONG'] as const
 export class DanhMucNghiepVuService {
   constructor(@Inject(DichVuPrisma) private readonly prisma: DichVuPrisma, @Inject(PhanQuyenService) private readonly phanQuyen: PhanQuyenService) {}
 
-  private async authorize(actor: TaiKhoanDaXacThuc, permission: string) {
-    const scope = permission === P.xem || permission === P.taoBuoi ? scopeXemDanhMuc : scopeSuaDanhMuc
-    await this.phanQuyen.kiemTraQuyenDanhMucChung(actor.maTaiKhoan, permission, actor.maPhien, scope)
+  private async authorize(actor: TaiKhoanDaXacThuc, quyen: string) {
+    const scope = quyen === P.xem || quyen === P.taoBuoi || quyen === P.suaBuoi ? scopeXemDanhMuc : scopeSuaDanhMuc
+    await this.phanQuyen.kiemTraQuyenDanhMucChung(actor.maTaiKhoan, quyen, actor.maPhien, scope)
   }
   private async group(maNhom: string) {
     const row = await this.prisma.nhomDanhMucNghiepVu.findUnique({ where: { maNhom } })
@@ -42,19 +42,23 @@ export class DanhMucNghiepVuService {
     })
   }
   async chiTietNhom(actor: TaiKhoanDaXacThuc, maNhom: string, query: DanhSachGiaTriDanhMucDto) {
-    let readViaSessionCreation = false
+    let docQuaQuyenTaoBuoi = false
     try { await this.authorize(actor, P.xem) }
     catch (error) {
       if (!(error instanceof ForbiddenException) || maNhom !== maNhomHinhThucBuoiHoc || query.baoGomNgungHoatDong) throw error
-      await this.authorize(actor, P.taoBuoi)
-      readViaSessionCreation = true
+      try { await this.authorize(actor, P.taoBuoi) }
+      catch (createError) {
+        if (!(createError instanceof ForbiddenException)) throw createError
+        await this.authorize(actor, P.suaBuoi)
+      }
+      docQuaQuyenTaoBuoi = true
     }
     const row = await this.prisma.nhomDanhMucNghiepVu.findUnique({
       where: { maNhom },
       include: { giaTri: { where: query.baoGomNgungHoatDong ? {} : { trangThai: 'DANG_HOAT_DONG' }, orderBy: [{ thuTu: 'asc' }, { tenHienThi: 'asc' }, { maGiaTri: 'asc' }] } },
     })
     if (!row) throw new NotFoundException({ maLoi: 'KHONG_TIM_THAY_NHOM_DANH_MUC', thongBao: 'Không tìm thấy nhóm danh mục.' })
-    if (readViaSessionCreation && row.trangThai !== 'DANG_HOAT_DONG') throw new NotFoundException({ maLoi: 'KHONG_TIM_THAY_NHOM_DANH_MUC', thongBao: 'Không tìm thấy nhóm danh mục.' })
+    if (docQuaQuyenTaoBuoi && row.trangThai !== 'DANG_HOAT_DONG') throw new NotFoundException({ maLoi: 'KHONG_TIM_THAY_NHOM_DANH_MUC', thongBao: 'Không tìm thấy nhóm danh mục.' })
     return row
   }
   async taoNhom(actor: TaiKhoanDaXacThuc, dto: TaoNhomDanhMucDto, ip?: string | null) {

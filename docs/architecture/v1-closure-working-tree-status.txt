@@ -1,0 +1,323 @@
+ M AGENTS.md
+ M backend/AGENTS.md
+ M backend/scripts/trace-api-execution.mjs
+ M backend/src/modules/cau-hinh-he-thong/danh-muc-nghiep-vu.service.ts
+ M backend/src/modules/ho-so-dang-vien/cap-nhat-ho-so.dto.ts
+ M backend/src/modules/ho-so-dang-vien/cap-nhat-ho-so.service.ts
+ M backend/src/modules/ho-so-dang-vien/chuan-hoa-nhap-ho-so.ts
+ M backend/src/modules/ho-so-dang-vien/ho-so-dang-vien.service.ts
+ M backend/src/modules/ho-so-dang-vien/lam-sach-van-ban-giau-dinh-dang.ts
+ M backend/src/modules/hoc-tap-nghi-quyet/README.md
+ M backend/src/modules/hoc-tap-nghi-quyet/diem-danh/chot-diem-danh.service.ts
+ M backend/src/modules/hoc-tap-nghi-quyet/diem-danh/diem-danh-thu-cong.service.ts
+ M backend/src/modules/hoc-tap-nghi-quyet/diem-danh/truong-xuat-du-lieu-diem-danh.ts
+ M backend/src/modules/hoc-tap-nghi-quyet/diem-danh/van-hanh-diem-danh.service.ts
+ M backend/src/modules/hoc-tap-nghi-quyet/diem-danh/xuat-du-lieu-diem-danh.service.ts
+ M backend/src/modules/hoc-tap-nghi-quyet/diem-danh/yeu-cau-diem-danh.service.ts
+ M backend/src/modules/hoc-tap-nghi-quyet/dot-hoc/dot-hoc.service.ts
+ M backend/src/modules/hoc-tap-nghi-quyet/hoc-tap-ca-nhan/hoc-tap-ca-nhan.service.ts
+ M backend/src/modules/hoc-tap-nghi-quyet/tai-lieu/tai-lieu-hoc-tap.service.ts
+ M backend/src/modules/hoc-tap-nghi-quyet/thong-ke/thong-ke.service.ts
+ M backend/src/modules/nam-hoc/nam-hoc.service.ts
+ M backend/src/modules/nhat-ky-he-thong/nhat-ky-he-thong.service.ts
+ M backend/src/modules/phan-quyen/chinh-sach-quan-tri-he-thong.ts
+ M backend/src/modules/phan-quyen/danh-muc-quyen.ts
+ M backend/src/modules/phan-quyen/index.ts
+ M backend/src/modules/phan-quyen/phan-quyen.service.ts
+ M backend/src/modules/phan-quyen/quan-tri-phan-quyen.service.ts
+ M backend/src/modules/phan-quyen/yeu-cau-quyen.decorator.ts
+ M backend/src/modules/tai-khoan/tai-khoan.controller.ts
+ M backend/src/modules/tai-khoan/tai-khoan.service.ts
+ M backend/src/modules/to-chuc/to-chuc.service.ts
+ M backend/src/modules/xac-thuc/bam-mat-khau.ts
+ M backend/src/modules/xac-thuc/xac-thuc.service.ts
+ M backend/src/scripts/bootstrap-admin.ts
+ M backend/src/scripts/initialize-root-organization.ts
+ M backend/src/scripts/manage-system-administrator.ts
+ M backend/src/scripts/sync-permissions.ts
+ M backend/test/accounts-import.service.spec.ts
+ M backend/test/authorization-admin.service.spec.ts
+ M backend/test/member-profile-updates.service.spec.ts
+ M backend/test/organizations.service.spec.ts
+ M backend/test/permission-catalog.resolution-learning.spec.ts
+ M backend/test/resolution-learning.attendance-export.service.spec.ts
+ M backend/test/resolution-learning.statistics.postgres.integration.spec.ts
+ M backend/test/rich-text-sanitizer.spec.ts
+ M docs/AI_CONTEXT.md
+ M docs/SESSION_HANDOFF.md
+ M docs/architecture.md
+ M docs/architecture/api-contract-inventory.md
+ M docs/architecture/g5-api-execution-traces.json
+ M docs/architecture/g5-api-reviewed.md
+ M docs/architecture/module-boundaries.md
+ M docs/architecture/quality-gate.md
+ M docs/architecture/source-tree.md
+ M docs/architecture/v1-acceptance.md
+ M docs/design-system.md
+ M frontend/AGENTS.md
+ M frontend/src/app/router/router.tsx
+ M frontend/src/app/styles/globals.css
+ D frontend/src/features/bang-dieu-khien/BangDieuKhienPage.tsx
+ D frontend/src/features/cai-dat/CaiDatPage.tsx
+ M frontend/src/features/ho-so-dang-vien/cap-nhat-ho-so/api/cap-nhat-ho-so.api.ts
+ M frontend/src/features/ho-so-dang-vien/cap-nhat-ho-so/pages/QuanLyCapNhatHoSoPage.tsx
+ M frontend/src/features/ho-so-dang-vien/ho-so-ca-nhan/api/ho-so-ca-nhan.api.ts
+ M frontend/src/features/ho-so-dang-vien/ho-so-ca-nhan/pages/DeNghiCapNhatHoSoCaNhanPage.tsx
+ M frontend/src/features/ho-so-dang-vien/ho-so-ca-nhan/pages/HoSoCaNhanPage.tsx
+ M frontend/src/features/ho-so-dang-vien/index.ts
+ M frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/api/ho-so-dang-vien.api.ts
+ M frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/bieu-mau/components/BieuMauHoSoSheet.tsx
+ M frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/chi-tiet/components/CacMucBoSungHoSo.tsx
+ M frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/chi-tiet/components/CacMucChiTietHoSo.tsx
+ M frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/chi-tiet/pages/ChiTietHoSoDangVienPage.tsx
+ M frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/components/AnhDaiDienHoSo.tsx
+ M frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/danh-sach/pages/DanhSachHoSoDangVienPage.tsx
+ M frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/nhap-xuat/components/NhapDuLieuDialog.tsx
+ M frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/nhap-xuat/components/NhapXuatHoSoDangVien.tsx
+ M frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/nhap-xuat/components/XuatDuLieuDialog.tsx
+ M frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/nhap-xuat/hooks/useNhapHoSoDangVien.ts
+ M frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/nhap-xuat/hooks/useXuatHoSoDangVien.ts
+ M frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/services/bieu-mau-ho-so.service.ts
+ M frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/services/hoan-thien-ho-so.service.ts
+ M frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/validation/ho-so-dang-vien.validation.ts
+ M frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/xoa/components/XacNhanXoaHoSoDialog.tsx
+ M frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/xoa/hooks/useXoaHoSoDangVien.ts
+ M frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/api/buoi-hoc.api.ts
+ M frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/components/BieuMauBuoiHoc.tsx
+ M frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/ChiTietBuoiHocPage.tsx
+ M frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/pages/DanhSachBuoiHocPage.tsx
+ M frontend/src/features/hoc-tap-nghi-quyet/buoi-hoc/services/bieu-mau-buoi-hoc.ts
+ M frontend/src/features/hoc-tap-nghi-quyet/diem-danh/pages/DiemDanhCongKhaiPage.tsx
+ M frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/api/dot-hoc.api.ts
+ M frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/components/BangBuoiHocTrongDot.tsx
+ M frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/components/BieuMauDotHoc.tsx
+ M frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/pages/ChiTietDotHocPage.tsx
+ M frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/pages/DanhSachDotHocPage.tsx
+ M frontend/src/features/hoc-tap-nghi-quyet/dot-hoc/services/dinh-dang-dot-hoc.ts
+ M frontend/src/features/hoc-tap-nghi-quyet/thong-ke/pages/ThongKeDangPhatTrienPage.tsx
+ D frontend/src/features/nam-hoc/NamHocPage.tsx
+ D frontend/src/features/nam-hoc/nam-hoc.api.ts
+ M frontend/src/features/nhat-ky-he-thong/api/nhat-ky-he-thong.api.ts
+ M frontend/src/features/nhat-ky-he-thong/hooks/useNhatKyHeThong.ts
+ M frontend/src/features/nhat-ky-he-thong/pages/NhatKyHeThongPage.tsx
+ M frontend/src/features/nhat-ky-he-thong/types/nhat-ky-he-thong.ts
+ D frontend/src/features/phan-quyen/api/phan-quyen.api.ts
+ M frontend/src/features/phan-quyen/components/TieuDePhanQuyen.tsx
+ M frontend/src/features/phan-quyen/danh-muc-quyen/pages/DanhMucQuyenPage.tsx
+ M frontend/src/features/phan-quyen/phan-cong/pages/PhanCongTaiKhoanPage.tsx
+ M frontend/src/features/phan-quyen/phan-cong/services/dinh-dang-phan-cong.ts
+ M frontend/src/features/phan-quyen/types/phan-quyen.types.ts
+ M frontend/src/features/phan-quyen/vai-tro/pages/ChiTietVaiTroPage.tsx
+ M frontend/src/features/phan-quyen/vai-tro/pages/DanhSachVaiTroPage.tsx
+ D frontend/src/features/phat-trien/MucThuVienNgayGio.tsx
+ D frontend/src/features/phat-trien/ThuVienThanhPhanPage.tsx
+ M frontend/src/features/tai-khoan/api/tai-khoan.api.ts
+ M frontend/src/features/tai-khoan/index.ts
+ M frontend/src/features/tai-khoan/nhap-du-lieu/components/BangDongNhapTaiKhoan.tsx
+ M frontend/src/features/tai-khoan/nhap-du-lieu/components/NhapTaiKhoanDialog.tsx
+ M frontend/src/features/tai-khoan/quan-ly/components/CacSheetTaiKhoan.tsx
+ M frontend/src/features/tai-khoan/quan-ly/pages/QuanLyTaiKhoanPage.tsx
+ D frontend/src/features/tai-khoan/services/chuyen-doi-tai-khoan.ts
+ M frontend/src/features/tai-khoan/types/tai-khoan.models.ts
+ D frontend/src/features/to-chuc/ToChucPage.tsx
+ D frontend/src/features/to-chuc/to-chuc.api.ts
+ D frontend/src/features/xac-thuc/DangNhapPage.tsx
+ D frontend/src/features/xac-thuc/DoiMatKhauDialog.tsx
+ D frontend/src/features/xac-thuc/DoiMatKhauPage.tsx
+ M frontend/src/shared/components/ConfirmDialog.tsx
+ M frontend/src/shared/components/StatisticCard.tsx
+ M frontend/src/shared/components/data-transfer/ImportSummaryCard.tsx
+ M frontend/src/shared/components/ui/alert.tsx
+ M frontend/src/shared/components/ui/badge.tsx
+ M frontend/src/shared/components/ui/button.tsx
+ M frontend/src/shared/components/ui/progress.tsx
+ M frontend/tests/accounts-import.test.tsx
+ M frontend/tests/accounts-stat-filters.test.tsx
+ M frontend/tests/dashboard.test.tsx
+ M frontend/tests/member-profile-delete.test.tsx
+ M frontend/tests/member-profile-detail.test.tsx
+ M frontend/tests/member-profile-updates.test.tsx
+ M frontend/tests/my-member-profile.test.tsx
+ M frontend/tests/my-profile-update-page.test.tsx
+ M frontend/tests/profile-form.service.test.ts
+ M frontend/tests/resolution-learning-campaigns.test.tsx
+ M frontend/tests/resolution-learning-navigation.test.tsx
+ M frontend/tests/resolution-learning-session-form.test.tsx
+ M frontend/tests/school-years.test.tsx
+ M frontend/tests/system-logs.test.tsx
+?? .playwright-mcp/badge-v2-dark.png
+?? .playwright-mcp/badge-v2-light.png
+?? .playwright-mcp/brighter-red.png
+?? .playwright-mcp/campaign-form-dark-fixed.png
+?? .playwright-mcp/campaign-kpi-normal-1366.png
+?? .playwright-mcp/campaign-kpi-normal-1440.png
+?? .playwright-mcp/campaign-kpi-normal-390.png
+?? .playwright-mcp/campaign-kpi-normal-light.png
+?? .playwright-mcp/color-status-before.txt
+?? .playwright-mcp/colors-after-dark.png
+?? .playwright-mcp/colors-after-light.png
+?? .playwright-mcp/colors-before.png
+?? .playwright-mcp/colors-buoi.png
+?? .playwright-mcp/colors-dot.png
+?? .playwright-mcp/colors-nam-hoc.png
+?? .playwright-mcp/global-white-dark.png
+?? .playwright-mcp/global-white-dot.png
+?? .playwright-mcp/global-white-nam-hoc.png
+?? .playwright-mcp/login-adjusted-1440.png
+?? .playwright-mcp/login-adjusted-390.png
+?? .playwright-mcp/page-2026-12-09T13-05-24-811Z.yml
+?? .playwright-mcp/page-2026-12-09T13-06-19-230Z.yml
+?? .playwright-mcp/page-2026-12-09T13-06-27-736Z.yml
+?? .playwright-mcp/page-2026-12-09T13-07-14-454Z.yml
+?? .playwright-mcp/page-2026-12-09T13-08-17-988Z.yml
+?? .playwright-mcp/page-2026-12-09T13-08-35-185Z.yml
+?? .playwright-mcp/page-2026-12-09T13-09-15-349Z.yml
+?? .playwright-mcp/page-2026-12-09T13-09-30-970Z.yml
+?? .playwright-mcp/page-2026-12-09T13-09-35-268Z.yml
+?? .playwright-mcp/page-2026-12-09T13-09-51-493Z.yml
+?? .playwright-mcp/page-2026-12-09T13-10-05-685Z.yml
+?? .playwright-mcp/page-2026-12-09T13-10-10-091Z.yml
+?? .playwright-mcp/page-2026-12-09T13-12-48-641Z.yml
+?? .playwright-mcp/page-2026-12-09T13-14-59-766Z.yml
+?? .playwright-mcp/page-2026-12-09T13-16-54-671Z.yml
+?? .playwright-mcp/page-2026-12-09T13-34-27-001Z.yml
+?? .playwright-mcp/page-2026-12-09T13-49-52-874Z.yml
+?? .playwright-mcp/status-alerts-light.png
+?? .playwright-mcp/status-badges-dark.png
+?? .playwright-mcp/status-badges-light.png
+?? .playwright-mcp/status-confirm-dark.png
+?? .playwright-mcp/status-confirm-light.png
+?? .playwright-mcp/status-detail-dark.png
+?? .playwright-mcp/status-inventory-source.txt
+?? .playwright-mcp/status-live-cap-nhat-ho-so.png
+?? .playwright-mcp/status-live-dark-cap-nhat-ho-so.png
+?? .playwright-mcp/status-live-dark-ho-so-dang-vien.png
+?? .playwright-mcp/status-live-dark-nam-hoc.png
+?? .playwright-mcp/status-live-dark-tai-khoan.png
+?? .playwright-mcp/status-live-dark-to-chuc.png
+?? .playwright-mcp/status-live-dark-vai-tro.png
+?? .playwright-mcp/status-live-ho-so-dang-vien.png
+?? .playwright-mcp/status-live-nam-hoc.png
+?? .playwright-mcp/status-live-tai-khoan.png
+?? .playwright-mcp/status-live-to-chuc.png
+?? .playwright-mcp/status-live-vai-tro.png
+?? .playwright-mcp/status-mobile-dark.png
+?? .playwright-mcp/status-mobile-light.png
+?? .playwright-mcp/status-sheet-dark.png
+?? .playwright-mcp/status-toasts-dark.png
+?? .playwright-mcp/status-toasts-light.png
+?? .playwright-mcp/typography-after-dark-desktop.png
+?? .playwright-mcp/typography-after-dark-laptop.png
+?? .playwright-mcp/typography-after-dark-mobile.png
+?? .playwright-mcp/typography-after-desktop.json
+?? .playwright-mcp/typography-after-desktop.png
+?? .playwright-mcp/typography-after-laptop.png
+?? .playwright-mcp/typography-after-mobile.png
+?? .playwright-mcp/typography-after-small-mobile.png
+?? .playwright-mcp/typography-after-tablet.png
+?? .playwright-mcp/typography-before-desktop.json
+?? .playwright-mcp/typography-before-desktop.png
+?? .playwright-mcp/typography-before-laptop.png
+?? .playwright-mcp/typography-before-mobile.png
+?? .playwright-mcp/typography-reference-profile.json
+?? .playwright-mcp/typography-reference-role-detail.json
+?? .playwright-mcp/typography-reference-role.json
+?? backend/src/modules/ho-so-dang-vien/chuan-hoa-yeu-cau-cap-nhat.ts
+?? backend/test/authorization.postgres.integration.spec.ts
+?? backend/test/profile-update-normalization.spec.ts
+?? docs/architecture/authorization-rules.md
+?? docs/architecture/g5-api-source-contexts.json
+?? docs/architecture/v1-access-control-findings.md
+?? docs/architecture/v1-api-review-index.md
+?? docs/architecture/v1-authorization-adapter-proof.tsv
+?? docs/architecture/v1-authorization-api-split.tsv
+?? docs/architecture/v1-business-name-candidates-before-closure.tsv
+?? docs/architecture/v1-business-name-candidates.tsv
+?? docs/architecture/v1-closure-additional-decisions.tsv
+?? docs/architecture/v1-closure-consumer-renames.tsv
+?? docs/architecture/v1-closure-document-check.json
+?? docs/architecture/v1-closure-invariants.json
+?? docs/architecture/v1-closure-router-renames.json
+?? docs/architecture/v1-closure-start-manifest.json
+?? docs/architecture/v1-closure-symbol-decisions.tsv
+?? docs/architecture/v1-closure-symbol-review-backend-_scripts_.json
+?? docs/architecture/v1-closure-symbol-review-backend-alias.json
+?? docs/architecture/v1-closure-symbol-review-backend-cau-hinh-he-thong.json
+?? docs/architecture/v1-closure-symbol-review-backend-ho-so-dang-vien.json
+?? docs/architecture/v1-closure-symbol-review-backend-hoc-tap-nghi-quyet.json
+?? docs/architecture/v1-closure-symbol-review-backend-nam-hoc.json
+?? docs/architecture/v1-closure-symbol-review-backend-nhat-ky-he-thong.json
+?? docs/architecture/v1-closure-symbol-review-backend-phan-quyen.json
+?? docs/architecture/v1-closure-symbol-review-backend-tai-khoan.json
+?? docs/architecture/v1-closure-symbol-review-backend-to-chuc.json
+?? docs/architecture/v1-closure-symbol-review-backend-xac-thuc.json
+?? docs/architecture/v1-closure-symbol-review-frontend-alias.json
+?? docs/architecture/v1-closure-symbol-review-frontend-ho-so-dang-vien-extra.json
+?? docs/architecture/v1-closure-symbol-review-frontend-ho-so-dang-vien.json
+?? docs/architecture/v1-closure-symbol-review-frontend-hoc-tap-nghi-quyet-extra.json
+?? docs/architecture/v1-closure-symbol-review-frontend-hoc-tap-nghi-quyet.json
+?? docs/architecture/v1-closure-symbol-review-frontend-nam-hoc.json
+?? docs/architecture/v1-closure-symbol-review-frontend-nhat-ky-he-thong.json
+?? docs/architecture/v1-closure-symbol-review-frontend-phan-quyen.json
+?? docs/architecture/v1-closure-symbol-review-frontend-phat-trien.json
+?? docs/architecture/v1-closure-symbol-review-frontend-tai-khoan.json
+?? docs/architecture/v1-closure-symbol-review-frontend-to-chuc.json
+?? docs/architecture/v1-closure-working-tree-status.txt
+?? docs/architecture/v1-component-extraction-proof.tsv
+?? docs/architecture/v1-declaration-inventory-before-closure.tsv
+?? docs/architecture/v1-declaration-inventory.tsv
+?? docs/architecture/v1-dto-contract-check.json
+?? docs/architecture/v1-extra-candidates.tsv
+?? docs/architecture/v1-final-paths.tsv
+?? docs/architecture/v1-final-refactors.md
+?? docs/architecture/v1-final-report.md
+?? docs/architecture/v1-final-symbol-renames-2.tsv
+?? docs/architecture/v1-final-symbol-renames.tsv
+?? docs/architecture/v1-final-verification.json
+?? docs/architecture/v1-gate-start-snapshot.tsv
+?? docs/architecture/v1-identifier-exceptions.md
+?? docs/architecture/v1-learning-api-review.md
+?? docs/architecture/v1-ownership-review.md
+?? docs/architecture/v1-permission-scope-matrix.md
+?? docs/architecture/v1-profile-api-review.md
+?? docs/architecture/v1-quality-gate-closure.exit.txt
+?? docs/architecture/v1-runtime-snapshot.tsv
+?? docs/architecture/v1-technical-debt.md
+?? docs/architecture/v1-test-harness-review.md
+?? docs/architecture/v1-write-review-ledger-before-closure.tsv
+?? docs/architecture/v1-write-review-ledger.tsv
+?? docs/semantic-status-colors.md
+?? frontend/public/Co_Dang_To_Quoc.png
+?? frontend/public/Trong_Dong.png
+?? frontend/src/features/bang-dieu-khien/pages/
+?? frontend/src/features/cai-dat/pages/
+?? frontend/src/features/ho-so-dang-vien/cap-nhat-ho-so/components/
+?? frontend/src/features/ho-so-dang-vien/cap-nhat-ho-so/services/
+?? frontend/src/features/nam-hoc/api/
+?? frontend/src/features/nam-hoc/pages/
+?? frontend/src/features/phan-quyen/danh-muc-quyen/api/
+?? frontend/src/features/phan-quyen/phan-cong/api/
+?? frontend/src/features/phan-quyen/phan-cong/components/
+?? frontend/src/features/phan-quyen/phan-cong/services/cay-don-vi.ts
+?? frontend/src/features/phan-quyen/phan-cong/types/
+?? frontend/src/features/phan-quyen/services/
+?? frontend/src/features/phan-quyen/vai-tro/api/
+?? frontend/src/features/phat-trien/components/
+?? frontend/src/features/phat-trien/pages/
+?? frontend/src/features/tai-khoan/dat-lai-mat-khau/
+?? frontend/src/features/tai-khoan/nhap-du-lieu/api/
+?? frontend/src/features/tai-khoan/nhap-du-lieu/types/
+?? frontend/src/features/tai-khoan/quan-ly/hooks/
+?? frontend/src/features/tai-khoan/quan-ly/services/
+?? frontend/src/features/to-chuc/api/
+?? frontend/src/features/to-chuc/pages/
+?? frontend/src/features/xac-thuc/components/
+?? frontend/src/features/xac-thuc/pages/
+?? frontend/tests/account-password-sheet.test.tsx
+?? frontend/tests/account-profile-search.test.tsx
+?? frontend/tests/semantic-status-colors.test.tsx
+?? scripts/rename-v1-consumer.mjs
+?? scripts/rename-v1-symbols.mjs
+?? scripts/v1-closure-evidence.mjs
+?? scripts/v1-dto-contract-check.mjs
+?? scripts/v1-symbol-decisions.mjs

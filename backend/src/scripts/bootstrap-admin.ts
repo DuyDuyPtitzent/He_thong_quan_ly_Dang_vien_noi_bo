@@ -13,7 +13,7 @@ function nhapMatKhauKin(thongBao: string): Promise<string> {
     return Promise.reject(new Error('Lệnh cần chạy trong terminal tương tác để nhập mật khẩu kín.'))
   }
 
-  return new Promise((resolve, reject) => {
+  return new Promise((resolve, tuChoi) => {
     let matKhau = ''
     const boGiaiMa = new StringDecoder('utf8')
     stdin.setRawMode(true)
@@ -24,7 +24,7 @@ function nhapMatKhauKin(thongBao: string): Promise<string> {
       stdin.off('data', xuLyDuLieu)
       stdin.setRawMode(false)
       stdout.write('\n')
-      if (loi) reject(loi)
+      if (loi) tuChoi(loi)
       else resolve(matKhau)
     }
 

@@ -1,0 +1,470 @@
+[
+  {
+    "file": "backend/src/modules/tai-khoan/tai-khoan.controller.ts",
+    "line": 33,
+    "kind": "Parameter",
+    "before": "sessionId",
+    "target": "maPhienNhap",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của backend/src/modules/tai-khoan/tai-khoan.controller.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "backend/src/modules/tai-khoan/tai-khoan.controller.ts"
+    ],
+    "references": 2
+  },
+  {
+    "file": "backend/src/modules/tai-khoan/tai-khoan.service.ts",
+    "line": 17,
+    "kind": "VariableDeclaration",
+    "before": "activeAssignmentFilter",
+    "target": "boLocPhanCongHieuLuc",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của backend/src/modules/tai-khoan/tai-khoan.service.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "backend/src/modules/tai-khoan/tai-khoan.service.ts"
+    ],
+    "references": 8
+  },
+  {
+    "file": "backend/src/modules/tai-khoan/tai-khoan.service.ts",
+    "line": 21,
+    "kind": "PropertyDeclaration",
+    "before": "importSessions",
+    "target": "cacPhienNhap",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của backend/src/modules/tai-khoan/tai-khoan.service.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "backend/src/modules/tai-khoan/tai-khoan.service.ts"
+    ],
+    "references": 6
+  },
+  {
+    "file": "backend/src/modules/tai-khoan/tai-khoan.service.ts",
+    "line": 21,
+    "kind": "PropertySignature",
+    "before": "passwordHash",
+    "target": "matKhauBam",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của backend/src/modules/tai-khoan/tai-khoan.service.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "backend/src/modules/tai-khoan/tai-khoan.service.ts"
+    ],
+    "references": 2
+  },
+  {
+    "file": "backend/src/modules/tai-khoan/tai-khoan.service.ts",
+    "line": 39,
+    "kind": "VariableDeclaration",
+    "before": "assignmentFilters",
+    "target": "cacBoLocPhanCong",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của backend/src/modules/tai-khoan/tai-khoan.service.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "backend/src/modules/tai-khoan/tai-khoan.service.ts"
+    ],
+    "references": 5
+  },
+  {
+    "file": "backend/src/modules/tai-khoan/tai-khoan.service.ts",
+    "line": 43,
+    "kind": "VariableDeclaration",
+    "before": "accountConditions",
+    "target": "dieuKienTaiKhoan",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của backend/src/modules/tai-khoan/tai-khoan.service.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "backend/src/modules/tai-khoan/tai-khoan.service.ts"
+    ],
+    "references": 11
+  },
+  {
+    "file": "backend/src/modules/tai-khoan/tai-khoan.service.ts",
+    "line": 60,
+    "kind": "VariableDeclaration",
+    "before": "accounts",
+    "target": "cacTaiKhoan",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của backend/src/modules/tai-khoan/tai-khoan.service.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "backend/src/modules/tai-khoan/tai-khoan.service.ts"
+    ],
+    "references": 3
+  },
+  {
+    "file": "backend/src/modules/tai-khoan/tai-khoan.service.ts",
+    "line": 60,
+    "kind": "VariableDeclaration",
+    "before": "expiringAssignments",
+    "target": "cacPhanCongSapHetHan",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của backend/src/modules/tai-khoan/tai-khoan.service.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "backend/src/modules/tai-khoan/tai-khoan.service.ts"
+    ],
+    "references": 2
+  },
+  {
+    "file": "backend/src/modules/tai-khoan/tai-khoan.service.ts",
+    "line": 60,
+    "kind": "VariableDeclaration",
+    "before": "branchRows",
+    "target": "cacDongChiBo",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của backend/src/modules/tai-khoan/tai-khoan.service.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "backend/src/modules/tai-khoan/tai-khoan.service.ts"
+    ],
+    "references": 2
+  },
+  {
+    "file": "backend/src/modules/tai-khoan/tai-khoan.service.ts",
+    "line": 112,
+    "kind": "VariableDeclaration",
+    "before": "profileIds",
+    "target": "cacMaHoSo",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của backend/src/modules/tai-khoan/tai-khoan.service.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "backend/src/modules/tai-khoan/tai-khoan.service.ts"
+    ],
+    "references": 2
+  },
+  {
+    "file": "backend/src/modules/tai-khoan/tai-khoan.service.ts",
+    "line": 113,
+    "kind": "VariableDeclaration",
+    "before": "cccdPermission",
+    "target": "quyenXemCccd",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của backend/src/modules/tai-khoan/tai-khoan.service.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "backend/src/modules/tai-khoan/tai-khoan.service.ts"
+    ],
+    "references": 2
+  },
+  {
+    "file": "backend/src/modules/tai-khoan/tai-khoan.service.ts",
+    "line": 114,
+    "kind": "VariableDeclaration",
+    "before": "visibleProfileIds",
+    "target": "cacMaHoSoDuocXem",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của backend/src/modules/tai-khoan/tai-khoan.service.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "backend/src/modules/tai-khoan/tai-khoan.service.ts"
+    ],
+    "references": 4
+  },
+  {
+    "file": "backend/src/modules/tai-khoan/tai-khoan.service.ts",
+    "line": 118,
+    "kind": "VariableDeclaration",
+    "before": "cccdByProfile",
+    "target": "cccdTheoHoSo",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của backend/src/modules/tai-khoan/tai-khoan.service.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "backend/src/modules/tai-khoan/tai-khoan.service.ts"
+    ],
+    "references": 2
+  },
+  {
+    "file": "backend/src/modules/tai-khoan/tai-khoan.service.ts",
+    "line": 127,
+    "kind": "Parameter",
+    "before": "assignment",
+    "target": "phanCong",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của backend/src/modules/tai-khoan/tai-khoan.service.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "backend/src/modules/tai-khoan/tai-khoan.service.ts"
+    ],
+    "references": 13
+  },
+  {
+    "file": "backend/src/modules/tai-khoan/tai-khoan.service.ts",
+    "line": 145,
+    "kind": "VariableDeclaration",
+    "before": "account",
+    "target": "taiKhoan",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của backend/src/modules/tai-khoan/tai-khoan.service.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "backend/src/modules/tai-khoan/tai-khoan.service.ts"
+    ],
+    "references": 9
+  },
+  {
+    "file": "backend/src/modules/tai-khoan/tai-khoan.service.ts",
+    "line": 155,
+    "kind": "VariableDeclaration",
+    "before": "profile",
+    "target": "hoSo",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của backend/src/modules/tai-khoan/tai-khoan.service.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "backend/src/modules/tai-khoan/tai-khoan.service.ts"
+    ],
+    "references": 9
+  },
+  {
+    "file": "backend/src/modules/tai-khoan/tai-khoan.service.ts",
+    "line": 214,
+    "kind": "VariableDeclaration",
+    "before": "session",
+    "target": "phienNhap",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của backend/src/modules/tai-khoan/tai-khoan.service.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "backend/src/modules/tai-khoan/tai-khoan.service.ts"
+    ],
+    "references": 2
+  },
+  {
+    "file": "backend/src/modules/tai-khoan/tai-khoan.service.ts",
+    "line": 243,
+    "kind": "VariableDeclaration",
+    "before": "profileCode",
+    "target": "maHoSoNghiepVu",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của backend/src/modules/tai-khoan/tai-khoan.service.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "backend/src/modules/tai-khoan/tai-khoan.service.ts"
+    ],
+    "references": 3
+  },
+  {
+    "file": "backend/src/modules/tai-khoan/tai-khoan.service.ts",
+    "line": 246,
+    "kind": "VariableDeclaration",
+    "before": "password",
+    "target": "matKhau",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của backend/src/modules/tai-khoan/tai-khoan.service.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "backend/src/modules/tai-khoan/tai-khoan.service.ts"
+    ],
+    "references": 3
+  },
+  {
+    "file": "backend/src/modules/tai-khoan/tai-khoan.service.ts",
+    "line": 282,
+    "kind": "VariableDeclaration",
+    "before": "account",
+    "target": "taiKhoan",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của backend/src/modules/tai-khoan/tai-khoan.service.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "backend/src/modules/tai-khoan/tai-khoan.service.ts"
+    ],
+    "references": 2
+  },
+  {
+    "file": "backend/src/modules/tai-khoan/tai-khoan.service.ts",
+    "line": 283,
+    "kind": "VariableDeclaration",
+    "before": "account",
+    "target": "taiKhoan",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của backend/src/modules/tai-khoan/tai-khoan.service.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "backend/src/modules/tai-khoan/tai-khoan.service.ts"
+    ],
+    "references": 3
+  },
+  {
+    "file": "backend/src/modules/tai-khoan/tai-khoan.service.ts",
+    "line": 285,
+    "kind": "VariableDeclaration",
+    "before": "profilesByCode",
+    "target": "hoSoTheoMaNghiepVu",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của backend/src/modules/tai-khoan/tai-khoan.service.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "backend/src/modules/tai-khoan/tai-khoan.service.ts"
+    ],
+    "references": 4
+  },
+  {
+    "file": "backend/src/modules/tai-khoan/tai-khoan.service.ts",
+    "line": 294,
+    "kind": "VariableDeclaration",
+    "before": "profiles",
+    "target": "cacHoSo",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của backend/src/modules/tai-khoan/tai-khoan.service.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "backend/src/modules/tai-khoan/tai-khoan.service.ts"
+    ],
+    "references": 3
+  },
+  {
+    "file": "backend/src/modules/tai-khoan/tai-khoan.service.ts",
+    "line": 295,
+    "kind": "VariableDeclaration",
+    "before": "profile",
+    "target": "hoSo",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của backend/src/modules/tai-khoan/tai-khoan.service.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "backend/src/modules/tai-khoan/tai-khoan.service.ts"
+    ],
+    "references": 3
+  },
+  {
+    "file": "backend/src/modules/tai-khoan/tai-khoan.service.ts",
+    "line": 298,
+    "kind": "VariableDeclaration",
+    "before": "profileId",
+    "target": "maHoSo",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của backend/src/modules/tai-khoan/tai-khoan.service.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "backend/src/modules/tai-khoan/tai-khoan.service.ts"
+    ],
+    "references": 4
+  },
+  {
+    "file": "backend/src/modules/tai-khoan/tai-khoan.service.ts",
+    "line": 301,
+    "kind": "VariableDeclaration",
+    "before": "profile",
+    "target": "hoSo",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của backend/src/modules/tai-khoan/tai-khoan.service.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "backend/src/modules/tai-khoan/tai-khoan.service.ts"
+    ],
+    "references": 2
+  },
+  {
+    "file": "backend/src/modules/tai-khoan/tai-khoan.service.ts",
+    "line": 342,
+    "kind": "PropertySignature",
+    "before": "passwordHash",
+    "target": "matKhauBam",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của backend/src/modules/tai-khoan/tai-khoan.service.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "backend/src/modules/tai-khoan/tai-khoan.service.ts"
+    ],
+    "references": 1
+  },
+  {
+    "file": "backend/src/modules/tai-khoan/tai-khoan.service.ts",
+    "line": 355,
+    "kind": "Parameter",
+    "before": "sessionId",
+    "target": "maPhienNhap",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của backend/src/modules/tai-khoan/tai-khoan.service.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "backend/src/modules/tai-khoan/tai-khoan.service.ts"
+    ],
+    "references": 6
+  },
+  {
+    "file": "backend/src/modules/tai-khoan/tai-khoan.service.ts",
+    "line": 356,
+    "kind": "VariableDeclaration",
+    "before": "session",
+    "target": "phienNhap",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của backend/src/modules/tai-khoan/tai-khoan.service.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "backend/src/modules/tai-khoan/tai-khoan.service.ts"
+    ],
+    "references": 10
+  },
+  {
+    "file": "backend/src/modules/tai-khoan/tai-khoan.service.ts",
+    "line": 375,
+    "kind": "VariableDeclaration",
+    "before": "account",
+    "target": "taiKhoan",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của backend/src/modules/tai-khoan/tai-khoan.service.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "backend/src/modules/tai-khoan/tai-khoan.service.ts"
+    ],
+    "references": 5
+  },
+  {
+    "file": "backend/src/modules/tai-khoan/tai-khoan.service.ts",
+    "line": 404,
+    "kind": "VariableDeclaration",
+    "before": "passwordHash",
+    "target": "matKhauBam",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của backend/src/modules/tai-khoan/tai-khoan.service.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "backend/src/modules/tai-khoan/tai-khoan.service.ts"
+    ],
+    "references": 2
+  },
+  {
+    "file": "backend/src/modules/tai-khoan/tai-khoan.service.ts",
+    "line": 504,
+    "kind": "VariableDeclaration",
+    "before": "account",
+    "target": "taiKhoan",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của backend/src/modules/tai-khoan/tai-khoan.service.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "backend/src/modules/tai-khoan/tai-khoan.service.ts"
+    ],
+    "references": 3
+  },
+  {
+    "file": "backend/src/modules/tai-khoan/tai-khoan.service.ts",
+    "line": 555,
+    "kind": "VariableDeclaration",
+    "before": "profile",
+    "target": "hoSo",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của backend/src/modules/tai-khoan/tai-khoan.service.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "backend/src/modules/tai-khoan/tai-khoan.service.ts"
+    ],
+    "references": 3
+  },
+  {
+    "file": "backend/src/modules/tai-khoan/tai-khoan.service.ts",
+    "line": 567,
+    "kind": "Parameter",
+    "before": "permission",
+    "target": "quyen",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của backend/src/modules/tai-khoan/tai-khoan.service.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "backend/src/modules/tai-khoan/tai-khoan.service.ts"
+    ],
+    "references": 2
+  },
+  {
+    "file": "backend/src/modules/tai-khoan/tai-khoan.service.ts",
+    "line": 575,
+    "kind": "VariableDeclaration",
+    "before": "assignments",
+    "target": "cacPhanCong",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của backend/src/modules/tai-khoan/tai-khoan.service.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "backend/src/modules/tai-khoan/tai-khoan.service.ts"
+    ],
+    "references": 2
+  },
+  {
+    "file": "backend/src/modules/tai-khoan/tai-khoan.service.ts",
+    "line": 586,
+    "kind": "VariableDeclaration",
+    "before": "profiles",
+    "target": "cacHoSo",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của backend/src/modules/tai-khoan/tai-khoan.service.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "backend/src/modules/tai-khoan/tai-khoan.service.ts"
+    ],
+    "references": 2
+  }
+]

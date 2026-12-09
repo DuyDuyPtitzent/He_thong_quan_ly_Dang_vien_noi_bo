@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { CalendarDays, Clock3, Eye, Plus, RefreshCw, Search, UsersRound } from 'lucide-react'
+import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { CalendarDays, Clock3, Plus, Search, UsersRound, Ellipsis } from 'lucide-react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { normalizeApiError } from '@/core/api/client.ts'
 import { useAuth } from '@/core/auth/auth-context.ts'
@@ -19,35 +19,27 @@ import { Skeleton } from '@/shared/components/ui/skeleton.tsx'
 import { Pagination, PaginationContent, PaginationItem, PaginationNext, PaginationPrevious } from '@/shared/components/ui/pagination.tsx'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/shared/components/ui/tabs.tsx'
 import { toast } from 'sonner'
+import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem } from '@/shared/components/ui/dropdown-menu'
+import { DateTimeRangePicker } from '@/shared/components/date-time'
+import { TongQuanBuoiHoc } from '../components/TongQuanBuoiHoc'
 import { buoiHocApi } from '../api/buoi-hoc.api.ts'
 import { dotHocApi } from '../../dot-hoc/api/dot-hoc.api.ts'
 import { BieuMauBuoiHoc, type BieuMauBuoiHocSubmission } from '../components/BieuMauBuoiHoc.tsx'
 import type { DotHoc, TomTatBuoiHoc } from '../../dot-hoc/types/dot-hoc.ts'
 import { flattenUnits } from '../../dot-hoc/services/dinh-dang-dot-hoc.ts'
-import { reconcileResponsibleAssignments } from '../services/bieu-mau-buoi-hoc.ts'
+import { dongBoPhanCongPhuTrach } from '../services/bieu-mau-buoi-hoc.ts'
 
-const permission = { buoi: 'HOC_TAP_NGHI_QUYET_BUOI_XEM', dot: 'HOC_TAP_NGHI_QUYET_DOT_XEM' }
+const quyen = { buoi: 'HOC_TAP_NGHI_QUYET_BUOI_XEM', dot: 'HOC_TAP_NGHI_QUYET_DOT_XEM' }
 const statusText: Record<string, string> = { NHAP: 'Bản nháp', DA_LEN_LICH: 'Sắp diễn ra', DANG_DIEN_RA: 'Đang diễn ra', DA_KET_THUC: 'Đã kết thúc', DA_HUY: 'Đã hủy' }
 type Row = TomTatBuoiHoc & { dot?: DotHoc }
-
-async function allPages<T>(load: (page: number, size: number) => Promise<{ duLieu: T[]; phanTrang: { tongSo: number } }>) {
-  const size = 100
-  const first = await load(1, size)
-  const pages = Math.ceil(first.phanTrang.tongSo / size)
-  const rest: Array<{ duLieu: T[]; phanTrang: { tongSo: number } }> = []
-  for (let start = 2; start <= pages; start += 5) {
-    rest.push(...await Promise.all(Array.from({ length: Math.min(5, pages - start + 1) }, (_, i) => load(start + i, size))))
-  }
-  return [...first.duLieu, ...rest.flatMap(result => result.duLieu)]
-}
 
 export function DanhSachBuoiHocPage() {
   const { taiKhoan } = useAuth()
   const perms = taiKhoan?.quyenDangHoatDong ?? []
   const can = (code:string) => perms.includes(code)
-  const canSessions = perms.includes(permission.buoi)
-  const canDotHocs = perms.includes(permission.dot)
-  const assignment = taiKhoan?.maPhanCongVaiTroDangHoatDong
+  const coTheXemBuoiHoc = perms.includes(quyen.buoi)
+  const canDotHocs = perms.includes(quyen.dot)
+  const phanCong = taiKhoan?.maPhanCongVaiTroDangHoatDong
   const [params, setParams] = useSearchParams()
   const navigate = useNavigate()
   const dotFromUrl = params.get('dotId') ?? 'all'
@@ -56,71 +48,89 @@ export function DanhSachBuoiHocPage() {
   const [status, setStatus] = useState('all')
   const [page, setPage] = useState(1)
   const [size, setSize] = useState(10)
+  const [unit, setUnit] = useState('all')
+  const [method, setMethod] = useState('all')
+  const [range, setRange] = useState<{from?:string;to?:string}>({})
+  const [tab, setTab] = useState('sessions')
   const [selectedId, setSelectedId] = useState('')
-  const [sessionFormOpen,setBieuMauBuoiHocOpen]=useState(false)
+  useEffect(()=>{setSelectedId('')},[phanCong])
+  const [moBieuMauBuoi,setBieuMauBuoiHocOpen]=useState(false)
   const [createDotHocId,setCreateDotHocId]=useState('')
   const queryClient=useQueryClient()
   useEffect(() => { const timer = window.setTimeout(() => { setSearch(query.trim()); setPage(1) }, 300); return () => window.clearTimeout(timer) }, [query])
-  const campaigns = useQuery({ queryKey: ['resolution-learning', 'sessions-campaigns', assignment], enabled: canSessions && canDotHocs, queryFn: () => allPages((trang, gioiHan) => buoiHocApi.campaigns({ trang, gioiHan, sapXep: 'ngayTao', thuTu: 'desc' })) })
-  const organization = useQuery({queryKey:['resolution-learning','sessions-units',assignment],queryFn:()=>dotHocApi.units(),enabled:perms.includes('TO_CHUC_XEM')})
-  const unitNames=useMemo(()=>new Map(flattenUnits(organization.data??[]).map(unit=>[unit.id,unit.name])),[organization.data])
-  const visibleDotHocs = useMemo(() => campaigns.data ?? [], [campaigns.data])
+  const cacDotHoc = useInfiniteQuery({ queryKey: ['resolution-learning', 'sessions-campaigns', phanCong], enabled: coTheXemBuoiHoc && canDotHocs, initialPageParam: 1, queryFn: ({pageParam}) => buoiHocApi.cacDotHoc({ trang: pageParam, gioiHan: 25, sapXep: 'ngayTao', thuTu: 'desc' }), getNextPageParam: (last, pages) => pages.flatMap(p=>p.duLieu).length < last.phanTrang.tongSo ? pages.length+1 : undefined })
+  const donViToChuc = useQuery({queryKey:['resolution-learning','sessions-units',phanCong],queryFn:()=>dotHocApi.units(),enabled:perms.includes('TO_CHUC_XEM')})
+  const unitNames=useMemo(()=>new Map(flattenUnits(donViToChuc.data??[]).map(unit=>[unit.id,unit.name])),[donViToChuc.data])
+  const dotTheoLienKet = useQuery({ queryKey: ['resolution-learning', 'session-linked-campaign', phanCong, dotFromUrl], queryFn: () => dotHocApi.detail(dotFromUrl), enabled: canDotHocs && dotFromUrl !== 'all' && Boolean(cacDotHoc.data) && !cacDotHoc.data?.pages.some(page => page.duLieu.some(dot => dot.ma === dotFromUrl)) })
+  const visibleDotHocs = useMemo(() => {
+    const rows = cacDotHoc.data?.pages.flatMap(page => page.duLieu) ?? []
+    return dotTheoLienKet.data && !rows.some(dot => dot.ma === dotTheoLienKet.data.ma) ? [...rows, dotTheoLienKet.data] : rows
+  }, [cacDotHoc.data, dotTheoLienKet.data])
   const selectedDot = dotFromUrl === 'all' ? null : visibleDotHocs.find(dot => dot.ma === dotFromUrl) ?? null
   const canCreate=perms.includes('HOC_TAP_NGHI_QUYET_BUOI_TAO')
-  const catalog=useQuery({queryKey:['resolution-learning','session-type-catalog',assignment],queryFn:()=>dotHocApi.sessionTypeCatalog(),enabled:canCreate})
-  const createSession=useMutation({mutationFn:async(input:BieuMauBuoiHocSubmission)=>{
-    const {responsibleAccountIds,...sessionInput}=input
-    const created=await buoiHocApi.create(createDotHocId,sessionInput)
-    const assignmentSync=can('HOC_TAP_NGHI_QUYET_PHAN_CONG_QUAN_LY')&&responsibleAccountIds.length
-      ?await reconcileResponsibleAssignments(created.ma,[],responsibleAccountIds,buoiHocApi)
+  const catalog=useQuery({queryKey:['resolution-learning','session-type-catalog',phanCong],queryFn:()=>dotHocApi.danhMucHinhThucBuoi(),enabled:canCreate})
+  const taoBuoiHoc=useMutation({mutationFn:async(input:BieuMauBuoiHocSubmission)=>{
+    const {cacMaTaiKhoanPhuTrach,...duLieuBuoiHoc}=input
+    const created=await buoiHocApi.create(createDotHocId,duLieuBuoiHoc)
+    const dongBoPhanCong=can('HOC_TAP_NGHI_QUYET_PHAN_CONG_QUAN_LY')&&cacMaTaiKhoanPhuTrach.length
+      ?await dongBoPhanCongPhuTrach(created.ma,[],cacMaTaiKhoanPhuTrach,buoiHocApi)
       :undefined
-    return {created,assignmentSync}
-  },onSuccess:async({created,assignmentSync})=>{setBieuMauBuoiHocOpen(false);await queryClient.invalidateQueries({queryKey:['resolution-learning']});if(assignmentSync?.thatBai.length)toast.error(`Đã tạo buổi học nhưng chỉ lưu được ${assignmentSync.daThayDoi}/${assignmentSync.daThayDoi+assignmentSync.thatBai.length} thao tác phân công. Mở chi tiết buổi để kiểm tra và hoàn tất.`);else toast.success('Đã tạo buổi học và lưu các phân công phụ trách.');if(created.ma)navigate(`/hoc-tap-nghi-quyet/buoi/${created.ma}?dotId=${createDotHocId}`)},onError:error=>toast.error(normalizeApiError(error).message)})
-  const sessionList = useQuery({
-    queryKey: ['resolution-learning', 'sessions-all', assignment, dotFromUrl, search, status, page, size], enabled: canSessions,
-    queryFn: () => buoiHocApi.all({ trang: page, gioiHan: size, maDot: dotFromUrl === 'all' ? undefined : dotFromUrl, tuKhoa: search || undefined, trangThai: status === 'all' ? undefined : status, sapXep: 'batDauLuc', thuTu: 'desc' }),
+    return {created,assignmentSync: dongBoPhanCong}
+  },onSuccess:async({created,assignmentSync: dongBoPhanCong})=>{setBieuMauBuoiHocOpen(false);await queryClient.invalidateQueries({queryKey:['resolution-learning']});if(dongBoPhanCong?.thatBai.length)toast.error(`Đã tạo buổi học nhưng chỉ lưu được ${dongBoPhanCong.daThayDoi}/${dongBoPhanCong.daThayDoi+dongBoPhanCong.thatBai.length} thao tác phân công. Mở chi tiết buổi để kiểm tra và hoàn tất.`);else toast.success('Đã tạo buổi học và lưu các phân công phụ trách.');if(created.ma)navigate(`/hoc-tap-nghi-quyet/buoi/${created.ma}?dotId=${createDotHocId}`)},onError:error=>toast.error(normalizeApiError(error).message)})
+  const danhSachBuoiHoc = useQuery({
+    queryKey: ['resolution-learning', 'sessions-all', phanCong, dotFromUrl, search, status, page, size, unit, method, range], enabled: coTheXemBuoiHoc,
+    queryFn: () => buoiHocApi.all({ trang: page, gioiHan: size, maDot: dotFromUrl === 'all' ? undefined : dotFromUrl, tuKhoa: search || undefined, maDonVi: unit === 'all' ? undefined : unit, hinhThucDiemDanh: method === 'all' ? undefined : method, tuLuc: range.from ? new Date(range.from).toISOString() : undefined, denLuc: range.to ? new Date(range.to).toISOString() : undefined, trangThai: status === 'all' ? undefined : status, sapXep: 'batDauLuc', thuTu: 'desc' }),
   })
-  const filtered = useMemo(() => (sessionList.data?.duLieu ?? []).map(session => ({ ...session, dot: visibleDotHocs.find(dot => dot.ma === session.maDot) })).filter(row => (!search || `${row.ten} ${row.maBuoi}`.toLocaleLowerCase('vi').includes(search.toLocaleLowerCase('vi'))) && (status === 'all' || row.trangThai === status)), [sessionList.data?.duLieu, visibleDotHocs, search, status]) as Array<TomTatBuoiHoc & { dot?: DotHoc }>
-  const total = sessionList.data?.phanTrang.tongSo ?? 0
-  const pages = Math.max(1, Math.ceil(total / size))
-  const rows = filtered
-  const selected = filtered.find(row => row.ma === selectedId) ?? rows[0] ?? null
-  const attendance = useQuery({ queryKey:['resolution-learning','session-statistics',assignment,selected?.ma], queryFn:()=>buoiHocApi.statistics(selected!.ma), enabled:!!selected && perms.includes('HOC_TAP_NGHI_QUYET_THONG_KE_XEM') })
-  const columns: DataColumn<Row>[] = [
-    { id: 'index', header: 'STT', className: 'w-14', cell: row => (filtered.findIndex(item => item.ma === row.ma) + 1) },
-    { id: 'name', header: 'Tên buổi học', className: 'min-w-56 whitespace-normal', cell: row => <button title={row.ten} onClick={() => navigate(`/hoc-tap-nghi-quyet/buoi/${row.ma}?dotId=${row.maDot}`)} className="line-clamp-2 text-left font-medium hover:text-primary hover:underline">{row.ten}</button> },
-    ...(dotFromUrl === 'all' ? [{ id: 'campaign', header: 'Đợt học', className: 'min-w-40', cell: (row: Row) => row.dot ? <Link className="text-primary hover:underline" to={`/hoc-tap-nghi-quyet/dot/${row.dot.ma}`}>{row.dot.ten}</Link> : row.dotHoc?.ten ?? 'Đợt học trong phạm vi' } as DataColumn<Row>] : []),
-    { id:'scope',header:'Phạm vi / Chi bộ',className:'min-w-40',cell:row=>row.phamVi?.length&&perms.includes('TO_CHUC_XEM')?row.phamVi.map(unit=>unitNames.get(unit.maDonVi)).filter(Boolean).join(', ')||'Đơn vị trong phạm vi':'Theo Scope được cấp' },
-    { id: 'time', header: 'Thời gian', className: 'min-w-40 whitespace-nowrap', cell: row => new Intl.DateTimeFormat('vi-VN', { dateStyle: 'short', timeStyle: 'short' }).format(new Date(row.batDauLuc)) },
-    { id: 'form', header: 'Hình thức', className: 'min-w-28', cell: row => row.hinhThuc },
-    { id: 'state', header: 'Trạng thái', className: 'min-w-32', cell: row => <Badge variant={row.trangThai === 'DANG_DIEN_RA' ? 'success' : row.trangThai === 'DA_HUY' ? 'destructive' : 'outline'}>{statusText[row.trangThai] ?? row.trangThai}</Badge> },
-    { id: 'actions', header: 'Thao tác', className: 'sticky right-0 min-w-24 bg-card', cell: row => <Button size="icon" variant="outline" aria-label="Xem chi tiết buổi học" onClick={() => navigate(`/hoc-tap-nghi-quyet/buoi/${row.ma}?dotId=${row.maDot}`)}><Eye /></Button> },
+  const rows = useMemo(() => danhSachBuoiHoc.data?.duLieu ?? [], [danhSachBuoiHoc.data])
+  const selected = rows.find(row=>row.ma===selectedId) ?? null
+  useEffect(()=>{if(danhSachBuoiHoc.data&&!rows.some(row=>row.ma===selectedId))setSelectedId('')},[rows,selectedId,danhSachBuoiHoc.data])
+  const total=danhSachBuoiHoc.data?.phanTrang.tongSo ?? 0
+  const pages=Math.max(1,Math.ceil(total/size))
+  const summary=danhSachBuoiHoc.isError?undefined:danhSachBuoiHoc.data?.tongHop
+  const detail=(row:TomTatBuoiHoc, action?:string)=>navigate(`/hoc-tap-nghi-quyet/buoi/${row.ma}?dotId=${row.maDot}${action?'&action='+action:''}`)
+  const reset=()=>{setParams({});setQuery('');setSearch('');setStatus('all');setUnit('all');setMethod('all');setRange({});setPage(1);setSelectedId('')}
+  const columns:DataColumn<Row>[]=[
+   {id:'index',header:'STT',className:'w-14',cell:row=>(page-1)*size+rows.findIndex(item=>item.ma===row.ma)+1},
+   {id:'name',header:'Tên buổi học nghị quyết',className:'min-w-52 max-w-80 whitespace-normal break-words',cell:row=><button className="text-left font-medium text-primary hover:underline" onClick={()=>detail(row)}>{row.ten}</button>},
+   {id:'method',header:'Hình thức điểm danh',className:'min-w-32 whitespace-normal',cell:row=>['Thủ công',row.cauHinhDiemDanh?.choPhepQr?'QR':null,row.cauHinhDiemDanh?.choPhepBieuMau?'Biểu mẫu':null].filter(Boolean).join(', ')},
+   {id:'status',header:'Trạng thái',className:'min-w-28',cell:row=><div className="space-y-1"><Badge variant={({NHAP:'neutral',DA_LEN_LICH:'warning',DANG_DIEN_RA:'info',DA_KET_THUC:'success',DA_HUY:'inactive'} as const)[row.trangThai as 'NHAP']??'neutral'}>{statusText[row.trangThai]??row.trangThai}</Badge>{row.tongHop?.dangMo===1&&<p className="text-xs text-info">Điểm danh đang mở</p>}</div>},
+   {id:'expected',header:'Dự kiến',className:'w-16 whitespace-normal text-center',cell:row=>row.tongHop?.duKien??'—'},
+   {id:'attendance',header:'Đã điểm danh',className:'w-16 whitespace-normal text-center',cell:row=>row.tongHop?.daDiemDanh??'—'},
+   {id:'pending',header:'Chờ duyệt',className:'w-16 whitespace-normal text-center',cell:row=>row.tongHop?.choDuyet??'—'},
+   {id:'actions',header:'Thao tác',className:'sticky right-0 bg-card min-w-20',cell:row=><DropdownMenu><DropdownMenuTrigger asChild><Button variant="ghost" size="icon" aria-label={`Thao tác ${row.ten}`}><Ellipsis/></Button></DropdownMenuTrigger><DropdownMenuContent align="end"><DropdownMenuItem onSelect={()=>detail(row)}>Xem chi tiết</DropdownMenuItem>{can('HOC_TAP_NGHI_QUYET_BUOI_SUA')&&!['DA_HUY','DA_KET_THUC'].includes(row.trangThai)&&<DropdownMenuItem onSelect={()=>detail(row,'edit')}>Chỉnh sửa</DropdownMenuItem>}{can('HOC_TAP_NGHI_QUYET_DIEM_DANH_DONG_MO')&&!['DA_HUY','DA_KET_THUC'].includes(row.trangThai)&&<DropdownMenuItem onSelect={()=>detail(row,'qr')}>QR / Mở, đóng điểm danh</DropdownMenuItem>}{can('HOC_TAP_NGHI_QUYET_DIEM_DANH_THU_CONG')&&<DropdownMenuItem onSelect={()=>detail(row,'manual')}>Điểm danh thủ công</DropdownMenuItem>}{can('HOC_TAP_NGHI_QUYET_BAO_CAO_XUAT')&&<DropdownMenuItem onSelect={()=>detail(row,'export')}>Xuất Excel</DropdownMenuItem>}<DropdownMenuItem onSelect={()=>detail(row)}>Danh sách và lịch sử</DropdownMenuItem></DropdownMenuContent></DropdownMenu>},
   ]
-
-  if (!canSessions) return <div className="space-y-5"><PageHeader title="Quản lý buổi học" description="Quản lý các buổi học nghị quyết, điểm danh và kết quả tham gia." /><Card><CardContent className="py-12 text-center">Bạn chưa được cấp quyền xem buổi học.</CardContent></Card></div>
+  if(!coTheXemBuoiHoc)return <EmptyState title="Bạn chưa được cấp quyền xem buổi học." description=""/>
   return <div className="min-w-0 space-y-5 pb-8">
-    <Breadcrumb><BreadcrumbList><BreadcrumbItem><BreadcrumbLink asChild><Link to="/">Tổng quan</Link></BreadcrumbLink></BreadcrumbItem><BreadcrumbSeparator /><BreadcrumbItem><BreadcrumbLink asChild><Link to="/hoc-tap-nghi-quyet/dot">Học tập nghị quyết</Link></BreadcrumbLink></BreadcrumbItem><BreadcrumbSeparator /><BreadcrumbItem><BreadcrumbPage>Quản lý buổi học</BreadcrumbPage></BreadcrumbItem></BreadcrumbList></Breadcrumb>
-    <PageHeader title="Quản lý buổi học" description="Quản lý các buổi học nghị quyết, điểm danh và kết quả tham gia." actions={<div className="flex flex-wrap gap-2">{canCreate&&<Button disabled={!canDotHocs||campaigns.isLoading} title={!canDotHocs?'Cần quyền xem đợt để chọn đợt hợp lệ':''} onClick={()=>{setCreateDotHocId(selectedDot?.ma??'');setBieuMauBuoiHocOpen(true)}}><Plus/>Tạo buổi học</Button>}{can('HOC_TAP_NGHI_QUYET_DIEM_DANH_DONG_MO')&&<Button variant="outline" disabled={!selected} onClick={()=>selected&&navigate(`/hoc-tap-nghi-quyet/buoi/${selected.ma}?dotId=${selected.maDot}&action=qr`)}>Mã QR</Button>}{can('HOC_TAP_NGHI_QUYET_DIEM_DANH_THU_CONG')&&<Button variant="outline" disabled={!selected} onClick={()=>selected&&navigate(`/hoc-tap-nghi-quyet/buoi/${selected.ma}?dotId=${selected.maDot}&action=manual`)}>Điểm danh thủ công</Button>}{can('HOC_TAP_NGHI_QUYET_BAO_CAO_XUAT')&&<Button variant="outline" disabled={!selected} onClick={()=>selected&&navigate(`/hoc-tap-nghi-quyet/buoi/${selected.ma}?dotId=${selected.maDot}&action=export`)}>Xuất Excel</Button>}<Button variant="outline" onClick={() => void sessionList.refetch()} disabled={sessionList.isFetching}><RefreshCw />Làm mới</Button></div>} />
-    <Tabs defaultValue="sessions" className="space-y-4">
-      <TabsList className="h-auto w-full justify-start overflow-x-auto rounded-none border-b bg-transparent p-0">
-        <TabsTrigger value="sessions" className="rounded-none border-b-2 border-transparent px-4 py-3 data-[state=active]:border-primary data-[state=active]:bg-transparent data-[state=active]:text-primary">Buổi học &amp; điểm danh</TabsTrigger>
-        <TabsTrigger value="approvals" className="rounded-none border-b-2 border-transparent px-4 py-3 data-[state=active]:border-primary data-[state=active]:bg-transparent data-[state=active]:text-primary">Yêu cầu phê duyệt</TabsTrigger>
-        <TabsTrigger value="forms" className="rounded-none border-b-2 border-transparent px-4 py-3 data-[state=active]:border-primary data-[state=active]:bg-transparent data-[state=active]:text-primary">Biểu mẫu công khai</TabsTrigger>
-        <TabsTrigger value="statistics" className="rounded-none border-b-2 border-transparent px-4 py-3 data-[state=active]:border-primary data-[state=active]:bg-transparent data-[state=active]:text-primary">Thống kê</TabsTrigger>
-      </TabsList>
-      <TabsContent value="sessions" className="space-y-5">
-    <div className="space-y-2"><Label htmlFor="sessions-campaign">Đợt học đang quản lý</Label><Select value={dotFromUrl==='all'?'all':selectedDot?dotFromUrl:!canDotHocs?'scoped-url':'unavailable'} onValueChange={value => { setParams(value === 'all' ? {} : { dotId: value }); setSelectedId(''); setPage(1) }}><SelectTrigger id="sessions-campaign" className="w-full sm:max-w-xl"><SelectValue placeholder="Chọn đợt học" /></SelectTrigger><SelectContent><SelectItem value="all">Tất cả đợt học</SelectItem>{dotFromUrl!=='all'&&!canDotHocs&&<SelectItem value="scoped-url" disabled>Đợt theo liên kết · lọc trong Scope buổi</SelectItem>}{dotFromUrl!=='all'&&canDotHocs&&!selectedDot&&<SelectItem value="unavailable" disabled>Đợt không nằm trong Scope hiện tại</SelectItem>}{visibleDotHocs.map(dot => <SelectItem value={dot.ma} key={dot.ma}>{dot.ten} · {dot.namHoc?.tenNamHoc ?? 'Năm học chưa xác định'}</SelectItem>)}</SelectContent></Select>{dotFromUrl !== 'all' && selectedDot && <Link className="text-sm text-primary hover:underline" to={`/hoc-tap-nghi-quyet/dot/${selectedDot.ma}`}>Quay lại chi tiết đợt học</Link>}{dotFromUrl !== 'all' && campaigns.isSuccess && !selectedDot && canDotHocs && <p role="alert" className="text-sm text-destructive">Đợt học trên liên kết không tồn tại hoặc không nằm trong Scope hiện tại. Không hiển thị buổi học của đợt khác.</p>}{canCreate&&!canDotHocs&&<p className="text-xs text-muted-foreground">Để chọn đợt khi tạo buổi từ trang này, API hiện cần quyền xem đợt. Có thể tạo trực tiếp từ Chi tiết đợt nếu bạn được cấp quyền phù hợp.</p>}</div>
-    {dotFromUrl !== 'all' && !canDotHocs && <Card><CardContent className="py-4 text-sm text-muted-foreground">Danh sách được tải theo quyền xem buổi và Scope hiện tại. Cần quyền xem đợt để hiển thị tên và mở chi tiết đợt.</CardContent></Card>}<>
-      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4"><StatisticCard label="Tổng số buổi" value={sessionList.data?.phanTrang.tongSo ?? '—'} icon={<CalendarDays />} description="Theo bộ lọc và Scope Backend" /><StatisticCard label="Số buổi trên trang" value={sessionList.data?.duLieu.length ?? '—'} icon={<Clock3 />} description="Kết quả trang hiện tại" /><StatisticCard label="Đang chờ phê duyệt" value="—" icon={<UsersRound />} description="Luồng yêu cầu thuộc Prompt 3.4.3" /><StatisticCard label="Tỷ lệ tham gia" value={attendance.data?.tyLeThamGia == null ? '—' : `${attendance.data.tyLeThamGia}%`} icon={<UsersRound />} description="Buổi đang chọn, theo quyền thống kê" /></div>
-      <Card className="gap-0 py-0"><CardContent className="p-4"><div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-[minmax(15rem,1.4fr)_minmax(12rem,.8fr)_auto] xl:items-end"><div className="space-y-2"><Label htmlFor="sessions-search">Tìm buổi học</Label><div className="relative"><Search className="absolute left-3 top-2.5 size-4 text-muted-foreground" /><Input id="sessions-search" className="pl-9" value={query} onChange={e => setQuery(e.target.value)} placeholder="Tên buổi hoặc mã buổi" /></div></div><div className="space-y-2"><Label htmlFor="sessions-status">Trạng thái</Label><Select value={status} onValueChange={v => { setStatus(v); setPage(1) }}><SelectTrigger id="sessions-status"><SelectValue /></SelectTrigger><SelectContent><SelectItem value="all">Tất cả trạng thái</SelectItem>{Object.entries(statusText).map(([key,label]) => <SelectItem key={key} value={key}>{label}</SelectItem>)}</SelectContent></Select></div><Button variant="outline" onClick={() => { setQuery(''); setSearch(''); setStatus('all'); setPage(1) }}>Đặt lại bộ lọc</Button></div></CardContent></Card>
-      {campaigns.isLoading || sessionList.isLoading ? <Card><CardContent className="space-y-3 py-5">{Array.from({length:5},(_,i)=><Skeleton key={i} className="h-10 w-full" />)}</CardContent></Card> : (canDotHocs && campaigns.isError) || sessionList.isError ? <Card><CardContent className="py-10 text-center"><p className="mb-3 text-sm text-destructive">{normalizeApiError(sessionList.error ?? campaigns.error).message}</p><Button variant="outline" onClick={() => void (sessionList.isError ? sessionList.refetch() : campaigns.refetch())}>Thử tải lại</Button></CardContent></Card> : <div className="grid min-w-0 gap-5 xl:grid-cols-[minmax(0,1fr)_20rem]"><Card className="min-w-0 gap-0 py-0"><CardContent className="space-y-0 p-0">{!filtered.length ? <EmptyState title="Chưa có buổi học phù hợp" description="Thay đổi bộ lọc hoặc tạo buổi trong trang chi tiết đợt học." /> : <div className="overflow-x-auto"><DataTable columns={columns} rows={rows} getRowId={row => row.ma} onRowClick={row => setSelectedId(row.ma)} /></div>}<div className="flex flex-wrap items-center justify-between gap-3 border-t px-4 py-3 text-sm"><span>Đang xem {total ? (page - 1) * size + 1 : 0}–{Math.min(page * size, total)} trong {total} buổi</span><div className="flex items-center gap-2"><Label htmlFor="sessions-size">Số dòng</Label><Select value={String(size)} onValueChange={v => { setSize(Number(v)); setPage(1) }}><SelectTrigger id="sessions-size" className="w-20"><SelectValue /></SelectTrigger><SelectContent>{[10,25,50].map(n=><SelectItem key={n} value={String(n)}>{n}</SelectItem>)}</SelectContent></Select><Pagination className="w-auto"><PaginationContent><PaginationItem><PaginationPrevious href="#" onClick={e => {e.preventDefault();setPage(Math.max(1,page-1))}} /></PaginationItem><PaginationItem><span className="px-2">{page}/{pages}</span></PaginationItem><PaginationItem><PaginationNext href="#" onClick={e => {e.preventDefault();setPage(Math.min(pages,page+1))}} /></PaginationItem></PaginationContent></Pagination></div></div></CardContent></Card>
-        <Card><CardContent className="space-y-4 p-4">{selected ? <><div><p className="text-sm text-muted-foreground">Thông tin buổi đang chọn</p><h2 className="mt-1 font-semibold">{selected.ten}</h2></div><dl className="space-y-3 text-sm"><div><dt className="text-muted-foreground">Đợt học</dt><dd className="font-medium">{selected.dot?.ten ?? selected.dotHoc?.ten ?? 'Đợt học trong phạm vi'}</dd></div><div><dt className="text-muted-foreground">Thời gian</dt><dd>{new Intl.DateTimeFormat('vi-VN',{dateStyle:'short',timeStyle:'short'}).format(new Date(selected.batDauLuc))}</dd></div><div><dt className="text-muted-foreground">Trạng thái buổi</dt><dd>{statusText[selected.trangThai] ?? selected.trangThai}</dd></div></dl>{perms.includes('HOC_TAP_NGHI_QUYET_THONG_KE_XEM') && <div className="rounded-md border p-3"><h3 className="mb-2 text-sm font-semibold">Tổng quan điểm danh</h3>{attendance.isLoading ? <Skeleton className="h-16 w-full"/> : attendance.isError ? <p className="text-xs text-muted-foreground">Không tải được số liệu điểm danh.</p> : <dl className="grid grid-cols-2 gap-2 text-xs"><div><dt className="text-muted-foreground">Dự kiến</dt><dd className="font-semibold">{attendance.data?.tongThuocDien ?? '—'}</dd></div><div><dt className="text-muted-foreground">Đã có mặt</dt><dd className="font-semibold">{attendance.data?.coMat ?? '—'}</dd></div><div><dt className="text-muted-foreground">Chưa điểm danh</dt><dd className="font-semibold">{attendance.data?.chuaDiemDanh ?? '—'}</dd></div><div><dt className="text-muted-foreground">Tỷ lệ tham gia</dt><dd className="font-semibold">{attendance.data?.tyLeThamGia == null ? 'Chưa có dữ liệu' : `${attendance.data.tyLeThamGia}%`}</dd></div></dl>}</div>}<div className="flex flex-wrap gap-2"><Button onClick={() => navigate(`/hoc-tap-nghi-quyet/buoi/${selected.ma}?dotId=${selected.maDot}`)}><Eye />Xem chi tiết</Button>{selected.dot && <Button variant="outline" asChild><Link to={`/hoc-tap-nghi-quyet/dot/${selected.maDot}`}>Chi tiết đợt</Link></Button>}</div></> : <EmptyState title="Chọn buổi học" description="Chọn một dòng để xem thông tin liên quan." />}</CardContent></Card></div>}
-      </>
-      </TabsContent>
-      <TabsContent value="approvals"><Card><CardContent className="py-10"><EmptyState title="Nghiệp vụ thuộc Prompt 3.4.3" description="Yêu cầu còn chờ vẫn được phản ánh trong điều kiện chốt; màn hình xử lý yêu cầu phê duyệt chưa thuộc giai đoạn này."/></CardContent></Card></TabsContent>
-      <TabsContent value="forms"><Card><CardContent className="py-10"><EmptyState title="Quản lý biểu mẫu công khai thuộc Prompt 3.4.4" description="Liên kết điểm danh của từng buổi hiện được phát hành và quản lý trong Chi tiết buổi học."/></CardContent></Card></TabsContent>
-      <TabsContent value="statistics"><Card><CardContent className="py-10"><EmptyState title="Thống kê đang phát triển" description="Các số liệu có sẵn được hiển thị theo buổi đang chọn; trang báo cáo tổng hợp chưa thuộc phạm vi này."/></CardContent></Card></TabsContent>
-    </Tabs>
-    <BieuMauBuoiHoc open={sessionFormOpen} onOpenChange={setBieuMauBuoiHocOpen} campaigns={visibleDotHocs} campaignId={createDotHocId} onDotHocIdChange={setCreateDotHocId} campaign={visibleDotHocs.find(dot=>dot.ma===createDotHocId)} units={flattenUnits(organization.data??[]).map(unit=>({value:unit.id,label:unit.name}))} catalog={catalog.data?.giaTri??[]} catalogLoading={catalog.isLoading} catalogError={catalog.isError} onRetryCatalog={()=>void catalog.refetch()} saving={createSession.isPending} onSubmit={input=>createSession.mutate(input)}/>
+   <Breadcrumb><BreadcrumbList><BreadcrumbItem><BreadcrumbLink asChild><Link to="/">Tổng quan</Link></BreadcrumbLink></BreadcrumbItem><BreadcrumbSeparator/><BreadcrumbItem><BreadcrumbPage>Học tập nghị quyết</BreadcrumbPage></BreadcrumbItem></BreadcrumbList></Breadcrumb>
+   <PageHeader title="Học tập nghị quyết" description="Quản lý các buổi học nghị quyết, điểm danh và theo dõi tình hình tham gia." actions={<div className="flex flex-wrap gap-2">{canCreate&&<Button disabled={!canDotHocs||cacDotHoc.isLoading} onClick={()=>{setCreateDotHocId(selectedDot?.ma??'');setBieuMauBuoiHocOpen(true)}}><Plus/>Tạo buổi học</Button>}{can('HOC_TAP_NGHI_QUYET_DIEM_DANH_DONG_MO')&&<Button variant="outline" disabled={!selected||['DA_HUY','DA_KET_THUC'].includes(selected.trangThai)} onClick={()=>selected&&detail(selected,'qr')}>Tạo mã QR</Button>}{can('HOC_TAP_NGHI_QUYET_DIEM_DANH_THU_CONG')&&<Button variant="outline" disabled={!selected||selected.trangThai==='DA_HUY'} onClick={()=>selected&&detail(selected,'manual')}>Điểm danh thủ công</Button>}{can('HOC_TAP_NGHI_QUYET_BAO_CAO_XUAT')&&<Button variant="outline" disabled={!selected} onClick={()=>selected&&detail(selected,'export')}>Xuất Excel</Button>}</div>}/>
+   <Tabs value={tab} onValueChange={setTab}><div className="max-w-full overflow-x-auto"><TabsList variant="line">{[['sessions','Buổi học & điểm danh'],['approvals','Yêu cầu phê duyệt'],['forms','Biểu mẫu công khai'],['statistics','Thống kê']].map(([key,label])=><TabsTrigger key={key} value={key??''}>{label}</TabsTrigger>)}</TabsList></div>
+   <TabsContent value="sessions" className="space-y-5 pt-4">
+    {/* UI-LEARNING-001–003: docs/ui-rules/quan-ly-buoi-hoc.md */}
+    <div aria-label="Thống kê buổi học" className="grid gap-3 sm:grid-cols-2 xl:grid-cols-5">
+     <StatisticCard equalHeight label="Tổng số buổi" value={summary?.tongSo??'—'} icon={<CalendarDays/>}/>
+     <StatisticCard equalHeight tone="info" label="Đang mở điểm danh" value={summary?.dangMo??'—'} icon={<Clock3/>}/>
+     <StatisticCard equalHeight tone="warning" label="Chờ phê duyệt" value={summary?.choDuyet??'—'} icon={<UsersRound/>}/>
+     <StatisticCard equalHeight tone="success" label="Tỷ lệ tham gia" value={summary?.duKien?`${Math.round(summary.coMat*10000/summary.duKien)/100}%`:'—'} icon={<UsersRound/>}/>
+     <StatisticCard equalHeight tone="success" label="Tổng lượt tham dự" value={summary?.coMat??'—'} icon={<UsersRound/>}/>
+    </div>
+    <div className="grid min-w-0 items-start gap-5 xl:grid-cols-[minmax(0,1fr)_22rem] 2xl:grid-cols-[minmax(0,1fr)_24rem]">
+    <Card className="min-w-0 gap-0 py-0"><CardContent className="space-y-4 p-4"><div className="grid items-end gap-3 sm:grid-cols-2 xl:grid-cols-3">
+     <div className="space-y-2"><Label htmlFor="sessions-search">Tìm buổi học</Label><div className="relative"><Search className="absolute left-3 top-2.5 size-4 text-muted-foreground"/><Input id="sessions-search" className="pl-9" value={query} onChange={e=>{setQuery(e.target.value);setPage(1);setSelectedId('')}} placeholder="Tên buổi hoặc mã buổi"/></div></div>
+     <div className="space-y-2"><Label htmlFor="sessions-campaign">Đợt học đang quản lý</Label><Select searchable loading={cacDotHoc.isFetching} onLoadMore={cacDotHoc.hasNextPage?()=>{void cacDotHoc.fetchNextPage()}:undefined} value={dotFromUrl} onValueChange={value=>{setParams(value==='all'?{}:{dotId:value});setPage(1);setSelectedId('')}}><SelectTrigger id="sessions-campaign" className="w-full"><SelectValue placeholder="Đợt học theo liên kết"/></SelectTrigger><SelectContent><SelectItem value="all">Tất cả đợt học</SelectItem>{visibleDotHocs.map(dot=><SelectItem key={dot.ma} value={dot.ma}>{dot.ten}</SelectItem>)}</SelectContent></Select></div>
+     <div className="space-y-2"><Label htmlFor="sessions-unit">Chi bộ / Đơn vị</Label><Select searchable loading={donViToChuc.isFetching} value={unit} onValueChange={value=>{setUnit(value);setPage(1);setSelectedId('')}}><SelectTrigger id="sessions-unit" className="w-full"><SelectValue/></SelectTrigger><SelectContent><SelectItem value="all">Tất cả đơn vị</SelectItem>{flattenUnits(donViToChuc.data??[]).map(item=><SelectItem key={item.id} value={item.id}>{'　'.repeat(item.level)}{item.name}</SelectItem>)}</SelectContent></Select></div>
+     <div className="space-y-2"><Label htmlFor="sessions-status">Trạng thái</Label><Select value={status} onValueChange={value=>{setStatus(value);setPage(1);setSelectedId('')}}><SelectTrigger id="sessions-status" className="w-full"><SelectValue/></SelectTrigger><SelectContent><SelectItem value="all">Tất cả trạng thái</SelectItem>{Object.entries(statusText).map(([key,label])=><SelectItem key={key} value={key??''}>{label}</SelectItem>)}</SelectContent></Select></div>
+     <div className="space-y-2"><Label>Khoảng thời gian</Label><DateTimeRangePicker value={range} onChange={value=>{setRange(value??{});setPage(1);setSelectedId('')}}/></div>
+     <div className="space-y-2"><Label htmlFor="sessions-method">Hình thức điểm danh</Label><Select value={method} onValueChange={value=>{setMethod(value);setPage(1);setSelectedId('')}}><SelectTrigger id="sessions-method" className="w-full"><SelectValue/></SelectTrigger><SelectContent><SelectItem value="all">Tất cả hình thức</SelectItem><SelectItem value="QR">QR</SelectItem><SelectItem value="THU_CONG">Thủ công</SelectItem><SelectItem value="BIEU_MAU">Biểu mẫu</SelectItem></SelectContent></Select></div>
+     <Button variant="outline" onClick={reset}>Đặt lại bộ lọc</Button>
+    </div>{dotFromUrl!=='all'&&<p className="text-sm">{selectedDot?.ten??'Đang lọc theo đợt học từ liên kết'}{canDotHocs&&<Link className="ml-2 text-primary hover:underline" to={`/hoc-tap-nghi-quyet/dot/${dotFromUrl}`}>Quay lại chi tiết đợt học</Link>}</p>}
+    {danhSachBuoiHoc.isLoading?<Skeleton className="h-48 w-full"/>:danhSachBuoiHoc.isError?<div role="alert"><p>{normalizeApiError(danhSachBuoiHoc.error).message}</p><Button onClick={()=>void danhSachBuoiHoc.refetch()}>Thử tải lại</Button></div>:<div className="overflow-x-auto"><DataTable columns={columns} rows={rows} getRowId={row=>row.ma} selectedRowId={selectedId} onRowClick={row=>setSelectedId(row.ma)} emptyTitle="Chưa có buổi học phù hợp"/></div>}
+    <div className="flex flex-wrap items-center justify-between gap-3 border-t pt-3 text-sm"><span>Đang xem {total?(page-1)*size+1:0}–{Math.min(page*size,total)} trong {total} buổi</span><div className="flex flex-wrap items-center gap-2"><Label htmlFor="sessions-size">Số dòng</Label><Select value={String(size)} onValueChange={value=>{setSize(Number(value));setPage(1);setSelectedId('')}}><SelectTrigger id="sessions-size"><SelectValue/></SelectTrigger><SelectContent>{[10,25,50].map(n=><SelectItem key={n} value={String(n)}>{n}</SelectItem>)}</SelectContent></Select><Pagination className="w-auto"><PaginationContent><PaginationItem><PaginationPrevious href="#" aria-disabled={page<=1} onClick={e=>{e.preventDefault();setPage(Math.max(1,page-1));setSelectedId('')}}>Trước</PaginationPrevious></PaginationItem><PaginationItem>{page}/{pages}</PaginationItem><PaginationItem><PaginationNext href="#" aria-disabled={page>=pages} onClick={e=>{e.preventDefault();setPage(Math.min(pages,page+1));setSelectedId('')}}>Sau</PaginationNext></PaginationItem></PaginationContent></Pagination></div></div>
+    </CardContent></Card>
+    <TongQuanBuoiHoc maDonVi={unit==='all'?undefined:unit} statusLabel={selected?statusText[selected.trangThai]:undefined} data={summary} selected={selected} names={unitNames} permissions={perms} assignment={phanCong??undefined} onDetail={()=>selected&&detail(selected)} onQr={()=>selected&&detail(selected,'qr')} onFinalize={()=>selected&&detail(selected,'finalize')}/>
+    </div>
+   </TabsContent>
+   {['approvals','forms','statistics'].map(key=><TabsContent key={key} value={key}><Card><CardContent className="py-10"><EmptyState title="Đang phát triển" description=""/></CardContent></Card></TabsContent>)}
+   </Tabs>
+    <BieuMauBuoiHoc onLoadMoreDotHoc={cacDotHoc.hasNextPage ? () => { void cacDotHoc.fetchNextPage() } : undefined} loadingDotHoc={cacDotHoc.isFetching} open={moBieuMauBuoi} onOpenChange={setBieuMauBuoiHocOpen} cacDotHoc={visibleDotHocs} maDotHoc={createDotHocId} onDotHocIdChange={setCreateDotHocId} dotHoc={visibleDotHocs.find(dot=>dot.ma===createDotHocId)} units={flattenUnits(donViToChuc.data??[]).map(unit=>({value:unit.id,label:unit.name}))} catalog={catalog.data?.giaTri??[]} catalogLoading={catalog.isLoading} catalogError={catalog.isError} onRetryCatalog={()=>void catalog.refetch()} saving={taoBuoiHoc.isPending} onSubmit={input=>taoBuoiHoc.mutate(input)}/>
   </div>
 }

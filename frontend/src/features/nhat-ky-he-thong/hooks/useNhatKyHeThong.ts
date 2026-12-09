@@ -17,7 +17,7 @@ export function useSystemLogDetail(type: LogType, id: string | null) {
 }
 
 function useLogScopeKey() {
-  const account = useAuth().taiKhoan
-  const assignment = account?.phanCongHopLe.find((item) => item.maPhanCong === account.maPhanCongVaiTroDangHoatDong)
-  return JSON.stringify([account?.maTaiKhoan, assignment?.maPhanCong, assignment?.loaiPhamVi, assignment?.maDonViGoc, assignment?.donViChiDinh, account?.quyenDangHoatDong])
+  const taiKhoan = useAuth().taiKhoan
+  const phanCong = taiKhoan?.phanCongHopLe.find((item) => item.maPhanCong === taiKhoan.maPhanCongVaiTroDangHoatDong)
+  return JSON.stringify([taiKhoan?.maTaiKhoan, phanCong?.maPhanCong, phanCong?.loaiPhamVi, phanCong?.maDonViGoc, phanCong?.donViChiDinh, taiKhoan?.quyenDangHoatDong])
 }

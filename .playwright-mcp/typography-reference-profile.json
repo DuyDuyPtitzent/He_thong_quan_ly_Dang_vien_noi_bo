@@ -1,0 +1,118 @@
+{
+  url: '/ho-so-dang-vien/1171f8e0-2d3e-4e18-9cb6-9d9f19c61f5f',
+  viewport: [
+    1440,
+    1000
+  ],
+  scale: 1,
+  dpr: 1,
+  theme: 'light',
+  root: {
+    size: '16px',
+    line: '24px',
+    weight: '400',
+    family: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji"'
+  },
+  heading: {
+    size: '24px',
+    line: '32px',
+    weight: '600',
+    family: '"Be Vietnam Pro", Inter, ui-sans-serif, system-ui, sans-serif'
+  },
+  cardTitle: null,
+  label: {
+    size: '14px',
+    line: '20px',
+    weight: '400',
+    family: '"Be Vietnam Pro", Inter, ui-sans-serif, system-ui, sans-serif'
+  },
+  value: {
+    size: '14px',
+    line: '20px',
+    weight: '500',
+    family: '"Be Vietnam Pro", Inter, ui-sans-serif, system-ui, sans-serif'
+  },
+  tab: {
+    size: '14px',
+    line: '20px',
+    weight: '500',
+    family: '"Be Vietnam Pro", Inter, ui-sans-serif, system-ui, sans-serif'
+  },
+  badge: {
+    size: '12px',
+    line: '16px',
+    weight: '500',
+    family: '"Be Vietnam Pro", Inter, ui-sans-serif, system-ui, sans-serif'
+  },
+  button: null,
+  kpiLabel: null,
+  kpiValue: null,
+  right: {
+    size: '16px',
+    line: '24px',
+    weight: '400',
+    family: '"Be Vietnam Pro", Inter, ui-sans-serif, system-ui, sans-serif'
+  },
+  timeline: null,
+  table: null,
+  pageWidth: 1699,
+  mainWidth: 1169,
+  overflow: [
+    {
+      tag: 'DIV',
+      slot: undefined,
+      text: 'Thông tin Đảng viênThông tin cá nhânThông tin',
+      width: 1135,
+      right: 1699
+    },
+    {
+      tag: 'SPAN',
+      slot: undefined,
+      text: 'Quá trình Đảng',
+      width: 137,
+      right: 1510
+    },
+    {
+      tag: 'SPAN',
+      slot: undefined,
+      text: 'Lịch sử thay đổi',
+      width: 141,
+      right: 1655
+    },
+    {
+      tag: 'SPAN',
+      slot: undefined,
+      text: '',
+      width: 40,
+      right: 1699
+    },
+    {
+      tag: 'svg',
+      slot: undefined,
+      text: '',
+      width: 24,
+      right: 1691
+    },
+    {
+      tag: 'circle',
+      slot: undefined,
+      text: '',
+      width: 2,
+      right: 1680
+    },
+    {
+      tag: 'circle',
+      slot: undefined,
+      text: '',
+      width: 2,
+      right: 1687
+    },
+    {
+      tag: 'circle',
+      slot: undefined,
+      text: '',
+      width: 2,
+      right: 1673
+    }
+  ]
+}

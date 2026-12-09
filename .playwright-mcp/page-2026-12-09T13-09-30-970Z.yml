@@ -1,0 +1,211 @@
+- generic [ref=f3e2]:
+  - generic [ref=f3e9]:
+    - generic [ref=f3e12]:
+      - generic [ref=f3e13]: Hệ thống Quản lý Công tác Đảng Nội bộ
+      - generic [ref=f3e17]:
+        - generic [ref=f3e18]:
+          - generic [ref=f3e19]: Tổng quan
+          - list [ref=f3e21]:
+            - listitem [ref=f3e22]:
+              - link "Tổng quan" [ref=f3e23] [cursor=pointer]:
+                - /url: /
+        - generic [ref=f3e30]:
+          - generic [ref=f3e31]: Quản lý Đảng viên
+          - list [ref=f3e33]:
+            - listitem [ref=f3e34]:
+              - link "Hồ sơ Đảng viên" [ref=f3e35] [cursor=pointer]:
+                - /url: /ho-so-dang-vien
+            - listitem [ref=f3e40]:
+              - link "Hồ sơ của tôi" [ref=f3e41] [cursor=pointer]:
+                - /url: /ho-so-cua-toi
+            - listitem [ref=f3e46]:
+              - link "Cập nhật hồ sơ" [ref=f3e47] [cursor=pointer]:
+                - /url: /cap-nhat-ho-so
+        - generic [ref=f3e51]:
+          - generic [ref=f3e52]: Học tập nghị quyết
+          - list [ref=f3e54]:
+            - listitem [ref=f3e55]:
+              - button "Học tập nghị quyết" [ref=f3e56]
+        - generic [ref=f3e64]:
+          - generic [ref=f3e65]: Học tập của tôi
+          - list [ref=f3e67]:
+            - listitem [ref=f3e68]:
+              - button "Học tập của tôi" [ref=f3e69]
+        - generic [ref=f3e77]:
+          - generic [ref=f3e78]: Tổ chức và danh mục
+          - list [ref=f3e80]:
+            - listitem [ref=f3e81]:
+              - link "Cơ cấu tổ chức" [ref=f3e82] [cursor=pointer]:
+                - /url: /to-chuc
+            - listitem [ref=f3e88]:
+              - link "Quản lý năm học" [ref=f3e89] [cursor=pointer]:
+                - /url: /nam-hoc
+        - generic [ref=f3e93]:
+          - generic [ref=f3e94]: Quản trị hệ thống
+          - list [ref=f3e96]:
+            - listitem [ref=f3e97]:
+              - link "Quản lý tài khoản" [ref=f3e98] [cursor=pointer]:
+                - /url: /tai-khoan
+            - listitem [ref=f3e104]:
+              - link "Phân quyền tài khoản" [ref=f3e105] [cursor=pointer]:
+                - /url: /phan-quyen-tai-khoan
+            - listitem [ref=f3e112]:
+              - link "Ma trận phân quyền" [ref=f3e113] [cursor=pointer]:
+                - /url: /quan-tri-phan-quyen/vai-tro
+            - listitem [ref=f3e118]:
+              - button "Cài đặt hệ thống" [ref=f3e119]
+        - generic [ref=f3e127]:
+          - generic [ref=f3e128]: Thống kê và báo cáo
+          - list [ref=f3e130]:
+            - listitem [ref=f3e131]:
+              - button "Báo cáo, thống kê (Đang phát triển)" [disabled]
+      - generic [ref=f3e132]:
+        - 'button "Vai trò đang dùng: Chánh văn phòng Đảng ủy. Đảng ủy Học viện Công nghệ Bưu chính Viễn thông và đơn vị trực thuộc" [ref=f3e133]':
+          - generic [ref=f3e137]:
+            - generic [ref=f3e138]: Chánh văn phòng Đảng ủy
+            - generic [ref=f3e139]: Đảng ủy Học viện Công nghệ Bưu chính Viễn thông và đơn vị trực thuộc
+        - button "Toggle Sidebar" [ref=f3e142]
+      - button "Thu gọn menu" [ref=f3e144]
+    - main [ref=f3e145]:
+      - generic [ref=f3e146]:
+        - generic [ref=f3e147]:
+          - button "Mở menu" [ref=f3e148]:
+            - generic [ref=f3e149]: Toggle Sidebar
+          - 'generic "Phạm vi quản lý: Đảng ủy Học viện Công nghệ Bưu chính Viễn thông" [ref=f3e150]': Đảng ủy Học viện Công nghệ Bưu chính Viễn thông
+        - generic [ref=f3e151]:
+          - button "Thông báo" [ref=f3e152]
+          - button "Chuyển sang giao diện tối" [ref=f3e153]
+          - button "Mở menu tài khoản" [ref=f3e154]:
+            - generic [ref=f3e155]: "N"
+            - generic [ref=f3e157]:
+              - generic [ref=f3e158]: NGUYỄN NGỌC DUY
+              - generic [ref=f3e159]: Chánh văn phòng Đảng ủy
+      - main [ref=f3e160]:
+        - main [ref=f3e428]:
+          - navigation "breadcrumb" [ref=f3e429]:
+            - list [ref=f3e430]:
+              - listitem [ref=f3e431]:
+                - link "Trang chủ" [ref=f3e432] [cursor=pointer]:
+                  - /url: /
+              - listitem [aria-hidden] [ref=f3e433]
+              - listitem [ref=f3e436]:
+                - link "Hồ sơ Đảng viên" [ref=f3e437] [cursor=pointer]:
+                  - /url: /ho-so-dang-vien
+              - listitem [aria-hidden] [ref=f3e438]
+              - listitem [ref=f3e441]:
+                - link "DV0160" [disabled] [ref=f3e442]
+          - generic [ref=f3e443]:
+            - heading "Chi tiết hồ sơ Đảng viên" [level=1] [ref=f3e446]
+            - generic [ref=f3e448]:
+              - button "Quay lại danh sách" [ref=f3e449]
+              - button "Cập nhật hồ sơ" [ref=f3e450]
+          - generic [ref=f3e452]:
+            - generic "Chữ viết tắt của BÙI KIM THÀNH CHUNG" [ref=f3e454]: TC
+            - generic [ref=f3e455]:
+              - generic [ref=f3e456]:
+                - heading "BÙI KIM THÀNH CHUNG" [level=2] [ref=f3e457]
+                - generic [ref=f3e458]: Đảng viên chính thức
+              - paragraph [ref=f3e459]: "Mã hồ sơ: DV0160·Chi bộ sinh hoạt: Chi bộ Phòng Chính Trị và Công Tác Sinh Viên"
+              - generic [ref=f3e460]:
+                - generic [ref=f3e461]: "Ngày vào Đảng: 05/06/2025"
+                - generic [ref=f3e464]: "Sinh hoạt từ: 07/01/2026"
+              - generic [ref=f3e467]:
+                - generic [ref=f3e468]:
+                  - generic [ref=f3e469]: Mức độ hoàn thiện hồ sơ
+                  - generic [ref=f3e470]:
+                    - text: 29%
+                    - generic [ref=f3e471]: (7/24 trường thông tin bắt buộc)
+                - 'progressbar "Mức độ hoàn thiện hồ sơ: 29%" [ref=f3e472]'
+          - generic [ref=f3e474]:
+            - complementary [ref=f3e475]:
+              - generic [ref=f3e477]:
+                - heading "Sinh hoạt hiện tại" [level=2] [ref=f3e478]
+                - generic [ref=f3e479]:
+                  - generic [ref=f3e480]:
+                    - term [ref=f3e481]: Đảng ủy
+                    - definition [ref=f3e482]: Đảng ủy Học viện Công nghệ Bưu chính Viễn thông
+                  - generic [ref=f3e483]:
+                    - term [ref=f3e484]: Chi bộ
+                    - definition [ref=f3e485]: Chi bộ Phòng Chính Trị và Công Tác Sinh Viên
+                  - generic [ref=f3e486]:
+                    - term [ref=f3e487]: Tổ
+                    - definition [ref=f3e488]: Chưa cập nhật
+                  - generic [ref=f3e489]:
+                    - term [ref=f3e490]: Bắt đầu từ
+                    - definition [ref=f3e491]: 07/01/2026
+                  - generic [ref=f3e492]:
+                    - term [ref=f3e493]: Số phiếu lý lịch
+                    - definition [ref=f3e494]: Chưa cập nhật
+                  - generic [ref=f3e495]:
+                    - term [ref=f3e496]: Số thẻ Đảng viên
+                    - definition [ref=f3e497]: Chưa cập nhật
+                  - generic [ref=f3e498]:
+                    - term [ref=f3e499]: Trạng thái hồ sơ
+                    - definition [ref=f3e500]: Đang hoạt động
+              - generic [ref=f3e502]:
+                - heading "Thao tác nhanh" [level=2] [ref=f3e503]
+                - generic [ref=f3e504]:
+                  - button "Gửi thông báo nhanh" [ref=f3e505]
+                  - button "Chỉnh sửa hồ sơ" [ref=f3e506]
+                  - button "Xem lịch sử hồ sơ" [ref=f3e507]
+            - generic [ref=f3e509]:
+              - generic [ref=f3e510]:
+                - tablist [ref=f3e511]:
+                  - tab "Thông tin Đảng viên" [selected] [ref=f3e512]
+                  - tab "Thông tin cá nhân" [ref=f3e513]
+                  - tab "Thông tin sinh viên" [ref=f3e514]
+                  - tab "Sinh hoạt Đảng" [ref=f3e515]
+                - button "Mở các thẻ đang ẩn" [ref=f3e516]
+              - alert [ref=f3e517]:
+                - generic [ref=f3e520]: Hồ sơ của bạn chưa hoàn thiện
+                - generic [ref=f3e521]:
+                  - paragraph [ref=f3e522]: Bạn còn thiếu 17 trường thông tin cần bổ sung.
+                  - generic [ref=f3e524]:
+                    - heading "Thông tin cá nhân" [level=3] [ref=f3e525]
+                    - list [ref=f3e526]:
+                      - listitem [ref=f3e527]: Giới tính
+                      - listitem [ref=f3e528]: Ngày cấp CCCD
+                      - listitem [ref=f3e529]: Nơi cấp CCCD
+                      - listitem [ref=f3e530]: Quốc tịch
+                  - button "Xem tất cả trường còn thiếu (13 nữa)" [ref=f3e531]
+              - tabpanel "Thông tin Đảng viên" [ref=f3e532]:
+                - generic [ref=f3e534]:
+                  - heading "Thông tin Đảng viên" [level=2] [ref=f3e538]
+                  - generic [ref=f3e539]:
+                    - generic [ref=f3e540]:
+                      - term [ref=f3e541]: Mã hồ sơ
+                      - definition [ref=f3e542]: DV0160
+                    - generic [ref=f3e543]:
+                      - term [ref=f3e544]: Số phiếu lý lịch
+                      - definition [ref=f3e545]: Chưa cập nhật
+                    - generic [ref=f3e546]:
+                      - term [ref=f3e547]: Số thẻ Đảng viên
+                      - definition [ref=f3e548]: Chưa cập nhật
+                    - generic [ref=f3e549]:
+                      - term [ref=f3e550]: Khóa Đảng viên
+                      - definition [ref=f3e551]: D25
+                    - generic [ref=f3e552]:
+                      - term [ref=f3e553]: Loại Đảng viên
+                      - definition [ref=f3e554]: Đảng viên chính thức
+                    - generic [ref=f3e555]:
+                      - term [ref=f3e556]: Ngày vào Đảng
+                      - definition [ref=f3e557]: 05/06/2025
+                    - generic [ref=f3e558]:
+                      - term [ref=f3e559]: Ngày chính thức
+                      - definition [ref=f3e560]: Chưa cập nhật
+                    - generic [ref=f3e561]:
+                      - term [ref=f3e562]: Số quyết định kết nạp
+                      - definition [ref=f3e563]: Chưa cập nhật
+                    - generic [ref=f3e564]:
+                      - term [ref=f3e565]: Ngày quyết định
+                      - definition [ref=f3e566]: Chưa cập nhật
+                    - generic [ref=f3e567]:
+                      - term [ref=f3e568]: Đơn vị ban hành
+                      - definition [ref=f3e569]: Chưa cập nhật
+                    - generic [ref=f3e570]:
+                      - term [ref=f3e571]: Người giới thiệu thứ nhất
+                      - definition [ref=f3e572]: Chưa cập nhật
+                    - generic [ref=f3e573]:
+                      - term [ref=f3e574]: Người giới thiệu thứ hai
+                      - definition [ref=f3e575]: Chưa cập nhật
+  - region "Notifications alt+T"

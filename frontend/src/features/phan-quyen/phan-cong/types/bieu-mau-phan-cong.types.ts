@@ -1,0 +1,2 @@
+export type ScopeKind = 'CAY_DON_VI' | 'DON_VI_CHI_DINH'
+export type DuLieuBieuMauPhanCong = { maTaiKhoan: string; maVaiTro: string; loaiPhamVi: ScopeKind; maDonViGoc?: string; danhSachMaDonVi?: string[]; ngayHieuLucTu?: string; ngayHieuLucDen?: string | null; lyDo: string }

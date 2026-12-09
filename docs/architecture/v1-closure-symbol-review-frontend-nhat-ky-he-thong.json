@@ -1,0 +1,159 @@
+[
+  {
+    "file": "frontend/src/features/nhat-ky-he-thong/api/nhat-ky-he-thong.api.ts",
+    "line": 9,
+    "kind": "MethodDeclaration",
+    "before": "previewRemoval",
+    "target": "xemTruocXoa",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/nhat-ky-he-thong/api/nhat-ky-he-thong.api.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/nhat-ky-he-thong/api/nhat-ky-he-thong.api.ts",
+      "frontend/src/features/nhat-ky-he-thong/pages/NhatKyHeThongPage.tsx"
+    ],
+    "references": 2
+  },
+  {
+    "file": "frontend/src/features/nhat-ky-he-thong/hooks/useNhatKyHeThong.ts",
+    "line": 20,
+    "kind": "VariableDeclaration",
+    "before": "account",
+    "target": "taiKhoan",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/nhat-ky-he-thong/hooks/useNhatKyHeThong.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/nhat-ky-he-thong/hooks/useNhatKyHeThong.ts"
+    ],
+    "references": 5
+  },
+  {
+    "file": "frontend/src/features/nhat-ky-he-thong/hooks/useNhatKyHeThong.ts",
+    "line": 21,
+    "kind": "VariableDeclaration",
+    "before": "assignment",
+    "target": "phanCong",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/nhat-ky-he-thong/hooks/useNhatKyHeThong.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/nhat-ky-he-thong/hooks/useNhatKyHeThong.ts"
+    ],
+    "references": 5
+  },
+  {
+    "file": "frontend/src/features/nhat-ky-he-thong/pages/NhatKyHeThongPage.tsx",
+    "line": 34,
+    "kind": "VariableDeclaration",
+    "before": "account",
+    "target": "taiKhoan",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/nhat-ky-he-thong/pages/NhatKyHeThongPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/nhat-ky-he-thong/pages/NhatKyHeThongPage.tsx"
+    ],
+    "references": 3
+  },
+  {
+    "file": "frontend/src/features/nhat-ky-he-thong/pages/NhatKyHeThongPage.tsx",
+    "line": 35,
+    "kind": "VariableDeclaration",
+    "before": "permissions",
+    "target": "cacQuyen",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/nhat-ky-he-thong/pages/NhatKyHeThongPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/nhat-ky-he-thong/pages/NhatKyHeThongPage.tsx"
+    ],
+    "references": 4
+  },
+  {
+    "file": "frontend/src/features/nhat-ky-he-thong/pages/NhatKyHeThongPage.tsx",
+    "line": 50,
+    "kind": "VariableDeclaration",
+    "before": "deletePreview",
+    "target": "xemTruocXoa",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/nhat-ky-he-thong/pages/NhatKyHeThongPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/nhat-ky-he-thong/pages/NhatKyHeThongPage.tsx"
+    ],
+    "references": 4
+  },
+  {
+    "file": "frontend/src/features/nhat-ky-he-thong/pages/NhatKyHeThongPage.tsx",
+    "line": 50,
+    "kind": "VariableDeclaration",
+    "before": "setDeletePreview",
+    "target": "datXemTruocXoa",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/nhat-ky-he-thong/pages/NhatKyHeThongPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/nhat-ky-he-thong/pages/NhatKyHeThongPage.tsx"
+    ],
+    "references": 7
+  },
+  {
+    "file": "frontend/src/features/nhat-ky-he-thong/pages/NhatKyHeThongPage.tsx",
+    "line": 51,
+    "kind": "VariableDeclaration",
+    "before": "deletePreviewError",
+    "target": "loiXemTruocXoa",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/nhat-ky-he-thong/pages/NhatKyHeThongPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/nhat-ky-he-thong/pages/NhatKyHeThongPage.tsx"
+    ],
+    "references": 3
+  },
+  {
+    "file": "frontend/src/features/nhat-ky-he-thong/pages/NhatKyHeThongPage.tsx",
+    "line": 51,
+    "kind": "VariableDeclaration",
+    "before": "setDeletePreviewError",
+    "target": "datLoiXemTruocXoa",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/nhat-ky-he-thong/pages/NhatKyHeThongPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/nhat-ky-he-thong/pages/NhatKyHeThongPage.tsx"
+    ],
+    "references": 4
+  },
+  {
+    "file": "frontend/src/features/nhat-ky-he-thong/pages/NhatKyHeThongPage.tsx",
+    "line": 52,
+    "kind": "VariableDeclaration",
+    "before": "previewPending",
+    "target": "dangXemTruoc",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/nhat-ky-he-thong/pages/NhatKyHeThongPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/nhat-ky-he-thong/pages/NhatKyHeThongPage.tsx"
+    ],
+    "references": 5
+  },
+  {
+    "file": "frontend/src/features/nhat-ky-he-thong/pages/NhatKyHeThongPage.tsx",
+    "line": 52,
+    "kind": "VariableDeclaration",
+    "before": "setPreviewPending",
+    "target": "datDangXemTruoc",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/nhat-ky-he-thong/pages/NhatKyHeThongPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/nhat-ky-he-thong/pages/NhatKyHeThongPage.tsx"
+    ],
+    "references": 3
+  },
+  {
+    "file": "frontend/src/features/nhat-ky-he-thong/pages/NhatKyHeThongPage.tsx",
+    "line": 71,
+    "kind": "FunctionDeclaration",
+    "before": "previewDelete",
+    "target": "xemTruocXoa",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/nhat-ky-he-thong/pages/NhatKyHeThongPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/nhat-ky-he-thong/pages/NhatKyHeThongPage.tsx"
+    ],
+    "references": 2
+  }
+]

@@ -3,8 +3,8 @@ import type { HoSoChiTiet } from '@/features/ho-so-dang-vien'
 import type { DotCapNhatHoSo, YeuCauCapNhatHoSo } from '@/features/ho-so-dang-vien/cap-nhat-ho-so'
 
 export const hoSoCaNhanApi = {
-  profile: async () => (await apiClient.get<{ hoSo: HoSoChiTiet | null }>('/ho-so-dang-vien/cua-toi')).data,
-  updateWindow: async () => (await apiClient.get<{ hoSoLienKet: boolean; dotCapNhat: DotCapNhatHoSo | null }>('/ho-so-dang-vien/cua-toi/dot-cap-nhat')).data,
+  hoSo: async () => (await apiClient.get<{ hoSo: HoSoChiTiet | null }>('/ho-so-dang-vien/cua-toi')).data,
+  dotCapNhat: async () => (await apiClient.get<{ hoSoLienKet: boolean; dotCapNhat: DotCapNhatHoSo | null }>('/ho-so-dang-vien/cua-toi/dot-cap-nhat')).data,
   updateRequests: async () => (await apiClient.get<YeuCauCapNhatHoSo[]>('/ho-so-dang-vien/cua-toi/yeu-cau-cap-nhat')).data,
   submitUpdateRequest: async (changes: Record<string, unknown>, image?: File) => {
     if (!image) return (await apiClient.post('/ho-so-dang-vien/cua-toi/yeu-cau-cap-nhat', { thayDoi: changes })).data

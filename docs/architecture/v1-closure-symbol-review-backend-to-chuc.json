@@ -1,0 +1,54 @@
+[
+  {
+    "file": "backend/src/modules/to-chuc/to-chuc.service.ts",
+    "line": 11,
+    "kind": "VariableDeclaration",
+    "before": "permissions",
+    "target": "cacQuyen",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của backend/src/modules/to-chuc/to-chuc.service.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "backend/src/modules/to-chuc/to-chuc.service.ts"
+    ],
+    "references": 13
+  },
+  {
+    "file": "backend/src/modules/to-chuc/to-chuc.service.ts",
+    "line": 243,
+    "kind": "VariableDeclaration",
+    "before": "memberships",
+    "target": "cacSinhHoat",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của backend/src/modules/to-chuc/to-chuc.service.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "backend/src/modules/to-chuc/to-chuc.service.ts"
+    ],
+    "references": 3
+  },
+  {
+    "file": "backend/src/modules/to-chuc/to-chuc.service.ts",
+    "line": 243,
+    "kind": "VariableDeclaration",
+    "before": "officerAssignments",
+    "target": "cacPhanCongChucVu",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của backend/src/modules/to-chuc/to-chuc.service.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "backend/src/modules/to-chuc/to-chuc.service.ts"
+    ],
+    "references": 3
+  },
+  {
+    "file": "backend/src/modules/to-chuc/to-chuc.service.ts",
+    "line": 243,
+    "kind": "VariableDeclaration",
+    "before": "roleRoots",
+    "target": "cacGocVaiTro",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của backend/src/modules/to-chuc/to-chuc.service.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "backend/src/modules/to-chuc/to-chuc.service.ts"
+    ],
+    "references": 3
+  }
+]

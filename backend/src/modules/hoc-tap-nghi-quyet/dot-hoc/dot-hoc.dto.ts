@@ -7,6 +7,7 @@ export class DanhSachHocTapDto {
   @IsOptional() @Transform(trim) @IsString() @MaxLength(100) tuKhoa?: string
   @IsOptional() @IsString() trangThai?: string
   @IsOptional() @IsUUID() maNamHoc?: string
+  @IsOptional() @IsUUID() maDonViToChuc?: string
   @IsOptional() @Type(() => Number) @IsInt() @Min(1) trang = 1
   @IsOptional() @Type(() => Number) @IsInt() @Min(10) @Max(100) gioiHan = 10
   @IsOptional() @IsIn(['ten', 'batDauLuc', 'ngayTao', 'trangThai']) sapXep = 'batDauLuc'
@@ -14,6 +15,8 @@ export class DanhSachHocTapDto {
 }
 
 export class DanhSachBuoiHocDto extends DanhSachHocTapDto {
+  @IsOptional() @IsUUID() maDonVi?: string
+  @IsOptional() @IsIn(['QR', 'THU_CONG', 'BIEU_MAU']) hinhThucDiemDanh?: string
   @IsOptional() @IsUUID() maDot?: string
   @IsOptional() @IsDateString({ strict: true }) tuLuc?: string
   @IsOptional() @IsDateString({ strict: true }) denLuc?: string

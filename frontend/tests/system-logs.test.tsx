@@ -3,8 +3,8 @@ import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-li
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { NhatKyHeThongPage } from '@/features/nhat-ky-he-thong/pages/NhatKyHeThongPage'
 
-const mocks = vi.hoisted(() => ({ permissions: [] as string[], role: 'QUAN_TRI_VIEN_TOAN_HE_THONG', scope: 'TOAN_HE_THONG', previewRemoval: vi.fn(), queryClient: { cancelQueries: vi.fn().mockResolvedValue(undefined), removeQueries: vi.fn() } }))
-vi.mock('@/features/nhat-ky-he-thong/api/nhat-ky-he-thong.api', () => ({ nhatKyHeThongApi: { previewRemoval: mocks.previewRemoval } }))
+const mocks = vi.hoisted(() => ({ permissions: [] as string[], role: 'QUAN_TRI_VIEN_TOAN_HE_THONG', scope: 'TOAN_HE_THONG', xemTruocXoa: vi.fn(), queryClient: { cancelQueries: vi.fn().mockResolvedValue(undefined), removeQueries: vi.fn() } }))
+vi.mock('@/features/nhat-ky-he-thong/api/nhat-ky-he-thong.api', () => ({ nhatKyHeThongApi: { xemTruocXoa: mocks.xemTruocXoa } }))
 vi.mock('@/core/auth/auth-context', () => ({ useAuth: () => ({ taiKhoan: { maPhanCongVaiTroDangHoatDong: 'assignment-active', phanCongHopLe: [{ maPhanCong: 'assignment-active', maVaiTro: mocks.role, loaiPhamVi: mocks.scope }], quyenDangHoatDong: mocks.permissions } }) }))
 vi.mock('@tanstack/react-query', () => ({ useQueryClient: () => mocks.queryClient }))
 vi.mock('@/features/nhat-ky-he-thong/hooks/useNhatKyHeThong', () => ({
@@ -12,7 +12,7 @@ vi.mock('@/features/nhat-ky-he-thong/hooks/useNhatKyHeThong', () => ({
   useSystemLogDetail: () => ({ data: null, isPending: false, isError: false }),
 }))
 
-afterEach(() => { cleanup(); vi.useRealTimers(); mocks.permissions = []; mocks.role = 'QUAN_TRI_VIEN_TOAN_HE_THONG'; mocks.scope = 'TOAN_HE_THONG'; mocks.previewRemoval.mockReset(); mocks.queryClient.cancelQueries.mockClear(); mocks.queryClient.removeQueries.mockClear() })
+afterEach(() => { cleanup(); vi.useRealTimers(); mocks.permissions = []; mocks.role = 'QUAN_TRI_VIEN_TOAN_HE_THONG'; mocks.scope = 'TOAN_HE_THONG'; mocks.xemTruocXoa.mockReset(); mocks.queryClient.cancelQueries.mockClear(); mocks.queryClient.removeQueries.mockClear() })
 
 describe('NhatKyHeThongPage permissions', () => {
   it('shows only the audit tab when the current assignment has audit view permission', () => {
@@ -60,14 +60,14 @@ describe('NhatKyHeThongPage permissions', () => {
     mocks.permissions = ['NHAT_KY_KIEM_TOAN_XEM', 'NHAT_KY_XOA']
     vi.useFakeTimers({ toFake: ['Date'] })
     vi.setSystemTime(new Date(2026, 10, 12, 12))
-    mocks.previewRemoval.mockResolvedValue({ soBanGhiKhopTrongPhamVi: 12, soBanGhiDuDieuKienXoa: null, coTheXoa: false, lyDoKhongTheXoa: 'Chưa có chính sách lưu trữ.' })
+    mocks.xemTruocXoa.mockResolvedValue({ soBanGhiKhopTrongPhamVi: 12, soBanGhiDuDieuKienXoa: null, coTheXoa: false, lyDoKhongTheXoa: 'Chưa có chính sách lưu trữ.' })
     render(<NhatKyHeThongPage />, { wrapper: TooltipProvider })
     expect(screen.getByRole('checkbox', { name: 'Chọn nhật ký trên trang này' })).toBeTruthy()
     fireEvent.click(screen.getByRole('button', { name: /Xóa nhật ký/ }))
     expect(screen.getByRole('heading', { name: 'Xem trước xóa nhật ký' })).toBeTruthy()
     expect(screen.getByText(/không thể khôi phục/i)).toBeTruthy()
     expect(screen.getByRole('button', { name: 'Xóa nhật ký' })).toHaveProperty('disabled', true)
-    expect(mocks.previewRemoval).not.toHaveBeenCalled()
+    expect(mocks.xemTruocXoa).not.toHaveBeenCalled()
     const dialog = within(screen.getByRole('alertdialog'))
     fireEvent.click(dialog.getByRole('button', { name: 'Khoảng ngày nhật ký cần xem trước' }))
     fireEvent.click(screen.getAllByRole('button', { name: /ngày 8 tháng 11 năm 2026/i }).at(-1)!)
@@ -75,7 +75,7 @@ describe('NhatKyHeThongPage permissions', () => {
     fireEvent.change(dialog.getByPlaceholderText('Nhập lý do cho yêu cầu kiểm tra'), { target: { value: 'Kiểm tra lưu trữ' } })
     fireEvent.click(screen.getByRole('button', { name: 'Kiểm tra số lượng' }))
     await waitFor(() => expect(screen.getByText(/Bản ghi khớp trong Scope:/).parentElement?.textContent).toContain('12'))
-    expect(mocks.previewRemoval).toHaveBeenCalledWith('thao-tac', expect.objectContaining({ tuNgay: '2026-11-08', denNgay: '2026-11-10', lyDo: 'Kiểm tra lưu trữ' }))
+    expect(mocks.xemTruocXoa).toHaveBeenCalledWith('thao-tac', expect.objectContaining({ tuNgay: '2026-11-08', denNgay: '2026-11-10', lyDo: 'Kiểm tra lưu trữ' }))
     expect(screen.getByRole('button', { name: 'Xóa nhật ký' })).toHaveProperty('disabled', true)
   })
 

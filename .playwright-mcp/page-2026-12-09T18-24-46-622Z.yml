@@ -1,0 +1,54 @@
+- generic [ref=e2]:
+  - generic [ref=e3]:
+    - main [ref=e4]:
+      - generic [ref=e5]:
+        - region "Hệ thống Quản lý Công tác Đảng Nội bộ" [ref=e6]:
+          - generic [ref=e7]:
+            - img "Cờ Đảng và cờ Tổ quốc" [ref=e8]
+            - heading "Hệ thống Quản lý Công tác Đảng Nội bộ" [level=1] [ref=e9]
+          - generic [ref=e11]:
+            - generic [ref=e15]:
+              - heading "Thông báo hướng dẫn đăng nhập nội bộ" [level=2] [ref=e16]
+              - paragraph [ref=e17]: Đảng viên là cán bộ, sinh viên sử dụng tài khoản email Học viện cấp để đăng nhập.
+            - button "Hướng dẫn PTIT" [ref=e18]
+        - region "ĐĂNG NHẬP HỆ THỐNG" [ref=e19]:
+          - generic [ref=e20]:
+            - generic [ref=e21]:
+              - generic [ref=e22]: ĐĂNG NHẬP HỆ THỐNG
+              - generic [ref=e23]: Cổng thông tin Đảng bộ Học viện Công nghệ Bưu chính Viễn thông
+            - generic [ref=e24]:
+              - generic [ref=e25]:
+                - generic [ref=e26]:
+                  - generic [ref=e27]:
+                    - generic [ref=e28]: Tài khoản
+                    - generic [aria-hidden] [ref=e32]: "*"
+                  - textbox "Tài khoản" [ref=e34]:
+                    - /placeholder: Nhập Mã cán bộ / Mã sinh viên / Số thẻ Đảng
+                - generic [ref=e35]:
+                  - generic [ref=e36]:
+                    - generic [ref=e37]: Mật khẩu truy cập
+                    - button "Quên mật khẩu?" [ref=e42]
+                  - generic [ref=e43]:
+                    - textbox "Mật khẩu truy cập" [ref=e44]:
+                      - /placeholder: Nhập mật khẩu tài khoản PTIT hoặc Thẻ Đảng
+                    - button "Hiện mật khẩu" [ref=e45]
+                - generic [ref=e46]:
+                  - checkbox "Ghi nhớ mật khẩu." [ref=e47]
+                  - checkbox [aria-hidden]
+                  - generic [ref=e48] [cursor=pointer]: Ghi nhớ mật khẩu.
+                - button "ĐĂNG NHẬP HỆ THỐNG PTIT" [ref=e49]
+              - paragraph [ref=e55]:
+                - strong [ref=e56]: "Lưu ý nội bộ:"
+                - text: Cổng thông tin giới hạn cho Đảng viên thuộc Đảng bộ Học viện Công nghệ Bưu chính Viễn thông.
+    - contentinfo [ref=e57]:
+      - generic [ref=e58]:
+        - generic [ref=e59]: "Văn phòng Đảng ủy PTIT: Km10, Đường Nguyễn Trãi, Q. Hà Đông, Hà Nội"
+        - generic [ref=e60]:
+          - generic [ref=e61]:
+            - text: "Email:"
+            - strong [ref=e62]: vanphongdanguy@ptit.edu.vn
+          - generic [aria-hidden] [ref=e63]: •
+          - generic [ref=e64]:
+            - text: "Hotline nội bộ:"
+            - strong [ref=e65]: (024) 3854 4264
+  - region "Notifications alt+T"

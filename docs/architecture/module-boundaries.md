@@ -50,8 +50,8 @@ Các dòng lấy từ code hiện tại; việc chưa tách tiếp là quyết �
 | File | Trách nhiệm hiện tại | Quyết định |
 |---|---|---|
 | `DanhSachHoSoDangVienPage.tsx` (510 dòng) | Điều phối permission-aware query/filter/pagination, state bảng và mở form/import/export; form, import/export dialogs, hooks, avatar/detail sections đã nằm ở component/hook riêng. | Giữ page làm orchestrator; phần còn lại là phối hợp state lọc/server query và selection, cần test hành vi tìm kiếm/phân trang/Scope trước khi trích state hook. |
-| `QuanLyCapNhatHoSoPage.tsx` (425 dòng) | Điều phối đợt, create/edit sheet, detail, review queue, approve/reject; có inline `CreateWindowSheet`, `DotHocDetails`, `ReviewQueue`. | Có ranh giới component rõ; chưa chuyển ở lượt này do review queue có deep-link filter/revision và các callback mutation. Cần trích theo component với test page/dialog; không thay UI. |
-| `PhanCongTaiKhoanPage.tsx` (303 dòng) | Danh sách Assignment, modal cấp/sửa, detail/history sheet, revoke dialog và row actions; các dialog/components vẫn ở cùng file. | Có thể tách sheet components; giữ nguyên trong đợt hiện tại vì dùng chung trạng thái Scope/permission của Assignment và điều phối từ page. |
+| `QuanLyCapNhatHoSoPage.tsx` | Điều phối đợt, filter/selection/deep link và mutation; form/detail/review đã chuyển components. | Đã tách TaoDotCapNhatSheet, ChiTietDotCapNhatDialog, DanhSachChoDuyet và helper hiển thị; giữ page phối hợp trạng thái. |
+| `PhanCongTaiKhoanPage.tsx` | Query tài khoản/Assignment, lọc, selection/deep link và mutation. | Đã tách BieuMauPhanCongSheet, ChiTietPhanCongSheet, ThuHoiPhanCongDialog; helper/types ở lớp sở hữu. |
 | `BieuMauHoSoSheet.tsx` (343 dòng), `CacSheetTaiKhoan.tsx` (280 dòng), `BieuMauBuoiHoc.tsx` (254 dòng) | Form/Sheet nghiệp vụ có trách nhiệm riêng, validation và callbacks tập trung. | Đã đặt trong `components/`; không chia nhỏ hơn vì chưa có trách nhiệm độc lập hoặc consumer tái sử dụng được chứng minh. |
 
 Các lần phân tách tiếp theo phải chuyển method theo nhóm nhỏ, giữ controller route và provider token/contract ổn định, rồi chạy test service/controller liên quan trước khi tiếp tục.
@@ -94,7 +94,7 @@ Danh sách module và provider thực tế nằm tại `backend/src/app.module.t
 
 `backend/scripts/check-data-ownership.mjs` đối chiếu các lời gọi ghi Prisma trực tiếp trên selector `prisma`, `this.prisma`, `tx` và `transactionClient`; 5 cặp module/model ghi chéo hiện tại được khai báo trong allowlist có lý do. Fitness fixture xác nhận owner write/audit append hợp lệ và từ chối cross-owner write ngoài allowlist. Bộ quét không chứng minh các nested relation writes hay mọi alias tùy ý; trước thay đổi nghiệp vụ vẫn phải rà transaction và Prisma input của luồng cụ thể. Không thêm ngoại lệ mới chỉ để checker pass.
 
-**API/Permission/Scope inventory:** `docs/architecture/api-contract-inventory.md` được sinh từ 164 HTTP method decorators bằng `npm run api:inventory`; ghi controller, prefix/path, handler, parameters/DTO, guard metadata, Permission decorator nếu có, HTTP success status và dấu vết output. Permission được kiểm tra trong service và mọi Scope/response contract vẫn cần đối chiếu endpoint theo endpoint; các ô này được đánh dấu chưa xác minh thay vì suy diễn. Nên dùng AST inventory làm chỉ mục rà soát, không xem là nghiệm thu API contract.
+**API/Permission/Scope inventory:** `docs/architecture/api-contract-inventory.md` được sinh từ 164 HTTP method decorators bằng `npm run api:inventory`; ghi controller, prefix/path, handler, parameters/DTO, guard metadata, Permission decorator nếu có, HTTP success status và dấu vết output. Source review164/164 đã nối theo method/path trong v1-api-review-index.md, cùng typed traces và DTO validation; kiểm thử HTTP mọi nhánh vẫn có giới hạn ở v1-permission-scope-matrix.md. Các ô placeholder của generator không phản ánh trạng thái review thủ công. Nên dùng AST inventory làm chỉ mục rà soát, không xem là nghiệm thu API contract.
 
 ## Frontend
 
@@ -121,7 +121,7 @@ Chạy `npm run architecture:check` trong `frontend/` và `backend/`. Frontend k
 
 `app` được phép import trang feature để lắp route. Kiểm tra tĩnh không chứng minh quyền dữ liệu, tính đúng của Permission/Scope hoặc toàn bộ alias tương đối; các nội dung đó cần review theo backend và hợp đồng API.
 
-Feature `hoc-tap-nghi-quyet` được chia tiếp thành `dot-hoc/`, `buoi-hoc/`, `diem-danh/` và `thong-ke/`; mỗi nhóm giữ các lớp `api/`, `components/`, `pages/`, `services/`, `types/` chỉ khi có nội dung. Feature hồ sơ đã có ba chức năng con với lớp kỹ thuật riêng. Tài khoản và phân quyền hiện là feature đơn chức năng nên giữ phân lớp trực tiếp dưới miền.
+Feature `hoc-tap-nghi-quyet` được chia tiếp thành `dot-hoc/`, `buoi-hoc/`, `diem-danh/` và `thong-ke/`; mỗi nhóm giữ các lớp `api/`, `components/`, `pages/`, `services/`, `types/` chỉ khi có nội dung. Feature hồ sơ đã có ba chức năng con với lớp kỹ thuật riêng. Tài khoản có quan-ly/nhap-du-lieu/dat-lai-mat-khau; phân quyền có danh-muc-quyen/vai-tro/phan-cong. Adapter/types đặt ở tổ tiên chung chỉ khi có nhiều consumer thật. Xem v1-final-refactors.md và source-tree.md cho quyết định cuối.
 
 Backend kiểm tra controller không truy cập Prisma trực tiếp, không dùng `forwardRef` mặc định, infrastructure không phụ thuộc module nghiệp vụ, consumer không deep-import file của module khác và đồ thị `imports` của Nest module không có chu trình. Đây là kiểm tra nền tảng; provider graph, quyền ghi theo bảng, transaction và Scope vẫn cần review/test nghiệp vụ.
 
@@ -160,4 +160,8 @@ So sánh trước/sau ở giai đoạn 2 xác nhận 164 HTTP method decorators 
 | Business Catalog | Danh mục nghiệp vụ |
 | Import / Export | Nhập dữ liệu / Xuất dữ liệu |
 
-Tên code và thư mục vẫn theo quy ước repository; thuật ngữ này chuẩn hóa nội dung tài liệu và thảo luận nghiệp vụ, không yêu cầu đổi tên route, schema, class hoặc file trong thay đổi tài liệu.
+Tên code và thư mục vẫn theo quy ước repository; thuật ngữ này chuẩn hóa nội dung tài liệu và thảo luận nghiệp vụ, không cho phép đổi route/schema/contract trong structural refactor; tên source nghiệp vụ tuân ADR-0001.
+
+## Đối chiếu cuối lượt
+
+Quyết định giữ/tách theo mọi miền ở [v1-final-refactors.md](v1-final-refactors.md). Ownership có thêm ngoại lệ xác thực ghi tài khoản qua giaoDich/raw SQL mà checker chưa bắt, cùng nested/storage/scheduler/scripts ở [v1-ownership-review.md](v1-ownership-review.md). Không chỉ có năm cặp regex allowlist. Permission/Scope/source review không thay bằng route preservation; đọc [ma trận](v1-permission-scope-matrix.md) và AC-01/02/03.

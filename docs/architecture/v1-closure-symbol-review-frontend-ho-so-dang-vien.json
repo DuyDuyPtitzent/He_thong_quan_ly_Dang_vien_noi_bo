@@ -1,0 +1,1452 @@
+[
+  {
+    "file": "frontend/src/features/ho-so-dang-vien/cap-nhat-ho-so/components/ChiTietDotCapNhatDialog.tsx",
+    "line": 11,
+    "kind": "Parameter",
+    "before": "campaignId",
+    "target": "maDotHoc",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/ho-so-dang-vien/cap-nhat-ho-so/components/ChiTietDotCapNhatDialog.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/ho-so-dang-vien/cap-nhat-ho-so/components/ChiTietDotCapNhatDialog.tsx"
+    ],
+    "references": 1
+  },
+  {
+    "file": "frontend/src/features/ho-so-dang-vien/cap-nhat-ho-so/components/DanhSachChoDuyet.tsx",
+    "line": 28,
+    "kind": "VariableDeclaration",
+    "before": "permissions",
+    "target": "cacQuyen",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/ho-so-dang-vien/cap-nhat-ho-so/components/DanhSachChoDuyet.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/ho-so-dang-vien/cap-nhat-ho-so/components/DanhSachChoDuyet.tsx"
+    ],
+    "references": 3
+  },
+  {
+    "file": "frontend/src/features/ho-so-dang-vien/cap-nhat-ho-so/components/DanhSachChoDuyet.tsx",
+    "line": 35,
+    "kind": "VariableDeclaration",
+    "before": "campaign",
+    "target": "dotHoc",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/ho-so-dang-vien/cap-nhat-ho-so/components/DanhSachChoDuyet.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/ho-so-dang-vien/cap-nhat-ho-so/components/DanhSachChoDuyet.tsx"
+    ],
+    "references": 4
+  },
+  {
+    "file": "frontend/src/features/ho-so-dang-vien/cap-nhat-ho-so/components/DanhSachChoDuyet.tsx",
+    "line": 42,
+    "kind": "VariableDeclaration",
+    "before": "approveTarget",
+    "target": "yeuCauCanDuyet",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/ho-so-dang-vien/cap-nhat-ho-so/components/DanhSachChoDuyet.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/ho-so-dang-vien/cap-nhat-ho-so/components/DanhSachChoDuyet.tsx"
+    ],
+    "references": 6
+  },
+  {
+    "file": "frontend/src/features/ho-so-dang-vien/cap-nhat-ho-so/components/DanhSachChoDuyet.tsx",
+    "line": 42,
+    "kind": "VariableDeclaration",
+    "before": "setApproveTarget",
+    "target": "datYeuCauCanDuyet",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/ho-so-dang-vien/cap-nhat-ho-so/components/DanhSachChoDuyet.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/ho-so-dang-vien/cap-nhat-ho-so/components/DanhSachChoDuyet.tsx"
+    ],
+    "references": 5
+  },
+  {
+    "file": "frontend/src/features/ho-so-dang-vien/cap-nhat-ho-so/components/DanhSachChoDuyet.tsx",
+    "line": 43,
+    "kind": "VariableDeclaration",
+    "before": "rejectTarget",
+    "target": "yeuCauCanTuChoi",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/ho-so-dang-vien/cap-nhat-ho-so/components/DanhSachChoDuyet.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/ho-so-dang-vien/cap-nhat-ho-so/components/DanhSachChoDuyet.tsx"
+    ],
+    "references": 4
+  },
+  {
+    "file": "frontend/src/features/ho-so-dang-vien/cap-nhat-ho-so/components/DanhSachChoDuyet.tsx",
+    "line": 43,
+    "kind": "VariableDeclaration",
+    "before": "setRejectTarget",
+    "target": "datYeuCauCanTuChoi",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/ho-so-dang-vien/cap-nhat-ho-so/components/DanhSachChoDuyet.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/ho-so-dang-vien/cap-nhat-ho-so/components/DanhSachChoDuyet.tsx"
+    ],
+    "references": 5
+  },
+  {
+    "file": "frontend/src/features/ho-so-dang-vien/cap-nhat-ho-so/components/DanhSachChoDuyet.tsx",
+    "line": 44,
+    "kind": "VariableDeclaration",
+    "before": "rejectReason",
+    "target": "lyDoTuChoi",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/ho-so-dang-vien/cap-nhat-ho-so/components/DanhSachChoDuyet.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/ho-so-dang-vien/cap-nhat-ho-so/components/DanhSachChoDuyet.tsx"
+    ],
+    "references": 5
+  },
+  {
+    "file": "frontend/src/features/ho-so-dang-vien/cap-nhat-ho-so/components/DanhSachChoDuyet.tsx",
+    "line": 44,
+    "kind": "VariableDeclaration",
+    "before": "setRejectReason",
+    "target": "datLyDoTuChoi",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/ho-so-dang-vien/cap-nhat-ho-so/components/DanhSachChoDuyet.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/ho-so-dang-vien/cap-nhat-ho-so/components/DanhSachChoDuyet.tsx"
+    ],
+    "references": 4
+  },
+  {
+    "file": "frontend/src/features/ho-so-dang-vien/cap-nhat-ho-so/components/DanhSachChoDuyet.tsx",
+    "line": 66,
+    "kind": "VariableDeclaration",
+    "before": "campaigns",
+    "target": "cacDotHoc",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/ho-so-dang-vien/cap-nhat-ho-so/components/DanhSachChoDuyet.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/ho-so-dang-vien/cap-nhat-ho-so/components/DanhSachChoDuyet.tsx"
+    ],
+    "references": 3
+  },
+  {
+    "file": "frontend/src/features/ho-so-dang-vien/cap-nhat-ho-so/components/DanhSachChoDuyet.tsx",
+    "line": 73,
+    "kind": "VariableDeclaration",
+    "before": "approve",
+    "target": "pheDuyet",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/ho-so-dang-vien/cap-nhat-ho-so/components/DanhSachChoDuyet.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/ho-so-dang-vien/cap-nhat-ho-so/components/DanhSachChoDuyet.tsx"
+    ],
+    "references": 5
+  },
+  {
+    "file": "frontend/src/features/ho-so-dang-vien/cap-nhat-ho-so/components/DanhSachChoDuyet.tsx",
+    "line": 74,
+    "kind": "VariableDeclaration",
+    "before": "reject",
+    "target": "tuChoi",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/ho-so-dang-vien/cap-nhat-ho-so/components/DanhSachChoDuyet.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/ho-so-dang-vien/cap-nhat-ho-so/components/DanhSachChoDuyet.tsx"
+    ],
+    "references": 4
+  },
+  {
+    "file": "frontend/src/features/ho-so-dang-vien/cap-nhat-ho-so/components/DanhSachChoDuyet.tsx",
+    "line": 76,
+    "kind": "VariableDeclaration",
+    "before": "startReject",
+    "target": "batDauTuChoi",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/ho-so-dang-vien/cap-nhat-ho-so/components/DanhSachChoDuyet.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/ho-so-dang-vien/cap-nhat-ho-so/components/DanhSachChoDuyet.tsx"
+    ],
+    "references": 3
+  },
+  {
+    "file": "frontend/src/features/ho-so-dang-vien/cap-nhat-ho-so/components/TaoDotCapNhatSheet.tsx",
+    "line": 33,
+    "kind": "VariableDeclaration",
+    "before": "isReadOnlyWindow",
+    "target": "dotChiDuocXem",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/ho-so-dang-vien/cap-nhat-ho-so/components/TaoDotCapNhatSheet.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/ho-so-dang-vien/cap-nhat-ho-so/components/TaoDotCapNhatSheet.tsx"
+    ],
+    "references": 2
+  },
+  {
+    "file": "frontend/src/features/ho-so-dang-vien/cap-nhat-ho-so/pages/QuanLyCapNhatHoSoPage.tsx",
+    "line": 29,
+    "kind": "VariableDeclaration",
+    "before": "permissions",
+    "target": "cacQuyen",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/ho-so-dang-vien/cap-nhat-ho-so/pages/QuanLyCapNhatHoSoPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/ho-so-dang-vien/cap-nhat-ho-so/pages/QuanLyCapNhatHoSoPage.tsx"
+    ],
+    "references": 4
+  },
+  {
+    "file": "frontend/src/features/ho-so-dang-vien/cap-nhat-ho-so/pages/QuanLyCapNhatHoSoPage.tsx",
+    "line": 35,
+    "kind": "VariableDeclaration",
+    "before": "windows",
+    "target": "cacDotCapNhat",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/ho-so-dang-vien/cap-nhat-ho-so/pages/QuanLyCapNhatHoSoPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/ho-so-dang-vien/cap-nhat-ho-so/pages/QuanLyCapNhatHoSoPage.tsx"
+    ],
+    "references": 9
+  },
+  {
+    "file": "frontend/src/features/ho-so-dang-vien/cap-nhat-ho-so/pages/QuanLyCapNhatHoSoPage.tsx",
+    "line": 48,
+    "kind": "VariableDeclaration",
+    "before": "reviewFilterJump",
+    "target": "dieuHuongBoLocDuyet",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/ho-so-dang-vien/cap-nhat-ho-so/pages/QuanLyCapNhatHoSoPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/ho-so-dang-vien/cap-nhat-ho-so/pages/QuanLyCapNhatHoSoPage.tsx"
+    ],
+    "references": 2
+  },
+  {
+    "file": "frontend/src/features/ho-so-dang-vien/cap-nhat-ho-so/pages/QuanLyCapNhatHoSoPage.tsx",
+    "line": 48,
+    "kind": "VariableDeclaration",
+    "before": "setReviewFilterJump",
+    "target": "datDieuHuongBoLocDuyet",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/ho-so-dang-vien/cap-nhat-ho-so/pages/QuanLyCapNhatHoSoPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/ho-so-dang-vien/cap-nhat-ho-so/pages/QuanLyCapNhatHoSoPage.tsx"
+    ],
+    "references": 2
+  },
+  {
+    "file": "frontend/src/features/ho-so-dang-vien/cap-nhat-ho-so/pages/QuanLyCapNhatHoSoPage.tsx",
+    "line": 50,
+    "kind": "VariableDeclaration",
+    "before": "campaignAction",
+    "target": "thaoTacDotCapNhat",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/ho-so-dang-vien/cap-nhat-ho-so/pages/QuanLyCapNhatHoSoPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/ho-so-dang-vien/cap-nhat-ho-so/pages/QuanLyCapNhatHoSoPage.tsx"
+    ],
+    "references": 6
+  },
+  {
+    "file": "frontend/src/features/ho-so-dang-vien/cap-nhat-ho-so/pages/QuanLyCapNhatHoSoPage.tsx",
+    "line": 82,
+    "kind": "Parameter",
+    "before": "campaign",
+    "target": "dotHoc",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/ho-so-dang-vien/cap-nhat-ho-so/pages/QuanLyCapNhatHoSoPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/ho-so-dang-vien/cap-nhat-ho-so/pages/QuanLyCapNhatHoSoPage.tsx"
+    ],
+    "references": 2
+  },
+  {
+    "file": "frontend/src/features/ho-so-dang-vien/cap-nhat-ho-so/services/hien-thi-cap-nhat-ho-so.ts",
+    "line": 40,
+    "kind": "PropertySignature",
+    "before": "campaign",
+    "target": "dotHoc",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/ho-so-dang-vien/cap-nhat-ho-so/services/hien-thi-cap-nhat-ho-so.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/ho-so-dang-vien/cap-nhat-ho-so/services/hien-thi-cap-nhat-ho-so.ts",
+      "frontend/src/features/ho-so-dang-vien/cap-nhat-ho-so/components/DanhSachChoDuyet.tsx",
+      "frontend/src/features/ho-so-dang-vien/cap-nhat-ho-so/pages/QuanLyCapNhatHoSoPage.tsx"
+    ],
+    "references": 4
+  },
+  {
+    "file": "frontend/src/features/ho-so-dang-vien/ho-so-ca-nhan/pages/DeNghiCapNhatHoSoCaNhanPage.tsx",
+    "line": 34,
+    "kind": "Parameter",
+    "before": "profile",
+    "target": "hoSo",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/ho-so-dang-vien/ho-so-ca-nhan/pages/DeNghiCapNhatHoSoCaNhanPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/ho-so-dang-vien/ho-so-ca-nhan/pages/DeNghiCapNhatHoSoCaNhanPage.tsx"
+    ],
+    "references": 7
+  },
+  {
+    "file": "frontend/src/features/ho-so-dang-vien/ho-so-ca-nhan/pages/DeNghiCapNhatHoSoCaNhanPage.tsx",
+    "line": 59,
+    "kind": "Parameter",
+    "before": "profile",
+    "target": "hoSo",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/ho-so-dang-vien/ho-so-ca-nhan/pages/DeNghiCapNhatHoSoCaNhanPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/ho-so-dang-vien/ho-so-ca-nhan/pages/DeNghiCapNhatHoSoCaNhanPage.tsx"
+    ],
+    "references": 2
+  },
+  {
+    "file": "frontend/src/features/ho-so-dang-vien/ho-so-ca-nhan/pages/DeNghiCapNhatHoSoCaNhanPage.tsx",
+    "line": 59,
+    "kind": "PropertySignature",
+    "before": "profile",
+    "target": "hoSo",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/ho-so-dang-vien/ho-so-ca-nhan/pages/DeNghiCapNhatHoSoCaNhanPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/ho-so-dang-vien/ho-so-ca-nhan/pages/DeNghiCapNhatHoSoCaNhanPage.tsx"
+    ],
+    "references": 7
+  },
+  {
+    "file": "frontend/src/features/ho-so-dang-vien/ho-so-ca-nhan/pages/DeNghiCapNhatHoSoCaNhanPage.tsx",
+    "line": 69,
+    "kind": "VariableDeclaration",
+    "before": "permissions",
+    "target": "cacQuyen",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/ho-so-dang-vien/ho-so-ca-nhan/pages/DeNghiCapNhatHoSoCaNhanPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/ho-so-dang-vien/ho-so-ca-nhan/pages/DeNghiCapNhatHoSoCaNhanPage.tsx"
+    ],
+    "references": 8
+  },
+  {
+    "file": "frontend/src/features/ho-so-dang-vien/ho-so-ca-nhan/pages/DeNghiCapNhatHoSoCaNhanPage.tsx",
+    "line": 78,
+    "kind": "VariableDeclaration",
+    "before": "profileQuery",
+    "target": "truyVanHoSo",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/ho-so-dang-vien/ho-so-ca-nhan/pages/DeNghiCapNhatHoSoCaNhanPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/ho-so-dang-vien/ho-so-ca-nhan/pages/DeNghiCapNhatHoSoCaNhanPage.tsx"
+    ],
+    "references": 5
+  },
+  {
+    "file": "frontend/src/features/ho-so-dang-vien/ho-so-ca-nhan/pages/DeNghiCapNhatHoSoCaNhanPage.tsx",
+    "line": 79,
+    "kind": "VariableDeclaration",
+    "before": "windowQuery",
+    "target": "truyVanDotCapNhat",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/ho-so-dang-vien/ho-so-ca-nhan/pages/DeNghiCapNhatHoSoCaNhanPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/ho-so-dang-vien/ho-so-ca-nhan/pages/DeNghiCapNhatHoSoCaNhanPage.tsx"
+    ],
+    "references": 6
+  },
+  {
+    "file": "frontend/src/features/ho-so-dang-vien/ho-so-ca-nhan/pages/DeNghiCapNhatHoSoCaNhanPage.tsx",
+    "line": 97,
+    "kind": "VariableDeclaration",
+    "before": "profile",
+    "target": "hoSo",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/ho-so-dang-vien/ho-so-ca-nhan/pages/DeNghiCapNhatHoSoCaNhanPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/ho-so-dang-vien/ho-so-ca-nhan/pages/DeNghiCapNhatHoSoCaNhanPage.tsx"
+    ],
+    "references": 23
+  },
+  {
+    "file": "frontend/src/features/ho-so-dang-vien/ho-so-ca-nhan/pages/DeNghiCapNhatHoSoCaNhanPage.tsx",
+    "line": 98,
+    "kind": "VariableDeclaration",
+    "before": "window",
+    "target": "dotCapNhat",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/ho-so-dang-vien/ho-so-ca-nhan/pages/DeNghiCapNhatHoSoCaNhanPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/ho-so-dang-vien/ho-so-ca-nhan/pages/DeNghiCapNhatHoSoCaNhanPage.tsx"
+    ],
+    "references": 18
+  },
+  {
+    "file": "frontend/src/features/ho-so-dang-vien/ho-so-ca-nhan/pages/HoSoCaNhanPage.tsx",
+    "line": 53,
+    "kind": "Parameter",
+    "before": "profile",
+    "target": "hoSo",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/ho-so-dang-vien/ho-so-ca-nhan/pages/HoSoCaNhanPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/ho-so-dang-vien/ho-so-ca-nhan/pages/HoSoCaNhanPage.tsx"
+    ],
+    "references": 5
+  },
+  {
+    "file": "frontend/src/features/ho-so-dang-vien/ho-so-ca-nhan/pages/HoSoCaNhanPage.tsx",
+    "line": 53,
+    "kind": "PropertySignature",
+    "before": "profile",
+    "target": "hoSo",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/ho-so-dang-vien/ho-so-ca-nhan/pages/HoSoCaNhanPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/ho-so-dang-vien/ho-so-ca-nhan/pages/HoSoCaNhanPage.tsx"
+    ],
+    "references": 3
+  },
+  {
+    "file": "frontend/src/features/ho-so-dang-vien/ho-so-ca-nhan/pages/HoSoCaNhanPage.tsx",
+    "line": 55,
+    "kind": "VariableDeclaration",
+    "before": "permissions",
+    "target": "cacQuyen",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/ho-so-dang-vien/ho-so-ca-nhan/pages/HoSoCaNhanPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/ho-so-dang-vien/ho-so-ca-nhan/pages/HoSoCaNhanPage.tsx"
+    ],
+    "references": 2
+  },
+  {
+    "file": "frontend/src/features/ho-so-dang-vien/ho-so-ca-nhan/pages/HoSoCaNhanPage.tsx",
+    "line": 63,
+    "kind": "VariableDeclaration",
+    "before": "windowQuery",
+    "target": "truyVanDotCapNhat",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/ho-so-dang-vien/ho-so-ca-nhan/pages/HoSoCaNhanPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/ho-so-dang-vien/ho-so-ca-nhan/pages/HoSoCaNhanPage.tsx"
+    ],
+    "references": 9
+  },
+  {
+    "file": "frontend/src/features/ho-so-dang-vien/ho-so-ca-nhan/pages/HoSoCaNhanPage.tsx",
+    "line": 67,
+    "kind": "VariableDeclaration",
+    "before": "window",
+    "target": "dotCapNhat",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/ho-so-dang-vien/ho-so-ca-nhan/pages/HoSoCaNhanPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/ho-so-dang-vien/ho-so-ca-nhan/pages/HoSoCaNhanPage.tsx"
+    ],
+    "references": 24
+  },
+  {
+    "file": "frontend/src/features/ho-so-dang-vien/ho-so-ca-nhan/pages/HoSoCaNhanPage.tsx",
+    "line": 114,
+    "kind": "VariableDeclaration",
+    "before": "campaignIsOpen",
+    "target": "dotDangMo",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/ho-so-dang-vien/ho-so-ca-nhan/pages/HoSoCaNhanPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/ho-so-dang-vien/ho-so-ca-nhan/pages/HoSoCaNhanPage.tsx"
+    ],
+    "references": 2
+  },
+  {
+    "file": "frontend/src/features/ho-so-dang-vien/ho-so-ca-nhan/pages/HoSoCaNhanPage.tsx",
+    "line": 116,
+    "kind": "VariableDeclaration",
+    "before": "approvedRequestsInOpenDotHoc",
+    "target": "yeuCauDaDuyetTrongDotMo",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/ho-so-dang-vien/ho-so-ca-nhan/pages/HoSoCaNhanPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/ho-so-dang-vien/ho-so-ca-nhan/pages/HoSoCaNhanPage.tsx"
+    ],
+    "references": 2
+  },
+  {
+    "file": "frontend/src/features/ho-so-dang-vien/ho-so-ca-nhan/pages/HoSoCaNhanPage.tsx",
+    "line": 119,
+    "kind": "VariableDeclaration",
+    "before": "activeWindowAlert",
+    "target": "canhBaoDotDangMo",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/ho-so-dang-vien/ho-so-ca-nhan/pages/HoSoCaNhanPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/ho-so-dang-vien/ho-so-ca-nhan/pages/HoSoCaNhanPage.tsx"
+    ],
+    "references": 2
+  },
+  {
+    "file": "frontend/src/features/ho-so-dang-vien/ho-so-ca-nhan/pages/HoSoCaNhanPage.tsx",
+    "line": 144,
+    "kind": "Parameter",
+    "before": "profile",
+    "target": "hoSo",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/ho-so-dang-vien/ho-so-ca-nhan/pages/HoSoCaNhanPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/ho-so-dang-vien/ho-so-ca-nhan/pages/HoSoCaNhanPage.tsx"
+    ],
+    "references": 2
+  },
+  {
+    "file": "frontend/src/features/ho-so-dang-vien/ho-so-ca-nhan/pages/HoSoCaNhanPage.tsx",
+    "line": 144,
+    "kind": "PropertySignature",
+    "before": "profile",
+    "target": "hoSo",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/ho-so-dang-vien/ho-so-ca-nhan/pages/HoSoCaNhanPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/ho-so-dang-vien/ho-so-ca-nhan/pages/HoSoCaNhanPage.tsx"
+    ],
+    "references": 3
+  },
+  {
+    "file": "frontend/src/features/ho-so-dang-vien/ho-so-ca-nhan/pages/HoSoCaNhanPage.tsx",
+    "line": 149,
+    "kind": "Parameter",
+    "before": "profile",
+    "target": "hoSo",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/ho-so-dang-vien/ho-so-ca-nhan/pages/HoSoCaNhanPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/ho-so-dang-vien/ho-so-ca-nhan/pages/HoSoCaNhanPage.tsx"
+    ],
+    "references": 23
+  },
+  {
+    "file": "frontend/src/features/ho-so-dang-vien/ho-so-ca-nhan/pages/HoSoCaNhanPage.tsx",
+    "line": 149,
+    "kind": "PropertySignature",
+    "before": "profile",
+    "target": "hoSo",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/ho-so-dang-vien/ho-so-ca-nhan/pages/HoSoCaNhanPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/ho-so-dang-vien/ho-so-ca-nhan/pages/HoSoCaNhanPage.tsx"
+    ],
+    "references": 3
+  },
+  {
+    "file": "frontend/src/features/ho-so-dang-vien/ho-so-ca-nhan/pages/HoSoCaNhanPage.tsx",
+    "line": 151,
+    "kind": "VariableDeclaration",
+    "before": "permissions",
+    "target": "cacQuyen",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/ho-so-dang-vien/ho-so-ca-nhan/pages/HoSoCaNhanPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/ho-so-dang-vien/ho-so-ca-nhan/pages/HoSoCaNhanPage.tsx"
+    ],
+    "references": 2
+  },
+  {
+    "file": "frontend/src/features/ho-so-dang-vien/ho-so-ca-nhan/pages/HoSoCaNhanPage.tsx",
+    "line": 152,
+    "kind": "Parameter",
+    "before": "permission",
+    "target": "quyen",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/ho-so-dang-vien/ho-so-ca-nhan/pages/HoSoCaNhanPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/ho-so-dang-vien/ho-so-ca-nhan/pages/HoSoCaNhanPage.tsx"
+    ],
+    "references": 2
+  },
+  {
+    "file": "frontend/src/features/ho-so-dang-vien/ho-so-ca-nhan/pages/HoSoCaNhanPage.tsx",
+    "line": 156,
+    "kind": "VariableDeclaration",
+    "before": "membership",
+    "target": "sinhHoat",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/ho-so-dang-vien/ho-so-ca-nhan/pages/HoSoCaNhanPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/ho-so-dang-vien/ho-so-ca-nhan/pages/HoSoCaNhanPage.tsx"
+    ],
+    "references": 7
+  },
+  {
+    "file": "frontend/src/features/ho-so-dang-vien/ho-so-ca-nhan/pages/HoSoCaNhanPage.tsx",
+    "line": 192,
+    "kind": "VariableDeclaration",
+    "before": "permissions",
+    "target": "cacQuyen",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/ho-so-dang-vien/ho-so-ca-nhan/pages/HoSoCaNhanPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/ho-so-dang-vien/ho-so-ca-nhan/pages/HoSoCaNhanPage.tsx"
+    ],
+    "references": 3
+  },
+  {
+    "file": "frontend/src/features/ho-so-dang-vien/ho-so-ca-nhan/pages/HoSoCaNhanPage.tsx",
+    "line": 193,
+    "kind": "Parameter",
+    "before": "permission",
+    "target": "quyen",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/ho-so-dang-vien/ho-so-ca-nhan/pages/HoSoCaNhanPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/ho-so-dang-vien/ho-so-ca-nhan/pages/HoSoCaNhanPage.tsx"
+    ],
+    "references": 3
+  },
+  {
+    "file": "frontend/src/features/ho-so-dang-vien/ho-so-ca-nhan/pages/HoSoCaNhanPage.tsx",
+    "line": 194,
+    "kind": "VariableDeclaration",
+    "before": "profile",
+    "target": "hoSo",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/ho-so-dang-vien/ho-so-ca-nhan/pages/HoSoCaNhanPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/ho-so-dang-vien/ho-so-ca-nhan/pages/HoSoCaNhanPage.tsx"
+    ],
+    "references": 17
+  },
+  {
+    "file": "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/bieu-mau/components/BieuMauHoSoSheet.tsx",
+    "line": 27,
+    "kind": "Parameter",
+    "before": "permission",
+    "target": "quyen",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/bieu-mau/components/BieuMauHoSoSheet.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/bieu-mau/components/BieuMauHoSoSheet.tsx"
+    ],
+    "references": 1
+  },
+  {
+    "file": "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/bieu-mau/components/BieuMauHoSoSheet.tsx",
+    "line": 32,
+    "kind": "PropertySignature",
+    "before": "createAccount",
+    "target": "taoTaiKhoan",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/bieu-mau/components/BieuMauHoSoSheet.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/bieu-mau/components/BieuMauHoSoSheet.tsx",
+      "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/danh-sach/pages/DanhSachHoSoDangVienPage.tsx"
+    ],
+    "references": 3
+  },
+  {
+    "file": "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/bieu-mau/components/BieuMauHoSoSheet.tsx",
+    "line": 33,
+    "kind": "PropertySignature",
+    "before": "setCreateAccount",
+    "target": "datTaoTaiKhoan",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/bieu-mau/components/BieuMauHoSoSheet.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/bieu-mau/components/BieuMauHoSoSheet.tsx",
+      "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/danh-sach/pages/DanhSachHoSoDangVienPage.tsx"
+    ],
+    "references": 3
+  },
+  {
+    "file": "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/bieu-mau/components/BieuMauHoSoSheet.tsx",
+    "line": 42,
+    "kind": "Parameter",
+    "before": "createAccount",
+    "target": "taoTaiKhoan",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/bieu-mau/components/BieuMauHoSoSheet.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/bieu-mau/components/BieuMauHoSoSheet.tsx"
+    ],
+    "references": 5
+  },
+  {
+    "file": "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/bieu-mau/components/BieuMauHoSoSheet.tsx",
+    "line": 42,
+    "kind": "Parameter",
+    "before": "setCreateAccount",
+    "target": "datTaoTaiKhoan",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/bieu-mau/components/BieuMauHoSoSheet.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/bieu-mau/components/BieuMauHoSoSheet.tsx"
+    ],
+    "references": 2
+  },
+  {
+    "file": "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/chi-tiet/components/CacMucBoSungHoSo.tsx",
+    "line": 24,
+    "kind": "FunctionDeclaration",
+    "before": "PartyTrainingSection",
+    "target": "MucDaoTaoDang",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/chi-tiet/components/CacMucBoSungHoSo.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/chi-tiet/components/CacMucBoSungHoSo.tsx",
+      "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/chi-tiet/pages/ChiTietHoSoDangVienPage.tsx",
+      "frontend/src/features/ho-so-dang-vien/index.ts"
+    ],
+    "references": 4
+  },
+  {
+    "file": "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/chi-tiet/components/CacMucBoSungHoSo.tsx",
+    "line": 24,
+    "kind": "Parameter",
+    "before": "profileId",
+    "target": "maHoSo",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/chi-tiet/components/CacMucBoSungHoSo.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/chi-tiet/components/CacMucBoSungHoSo.tsx"
+    ],
+    "references": 29
+  },
+  {
+    "file": "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/chi-tiet/components/CacMucBoSungHoSo.tsx",
+    "line": 24,
+    "kind": "PropertySignature",
+    "before": "profileId",
+    "target": "maHoSo",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/chi-tiet/components/CacMucBoSungHoSo.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/chi-tiet/components/CacMucBoSungHoSo.tsx",
+      "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/chi-tiet/pages/ChiTietHoSoDangVienPage.tsx",
+      "frontend/src/features/ho-so-dang-vien/ho-so-ca-nhan/pages/HoSoCaNhanPage.tsx"
+    ],
+    "references": 4
+  },
+  {
+    "file": "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/chi-tiet/components/CacMucBoSungHoSo.tsx",
+    "line": 88,
+    "kind": "FunctionDeclaration",
+    "before": "OutsideMembershipSection",
+    "target": "MucSinhHoatNgoai",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/chi-tiet/components/CacMucBoSungHoSo.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/chi-tiet/components/CacMucBoSungHoSo.tsx",
+      "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/chi-tiet/pages/ChiTietHoSoDangVienPage.tsx",
+      "frontend/src/features/ho-so-dang-vien/index.ts"
+    ],
+    "references": 4
+  },
+  {
+    "file": "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/chi-tiet/components/CacMucBoSungHoSo.tsx",
+    "line": 88,
+    "kind": "Parameter",
+    "before": "profileId",
+    "target": "maHoSo",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/chi-tiet/components/CacMucBoSungHoSo.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/chi-tiet/components/CacMucBoSungHoSo.tsx"
+    ],
+    "references": 19
+  },
+  {
+    "file": "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/chi-tiet/components/CacMucBoSungHoSo.tsx",
+    "line": 88,
+    "kind": "Parameter",
+    "before": "memberships",
+    "target": "cacSinhHoat",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/chi-tiet/components/CacMucBoSungHoSo.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/chi-tiet/components/CacMucBoSungHoSo.tsx"
+    ],
+    "references": 3
+  },
+  {
+    "file": "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/chi-tiet/components/CacMucBoSungHoSo.tsx",
+    "line": 88,
+    "kind": "PropertySignature",
+    "before": "profileId",
+    "target": "maHoSo",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/chi-tiet/components/CacMucBoSungHoSo.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/chi-tiet/components/CacMucBoSungHoSo.tsx",
+      "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/chi-tiet/pages/ChiTietHoSoDangVienPage.tsx",
+      "frontend/src/features/ho-so-dang-vien/ho-so-ca-nhan/pages/HoSoCaNhanPage.tsx"
+    ],
+    "references": 4
+  },
+  {
+    "file": "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/chi-tiet/components/CacMucBoSungHoSo.tsx",
+    "line": 88,
+    "kind": "PropertySignature",
+    "before": "memberships",
+    "target": "cacSinhHoat",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/chi-tiet/components/CacMucBoSungHoSo.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/chi-tiet/components/CacMucBoSungHoSo.tsx",
+      "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/chi-tiet/pages/ChiTietHoSoDangVienPage.tsx",
+      "frontend/src/features/ho-so-dang-vien/ho-so-ca-nhan/pages/HoSoCaNhanPage.tsx"
+    ],
+    "references": 4
+  },
+  {
+    "file": "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/chi-tiet/components/CacMucBoSungHoSo.tsx",
+    "line": 93,
+    "kind": "VariableDeclaration",
+    "before": "branch",
+    "target": "chiBo",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/chi-tiet/components/CacMucBoSungHoSo.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/chi-tiet/components/CacMucBoSungHoSo.tsx"
+    ],
+    "references": 4
+  },
+  {
+    "file": "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/chi-tiet/components/CacMucBoSungHoSo.tsx",
+    "line": 93,
+    "kind": "VariableDeclaration",
+    "before": "setBranch",
+    "target": "datChiBo",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/chi-tiet/components/CacMucBoSungHoSo.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/chi-tiet/components/CacMucBoSungHoSo.tsx"
+    ],
+    "references": 3
+  },
+  {
+    "file": "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/chi-tiet/components/CacMucBoSungHoSo.tsx",
+    "line": 97,
+    "kind": "VariableDeclaration",
+    "before": "year",
+    "target": "nam",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/chi-tiet/components/CacMucBoSungHoSo.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/chi-tiet/components/CacMucBoSungHoSo.tsx"
+    ],
+    "references": 5
+  },
+  {
+    "file": "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/chi-tiet/components/CacMucBoSungHoSo.tsx",
+    "line": 97,
+    "kind": "VariableDeclaration",
+    "before": "setYear",
+    "target": "datNamHoc",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/chi-tiet/components/CacMucBoSungHoSo.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/chi-tiet/components/CacMucBoSungHoSo.tsx"
+    ],
+    "references": 4
+  },
+  {
+    "file": "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/chi-tiet/components/CacMucBoSungHoSo.tsx",
+    "line": 104,
+    "kind": "Parameter",
+    "before": "membership",
+    "target": "sinhHoat",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/chi-tiet/components/CacMucBoSungHoSo.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/chi-tiet/components/CacMucBoSungHoSo.tsx"
+    ],
+    "references": 2
+  },
+  {
+    "file": "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/chi-tiet/components/CacMucBoSungHoSo.tsx",
+    "line": 105,
+    "kind": "VariableDeclaration",
+    "before": "selectedYear",
+    "target": "namDaChon",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/chi-tiet/components/CacMucBoSungHoSo.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/chi-tiet/components/CacMucBoSungHoSo.tsx"
+    ],
+    "references": 3
+  },
+  {
+    "file": "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/chi-tiet/pages/ChiTietHoSoDangVienPage.tsx",
+    "line": 143,
+    "kind": "VariableDeclaration",
+    "before": "profileId",
+    "target": "maHoSo",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/chi-tiet/pages/ChiTietHoSoDangVienPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/chi-tiet/pages/ChiTietHoSoDangVienPage.tsx"
+    ],
+    "references": 17
+  },
+  {
+    "file": "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/chi-tiet/pages/ChiTietHoSoDangVienPage.tsx",
+    "line": 149,
+    "kind": "VariableDeclaration",
+    "before": "permissions",
+    "target": "cacQuyen",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/chi-tiet/pages/ChiTietHoSoDangVienPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/chi-tiet/pages/ChiTietHoSoDangVienPage.tsx"
+    ],
+    "references": 2
+  },
+  {
+    "file": "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/chi-tiet/pages/ChiTietHoSoDangVienPage.tsx",
+    "line": 150,
+    "kind": "Parameter",
+    "before": "permission",
+    "target": "quyen",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/chi-tiet/pages/ChiTietHoSoDangVienPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/chi-tiet/pages/ChiTietHoSoDangVienPage.tsx"
+    ],
+    "references": 2
+  },
+  {
+    "file": "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/chi-tiet/pages/ChiTietHoSoDangVienPage.tsx",
+    "line": 151,
+    "kind": "VariableDeclaration",
+    "before": "profileTabs",
+    "target": "cacMucHoSo",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/chi-tiet/pages/ChiTietHoSoDangVienPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/chi-tiet/pages/ChiTietHoSoDangVienPage.tsx"
+    ],
+    "references": 2
+  },
+  {
+    "file": "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/chi-tiet/pages/ChiTietHoSoDangVienPage.tsx",
+    "line": 161,
+    "kind": "VariableDeclaration",
+    "before": "membershipHistory",
+    "target": "lichSuSinhHoat",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/chi-tiet/pages/ChiTietHoSoDangVienPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/chi-tiet/pages/ChiTietHoSoDangVienPage.tsx"
+    ],
+    "references": 7
+  },
+  {
+    "file": "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/chi-tiet/pages/ChiTietHoSoDangVienPage.tsx",
+    "line": 162,
+    "kind": "VariableDeclaration",
+    "before": "partyProcess",
+    "target": "quaTrinhDang",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/chi-tiet/pages/ChiTietHoSoDangVienPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/chi-tiet/pages/ChiTietHoSoDangVienPage.tsx"
+    ],
+    "references": 6
+  },
+  {
+    "file": "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/chi-tiet/pages/ChiTietHoSoDangVienPage.tsx",
+    "line": 175,
+    "kind": "VariableDeclaration",
+    "before": "profile",
+    "target": "hoSo",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/chi-tiet/pages/ChiTietHoSoDangVienPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/chi-tiet/pages/ChiTietHoSoDangVienPage.tsx"
+    ],
+    "references": 35
+  },
+  {
+    "file": "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/chi-tiet/pages/ChiTietHoSoDangVienPage.tsx",
+    "line": 180,
+    "kind": "VariableDeclaration",
+    "before": "currentMembership",
+    "target": "sinhHoatHienTai",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/chi-tiet/pages/ChiTietHoSoDangVienPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/chi-tiet/pages/ChiTietHoSoDangVienPage.tsx"
+    ],
+    "references": 7
+  },
+  {
+    "file": "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/chi-tiet/pages/ChiTietHoSoDangVienPage.tsx",
+    "line": 186,
+    "kind": "VariableDeclaration",
+    "before": "pastMemberships",
+    "target": "cacSinhHoatTruoc",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/chi-tiet/pages/ChiTietHoSoDangVienPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/chi-tiet/pages/ChiTietHoSoDangVienPage.tsx"
+    ],
+    "references": 3
+  },
+  {
+    "file": "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/chi-tiet/pages/ChiTietHoSoDangVienPage.tsx",
+    "line": 190,
+    "kind": "VariableDeclaration",
+    "before": "canCurrentMembership",
+    "target": "coTheXemSinhHoatHienTai",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/chi-tiet/pages/ChiTietHoSoDangVienPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/chi-tiet/pages/ChiTietHoSoDangVienPage.tsx"
+    ],
+    "references": 5
+  },
+  {
+    "file": "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/chi-tiet/pages/ChiTietHoSoDangVienPage.tsx",
+    "line": 195,
+    "kind": "VariableDeclaration",
+    "before": "branchName",
+    "target": "tenChiBo",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/chi-tiet/pages/ChiTietHoSoDangVienPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/chi-tiet/pages/ChiTietHoSoDangVienPage.tsx"
+    ],
+    "references": 3
+  },
+  {
+    "file": "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/components/AnhDaiDienHoSo.tsx",
+    "line": 5,
+    "kind": "Parameter",
+    "before": "profileId",
+    "target": "maHoSo",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/components/AnhDaiDienHoSo.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/components/AnhDaiDienHoSo.tsx"
+    ],
+    "references": 4
+  },
+  {
+    "file": "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/components/AnhDaiDienHoSo.tsx",
+    "line": 5,
+    "kind": "PropertySignature",
+    "before": "profileId",
+    "target": "maHoSo",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/components/AnhDaiDienHoSo.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/components/AnhDaiDienHoSo.tsx",
+      "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/chi-tiet/pages/ChiTietHoSoDangVienPage.tsx"
+    ],
+    "references": 3
+  },
+  {
+    "file": "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/danh-sach/pages/DanhSachHoSoDangVienPage.tsx",
+    "line": 115,
+    "kind": "VariableDeclaration",
+    "before": "permissions",
+    "target": "cacQuyen",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/danh-sach/pages/DanhSachHoSoDangVienPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/danh-sach/pages/DanhSachHoSoDangVienPage.tsx"
+    ],
+    "references": 2
+  },
+  {
+    "file": "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/danh-sach/pages/DanhSachHoSoDangVienPage.tsx",
+    "line": 117,
+    "kind": "VariableDeclaration",
+    "before": "activeRoleName",
+    "target": "tenVaiTroDangHoatDong",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/danh-sach/pages/DanhSachHoSoDangVienPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/danh-sach/pages/DanhSachHoSoDangVienPage.tsx"
+    ],
+    "references": 2
+  },
+  {
+    "file": "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/danh-sach/pages/DanhSachHoSoDangVienPage.tsx",
+    "line": 117,
+    "kind": "Parameter",
+    "before": "assignment",
+    "target": "phanCong",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/danh-sach/pages/DanhSachHoSoDangVienPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/danh-sach/pages/DanhSachHoSoDangVienPage.tsx"
+    ],
+    "references": 2
+  },
+  {
+    "file": "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/danh-sach/pages/DanhSachHoSoDangVienPage.tsx",
+    "line": 121,
+    "kind": "VariableDeclaration",
+    "before": "branch",
+    "target": "chiBo",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/danh-sach/pages/DanhSachHoSoDangVienPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/danh-sach/pages/DanhSachHoSoDangVienPage.tsx"
+    ],
+    "references": 10
+  },
+  {
+    "file": "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/danh-sach/pages/DanhSachHoSoDangVienPage.tsx",
+    "line": 121,
+    "kind": "VariableDeclaration",
+    "before": "setBranch",
+    "target": "datChiBo",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/danh-sach/pages/DanhSachHoSoDangVienPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/danh-sach/pages/DanhSachHoSoDangVienPage.tsx"
+    ],
+    "references": 3
+  },
+  {
+    "file": "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/danh-sach/pages/DanhSachHoSoDangVienPage.tsx",
+    "line": 129,
+    "kind": "VariableDeclaration",
+    "before": "createAccount",
+    "target": "taoTaiKhoan",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/danh-sach/pages/DanhSachHoSoDangVienPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/danh-sach/pages/DanhSachHoSoDangVienPage.tsx"
+    ],
+    "references": 4
+  },
+  {
+    "file": "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/danh-sach/pages/DanhSachHoSoDangVienPage.tsx",
+    "line": 129,
+    "kind": "VariableDeclaration",
+    "before": "setCreateAccount",
+    "target": "datTaoTaiKhoan",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/danh-sach/pages/DanhSachHoSoDangVienPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/danh-sach/pages/DanhSachHoSoDangVienPage.tsx"
+    ],
+    "references": 3
+  },
+  {
+    "file": "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/danh-sach/pages/DanhSachHoSoDangVienPage.tsx",
+    "line": 131,
+    "kind": "VariableDeclaration",
+    "before": "selectedProfileIds",
+    "target": "cacMaHoSoDaChon",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/danh-sach/pages/DanhSachHoSoDangVienPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/danh-sach/pages/DanhSachHoSoDangVienPage.tsx"
+    ],
+    "references": 4
+  },
+  {
+    "file": "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/danh-sach/pages/DanhSachHoSoDangVienPage.tsx",
+    "line": 131,
+    "kind": "VariableDeclaration",
+    "before": "setSelectedProfileIds",
+    "target": "datCacMaHoSoDaChon",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/danh-sach/pages/DanhSachHoSoDangVienPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/danh-sach/pages/DanhSachHoSoDangVienPage.tsx"
+    ],
+    "references": 4
+  },
+  {
+    "file": "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/danh-sach/pages/DanhSachHoSoDangVienPage.tsx",
+    "line": 213,
+    "kind": "VariableDeclaration",
+    "before": "editProfileId",
+    "target": "maHoSoDangSua",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/danh-sach/pages/DanhSachHoSoDangVienPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/danh-sach/pages/DanhSachHoSoDangVienPage.tsx"
+    ],
+    "references": 3
+  },
+  {
+    "file": "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/danh-sach/pages/DanhSachHoSoDangVienPage.tsx",
+    "line": 213,
+    "kind": "PropertySignature",
+    "before": "editProfileId",
+    "target": "maHoSoDangSua",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/danh-sach/pages/DanhSachHoSoDangVienPage.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/danh-sach/pages/DanhSachHoSoDangVienPage.tsx"
+    ],
+    "references": 2
+  },
+  {
+    "file": "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/nhap-xuat/components/NhapDuLieuDialog.tsx",
+    "line": 34,
+    "kind": "VariableDeclaration",
+    "before": "visiblePasswords",
+    "target": "cacMatKhauDuocHien",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/nhap-xuat/components/NhapDuLieuDialog.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/nhap-xuat/components/NhapDuLieuDialog.tsx"
+    ],
+    "references": 4
+  },
+  {
+    "file": "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/nhap-xuat/components/NhapDuLieuDialog.tsx",
+    "line": 34,
+    "kind": "VariableDeclaration",
+    "before": "setVisiblePasswords",
+    "target": "datCacMatKhauDuocHien",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/nhap-xuat/components/NhapDuLieuDialog.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/nhap-xuat/components/NhapDuLieuDialog.tsx"
+    ],
+    "references": 2
+  },
+  {
+    "file": "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/nhap-xuat/components/NhapDuLieuDialog.tsx",
+    "line": 35,
+    "kind": "VariableDeclaration",
+    "before": "preview",
+    "target": "xemTruoc",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/nhap-xuat/components/NhapDuLieuDialog.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/nhap-xuat/components/NhapDuLieuDialog.tsx"
+    ],
+    "references": 34
+  },
+  {
+    "file": "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/nhap-xuat/components/NhapXuatHoSoDangVien.tsx",
+    "line": 30,
+    "kind": "VariableDeclaration",
+    "before": "organizationId",
+    "target": "maDonViToChuc",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/nhap-xuat/components/NhapXuatHoSoDangVien.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/nhap-xuat/components/NhapXuatHoSoDangVien.tsx"
+    ],
+    "references": 3
+  },
+  {
+    "file": "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/nhap-xuat/components/NhapXuatHoSoDangVien.tsx",
+    "line": 30,
+    "kind": "VariableDeclaration",
+    "before": "setOrganizationId",
+    "target": "datMaDonViToChuc",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/nhap-xuat/components/NhapXuatHoSoDangVien.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/nhap-xuat/components/NhapXuatHoSoDangVien.tsx"
+    ],
+    "references": 3
+  },
+  {
+    "file": "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/nhap-xuat/components/XuatDuLieuDialog.tsx",
+    "line": 12,
+    "kind": "Parameter",
+    "before": "organizationId",
+    "target": "maDonViToChuc",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/nhap-xuat/components/XuatDuLieuDialog.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/nhap-xuat/components/XuatDuLieuDialog.tsx"
+    ],
+    "references": 3
+  },
+  {
+    "file": "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/nhap-xuat/components/XuatDuLieuDialog.tsx",
+    "line": 12,
+    "kind": "Parameter",
+    "before": "onOrganizationChange",
+    "target": "khiDoiDonVi",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/nhap-xuat/components/XuatDuLieuDialog.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/nhap-xuat/components/XuatDuLieuDialog.tsx"
+    ],
+    "references": 2
+  },
+  {
+    "file": "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/nhap-xuat/components/XuatDuLieuDialog.tsx",
+    "line": 12,
+    "kind": "PropertySignature",
+    "before": "organizationId",
+    "target": "maDonViToChuc",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/nhap-xuat/components/XuatDuLieuDialog.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/nhap-xuat/components/XuatDuLieuDialog.tsx",
+      "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/nhap-xuat/components/NhapXuatHoSoDangVien.tsx"
+    ],
+    "references": 3
+  },
+  {
+    "file": "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/nhap-xuat/components/XuatDuLieuDialog.tsx",
+    "line": 12,
+    "kind": "PropertySignature",
+    "before": "onOrganizationChange",
+    "target": "khiDoiDonVi",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/nhap-xuat/components/XuatDuLieuDialog.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/nhap-xuat/components/XuatDuLieuDialog.tsx",
+      "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/nhap-xuat/components/NhapXuatHoSoDangVien.tsx"
+    ],
+    "references": 3
+  },
+  {
+    "file": "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/nhap-xuat/hooks/useNhapHoSoDangVien.ts",
+    "line": 17,
+    "kind": "VariableDeclaration",
+    "before": "preview",
+    "target": "xemTruoc",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/nhap-xuat/hooks/useNhapHoSoDangVien.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/nhap-xuat/hooks/useNhapHoSoDangVien.ts"
+    ],
+    "references": 13
+  },
+  {
+    "file": "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/nhap-xuat/hooks/useNhapHoSoDangVien.ts",
+    "line": 17,
+    "kind": "VariableDeclaration",
+    "before": "setPreview",
+    "target": "datXemTruoc",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/nhap-xuat/hooks/useNhapHoSoDangVien.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/nhap-xuat/hooks/useNhapHoSoDangVien.ts"
+    ],
+    "references": 5
+  },
+  {
+    "file": "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/nhap-xuat/hooks/useNhapHoSoDangVien.ts",
+    "line": 165,
+    "kind": "TypeAliasDeclaration",
+    "before": "MemberImportController",
+    "target": "DieuKhienNhapHoSo",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/nhap-xuat/hooks/useNhapHoSoDangVien.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/nhap-xuat/hooks/useNhapHoSoDangVien.ts",
+      "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/nhap-xuat/components/NhapDuLieuDialog.tsx"
+    ],
+    "references": 3
+  },
+  {
+    "file": "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/nhap-xuat/hooks/useXuatHoSoDangVien.ts",
+    "line": 8,
+    "kind": "Parameter",
+    "before": "organizationId",
+    "target": "maDonViToChuc",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/nhap-xuat/hooks/useXuatHoSoDangVien.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/nhap-xuat/hooks/useXuatHoSoDangVien.ts"
+    ],
+    "references": 3
+  },
+  {
+    "file": "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/services/bieu-mau-ho-so.service.ts",
+    "line": 44,
+    "kind": "Parameter",
+    "before": "createAccount",
+    "target": "taoTaiKhoan",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/services/bieu-mau-ho-so.service.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/services/bieu-mau-ho-so.service.ts"
+    ],
+    "references": 2
+  },
+  {
+    "file": "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/services/bieu-mau-ho-so.service.ts",
+    "line": 53,
+    "kind": "Parameter",
+    "before": "permission",
+    "target": "quyen",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/services/bieu-mau-ho-so.service.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/services/bieu-mau-ho-so.service.ts"
+    ],
+    "references": 1
+  },
+  {
+    "file": "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/services/hoan-thien-ho-so.service.ts",
+    "line": 57,
+    "kind": "Parameter",
+    "before": "profile",
+    "target": "hoSo",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/services/hoan-thien-ho-so.service.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/services/hoan-thien-ho-so.service.ts"
+    ],
+    "references": 1
+  },
+  {
+    "file": "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/services/hoan-thien-ho-so.service.ts",
+    "line": 112,
+    "kind": "Parameter",
+    "before": "profile",
+    "target": "hoSo",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/services/hoan-thien-ho-so.service.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/services/hoan-thien-ho-so.service.ts"
+    ],
+    "references": 4
+  },
+  {
+    "file": "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/validation/ho-so-dang-vien.validation.ts",
+    "line": 52,
+    "kind": "VariableDeclaration",
+    "before": "password",
+    "target": "matKhau",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/validation/ho-so-dang-vien.validation.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/validation/ho-so-dang-vien.validation.ts"
+    ],
+    "references": 3
+  },
+  {
+    "file": "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/xoa/components/XacNhanXoaHoSoDialog.tsx",
+    "line": 7,
+    "kind": "Parameter",
+    "before": "profile",
+    "target": "hoSo",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/xoa/components/XacNhanXoaHoSoDialog.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/xoa/components/XacNhanXoaHoSoDialog.tsx"
+    ],
+    "references": 11
+  },
+  {
+    "file": "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/xoa/components/XacNhanXoaHoSoDialog.tsx",
+    "line": 7,
+    "kind": "PropertySignature",
+    "before": "profile",
+    "target": "hoSo",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/xoa/components/XacNhanXoaHoSoDialog.tsx; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/xoa/components/XacNhanXoaHoSoDialog.tsx",
+      "frontend/src/features/ho-so-dang-vien/quan-ly-ho-so/danh-sach/pages/DanhSachHoSoDangVienPage.tsx",
+      "frontend/tests/member-profile-delete.test.tsx"
+    ],
+    "references": 4
+  }
+]

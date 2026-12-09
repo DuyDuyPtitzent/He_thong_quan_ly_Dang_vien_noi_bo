@@ -13,14 +13,14 @@ function setup() {
   const tx = {
     $queryRaw: vi.fn().mockResolvedValue([]),
     buoiHocNghiQuyet: { findUnique: vi.fn().mockResolvedValue(sessionWithHistoricalType()), findMany: vi.fn().mockResolvedValue([]), create: vi.fn().mockResolvedValue({ ma: 'session' }), update: vi.fn().mockResolvedValue({ ma: 'session' }) },
-    dotHocNghiQuyet: { findUnique: vi.fn().mockResolvedValue({ trangThai: 'NHAP', phamVi: [{ maDonVi: unit }] }), create: vi.fn(), update: vi.fn().mockResolvedValue({ ma: dotId, trangThai: 'SAP_DIEN_RA' }) },
+    dotHocNghiQuyet: { findUnique: vi.fn().mockResolvedValue({ trangThai: 'NHAP', maDonViToChuc: unit, ngayBatDau: new Date('2026-01-01T00:00:00Z'), ngayKetThuc: new Date('2026-12-31T23:59:00Z'), ngayCapNhat:new Date('2026-01-01T00:00:00Z'), phamVi: [{ maDonVi: unit }] }), create: vi.fn(), update: vi.fn().mockResolvedValue({ ma: dotId, trangThai: 'SAP_DIEN_RA' }) },
     nhatKyKiemToan: { create: vi.fn().mockResolvedValue({}) },
     namHoc: { findUnique: vi.fn().mockResolvedValue({ ma: 'year-id', trangThai: 'DANG_HOAT_DONG' }) },
     donViToChuc: { findUnique: vi.fn().mockResolvedValue({ ma: unit, trangThai: 'DANG_HOAT_DONG' }), count: vi.fn().mockResolvedValue(1) },
     taiKhoanNguoiDung: { findFirst: vi.fn() },
   }
   const prisma = {
-    dotHocNghiQuyet: { findUnique: vi.fn().mockResolvedValue({ ma: dotId, trangThai: 'NHAP', phamVi: [{ maDonVi: unit }] }) },
+    dotHocNghiQuyet: { findUnique: vi.fn().mockResolvedValue({ ma: dotId, trangThai: 'NHAP', maDonViToChuc: unit, ngayBatDau: new Date('2026-01-01T00:00:00Z'), ngayKetThuc: new Date('2026-12-31T23:59:00Z'), ngayCapNhat:new Date('2026-01-01T00:00:00Z'), phamVi: [{ maDonVi: unit }] }) },
     buoiHocNghiQuyet: { findUnique: vi.fn(), findMany: vi.fn().mockResolvedValue([]) },
     namHoc: { findUnique: vi.fn() }, donViToChuc: { findUnique: vi.fn(), count: vi.fn().mockResolvedValue(1) },
     taiKhoanNguoiDung: { findFirst: vi.fn() }, yeuCauDiemDanh: { count: vi.fn() },
@@ -181,6 +181,32 @@ describe('HocTapNghiQuyetService', () => {
     expect(tx.buoiHocNghiQuyet.update).toHaveBeenCalledWith(expect.objectContaining({ data: expect.objectContaining({ hinhThuc: undefined, maGiaTriHinhThuc: undefined, noiDung: 'Cập nhật nội dung' }) }))
   })
 
+  it.each([
+    ['2026-11-20T08:00:00+07:00','2026-11-20T10:00:00+07:00',true],
+    ['2026-11-20T07:59:00+07:00','2026-11-20T10:00:00+07:00',false],
+    ['2026-11-20T08:00:00+07:00','2026-11-20T10:01:00+07:00',false],
+    ['2026-11-20T08:00:00+07:00','2026-11-20T08:00:00+07:00',false],
+  ])('enforces parent instants on direct create %s to %s', async (start,end,allowed)=>{
+    const {service,tx}=setup()
+    tx.dotHocNghiQuyet.findUnique.mockResolvedValue({trangThai:'NHAP',ngayBatDau:new Date('2026-11-20T01:00:00Z'),ngayKetThuc:new Date('2026-11-20T03:00:00Z')} as never)
+    const call=service.taoBuoi(actor,dotId,{...(valid as object),batDauLuc:start,ketThucLuc:end,moTheoKeHoachLuc:start,dongTheoKeHoachLuc:end} as never)
+    if(allowed){await call;expect(tx.buoiHocNghiQuyet.create).toHaveBeenCalled()}
+    else{await expect(call).rejects.toBeInstanceOf(BadRequestException);expect(tx.buoiHocNghiQuyet.create).not.toHaveBeenCalled()}
+  })
+  it('rejects an update outside the locked parent, including a matching planned window',async()=>{
+    const {service,prisma,tx}=setup()
+    prisma.buoiHocNghiQuyet.findUnique.mockResolvedValue(sessionWithHistoricalType())
+    tx.dotHocNghiQuyet.findUnique.mockResolvedValue({trangThai:'NHAP',ngayBatDau:new Date('2026-11-20T01:00:00Z'),ngayKetThuc:new Date('2026-11-20T03:00:00Z')} as never)
+    await expect(service.suaBuoi(actor,'session-id',{batDauLuc:'2026-11-20T04:00:00Z',ketThucLuc:'2026-11-20T05:00:00Z',moTheoKeHoachLuc:'2026-11-20T04:00:00Z',dongTheoKeHoachLuc:'2026-11-20T05:00:00Z'})).rejects.toMatchObject({response:{maLoi:'BUOI_NGOAI_THOI_GIAN_DOT'}})
+    expect(tx.buoiHocNghiQuyet.update).not.toHaveBeenCalled()
+  })
+  it('blocks shrinking the parent across child sessions under the same parent lock',async()=>{
+    const {service,tx}=setup()
+    Object.assign(tx.buoiHocNghiQuyet,{count:vi.fn().mockResolvedValue(1)})
+    await expect(service.suaDot(actor,dotId,{ngayBatDau:'2026-11-21T00:00:00Z'})).rejects.toMatchObject({response:{maLoi:'THOI_GIAN_DOT_VI_PHAM_BUOI_CON'}})
+    expect(tx.dotHocNghiQuyet.update).not.toHaveBeenCalled()
+  })
+
   it('rejects ending a campaign while a session is still active', async () => {
     const { service, prisma } = setup()
     prisma.dotHocNghiQuyet.findUnique.mockResolvedValue({ ma: dotId, trangThai: 'DANG_DIEN_RA', phamVi: [{ maDonVi: unit }] })
@@ -198,7 +224,7 @@ describe('HocTapNghiQuyetService', () => {
 
 function sessionWithHistoricalType() {
   return {
-    ma: 'session-id', trangThai: 'NHAP', hinhThuc: 'HINH_THUC_CU',
+    ma: 'session-id', ngayCapNhat:new Date('2026-01-01T00:00:00Z'), trangThai: 'NHAP', hinhThuc: 'HINH_THUC_CU',
     batDauLuc: new Date('2026-11-20T01:00:00Z'), ketThucLuc: new Date('2026-11-20T03:00:00Z'),
     maDot: dotId, yeuCauPheDuyet: false,
     phamVi: [{ maDonVi: unit }], dotHoc: { phamVi: [{ maDonVi: unit }] },

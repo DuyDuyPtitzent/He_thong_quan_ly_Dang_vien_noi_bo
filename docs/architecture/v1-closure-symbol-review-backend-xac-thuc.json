@@ -1,0 +1,67 @@
+[
+  {
+    "file": "backend/src/modules/xac-thuc/bam-mat-khau.ts",
+    "line": 11,
+    "kind": "Parameter",
+    "before": "reject",
+    "target": "tuChoi",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của backend/src/modules/xac-thuc/bam-mat-khau.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "backend/src/modules/xac-thuc/bam-mat-khau.ts"
+    ],
+    "references": 2
+  },
+  {
+    "file": "backend/src/modules/xac-thuc/xac-thuc.service.ts",
+    "line": 124,
+    "kind": "VariableDeclaration",
+    "before": "assignments",
+    "target": "cacPhanCong",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của backend/src/modules/xac-thuc/xac-thuc.service.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "backend/src/modules/xac-thuc/xac-thuc.service.ts"
+    ],
+    "references": 7
+  },
+  {
+    "file": "backend/src/modules/xac-thuc/xac-thuc.service.ts",
+    "line": 140,
+    "kind": "VariableDeclaration",
+    "before": "activeAssignmentId",
+    "target": "maPhanCongDangHoatDong",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của backend/src/modules/xac-thuc/xac-thuc.service.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "backend/src/modules/xac-thuc/xac-thuc.service.ts"
+    ],
+    "references": 9
+  },
+  {
+    "file": "backend/src/modules/xac-thuc/xac-thuc.service.ts",
+    "line": 175,
+    "kind": "VariableDeclaration",
+    "before": "assignment",
+    "target": "phanCong",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của backend/src/modules/xac-thuc/xac-thuc.service.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "backend/src/modules/xac-thuc/xac-thuc.service.ts"
+    ],
+    "references": 4
+  },
+  {
+    "file": "backend/src/modules/xac-thuc/xac-thuc.service.ts",
+    "line": 268,
+    "kind": "VariableDeclaration",
+    "before": "account",
+    "target": "taiKhoan",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của backend/src/modules/xac-thuc/xac-thuc.service.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "backend/src/modules/xac-thuc/xac-thuc.service.ts"
+    ],
+    "references": 3
+  }
+]

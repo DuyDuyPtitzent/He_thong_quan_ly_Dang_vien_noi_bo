@@ -66,6 +66,21 @@ describe('DanhMucNghiepVuService', () => {
     expect(prisma.nhomDanhMucNghiepVu.findUnique).toHaveBeenCalledWith(expect.objectContaining({ include: { giaTri: expect.objectContaining({ where: { trangThai: 'DANG_HOAT_DONG' } }) } }))
   })
 
+  it('allows edit-only assignments to read active session types using the same supported scopes', async () => {
+    const {service,prisma,authorization}=setup()
+    authorization.kiemTraQuyenDanhMucChung.mockRejectedValueOnce(new ForbiddenException()).mockRejectedValueOnce(new ForbiddenException()).mockResolvedValueOnce(undefined)
+    prisma.nhomDanhMucNghiepVu.findUnique.mockResolvedValue({ma:'group-id',trangThai:'DANG_HOAT_DONG',giaTri:[]})
+    await service.chiTietNhom(actor,'HINH_THUC_BUOI_HOC_NGHI_QUYET',{baoGomNgungHoatDong:false})
+    expect(authorization.kiemTraQuyenDanhMucChung).toHaveBeenNthCalledWith(3,actor.maTaiKhoan,'HOC_TAP_NGHI_QUYET_BUOI_SUA',actor.maPhien,['CAY_DON_VI','DON_VI_CHI_DINH','TOAN_HE_THONG'])
+  })
+  it('does not let session-only permissions read other catalogs or inactive values',async()=>{
+    const {service,prisma,authorization}=setup()
+    authorization.kiemTraQuyenDanhMucChung.mockRejectedValue(new ForbiddenException())
+    await expect(service.chiTietNhom(actor,'OTHER',{baoGomNgungHoatDong:false})).rejects.toBeInstanceOf(ForbiddenException)
+    await expect(service.chiTietNhom(actor,'HINH_THUC_BUOI_HOC_NGHI_QUYET',{baoGomNgungHoatDong:true})).rejects.toBeInstanceOf(ForbiddenException)
+    expect(prisma.nhomDanhMucNghiepVu.findUnique).not.toHaveBeenCalled()
+  })
+
   it('deactivates values without deleting rows or changing codes used for history', async () => {
     const { service, prisma, tx } = setup()
     const prior = { ma: 'value-id', maNhomDanhMuc: 'group-id', maGiaTri: 'HINH_THUC_TRUC_TIEP', tenHienThi: 'Trực tiếp', thuTu: 10, trangThai: 'DANG_HOAT_DONG' }

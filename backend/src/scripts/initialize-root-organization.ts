@@ -17,14 +17,14 @@ const rootNameDefault = 'Đảng ủy Học viện Công nghệ Bưu chính Vi�
 
 function verifyOperator() {
   const current = userInfo().username
-  const approved = (process.env['NGUOI_VAN_HANH_DUOC_UY_QUYEN'] ?? '').split(',').map((value) => value.trim().toLowerCase()).filter(Boolean)
-  if (!approved.includes(current.toLowerCase())) throw new Error('Tài khoản hệ điều hành không nằm trong allowlist vận hành.')
+  const daPheDuyet = (process.env['NGUOI_VAN_HANH_DUOC_UY_QUYEN'] ?? '').split(',').map((value) => value.trim().toLowerCase()).filter(Boolean)
+  if (!daPheDuyet.includes(current.toLowerCase())) throw new Error('Tài khoản hệ điều hành không nằm trong allowlist vận hành.')
   return current
 }
 
 function inputSecret() {
   if (!stdin.isTTY || typeof stdin.setRawMode !== 'function') throw new Error('Cần terminal tương tác để xác minh mật khẩu không hiển thị.')
-  return new Promise<string>((resolve, reject) => {
+  return new Promise<string>((resolve, tuChoi) => {
     let value = ''
     const decoder = new StringDecoder('utf8')
     stdin.setRawMode(true)
@@ -34,7 +34,7 @@ function inputSecret() {
       stdin.off('data', onData)
       stdin.setRawMode(false)
       stdout.write('\n')
-      error ? reject(error) : resolve(value)
+      error ? tuChoi(error) : resolve(value)
     }
     const onData = (chunk: Buffer) => {
       for (const char of decoder.write(chunk)) {
@@ -66,18 +66,18 @@ async function main() {
   if (!rootName || rootName.length > 200) throw new Error('Tên đơn vị gốc phải có từ 1 đến 200 ký tự.')
   if (reference.length > 200) throw new Error('Mã hồ sơ/quyết định quá dài.')
 
-  const password = await inputSecret()
+  const matKhau = await inputSecret()
   const app = await NestFactory.createApplicationContext(UngDungModule, { logger: false })
   try {
     const prisma = app.get(DichVuPrisma)
-    const account = await prisma.taiKhoanNguoiDung.findUnique({ where: { tenDangNhap: username } })
-    if (!account || account.trangThai !== 'DANG_HOAT_DONG' || account.doiMatKhauLanDau
-      || !(await app.get(BamMatKhauService).kiemTra(password, account.matKhauBam))) {
+    const taiKhoan = await prisma.taiKhoanNguoiDung.findUnique({ where: { tenDangNhap: username } })
+    if (!taiKhoan || taiKhoan.trangThai !== 'DANG_HOAT_DONG' || taiKhoan.doiMatKhauLanDau
+      || !(await app.get(BamMatKhauService).kiemTra(matKhau, taiKhoan.matKhauBam))) {
       throw new Error('Không thể xác minh tài khoản quản trị hoặc tài khoản chưa sẵn sàng.')
     }
     const actor: TaiKhoanDaXacThuc = {
-      maTaiKhoan: account.ma, tenDangNhap: account.tenDangNhap,
-      doiMatKhauLanDau: account.doiMatKhauLanDau, maPhien: 'VAN_HANH_NGOAI_API',
+      maTaiKhoan: taiKhoan.ma, tenDangNhap: taiKhoan.tenDangNhap,
+      doiMatKhauLanDau: taiKhoan.doiMatKhauLanDau, maPhien: 'VAN_HANH_NGOAI_API',
     }
     const result = await app.get(ToChucService).tao(actor, {
       loaiDonVi: 'DANG_UY',

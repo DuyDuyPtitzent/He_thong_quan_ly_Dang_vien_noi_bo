@@ -37,13 +37,13 @@ export type HoSoDangVien = {
   cccd: string | null
   coQuyenXemCccd?: boolean
   birthDate: string | null
-  partyBranch: string
-  branchId?: string | null
+  chiBoHienTai: string
+  maChiBo?: string | null
   group: string | null
   status: string
 }
 
-export type AccountAuditEntry = {
+export type BanGhiNhatKyTaiKhoan = {
   at: string
   actor: string
   action: string
@@ -51,8 +51,8 @@ export type AccountAuditEntry = {
   result: 'Thành công' | 'Từ chối'
 }
 
-export type AccountAssignment = {
-  role: string
+export type PhanCongTaiKhoan = {
+  vaiTro: string
   scope: string
   expiresAt: string | null
   active: boolean
@@ -67,10 +67,10 @@ export type BanGhiTaiKhoan = {
   updatedAt: string
   lastLogin: string | null
   lockedUntil: string | null
-  passwordResetRequired: boolean
-  profile: HoSoDangVien | null
-  assignments: AccountAssignment[]
-  sessions: { device: string; location: string; lastSeen: string; current: boolean }[]
-  audit: AccountAuditEntry[]
+  canDoiMatKhau: boolean
+  hoSo: HoSoDangVien | null
+  cacPhanCong: PhanCongTaiKhoan[]
+  cacPhienDangNhap: { device: string; location: string; lastSeen: string; current: boolean }[]
+  audit: BanGhiNhatKyTaiKhoan[]
   deletable: boolean
 }

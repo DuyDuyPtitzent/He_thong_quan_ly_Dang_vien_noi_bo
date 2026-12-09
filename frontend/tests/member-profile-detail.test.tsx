@@ -6,14 +6,14 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { ChiTietHoSoDangVienPage } from '@/features/ho-so-dang-vien/quan-ly-ho-so/chi-tiet/pages/ChiTietHoSoDangVienPage'
 
 const mocks = vi.hoisted(() => ({
-  detail: vi.fn(), membershipHistory: vi.fn(), partyProcess: vi.fn(), positionAssignments: vi.fn(), changeHistory: vi.fn(),
+  detail: vi.fn(), lichSuSinhHoat: vi.fn(), quaTrinhDang: vi.fn(), phanCongChucVu: vi.fn(), changeHistory: vi.fn(),
   permissions: ['HO_SO_DANG_VIEN_SUA_THONG_TIN_CO_BAN', 'SINH_HOAT_XEM_HIEN_TAI', 'SINH_HOAT_XEM_LICH_SU', 'QUA_TRINH_DANG_XEM', 'PHAN_CONG_CHUC_VU_XEM', 'HO_SO_XEM_LICH_SU_THAY_DOI'],
 }))
 
 vi.mock('@/core/auth/auth-context', () => ({ useAuth: () => ({ taiKhoan: { quyenDangHoatDong: mocks.permissions } }) }))
 vi.mock('@/features/ho-so-dang-vien/quan-ly-ho-so/api/ho-so-dang-vien.api', () => ({ hoSoDangVienApi: {
-  detail: mocks.detail, membershipHistory: mocks.membershipHistory, partyProcess: mocks.partyProcess,
-  positionAssignments: mocks.positionAssignments, changeHistory: mocks.changeHistory,
+  detail: mocks.detail, lichSuSinhHoat: mocks.lichSuSinhHoat, quaTrinhDang: mocks.quaTrinhDang,
+  phanCongChucVu: mocks.phanCongChucVu, changeHistory: mocks.changeHistory,
 } }))
 
 describe('ChiTietHoSoDangVienPage', () => {
@@ -28,15 +28,15 @@ describe('ChiTietHoSoDangVienPage', () => {
       thongTinCaNhan: null, thongTinSinhVien: null, diaChi: [], quaTrinh: [],
       lichSuDonVi: [{ maChiBo: 'branch-id', maTo: null, ngayHieuLucTu: '2024-02-01T00:00:00.000Z', chiBo: { maDinhDanh: 'CB-01', tenDonVi: [{ ten: 'Chi bộ 1' }] }, to: null }],
     })
-    mocks.membershipHistory.mockResolvedValue({
+    mocks.lichSuSinhHoat.mockResolvedValue({
       donViHienTai: { ma: 'membership-current', tenDangUy: 'Đảng ủy Học viện PTIT', tenChiBo: 'Chi bộ 1', tenTo: null, ngayHieuLucTu: '2024-02-01T00:00:00.000Z', ngayHieuLucDen: null, lyDoChuyen: null },
       lichSu: [
         { ma: 'membership-current', tenDangUy: 'Đảng ủy Học viện PTIT', tenChiBo: 'Chi bộ 1', tenTo: null, ngayHieuLucTu: '2024-02-01T00:00:00.000Z', ngayHieuLucDen: null, lyDoChuyen: null },
         { ma: 'membership-old', tenDangUy: 'Đảng ủy Học viện PTIT', tenChiBo: 'Chi bộ cũ', tenTo: 'Tổ 1', ngayHieuLucTu: '2023-02-01T00:00:00.000Z', ngayHieuLucDen: '2024-02-01T00:00:00.000Z', lyDoChuyen: 'Chuyển nơi sinh hoạt' },
       ],
     })
-    mocks.partyProcess.mockResolvedValue([])
-    mocks.positionAssignments.mockResolvedValue([])
+    mocks.quaTrinhDang.mockResolvedValue([])
+    mocks.phanCongChucVu.mockResolvedValue([])
     mocks.changeHistory.mockResolvedValue([])
   })
 
@@ -58,7 +58,7 @@ describe('ChiTietHoSoDangVienPage', () => {
     expect(screen.getByText('Đang sinh hoạt')).toBeInTheDocument()
     expect(screen.getByText('Lịch sử chuyển sinh hoạt')).toBeInTheDocument()
     expect(screen.getByText('Chi bộ cũ · Tổ 1')).toBeInTheDocument()
-    await waitFor(() => expect(mocks.membershipHistory).toHaveBeenCalledWith('profile-id'))
+    await waitFor(() => expect(mocks.lichSuSinhHoat).toHaveBeenCalledWith('profile-id'))
   })
 
   it('moves tabs into the more menu on narrow layouts and restores them when there is room', async () => {

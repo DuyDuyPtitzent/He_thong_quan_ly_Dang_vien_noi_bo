@@ -1,0 +1,457 @@
+[
+  {
+    "file": "backend/src/scripts/bootstrap-admin.ts",
+    "line": 16,
+    "kind": "Parameter",
+    "before": "reject",
+    "target": "tuChoi",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của backend/src/scripts/bootstrap-admin.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "backend/src/scripts/bootstrap-admin.ts"
+    ],
+    "references": 2
+  },
+  {
+    "file": "backend/src/scripts/initialize-root-organization.ts",
+    "line": 20,
+    "kind": "VariableDeclaration",
+    "before": "approved",
+    "target": "daPheDuyet",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của backend/src/scripts/initialize-root-organization.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "backend/src/scripts/initialize-root-organization.ts"
+    ],
+    "references": 2
+  },
+  {
+    "file": "backend/src/scripts/initialize-root-organization.ts",
+    "line": 27,
+    "kind": "Parameter",
+    "before": "reject",
+    "target": "tuChoi",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của backend/src/scripts/initialize-root-organization.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "backend/src/scripts/initialize-root-organization.ts"
+    ],
+    "references": 2
+  },
+  {
+    "file": "backend/src/scripts/initialize-root-organization.ts",
+    "line": 69,
+    "kind": "VariableDeclaration",
+    "before": "password",
+    "target": "matKhau",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của backend/src/scripts/initialize-root-organization.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "backend/src/scripts/initialize-root-organization.ts"
+    ],
+    "references": 2
+  },
+  {
+    "file": "backend/src/scripts/initialize-root-organization.ts",
+    "line": 73,
+    "kind": "VariableDeclaration",
+    "before": "account",
+    "target": "taiKhoan",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của backend/src/scripts/initialize-root-organization.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "backend/src/scripts/initialize-root-organization.ts"
+    ],
+    "references": 8
+  },
+  {
+    "file": "backend/src/scripts/manage-system-administrator.ts",
+    "line": 26,
+    "kind": "Parameter",
+    "before": "reject",
+    "target": "tuChoi",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của backend/src/scripts/manage-system-administrator.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "backend/src/scripts/manage-system-administrator.ts"
+    ],
+    "references": 2
+  },
+  {
+    "file": "backend/src/scripts/manage-system-administrator.ts",
+    "line": 52,
+    "kind": "VariableDeclaration",
+    "before": "approved",
+    "target": "daPheDuyet",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của backend/src/scripts/manage-system-administrator.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "backend/src/scripts/manage-system-administrator.ts"
+    ],
+    "references": 2
+  },
+  {
+    "file": "backend/src/scripts/manage-system-administrator.ts",
+    "line": 57,
+    "kind": "FunctionDeclaration",
+    "before": "verifyAccount",
+    "target": "xacMinhTaiKhoan",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của backend/src/scripts/manage-system-administrator.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "backend/src/scripts/manage-system-administrator.ts"
+    ],
+    "references": 7
+  },
+  {
+    "file": "backend/src/scripts/manage-system-administrator.ts",
+    "line": 57,
+    "kind": "Parameter",
+    "before": "password",
+    "target": "matKhau",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của backend/src/scripts/manage-system-administrator.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "backend/src/scripts/manage-system-administrator.ts"
+    ],
+    "references": 2
+  },
+  {
+    "file": "backend/src/scripts/manage-system-administrator.ts",
+    "line": 58,
+    "kind": "VariableDeclaration",
+    "before": "account",
+    "target": "taiKhoan",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của backend/src/scripts/manage-system-administrator.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "backend/src/scripts/manage-system-administrator.ts"
+    ],
+    "references": 7
+  },
+  {
+    "file": "backend/src/scripts/manage-system-administrator.ts",
+    "line": 65,
+    "kind": "VariableDeclaration",
+    "before": "assignment",
+    "target": "phanCong",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của backend/src/scripts/manage-system-administrator.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "backend/src/scripts/manage-system-administrator.ts"
+    ],
+    "references": 2
+  },
+  {
+    "file": "backend/src/scripts/manage-system-administrator.ts",
+    "line": 78,
+    "kind": "VariableDeclaration",
+    "before": "account",
+    "target": "taiKhoan",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của backend/src/scripts/manage-system-administrator.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "backend/src/scripts/manage-system-administrator.ts"
+    ],
+    "references": 5
+  },
+  {
+    "file": "backend/src/scripts/manage-system-administrator.ts",
+    "line": 83,
+    "kind": "VariableDeclaration",
+    "before": "assignment",
+    "target": "phanCong",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của backend/src/scripts/manage-system-administrator.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "backend/src/scripts/manage-system-administrator.ts"
+    ],
+    "references": 2
+  },
+  {
+    "file": "backend/src/scripts/manage-system-administrator.ts",
+    "line": 97,
+    "kind": "VariableDeclaration",
+    "before": "approverUsername",
+    "target": "tenDangNhapNguoiPheDuyet",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của backend/src/scripts/manage-system-administrator.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "backend/src/scripts/manage-system-administrator.ts"
+    ],
+    "references": 7
+  },
+  {
+    "file": "backend/src/scripts/manage-system-administrator.ts",
+    "line": 110,
+    "kind": "VariableDeclaration",
+    "before": "password",
+    "target": "matKhau",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của backend/src/scripts/manage-system-administrator.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "backend/src/scripts/manage-system-administrator.ts"
+    ],
+    "references": 2
+  },
+  {
+    "file": "backend/src/scripts/manage-system-administrator.ts",
+    "line": 112,
+    "kind": "VariableDeclaration",
+    "before": "approver",
+    "target": "nguoiPheDuyet",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của backend/src/scripts/manage-system-administrator.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "backend/src/scripts/manage-system-administrator.ts"
+    ],
+    "references": 15
+  },
+  {
+    "file": "backend/src/scripts/manage-system-administrator.ts",
+    "line": 114,
+    "kind": "VariableDeclaration",
+    "before": "approverPassword",
+    "target": "matKhauNguoiPheDuyet",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của backend/src/scripts/manage-system-administrator.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "backend/src/scripts/manage-system-administrator.ts"
+    ],
+    "references": 2
+  },
+  {
+    "file": "backend/src/scripts/manage-system-administrator.ts",
+    "line": 138,
+    "kind": "VariableDeclaration",
+    "before": "permissionRows",
+    "target": "cacDongQuyen",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của backend/src/scripts/manage-system-administrator.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "backend/src/scripts/manage-system-administrator.ts"
+    ],
+    "references": 3
+  },
+  {
+    "file": "backend/src/scripts/manage-system-administrator.ts",
+    "line": 140,
+    "kind": "VariableDeclaration",
+    "before": "role",
+    "target": "vaiTro",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của backend/src/scripts/manage-system-administrator.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "backend/src/scripts/manage-system-administrator.ts"
+    ],
+    "references": 13
+  },
+  {
+    "file": "backend/src/scripts/manage-system-administrator.ts",
+    "line": 141,
+    "kind": "VariableDeclaration",
+    "before": "createdRole",
+    "target": "daTaoVaiTro",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của backend/src/scripts/manage-system-administrator.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "backend/src/scripts/manage-system-administrator.ts"
+    ],
+    "references": 3
+  },
+  {
+    "file": "backend/src/scripts/manage-system-administrator.ts",
+    "line": 170,
+    "kind": "VariableDeclaration",
+    "before": "assignment",
+    "target": "phanCong",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của backend/src/scripts/manage-system-administrator.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "backend/src/scripts/manage-system-administrator.ts"
+    ],
+    "references": 3
+  },
+  {
+    "file": "backend/src/scripts/manage-system-administrator.ts",
+    "line": 185,
+    "kind": "VariableDeclaration",
+    "before": "legacyAssignments",
+    "target": "cacPhanCongCu",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của backend/src/scripts/manage-system-administrator.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "backend/src/scripts/manage-system-administrator.ts"
+    ],
+    "references": 3
+  },
+  {
+    "file": "backend/src/scripts/manage-system-administrator.ts",
+    "line": 207,
+    "kind": "VariableDeclaration",
+    "before": "approverUsername",
+    "target": "tenDangNhapNguoiPheDuyet",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của backend/src/scripts/manage-system-administrator.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "backend/src/scripts/manage-system-administrator.ts"
+    ],
+    "references": 6
+  },
+  {
+    "file": "backend/src/scripts/manage-system-administrator.ts",
+    "line": 213,
+    "kind": "VariableDeclaration",
+    "before": "approverPassword",
+    "target": "matKhauNguoiPheDuyet",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của backend/src/scripts/manage-system-administrator.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "backend/src/scripts/manage-system-administrator.ts"
+    ],
+    "references": 2
+  },
+  {
+    "file": "backend/src/scripts/manage-system-administrator.ts",
+    "line": 214,
+    "kind": "VariableDeclaration",
+    "before": "approver",
+    "target": "nguoiPheDuyet",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của backend/src/scripts/manage-system-administrator.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "backend/src/scripts/manage-system-administrator.ts"
+    ],
+    "references": 6
+  },
+  {
+    "file": "backend/src/scripts/manage-system-administrator.ts",
+    "line": 220,
+    "kind": "VariableDeclaration",
+    "before": "assignments",
+    "target": "cacPhanCong",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của backend/src/scripts/manage-system-administrator.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "backend/src/scripts/manage-system-administrator.ts"
+    ],
+    "references": 4
+  },
+  {
+    "file": "backend/src/scripts/manage-system-administrator.ts",
+    "line": 227,
+    "kind": "VariableDeclaration",
+    "before": "assignment",
+    "target": "phanCong",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của backend/src/scripts/manage-system-administrator.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "backend/src/scripts/manage-system-administrator.ts"
+    ],
+    "references": 3
+  },
+  {
+    "file": "backend/src/scripts/manage-system-administrator.ts",
+    "line": 240,
+    "kind": "FunctionDeclaration",
+    "before": "syncPermissions",
+    "target": "dongBoQuyen",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của backend/src/scripts/manage-system-administrator.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "backend/src/scripts/manage-system-administrator.ts"
+    ],
+    "references": 2
+  },
+  {
+    "file": "backend/src/scripts/manage-system-administrator.ts",
+    "line": 242,
+    "kind": "VariableDeclaration",
+    "before": "approverUsername",
+    "target": "tenDangNhapNguoiPheDuyet",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của backend/src/scripts/manage-system-administrator.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "backend/src/scripts/manage-system-administrator.ts"
+    ],
+    "references": 7
+  },
+  {
+    "file": "backend/src/scripts/manage-system-administrator.ts",
+    "line": 247,
+    "kind": "VariableDeclaration",
+    "before": "account",
+    "target": "taiKhoan",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của backend/src/scripts/manage-system-administrator.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "backend/src/scripts/manage-system-administrator.ts"
+    ],
+    "references": 5
+  },
+  {
+    "file": "backend/src/scripts/manage-system-administrator.ts",
+    "line": 252,
+    "kind": "VariableDeclaration",
+    "before": "assignment",
+    "target": "phanCong",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của backend/src/scripts/manage-system-administrator.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "backend/src/scripts/manage-system-administrator.ts"
+    ],
+    "references": 2
+  },
+  {
+    "file": "backend/src/scripts/manage-system-administrator.ts",
+    "line": 258,
+    "kind": "VariableDeclaration",
+    "before": "password",
+    "target": "matKhau",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của backend/src/scripts/manage-system-administrator.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "backend/src/scripts/manage-system-administrator.ts"
+    ],
+    "references": 2
+  },
+  {
+    "file": "backend/src/scripts/manage-system-administrator.ts",
+    "line": 259,
+    "kind": "VariableDeclaration",
+    "before": "approver",
+    "target": "nguoiPheDuyet",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của backend/src/scripts/manage-system-administrator.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "backend/src/scripts/manage-system-administrator.ts"
+    ],
+    "references": 7
+  },
+  {
+    "file": "backend/src/scripts/manage-system-administrator.ts",
+    "line": 264,
+    "kind": "VariableDeclaration",
+    "before": "role",
+    "target": "vaiTro",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của backend/src/scripts/manage-system-administrator.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "backend/src/scripts/manage-system-administrator.ts"
+    ],
+    "references": 8
+  },
+  {
+    "file": "backend/src/scripts/manage-system-administrator.ts",
+    "line": 266,
+    "kind": "VariableDeclaration",
+    "before": "permissionRows",
+    "target": "cacDongQuyen",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của backend/src/scripts/manage-system-administrator.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "backend/src/scripts/manage-system-administrator.ts"
+    ],
+    "references": 5
+  }
+]

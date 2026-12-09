@@ -1,12 +1,12 @@
 import { ForbiddenException } from '@nestjs/common'
 import { describe, expect, it, vi } from 'vitest'
 import { QuanTriPhanQuyenService } from '../src/modules/phan-quyen/quan-tri-phan-quyen.service'
-import { systemAdministratorManuallyManagedPermissionCodes, systemAdministratorPermissionCodes } from '../src/modules/phan-quyen/chinh-sach-quan-tri-he-thong'
-import { permissionCatalog } from '../src/modules/phan-quyen/danh-muc-quyen'
+import { cacMaQuyenQuanTriHeThongQuanLyThuCong, cacMaQuyenQuanTriHeThong } from '../src/modules/phan-quyen/chinh-sach-quan-tri-he-thong'
+import { danhMucQuyen } from '../src/modules/phan-quyen/danh-muc-quyen'
 
 describe('Chính sách Quản trị viên toàn hệ thống', () => {
   it('cấp toàn bộ Permission tự đồng bộ và giữ riêng quyền được quản lý thủ công', () => {
-    expect(systemAdministratorPermissionCodes).toEqual(permissionCatalog.filter((code) => !systemAdministratorManuallyManagedPermissionCodes.includes(code)))
+    expect(cacMaQuyenQuanTriHeThong).toEqual(danhMucQuyen.filter((code) => !cacMaQuyenQuanTriHeThongQuanLyThuCong.includes(code)))
   })
 })
 

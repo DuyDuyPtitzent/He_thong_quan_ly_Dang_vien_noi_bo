@@ -1,0 +1,4 @@
+- generic [ref=f1e2]:
+  - main [ref=f1e3]:
+    - generic "Đang tải" [ref=f1e5]
+  - region "Notifications alt+T"

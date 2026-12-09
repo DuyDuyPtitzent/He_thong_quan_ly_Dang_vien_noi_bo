@@ -15,11 +15,16 @@ import {
 
 function Command({
   className,
+  filter = (value, search, keywords = []) => {
+    const normalize = (text: string) => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').toLocaleLowerCase('vi-VN')
+    return normalize([value, ...keywords].join(' ')).includes(normalize(search)) ? 1 : 0
+  },
   ...props
 }: React.ComponentProps<typeof CommandPrimitive>) {
   return (
     <CommandPrimitive
       data-slot="command"
+      filter={filter}
       className={cn(
         "flex h-full w-full flex-col overflow-hidden rounded-md bg-popover text-popover-foreground",
         className

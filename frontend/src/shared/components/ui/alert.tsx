@@ -7,13 +7,14 @@ const alertVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-card text-card-foreground",
-        destructive:
-          "border-destructive/40 bg-destructive/10 text-destructive *:data-[slot=alert-description]:text-destructive/90 [&>svg]:text-current",
-        warning:
-          "border-warning/40 bg-warning-container/60 text-warning-foreground *:data-[slot=alert-description]:text-warning-foreground/90 [&>svg]:text-warning",
-        success:
-          "border-success/40 bg-success/10 text-success *:data-[slot=alert-description]:text-success/90 [&>svg]:text-success",
+        default: "border-neutral-border bg-neutral-container text-neutral *:data-[slot=alert-description]:text-neutral",
+        success: "border-success-border bg-success-container text-success *:data-[slot=alert-description]:text-success [&>svg]:text-current",
+        info: "border-info-border bg-info-container text-info *:data-[slot=alert-description]:text-info [&>svg]:text-current",
+        warning: "border-warning-border bg-warning-container text-warning *:data-[slot=alert-description]:text-warning [&>svg]:text-current",
+        danger: "border-danger-border bg-danger-container text-danger *:data-[slot=alert-description]:text-danger [&>svg]:text-current",
+        neutral: "border-neutral-border bg-neutral-container text-neutral *:data-[slot=alert-description]:text-neutral [&>svg]:text-current",
+        inactive: "border-inactive-border bg-inactive-container text-inactive *:data-[slot=alert-description]:text-inactive [&>svg]:text-current",
+        destructive: "border-danger-border bg-danger-container text-danger *:data-[slot=alert-description]:text-danger [&>svg]:text-current",
       },
     },
     defaultVariants: {

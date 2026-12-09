@@ -4,18 +4,18 @@ import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, 
 import type { HoSoRow } from '../../types/ho-so-dang-vien.types'
 import { useXoaHoSoDangVien } from '../hooks/useXoaHoSoDangVien'
 
-export function XacNhanXoaHoSoDialog({ profile, onOpenChange, onDeleted }: { profile: HoSoRow | null; onOpenChange: (open: boolean) => void; onDeleted: (id: string) => void }) {
+export function XacNhanXoaHoSoDialog({ hoSo, onOpenChange, onDeleted }: { hoSo: HoSoRow | null; onOpenChange: (open: boolean) => void; onDeleted: (id: string) => void }) {
   const deletion = useXoaHoSoDangVien()
   const [submitting, setSubmitting] = useState(false)
-  const open = Boolean(profile)
+  const open = Boolean(hoSo)
 
   const confirmDelete = async (event: MouseEvent<HTMLButtonElement>) => {
     event.preventDefault()
-    if (!profile || deletion.isPending || submitting) return
+    if (!hoSo || deletion.isPending || submitting) return
     setSubmitting(true)
     try {
-      await deletion.mutateAsync(profile.maHoSo)
-      onDeleted(profile.maHoSo)
+      await deletion.mutateAsync(hoSo.maHoSo)
+      onDeleted(hoSo.maHoSo)
       onOpenChange(false)
     } catch {
       // The mutation hook reports the server's specific reason; leave the dialog open for correction.
@@ -31,19 +31,19 @@ export function XacNhanXoaHoSoDialog({ profile, onOpenChange, onDeleted }: { pro
         <AlertDialogDescription asChild>
           <div className="space-y-3">
             <p>Hồ sơ sẽ bị xóa vĩnh viễn cùng thông tin cá nhân, địa chỉ, thông tin sinh viên và các bản ghi sinh hoạt/quá trình Đảng ban đầu. Nhật ký kiểm toán được giữ nguyên. Thao tác không thể hoàn tác.</p>
-            {profile && <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 rounded-md border p-3 text-sm text-foreground">
-              <dt className="text-muted-foreground">Họ và tên</dt><dd className="font-medium">{profile.hoVaTen}</dd>
-              <dt className="text-muted-foreground">Mã hồ sơ</dt><dd>{profile.maHoSoNoiBo}</dd>
-              <dt className="text-muted-foreground">Chi bộ hiện tại</dt><dd>{profile.chiBo ?? 'Chưa xác định'}</dd>
+            {hoSo && <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 rounded-md border p-3 text-sm text-foreground">
+              <dt className="text-muted-foreground">Họ và tên</dt><dd className="font-medium">{hoSo.hoVaTen}</dd>
+              <dt className="text-muted-foreground">Mã hồ sơ</dt><dd>{hoSo.maHoSoNoiBo}</dd>
+              <dt className="text-muted-foreground">Chi bộ hiện tại</dt><dd>{hoSo.chiBo ?? 'Chưa xác định'}</dd>
             </dl>}
-            {profile?.daLienKetTaiKhoan && <p className="rounded-md border border-destructive/30 bg-destructive/5 p-3 text-sm text-foreground">Tài khoản đăng nhập sẽ được giữ lại nhưng tạm khóa; mọi phân công vai trò và phiên đăng nhập sẽ bị thu hồi.</p>}
+            {hoSo?.daLienKetTaiKhoan && <p className="rounded-md border border-warning-border bg-warning-container p-3 text-sm text-warning">Tài khoản đăng nhập sẽ được giữ lại nhưng tạm khóa; mọi phân công vai trò và phiên đăng nhập sẽ bị thu hồi.</p>}
             <p className="font-medium text-destructive">Chỉ được xóa nếu hồ sơ không có lịch sử phát sinh, phân công chức vụ hoặc yêu cầu cập nhật cần bảo lưu. Máy chủ sẽ kiểm tra lại trước khi xóa.</p>
           </div>
         </AlertDialogDescription>
       </AlertDialogHeader>
       <AlertDialogFooter>
         <AlertDialogCancel disabled={deletion.isPending || submitting}>Hủy</AlertDialogCancel>
-        <AlertDialogAction variant="destructive" disabled={!profile || deletion.isPending || submitting} onClick={(event) => void confirmDelete(event)}>
+        <AlertDialogAction variant="destructive" disabled={!hoSo || deletion.isPending || submitting} onClick={(event) => void confirmDelete(event)}>
           {deletion.isPending || submitting ? <><LoaderCircle className="animate-spin" />Đang xóa…</> : <><Trash2 />Xác nhận xóa</>}
         </AlertDialogAction>
       </AlertDialogFooter>

@@ -4,11 +4,11 @@ NestJS giữ một ranh giới runtime là `HocTapNghiQuyetModule`; các thư m�
 
 | Nhóm | Nội dung | Dữ liệu thuộc miền |
 |---|---|---|
-| `campaigns/` | Đợt học, buổi học, danh sách và vòng đời đợt | `DotHocNghiQuyet`, `PhamViDotHocNghiQuyet`, `BuoiHocNghiQuyet`, phạm vi, roster và phân công |
-| `attendance/` | Điểm danh công khai/thủ công, yêu cầu, bảo mật, chốt và xuất | Cửa sổ/cấu hình, yêu cầu, kết quả, chốt, chi tiết chốt, lịch sử và bộ đếm |
-| `documents/` | Tệp đính kèm học tập và tích hợp lưu trữ riêng | `TepDinhKemHocTap` |
-| `personal-learning/` | Lịch và lịch sử tham gia của cá nhân | Truy vấn đọc có Scope từ dữ liệu buổi và roster |
-| `statistics/` | Tổng hợp theo đợt, buổi, đơn vị và mức độ tham gia | Truy vấn đọc tổng hợp trong Permission + Scope |
+| `dot-hoc/` | Đợt học, buổi học, danh sách và vòng đời đợt | `DotHocNghiQuyet`, `PhamViDotHocNghiQuyet`, `BuoiHocNghiQuyet`, phạm vi, roster và phân công |
+| `diem-danh/` | Điểm danh công khai/thủ công, yêu cầu, bảo mật, chốt và xuất | Cửa sổ/cấu hình, yêu cầu, kết quả, chốt, chi tiết chốt, lịch sử và bộ đếm |
+| `tai-lieu/` | Tệp đính kèm học tập và tích hợp lưu trữ riêng | `TepDinhKemHocTap` |
+| `hoc-tap-ca-nhan/` | Lịch và lịch sử tham gia của cá nhân | Truy vấn đọc có Scope từ dữ liệu buổi và roster |
+| `thong-ke/` | Tổng hợp theo đợt, buổi, đơn vị và mức độ tham gia | Truy vấn đọc tổng hợp trong Permission + Scope |
 
 ## Ranh giới và thay đổi an toàn
 

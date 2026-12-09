@@ -1,0 +1,714 @@
+[
+  {
+    "file": "backend/src/modules/phan-quyen/chinh-sach-quan-tri-he-thong.ts",
+    "line": 5,
+    "kind": "VariableDeclaration",
+    "before": "systemAdministratorRoleCode",
+    "target": "maVaiTroQuanTriHeThong",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của backend/src/modules/phan-quyen/chinh-sach-quan-tri-he-thong.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "backend/src/modules/phan-quyen/chinh-sach-quan-tri-he-thong.ts",
+      "backend/src/modules/phan-quyen/phan-quyen.service.ts",
+      "backend/src/modules/phan-quyen/quan-tri-phan-quyen.service.ts",
+      "backend/src/modules/phan-quyen/index.ts"
+    ],
+    "references": 10
+  },
+  {
+    "file": "backend/src/modules/phan-quyen/chinh-sach-quan-tri-he-thong.ts",
+    "line": 6,
+    "kind": "VariableDeclaration",
+    "before": "systemAdministratorRoleDescription",
+    "target": "moTaVaiTroQuanTriHeThong",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của backend/src/modules/phan-quyen/chinh-sach-quan-tri-he-thong.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "backend/src/modules/phan-quyen/chinh-sach-quan-tri-he-thong.ts",
+      "backend/src/modules/phan-quyen/index.ts"
+    ],
+    "references": 2
+  },
+  {
+    "file": "backend/src/modules/phan-quyen/chinh-sach-quan-tri-he-thong.ts",
+    "line": 10,
+    "kind": "VariableDeclaration",
+    "before": "systemAdministratorManuallyManagedPermissionCodes",
+    "target": "cacMaQuyenQuanTriHeThongQuanLyThuCong",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của backend/src/modules/phan-quyen/chinh-sach-quan-tri-he-thong.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "backend/src/modules/phan-quyen/chinh-sach-quan-tri-he-thong.ts",
+      "backend/src/modules/phan-quyen/index.ts",
+      "backend/test/authorization-admin.service.spec.ts"
+    ],
+    "references": 5
+  },
+  {
+    "file": "backend/src/modules/phan-quyen/chinh-sach-quan-tri-he-thong.ts",
+    "line": 11,
+    "kind": "VariableDeclaration",
+    "before": "systemAdministratorPermissionCodes",
+    "target": "cacMaQuyenQuanTriHeThong",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của backend/src/modules/phan-quyen/chinh-sach-quan-tri-he-thong.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "backend/src/modules/phan-quyen/chinh-sach-quan-tri-he-thong.ts",
+      "backend/src/modules/phan-quyen/index.ts",
+      "backend/test/authorization-admin.service.spec.ts"
+    ],
+    "references": 4
+  },
+  {
+    "file": "backend/src/modules/phan-quyen/chinh-sach-quan-tri-he-thong.ts",
+    "line": 20,
+    "kind": "VariableDeclaration",
+    "before": "assignments",
+    "target": "cacPhanCong",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của backend/src/modules/phan-quyen/chinh-sach-quan-tri-he-thong.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "backend/src/modules/phan-quyen/chinh-sach-quan-tri-he-thong.ts"
+    ],
+    "references": 2
+  },
+  {
+    "file": "backend/src/modules/phan-quyen/danh-muc-quyen.ts",
+    "line": 2,
+    "kind": "VariableDeclaration",
+    "before": "permissionCatalog",
+    "target": "danhMucQuyen",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của backend/src/modules/phan-quyen/danh-muc-quyen.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "backend/src/modules/phan-quyen/danh-muc-quyen.ts",
+      "backend/src/modules/phan-quyen/chinh-sach-quan-tri-he-thong.ts",
+      "backend/src/modules/phan-quyen/index.ts",
+      "backend/test/authorization-admin.service.spec.ts",
+      "backend/test/permission-catalog.resolution-learning.spec.ts"
+    ],
+    "references": 16
+  },
+  {
+    "file": "backend/src/modules/phan-quyen/danh-muc-quyen.ts",
+    "line": 45,
+    "kind": "TypeAliasDeclaration",
+    "before": "MaPermission",
+    "target": "MaQuyen",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của backend/src/modules/phan-quyen/danh-muc-quyen.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "backend/src/modules/phan-quyen/danh-muc-quyen.ts",
+      "backend/src/modules/phan-quyen/chinh-sach-quan-tri-he-thong.ts",
+      "backend/src/modules/phan-quyen/yeu-cau-quyen.decorator.ts",
+      "backend/src/modules/phan-quyen/index.ts"
+    ],
+    "references": 9
+  },
+  {
+    "file": "backend/src/modules/phan-quyen/danh-muc-quyen.ts",
+    "line": 47,
+    "kind": "TypeAliasDeclaration",
+    "before": "PermissionMetadata",
+    "target": "SieuDuLieuQuyen",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của backend/src/modules/phan-quyen/danh-muc-quyen.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "backend/src/modules/phan-quyen/danh-muc-quyen.ts",
+      "backend/src/modules/phan-quyen/index.ts"
+    ],
+    "references": 7
+  },
+  {
+    "file": "backend/src/modules/phan-quyen/danh-muc-quyen.ts",
+    "line": 55,
+    "kind": "TypeAliasDeclaration",
+    "before": "PermissionEntry",
+    "target": "BanGhiQuyen",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của backend/src/modules/phan-quyen/danh-muc-quyen.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "backend/src/modules/phan-quyen/danh-muc-quyen.ts"
+    ],
+    "references": 2
+  },
+  {
+    "file": "backend/src/modules/phan-quyen/danh-muc-quyen.ts",
+    "line": 67,
+    "kind": "VariableDeclaration",
+    "before": "permissionMetadata",
+    "target": "sieuDuLieuQuyen",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của backend/src/modules/phan-quyen/danh-muc-quyen.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "backend/src/modules/phan-quyen/danh-muc-quyen.ts",
+      "backend/src/modules/phan-quyen/quan-tri-phan-quyen.service.ts",
+      "backend/src/modules/phan-quyen/index.ts",
+      "backend/test/permission-catalog.resolution-learning.spec.ts"
+    ],
+    "references": 17
+  },
+  {
+    "file": "backend/src/modules/phan-quyen/phan-quyen.service.ts",
+    "line": 16,
+    "kind": "VariableDeclaration",
+    "before": "assignments",
+    "target": "cacPhanCong",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của backend/src/modules/phan-quyen/phan-quyen.service.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "backend/src/modules/phan-quyen/phan-quyen.service.ts"
+    ],
+    "references": 2
+  },
+  {
+    "file": "backend/src/modules/phan-quyen/phan-quyen.service.ts",
+    "line": 38,
+    "kind": "VariableDeclaration",
+    "before": "assignments",
+    "target": "cacPhanCong",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của backend/src/modules/phan-quyen/phan-quyen.service.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "backend/src/modules/phan-quyen/phan-quyen.service.ts"
+    ],
+    "references": 2
+  },
+  {
+    "file": "backend/src/modules/phan-quyen/phan-quyen.service.ts",
+    "line": 40,
+    "kind": "VariableDeclaration",
+    "before": "assignment",
+    "target": "phanCong",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của backend/src/modules/phan-quyen/phan-quyen.service.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "backend/src/modules/phan-quyen/phan-quyen.service.ts"
+    ],
+    "references": 3
+  },
+  {
+    "file": "backend/src/modules/phan-quyen/phan-quyen.service.ts",
+    "line": 55,
+    "kind": "VariableDeclaration",
+    "before": "assignments",
+    "target": "cacPhanCong",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của backend/src/modules/phan-quyen/phan-quyen.service.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "backend/src/modules/phan-quyen/phan-quyen.service.ts"
+    ],
+    "references": 2
+  },
+  {
+    "file": "backend/src/modules/phan-quyen/phan-quyen.service.ts",
+    "line": 56,
+    "kind": "Parameter",
+    "before": "assignment",
+    "target": "phanCong",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của backend/src/modules/phan-quyen/phan-quyen.service.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "backend/src/modules/phan-quyen/phan-quyen.service.ts"
+    ],
+    "references": 3
+  },
+  {
+    "file": "backend/src/modules/phan-quyen/phan-quyen.service.ts",
+    "line": 77,
+    "kind": "VariableDeclaration",
+    "before": "assignments",
+    "target": "cacPhanCong",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của backend/src/modules/phan-quyen/phan-quyen.service.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "backend/src/modules/phan-quyen/phan-quyen.service.ts"
+    ],
+    "references": 2
+  },
+  {
+    "file": "backend/src/modules/phan-quyen/phan-quyen.service.ts",
+    "line": 78,
+    "kind": "Parameter",
+    "before": "assignment",
+    "target": "phanCong",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của backend/src/modules/phan-quyen/phan-quyen.service.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "backend/src/modules/phan-quyen/phan-quyen.service.ts"
+    ],
+    "references": 3
+  },
+  {
+    "file": "backend/src/modules/phan-quyen/phan-quyen.service.ts",
+    "line": 89,
+    "kind": "VariableDeclaration",
+    "before": "assignments",
+    "target": "cacPhanCong",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của backend/src/modules/phan-quyen/phan-quyen.service.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "backend/src/modules/phan-quyen/phan-quyen.service.ts"
+    ],
+    "references": 2
+  },
+  {
+    "file": "backend/src/modules/phan-quyen/phan-quyen.service.ts",
+    "line": 90,
+    "kind": "Parameter",
+    "before": "assignment",
+    "target": "phanCong",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của backend/src/modules/phan-quyen/phan-quyen.service.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "backend/src/modules/phan-quyen/phan-quyen.service.ts"
+    ],
+    "references": 2
+  },
+  {
+    "file": "backend/src/modules/phan-quyen/phan-quyen.service.ts",
+    "line": 97,
+    "kind": "VariableDeclaration",
+    "before": "assignment",
+    "target": "phanCong",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của backend/src/modules/phan-quyen/phan-quyen.service.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "backend/src/modules/phan-quyen/phan-quyen.service.ts"
+    ],
+    "references": 6
+  },
+  {
+    "file": "backend/src/modules/phan-quyen/phan-quyen.service.ts",
+    "line": 133,
+    "kind": "VariableDeclaration",
+    "before": "activeAssignmentId",
+    "target": "maPhanCongDangHoatDong",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của backend/src/modules/phan-quyen/phan-quyen.service.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "backend/src/modules/phan-quyen/phan-quyen.service.ts"
+    ],
+    "references": 4
+  },
+  {
+    "file": "backend/src/modules/phan-quyen/phan-quyen.service.ts",
+    "line": 135,
+    "kind": "VariableDeclaration",
+    "before": "session",
+    "target": "phienDangNhap",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của backend/src/modules/phan-quyen/phan-quyen.service.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "backend/src/modules/phan-quyen/phan-quyen.service.ts"
+    ],
+    "references": 2
+  },
+  {
+    "file": "backend/src/modules/phan-quyen/phan-quyen.service.ts",
+    "line": 161,
+    "kind": "Parameter",
+    "before": "assignment",
+    "target": "phanCong",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của backend/src/modules/phan-quyen/phan-quyen.service.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "backend/src/modules/phan-quyen/phan-quyen.service.ts"
+    ],
+    "references": 5
+  },
+  {
+    "file": "backend/src/modules/phan-quyen/phan-quyen.types.ts",
+    "line": 1,
+    "kind": "VariableDeclaration",
+    "before": "PERMISSION_METADATA",
+    "target": "PERMISSION_METADATA",
+    "category": "METADATA_DA_XAC_MINH",
+    "reason": "Hằng khóa giao thức Reflector/SetMetadata; giá trị rbac:permission và consumer guard/decorator được bảo toàn.",
+    "consumers": [
+      "backend/src/modules/phan-quyen/phan-quyen.types.ts",
+      "backend/src/modules/phan-quyen/phan-quyen.guard.ts",
+      "backend/src/modules/phan-quyen/yeu-cau-quyen.decorator.ts",
+      "backend/test/member-profiles.controller.spec.ts"
+    ],
+    "references": 8
+  },
+  {
+    "file": "backend/src/modules/phan-quyen/quan-tri-phan-quyen.service.ts",
+    "line": 40,
+    "kind": "VariableDeclaration",
+    "before": "accountIds",
+    "target": "cacMaTaiKhoan",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của backend/src/modules/phan-quyen/quan-tri-phan-quyen.service.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "backend/src/modules/phan-quyen/quan-tri-phan-quyen.service.ts"
+    ],
+    "references": 5
+  },
+  {
+    "file": "backend/src/modules/phan-quyen/quan-tri-phan-quyen.service.ts",
+    "line": 43,
+    "kind": "VariableDeclaration",
+    "before": "accounts",
+    "target": "cacTaiKhoan",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của backend/src/modules/phan-quyen/quan-tri-phan-quyen.service.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "backend/src/modules/phan-quyen/quan-tri-phan-quyen.service.ts"
+    ],
+    "references": 2
+  },
+  {
+    "file": "backend/src/modules/phan-quyen/quan-tri-phan-quyen.service.ts",
+    "line": 69,
+    "kind": "VariableDeclaration",
+    "before": "assignments",
+    "target": "cacPhanCong",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của backend/src/modules/phan-quyen/quan-tri-phan-quyen.service.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "backend/src/modules/phan-quyen/quan-tri-phan-quyen.service.ts"
+    ],
+    "references": 2
+  },
+  {
+    "file": "backend/src/modules/phan-quyen/quan-tri-phan-quyen.service.ts",
+    "line": 80,
+    "kind": "VariableDeclaration",
+    "before": "visibleAccounts",
+    "target": "cacTaiKhoanDuocXem",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của backend/src/modules/phan-quyen/quan-tri-phan-quyen.service.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "backend/src/modules/phan-quyen/quan-tri-phan-quyen.service.ts"
+    ],
+    "references": 4
+  },
+  {
+    "file": "backend/src/modules/phan-quyen/quan-tri-phan-quyen.service.ts",
+    "line": 81,
+    "kind": "VariableDeclaration",
+    "before": "assignment",
+    "target": "phanCong",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của backend/src/modules/phan-quyen/quan-tri-phan-quyen.service.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "backend/src/modules/phan-quyen/quan-tri-phan-quyen.service.ts"
+    ],
+    "references": 9
+  },
+  {
+    "file": "backend/src/modules/phan-quyen/quan-tri-phan-quyen.service.ts",
+    "line": 98,
+    "kind": "VariableDeclaration",
+    "before": "role",
+    "target": "vaiTro",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của backend/src/modules/phan-quyen/quan-tri-phan-quyen.service.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "backend/src/modules/phan-quyen/quan-tri-phan-quyen.service.ts"
+    ],
+    "references": 4
+  },
+  {
+    "file": "backend/src/modules/phan-quyen/quan-tri-phan-quyen.service.ts",
+    "line": 113,
+    "kind": "VariableDeclaration",
+    "before": "role",
+    "target": "vaiTro",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của backend/src/modules/phan-quyen/quan-tri-phan-quyen.service.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "backend/src/modules/phan-quyen/quan-tri-phan-quyen.service.ts"
+    ],
+    "references": 5
+  },
+  {
+    "file": "backend/src/modules/phan-quyen/quan-tri-phan-quyen.service.ts",
+    "line": 121,
+    "kind": "VariableDeclaration",
+    "before": "role",
+    "target": "vaiTro",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của backend/src/modules/phan-quyen/quan-tri-phan-quyen.service.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "backend/src/modules/phan-quyen/quan-tri-phan-quyen.service.ts"
+    ],
+    "references": 5
+  },
+  {
+    "file": "backend/src/modules/phan-quyen/quan-tri-phan-quyen.service.ts",
+    "line": 132,
+    "kind": "VariableDeclaration",
+    "before": "role",
+    "target": "vaiTro",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của backend/src/modules/phan-quyen/quan-tri-phan-quyen.service.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "backend/src/modules/phan-quyen/quan-tri-phan-quyen.service.ts"
+    ],
+    "references": 5
+  },
+  {
+    "file": "backend/src/modules/phan-quyen/quan-tri-phan-quyen.service.ts",
+    "line": 144,
+    "kind": "VariableDeclaration",
+    "before": "protectedSystemAdministratorPermissions",
+    "target": "cacQuyenQuanTriHeThongDuocBaoVe",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của backend/src/modules/phan-quyen/quan-tri-phan-quyen.service.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "backend/src/modules/phan-quyen/quan-tri-phan-quyen.service.ts"
+    ],
+    "references": 2
+  },
+  {
+    "file": "backend/src/modules/phan-quyen/quan-tri-phan-quyen.service.ts",
+    "line": 172,
+    "kind": "VariableDeclaration",
+    "before": "role",
+    "target": "vaiTro",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của backend/src/modules/phan-quyen/quan-tri-phan-quyen.service.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "backend/src/modules/phan-quyen/quan-tri-phan-quyen.service.ts"
+    ],
+    "references": 6
+  },
+  {
+    "file": "backend/src/modules/phan-quyen/quan-tri-phan-quyen.service.ts",
+    "line": 185,
+    "kind": "VariableDeclaration",
+    "before": "assignment",
+    "target": "phanCong",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của backend/src/modules/phan-quyen/quan-tri-phan-quyen.service.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "backend/src/modules/phan-quyen/quan-tri-phan-quyen.service.ts"
+    ],
+    "references": 3
+  },
+  {
+    "file": "backend/src/modules/phan-quyen/quan-tri-phan-quyen.service.ts",
+    "line": 203,
+    "kind": "VariableDeclaration",
+    "before": "account",
+    "target": "taiKhoan",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của backend/src/modules/phan-quyen/quan-tri-phan-quyen.service.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "backend/src/modules/phan-quyen/quan-tri-phan-quyen.service.ts"
+    ],
+    "references": 2
+  },
+  {
+    "file": "backend/src/modules/phan-quyen/quan-tri-phan-quyen.service.ts",
+    "line": 206,
+    "kind": "VariableDeclaration",
+    "before": "assignments",
+    "target": "cacPhanCong",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của backend/src/modules/phan-quyen/quan-tri-phan-quyen.service.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "backend/src/modules/phan-quyen/quan-tri-phan-quyen.service.ts"
+    ],
+    "references": 3
+  },
+  {
+    "file": "backend/src/modules/phan-quyen/quan-tri-phan-quyen.service.ts",
+    "line": 217,
+    "kind": "VariableDeclaration",
+    "before": "assignment",
+    "target": "phanCong",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của backend/src/modules/phan-quyen/quan-tri-phan-quyen.service.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "backend/src/modules/phan-quyen/quan-tri-phan-quyen.service.ts"
+    ],
+    "references": 3
+  },
+  {
+    "file": "backend/src/modules/phan-quyen/quan-tri-phan-quyen.service.ts",
+    "line": 221,
+    "kind": "Parameter",
+    "before": "assignment",
+    "target": "phanCong",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của backend/src/modules/phan-quyen/quan-tri-phan-quyen.service.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "backend/src/modules/phan-quyen/quan-tri-phan-quyen.service.ts"
+    ],
+    "references": 23
+  },
+  {
+    "file": "backend/src/modules/phan-quyen/quan-tri-phan-quyen.service.ts",
+    "line": 240,
+    "kind": "VariableDeclaration",
+    "before": "assignments",
+    "target": "cacPhanCong",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của backend/src/modules/phan-quyen/quan-tri-phan-quyen.service.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "backend/src/modules/phan-quyen/quan-tri-phan-quyen.service.ts"
+    ],
+    "references": 3
+  },
+  {
+    "file": "backend/src/modules/phan-quyen/quan-tri-phan-quyen.service.ts",
+    "line": 250,
+    "kind": "VariableDeclaration",
+    "before": "assignment",
+    "target": "phanCong",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của backend/src/modules/phan-quyen/quan-tri-phan-quyen.service.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "backend/src/modules/phan-quyen/quan-tri-phan-quyen.service.ts"
+    ],
+    "references": 13
+  },
+  {
+    "file": "backend/src/modules/phan-quyen/quan-tri-phan-quyen.service.ts",
+    "line": 259,
+    "kind": "VariableDeclaration",
+    "before": "roleCodes",
+    "target": "cacMaVaiTro",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của backend/src/modules/phan-quyen/quan-tri-phan-quyen.service.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "backend/src/modules/phan-quyen/quan-tri-phan-quyen.service.ts"
+    ],
+    "references": 2
+  },
+  {
+    "file": "backend/src/modules/phan-quyen/quan-tri-phan-quyen.service.ts",
+    "line": 282,
+    "kind": "VariableDeclaration",
+    "before": "assignment",
+    "target": "phanCong",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của backend/src/modules/phan-quyen/quan-tri-phan-quyen.service.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "backend/src/modules/phan-quyen/quan-tri-phan-quyen.service.ts"
+    ],
+    "references": 9
+  },
+  {
+    "file": "backend/src/modules/phan-quyen/quan-tri-phan-quyen.service.ts",
+    "line": 305,
+    "kind": "Parameter",
+    "before": "requiredPermission",
+    "target": "quyenCanCo",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của backend/src/modules/phan-quyen/quan-tri-phan-quyen.service.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "backend/src/modules/phan-quyen/quan-tri-phan-quyen.service.ts"
+    ],
+    "references": 2
+  },
+  {
+    "file": "backend/src/modules/phan-quyen/quan-tri-phan-quyen.service.ts",
+    "line": 306,
+    "kind": "Parameter",
+    "before": "targetPermissions",
+    "target": "cacQuyenDich",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của backend/src/modules/phan-quyen/quan-tri-phan-quyen.service.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "backend/src/modules/phan-quyen/quan-tri-phan-quyen.service.ts"
+    ],
+    "references": 2
+  },
+  {
+    "file": "backend/src/modules/phan-quyen/quan-tri-phan-quyen.service.ts",
+    "line": 319,
+    "kind": "Parameter",
+    "before": "permission",
+    "target": "quyen",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của backend/src/modules/phan-quyen/quan-tri-phan-quyen.service.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "backend/src/modules/phan-quyen/quan-tri-phan-quyen.service.ts"
+    ],
+    "references": 2
+  },
+  {
+    "file": "backend/src/modules/phan-quyen/quan-tri-phan-quyen.service.ts",
+    "line": 325,
+    "kind": "Parameter",
+    "before": "permissionCodes",
+    "target": "cacMaQuyen",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của backend/src/modules/phan-quyen/quan-tri-phan-quyen.service.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "backend/src/modules/phan-quyen/quan-tri-phan-quyen.service.ts"
+    ],
+    "references": 2
+  },
+  {
+    "file": "backend/src/modules/phan-quyen/quan-tri-phan-quyen.service.ts",
+    "line": 325,
+    "kind": "Parameter",
+    "before": "roleId",
+    "target": "maVaiTro",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của backend/src/modules/phan-quyen/quan-tri-phan-quyen.service.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "backend/src/modules/phan-quyen/quan-tri-phan-quyen.service.ts"
+    ],
+    "references": 2
+  },
+  {
+    "file": "backend/src/modules/phan-quyen/quan-tri-phan-quyen.service.ts",
+    "line": 327,
+    "kind": "VariableDeclaration",
+    "before": "roleAssignments",
+    "target": "cacPhanCongVaiTro",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của backend/src/modules/phan-quyen/quan-tri-phan-quyen.service.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "backend/src/modules/phan-quyen/quan-tri-phan-quyen.service.ts"
+    ],
+    "references": 2
+  },
+  {
+    "file": "backend/src/modules/phan-quyen/quan-tri-phan-quyen.service.ts",
+    "line": 341,
+    "kind": "VariableDeclaration",
+    "before": "coversEveryAssignment",
+    "target": "baoPhuMoiPhanCong",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của backend/src/modules/phan-quyen/quan-tri-phan-quyen.service.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "backend/src/modules/phan-quyen/quan-tri-phan-quyen.service.ts"
+    ],
+    "references": 3
+  },
+  {
+    "file": "backend/src/modules/phan-quyen/quan-tri-phan-quyen.service.ts",
+    "line": 342,
+    "kind": "VariableDeclaration",
+    "before": "assignment",
+    "target": "phanCong",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của backend/src/modules/phan-quyen/quan-tri-phan-quyen.service.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "backend/src/modules/phan-quyen/quan-tri-phan-quyen.service.ts"
+    ],
+    "references": 4
+  },
+  {
+    "file": "backend/src/modules/phan-quyen/yeu-cau-quyen.decorator.ts",
+    "line": 8,
+    "kind": "VariableDeclaration",
+    "before": "RequirePermission",
+    "target": "RequirePermission",
+    "category": "KY_THUAT",
+    "reason": "Decorator kỹ thuật ghép Nest SetMetadata/UseGuards; không biểu diễn một hành động nghiệp vụ, các consumer controller dùng giao thức metadata này.",
+    "consumers": [
+      "backend/src/modules/phan-quyen/yeu-cau-quyen.decorator.ts",
+      "backend/src/modules/phan-quyen/index.ts"
+    ],
+    "references": 2
+  }
+]

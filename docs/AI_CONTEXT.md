@@ -2,7 +2,7 @@
 
 ## Trạng thái thực tế
 
-Repository tách riêng `frontend/` (React/Vite) và `backend/` (NestJS/Prisma/PostgreSQL). Database phát triển đã áp dụng Prisma migration tạo 20 bảng theo `docs/THIET_KE_CSDL_TONG_THE.md`; có cấu hình, logging request, exception filter, endpoint sức khỏe, API xác thực và bootstrap tài khoản đầu tiên bằng CLI thủ công. Backend hiện có RBAC Permission + Assignment + Scope, API quản trị Role/Assignment, tổ chức, năm học, danh mục nghiệp vụ, tài khoản, hồ sơ/cập nhật hồ sơ, học tập nghị quyết/điểm danh/tài liệu và nhật ký hệ thống. Trước khi nhận định một nghiệp vụ đã triển khai đầy đủ, cần đối chiếu route, service, Permission/Scope, test và tài liệu của chính luồng đó. Chưa có dữ liệu tổ chức/PTIT được tạo theo đặc tả. Không mô tả mục tiêu chưa triển khai là đã hoàn thành.
+Repository tách riêng `frontend/` (React/Vite) và `backend/` (NestJS/Prisma/PostgreSQL). Schema Prisma hiện có 44 model và 14 enum; runner disposable đã áp dụng 30 migration hiện hữu để kiểm thử; có cấu hình, logging request, exception filter, endpoint sức khỏe, API xác thực và bootstrap tài khoản đầu tiên bằng CLI thủ công. Backend hiện có RBAC Permission + Assignment + Scope, API quản trị Role/Assignment, tổ chức, năm học, danh mục nghiệp vụ, tài khoản, hồ sơ/cập nhật hồ sơ, học tập nghị quyết/điểm danh/tài liệu và nhật ký hệ thống. Trước khi nhận định một nghiệp vụ đã triển khai đầy đủ, cần đối chiếu route, service, Permission/Scope, test và tài liệu của chính luồng đó. Chưa có dữ liệu tổ chức/PTIT được tạo theo đặc tả. Không mô tả mục tiêu chưa triển khai là đã hoàn thành.
 
 ## Quyết định đã duyệt
 

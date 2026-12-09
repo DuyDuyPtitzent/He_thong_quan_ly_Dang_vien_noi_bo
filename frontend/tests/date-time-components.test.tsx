@@ -164,6 +164,19 @@ describe('single-value pickers', () => {
   })
 })
 
+describe('range calendar pointer stability',()=>{
+  it('keeps the hovered date mounted so the next pointer click selects the end',()=>{
+    const change=vi.fn()
+    render(<RangeCalendar value={{from:'2026-11-04'}} onChange={change}/>)
+    const day=screen.getAllByRole('button',{name:/ngày 5 tháng 11 năm 2026/i})[0]
+    fireEvent.mouseEnter(day)
+    fireEvent.mouseMove(day)
+    expect(day.isConnected).toBe(true)
+    fireEvent.click(day)
+    expect(change).toHaveBeenCalledWith({from:'2026-11-04',to:'2026-11-05'})
+  })
+})
+
 describe('date-time range picker', () => {
   it('keeps the two month calendars and confirms a valid date-time range', () => {
     const onChange = vi.fn()
@@ -180,6 +193,27 @@ describe('date-time range picker', () => {
     fireEvent.keyDown(toHourList.querySelector('[aria-selected="true"]')!, { key: 'ArrowDown' })
     fireEvent.click(screen.getByRole('button', { name: 'Xác nhận' }))
     expect(onChange).toHaveBeenCalledWith({ from: '2026-11-04T08:00', to: '2026-11-05T09:00' })
+  })
+
+  it('locks boundary days, hours and minutes and skips disabled times on keyboard',()=>{
+    const change=vi.fn()
+    render(<DateTimeRangePicker value={{from:'2026-11-06T09:30',to:'2026-11-06T10:30'}} minDateTime="2026-11-06T09:30" maxDateTime="2026-11-06T10:30" onChange={change}/>)
+    fireEvent.click(screen.getByRole('button',{name:/06\/11\/2026 09:30/}))
+    expect(screen.getAllByRole('button',{name:/ngày 5 tháng 11 năm 2026/i})[0]).toBeDisabled()
+    expect(within(screen.getByRole('listbox',{name:'Bắt đầu: giờ'})).getByRole('option',{name:'08'})).toBeDisabled()
+    const minutes=within(screen.getByRole('listbox',{name:'Bắt đầu: phút'}))
+    expect(minutes.getByRole('option',{name:'29'})).toBeDisabled()
+    expect(minutes.getByRole('option',{name:'30'})).toBeEnabled()
+    expect(within(screen.getByRole('listbox',{name:'Kết thúc: phút'})).getByRole('option',{name:'31'})).toBeDisabled()
+    fireEvent.keyDown(minutes.getByRole('option',{name:'30'}),{key:'ArrowUp'})
+    expect(minutes.getByRole('option',{name:'59'})).toHaveAttribute('aria-selected','true')
+    fireEvent.click(screen.getByRole('button',{name:'Xác nhận'}))
+    expect(change).toHaveBeenCalledWith({from:'2026-11-06T09:59',to:'2026-11-06T10:30'})
+  })
+  it('cannot confirm equal start/end instants',()=>{
+    render(<DateTimeRangePicker value={{from:'2026-11-06T09:30',to:'2026-11-06T09:30'}} minDateTime="2026-11-06T09:00" maxDateTime="2026-11-06T10:00" onChange={vi.fn()}/>)
+    fireEvent.click(screen.getByRole('button',{name:/06\/11\/2026 09:30/}))
+    expect(screen.getByRole('button',{name:'Xác nhận'})).toBeDisabled()
   })
 
   it('selects date and time across December and January without UTC conversion', () => {

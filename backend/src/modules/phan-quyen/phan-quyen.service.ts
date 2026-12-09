@@ -1,7 +1,7 @@
 import { ForbiddenException, Inject, Injectable } from '@nestjs/common'
 import { DichVuPrisma } from '../../infrastructure/database/prisma.service'
 import type { YeuCauPhamVi } from './phan-quyen.types'
-import { systemAdministratorRoleCode } from './chinh-sach-quan-tri-he-thong'
+import { maVaiTroQuanTriHeThong } from './chinh-sach-quan-tri-he-thong'
 
 const trangThaiHoatDong = 'DANG_HOAT_DONG'
 const phamViDanhMucDungChung = new Set(['CAY_DON_VI', 'DON_VI_CHI_DINH', 'TOAN_HE_THONG'])
@@ -13,10 +13,10 @@ export class PhanQuyenService {
   /** Requires the current session's active, full-system assignment for special system-log access. */
   async kiemTraQuanTriVienToanHeThong(maTaiKhoan: string, maPhien?: string): Promise<void> {
     if (!maPhien) throw this.khongDuQuyen()
-    const assignments = await this.layAssignments(maTaiKhoan, maPhien)
-    if (assignments.some(({ loaiPhamVi, vaiTro }) =>
+    const cacPhanCong = await this.layCacPhanCong(maTaiKhoan, maPhien)
+    if (cacPhanCong.some(({ loaiPhamVi, vaiTro }) =>
       loaiPhamVi === 'TOAN_HE_THONG' &&
-      vaiTro.maDinhDanh === systemAdministratorRoleCode &&
+      vaiTro.maDinhDanh === maVaiTroQuanTriHeThong &&
       vaiTro.laVaiTroHeThong,
     )) return
     throw this.khongDuQuyen()
@@ -35,12 +35,12 @@ export class PhanQuyenService {
     phamViYeuCau: YeuCauPhamVi = {},
     maPhien?: string,
   ): Promise<void> {
-    const assignments = await this.layAssignments(maTaiKhoan, maPhien)
+    const cacPhanCong = await this.layCacPhanCong(maTaiKhoan, maPhien)
 
-    for (const assignment of assignments) {
+    for (const phanCong of cacPhanCong) {
       // Permission and Scope are deliberately evaluated on the same Assignment.
-      if (!assignment.vaiTro.quyen.some(({ quyen }) => quyen.maDinhDanh === maQuyen)) continue
-      if (await this.assignmentBaoPhu(assignment, maTaiKhoan, phamViYeuCau)) return
+      if (!phanCong.vaiTro.quyen.some(({ quyen }) => quyen.maDinhDanh === maQuyen)) continue
+      if (await this.phanCongBaoPhu(phanCong, maTaiKhoan, phamViYeuCau)) return
     }
 
     throw new ForbiddenException({
@@ -52,9 +52,9 @@ export class PhanQuyenService {
   /** Personal learning APIs require the selected, active Assignment itself to be CA_NHAN. */
   async kiemTraQuyenCaNhan(maTaiKhoan: string, maQuyen: string, maPhien?: string): Promise<void> {
     if (!maPhien) throw new ForbiddenException({ maLoi: 'KHONG_CO_QUYEN_CA_NHAN', thongBao: 'Cần phiên đăng nhập với Assignment cá nhân đang hoạt động để xem học tập cá nhân.' })
-    const assignments = await this.layAssignments(maTaiKhoan, maPhien)
-    if (assignments.some((assignment) => assignment.loaiPhamVi === 'CA_NHAN'
-      && assignment.vaiTro.quyen.some(({ quyen }) => quyen.maDinhDanh === maQuyen))) return
+    const cacPhanCong = await this.layCacPhanCong(maTaiKhoan, maPhien)
+    if (cacPhanCong.some((phanCong) => phanCong.loaiPhamVi === 'CA_NHAN'
+      && phanCong.vaiTro.quyen.some(({ quyen }) => quyen.maDinhDanh === maQuyen))) return
     throw new ForbiddenException({ maLoi: 'KHONG_CO_QUYEN_CA_NHAN', thongBao: 'Assignment đang hoạt động chưa có quyền xem học tập cá nhân trong Scope cá nhân.' })
   }
 
@@ -74,10 +74,10 @@ export class PhanQuyenService {
     maPhien?: string,
     cacScopeDuocPhep: readonly string[] = [...phamViDanhMucDungChung],
   ): Promise<void> {
-    const assignments = await this.layAssignments(maTaiKhoan, maPhien)
-    if (assignments.some((assignment) =>
-      cacScopeDuocPhep.includes(assignment.loaiPhamVi)
-      && assignment.vaiTro.quyen.some(({ quyen }) => quyen.maDinhDanh === maQuyen),
+    const cacPhanCong = await this.layCacPhanCong(maTaiKhoan, maPhien)
+    if (cacPhanCong.some((phanCong) =>
+      cacScopeDuocPhep.includes(phanCong.loaiPhamVi)
+      && phanCong.vaiTro.quyen.some(({ quyen }) => quyen.maDinhDanh === maQuyen),
     )) return
     throw new ForbiddenException({
       maLoi: 'KHONG_DU_QUYEN',
@@ -86,22 +86,22 @@ export class PhanQuyenService {
   }
 
   async layDonViTrongPhamVi(maTaiKhoan: string, maQuyen: string, maPhien?: string) {
-    const assignments = await this.layAssignments(maTaiKhoan, maPhien)
-    const phuHop = assignments.filter((assignment) =>
-      assignment.vaiTro.quyen.some(({ quyen }) => quyen.maDinhDanh === maQuyen),
+    const cacPhanCong = await this.layCacPhanCong(maTaiKhoan, maPhien)
+    const phuHop = cacPhanCong.filter((phanCong) =>
+      phanCong.vaiTro.quyen.some(({ quyen }) => quyen.maDinhDanh === maQuyen),
     )
     if (phuHop.some(({ loaiPhamVi }) => loaiPhamVi === 'TOAN_HE_THONG')) {
       return { coQuyen: phuHop.length > 0, toanHeThong: true, maDonVi: [] as string[] }
     }
     const ids = new Set<string>()
-    for (const assignment of phuHop) {
-      if (assignment.loaiPhamVi === 'DON_VI_CHI_DINH') {
-        for (const { maDonVi } of assignment.phamViDonViChiDinh) ids.add(maDonVi)
+    for (const phanCong of phuHop) {
+      if (phanCong.loaiPhamVi === 'DON_VI_CHI_DINH') {
+        for (const { maDonVi } of phanCong.phamViDonViChiDinh) ids.add(maDonVi)
       }
-      if (assignment.loaiPhamVi === 'CAY_DON_VI' && assignment.maDonViGoc) {
+      if (phanCong.loaiPhamVi === 'CAY_DON_VI' && phanCong.maDonViGoc) {
         const children = await this.prisma.$queryRaw<Array<{ maDonVi: string }>>`
           WITH RECURSIVE cay(ma_don_vi) AS (
-            SELECT ${assignment.maDonViGoc}::uuid
+            SELECT ${phanCong.maDonViGoc}::uuid
             UNION
             SELECT q.ma_don_vi_con
             FROM lich_su_quan_he_don_vi q
@@ -129,21 +129,21 @@ export class PhanQuyenService {
     return access
   }
 
-  private async layAssignments(maTaiKhoan: string, maPhien?: string) {
-    let activeAssignmentId: string | undefined
+  private async layCacPhanCong(maTaiKhoan: string, maPhien?: string) {
+    let maPhanCongDangHoatDong: string | undefined
     if (maPhien) {
-      const session = await this.prisma.phienDangNhap.findFirst({
+      const phienDangNhap = await this.prisma.phienDangNhap.findFirst({
         where: { ma: maPhien, maTaiKhoan, thuHoiLuc: null, hetHanLuc: { gt: new Date() } },
         select: { maPhanCongVaiTroDangHoatDong: true },
       })
-      activeAssignmentId = session?.maPhanCongVaiTroDangHoatDong ?? undefined
-      if (!activeAssignmentId) return []
+      maPhanCongDangHoatDong = phienDangNhap?.maPhanCongVaiTroDangHoatDong ?? undefined
+      if (!maPhanCongDangHoatDong) return []
     }
     const hienTai = new Date()
     return this.prisma.phanCongVaiTro.findMany({
       where: {
         maTaiKhoan,
-        ...(maPhien ? { ma: activeAssignmentId } : {}),
+        ...(maPhien ? { ma: maPhanCongDangHoatDong } : {}),
         ngayHieuLucTu: { lte: hienTai },
         OR: [{ ngayHieuLucDen: null }, { ngayHieuLucDen: { gt: hienTai } }],
         thuHoiLuc: null,
@@ -157,8 +157,8 @@ export class PhanQuyenService {
     })
   }
 
-  private async assignmentBaoPhu(
-    assignment: {
+  private async phanCongBaoPhu(
+    phanCong: {
       maTaiKhoan: string
       loaiPhamVi: string
       maDonViGoc: string | null
@@ -172,7 +172,7 @@ export class PhanQuyenService {
       : target.maHoSo
         ? await this.layDonViSinhHoatHienTai(target.maHoSo)
         : []
-    switch (assignment.loaiPhamVi) {
+    switch (phanCong.loaiPhamVi) {
       case 'TOAN_HE_THONG':
         return true
       case 'CA_NHAN':
@@ -185,12 +185,12 @@ export class PhanQuyenService {
         )
       case 'DON_VI_CHI_DINH':
         return donViDich.some((maDonVi) =>
-          assignment.phamViDonViChiDinh.some((phamVi) => phamVi.maDonVi === maDonVi),
+          phanCong.phamViDonViChiDinh.some((phamVi) => phamVi.maDonVi === maDonVi),
         )
       case 'CAY_DON_VI':
-        if (!assignment.maDonViGoc || donViDich.length === 0) return false
+        if (!phanCong.maDonViGoc || donViDich.length === 0) return false
         for (const maDonVi of donViDich) {
-          if (await this.namTrongCay(maDonVi, assignment.maDonViGoc)) return true
+          if (await this.namTrongCay(maDonVi, phanCong.maDonViGoc)) return true
         }
         return false
       default:

@@ -1,0 +1,114 @@
+[
+  {
+    "file": "backend/src/modules/phan-quyen/index.ts",
+    "line": 6,
+    "kind": "ExportSpecifier",
+    "before": "permissionCatalog",
+    "target": "danhMucQuyen",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của backend/src/modules/phan-quyen/index.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "backend/src/modules/phan-quyen/index.ts",
+      "backend/src/scripts/sync-permissions.ts"
+    ],
+    "references": 4
+  },
+  {
+    "file": "backend/src/modules/phan-quyen/index.ts",
+    "line": 7,
+    "kind": "ExportSpecifier",
+    "before": "permissionMetadata",
+    "target": "sieuDuLieuQuyen",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của backend/src/modules/phan-quyen/index.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "backend/src/modules/phan-quyen/index.ts",
+      "backend/src/scripts/sync-permissions.ts"
+    ],
+    "references": 3
+  },
+  {
+    "file": "backend/src/modules/phan-quyen/index.ts",
+    "line": 8,
+    "kind": "ExportSpecifier",
+    "before": "MaPermission",
+    "target": "MaQuyen",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của backend/src/modules/phan-quyen/index.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "backend/src/modules/phan-quyen/index.ts"
+    ],
+    "references": 1
+  },
+  {
+    "file": "backend/src/modules/phan-quyen/index.ts",
+    "line": 9,
+    "kind": "ExportSpecifier",
+    "before": "PermissionMetadata",
+    "target": "SieuDuLieuQuyen",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của backend/src/modules/phan-quyen/index.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "backend/src/modules/phan-quyen/index.ts"
+    ],
+    "references": 1
+  },
+  {
+    "file": "backend/src/modules/phan-quyen/index.ts",
+    "line": 14,
+    "kind": "ExportSpecifier",
+    "before": "systemAdministratorRoleCode",
+    "target": "maVaiTroQuanTriHeThong",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của backend/src/modules/phan-quyen/index.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "backend/src/modules/phan-quyen/index.ts",
+      "backend/src/modules/tai-khoan/tai-khoan.service.ts",
+      "backend/src/modules/ho-so-dang-vien/ho-so-dang-vien.service.ts",
+      "backend/src/scripts/manage-system-administrator.ts"
+    ],
+    "references": 17
+  },
+  {
+    "file": "backend/src/modules/phan-quyen/index.ts",
+    "line": 15,
+    "kind": "ExportSpecifier",
+    "before": "systemAdministratorRoleDescription",
+    "target": "moTaVaiTroQuanTriHeThong",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của backend/src/modules/phan-quyen/index.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "backend/src/modules/phan-quyen/index.ts",
+      "backend/src/scripts/manage-system-administrator.ts"
+    ],
+    "references": 4
+  },
+  {
+    "file": "backend/src/modules/phan-quyen/index.ts",
+    "line": 16,
+    "kind": "ExportSpecifier",
+    "before": "systemAdministratorManuallyManagedPermissionCodes",
+    "target": "cacMaQuyenQuanTriHeThongQuanLyThuCong",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của backend/src/modules/phan-quyen/index.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "backend/src/modules/phan-quyen/index.ts",
+      "backend/src/scripts/manage-system-administrator.ts"
+    ],
+    "references": 4
+  },
+  {
+    "file": "backend/src/modules/phan-quyen/index.ts",
+    "line": 17,
+    "kind": "ExportSpecifier",
+    "before": "systemAdministratorPermissionCodes",
+    "target": "cacMaQuyenQuanTriHeThong",
+    "category": "NGHIEP_VU_NOI_BO",
+    "reason": "Khai báo nội bộ của backend/src/modules/phan-quyen/index.ts; tên đích theo ngữ nghĩa chức năng; lần symbol/consumer, giữ literal và serialized key.",
+    "consumers": [
+      "backend/src/modules/phan-quyen/index.ts",
+      "backend/src/scripts/manage-system-administrator.ts"
+    ],
+    "references": 9
+  }
+]

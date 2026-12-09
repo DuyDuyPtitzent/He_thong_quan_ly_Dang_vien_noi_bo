@@ -1,6 +1,8 @@
 # Backend architecture rules
 
 - Follow the root `AGENTS.md` and `docs/architecture.md`; this file adds backend-specific module boundaries.
+- Dynamic authorization is mandatory: validate the session, selected active Assignment, matrix Permission, Scope and target before returning business data, including no-op, early return, existing data and cache hits. Do not infer access from a role/title. Preserve explicitly approved special administrator policies. See `docs/architecture/authorization-rules.md`.
+- The approved AC-01 correction is the only authorization policy change in the V1 closure. AC-02 and AC-03 remain deferred; do not change their guards, target resolution or global helpers while renaming identifiers. Ownership review of raw SQL, nested writes, aliases, scripts/schedulers and storage remains mandatory even when fitness checks pass.
 - Keep the NestJS modular monolith feature-first. A module owns its business writes and transaction orchestration; shared Prisma access does not transfer ownership.
 - Keep controllers at the HTTP boundary. Controllers validate/dispatch and must not access Prisma directly or call another controller.
 - Place a new operation in the module that owns the invariant and writes. Controller/DTO handle HTTP validation, application service coordinates policy and transaction, pure mapping belongs beside its owning workflow. Before adding a module, identify real consumers and public exports; add only providers they need. Apply SOLID, DRY, KISS and YAGNI without adding an interface or service for every method.

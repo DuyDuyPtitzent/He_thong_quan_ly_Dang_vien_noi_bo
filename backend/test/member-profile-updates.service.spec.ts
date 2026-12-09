@@ -1,10 +1,10 @@
 import { describe, expect, it, vi } from 'vitest'
 import { YeuCauCapNhatHoSoService } from '../src/modules/ho-so-dang-vien/cap-nhat-ho-so.service'
-import { editableProfileFields } from '../src/modules/ho-so-dang-vien/cap-nhat-ho-so.dto'
+import { cacTruongHoSoDuocSua } from '../src/modules/ho-so-dang-vien/cap-nhat-ho-so.dto'
 
 describe('YeuCauCapNhatHoSoService', () => {
   it('includes the independently managed party cohort among approvable profile fields', async () => {
-    expect(editableProfileFields).toContain('khoaDangVien')
+    expect(cacTruongHoSoDuocSua).toContain('khoaDangVien')
     const update = vi.fn().mockResolvedValue({})
     const tx = { hoSoDangVien: { findUnique: vi.fn().mockResolvedValue({ khoaDangVien: 'D23', thongTinCaNhan: null, diaChi: [] }), update } }
     const service = new YeuCauCapNhatHoSoService({} as never, {} as never, { get: vi.fn().mockReturnValue('./storage/private') } as never)

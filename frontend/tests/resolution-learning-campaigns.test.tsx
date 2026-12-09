@@ -6,9 +6,9 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { DanhSachDotHocPage } from '@/features/hoc-tap-nghi-quyet/dot-hoc/pages/DanhSachDotHocPage.tsx'
 import { ChiTietDotHocPage } from '@/features/hoc-tap-nghi-quyet/dot-hoc/pages/ChiTietDotHocPage.tsx'
 
-const mocks = vi.hoisted(() => ({ permissions: ['HOC_TAP_NGHI_QUYET_DOT_XEM'] as string[], list: vi.fn(), years: vi.fn(), units: vi.fn(), detail: vi.fn(), sessions: vi.fn(), statistics: vi.fn(), sessionTypeCatalog: vi.fn(), upload: vi.fn(), download: vi.fn(), remove: vi.fn(), activate: vi.fn() }))
+const mocks = vi.hoisted(() => ({ permissions: ['HOC_TAP_NGHI_QUYET_DOT_XEM'] as string[], list: vi.fn(), cacNamHoc: vi.fn(), units: vi.fn(), detail: vi.fn(), cacBuoiHoc: vi.fn(), statistics: vi.fn(), danhMucHinhThucBuoi: vi.fn(), upload: vi.fn(), download: vi.fn(), remove: vi.fn(), activate: vi.fn() }))
 vi.mock('@/core/auth/auth-context', () => ({ useAuth: () => ({ taiKhoan: { quyenDangHoatDong: mocks.permissions, maPhanCongVaiTroDangHoatDong: 'assignment-current', phanCongHopLe: [] } }) }))
-vi.mock('@/features/hoc-tap-nghi-quyet/dot-hoc/api/dot-hoc.api', () => ({ dotHocApi: { list: mocks.list, years: mocks.years, units: mocks.units, detail: mocks.detail, sessions: mocks.sessions, statistics: mocks.statistics, sessionTypeCatalog: mocks.sessionTypeCatalog, upload: mocks.upload, download: mocks.download, removeTepDinhKem: mocks.remove, update: vi.fn(), end: vi.fn(), cancel: vi.fn(), activate: mocks.activate } }))
+vi.mock('@/features/hoc-tap-nghi-quyet/dot-hoc/api/dot-hoc.api', () => ({ dotHocApi: { list: mocks.list, cacNamHoc: mocks.cacNamHoc, units: mocks.units, detail: mocks.detail, cacBuoiHoc: mocks.cacBuoiHoc, statistics: mocks.statistics, danhMucHinhThucBuoi: mocks.danhMucHinhThucBuoi, upload: mocks.upload, download: mocks.download, removeTepDinhKem: mocks.remove, update: vi.fn(), end: vi.fn(), cancel: vi.fn(), activate: mocks.activate } }))
 
 const campaign = { ma: 'campaign-id', maDot: 'ND-1234', ten: 'Học tập nghị quyết năm 2026', moTa: null, maNamHoc: 'year-id', maDonViToChuc: 'org-id', maNguoiPhuTrach: null, ngayBatDau: '2026-11-01T00:00:00.000Z', ngayKetThuc: '2026-12-01T00:00:00.000Z', trangThai: 'SAP_DIEN_RA' as const, ngayTao: '2026-10-01T00:00:00.000Z', ngayCapNhat: '2026-10-01T00:00:00.000Z', namHoc: { ma: 'year-id', maNamHoc: '2026-2027', tenNamHoc: 'Năm học 2026–2027' }, phamVi: [{ maDonVi: 'org-id' }] }
 const response = { duLieu: [campaign], phanTrang: { trang: 1, gioiHan: 10, tongSo: 21 } }
@@ -16,18 +16,26 @@ function renderPage() { const client = new QueryClient({ defaultOptions: { queri
 function renderDetail() { const client = new QueryClient({ defaultOptions: { queries: { retry: false } } }); return render(<QueryClientProvider client={client}><MemoryRouter initialEntries={['/hoc-tap-nghi-quyet/dot/campaign-id']}><Routes><Route path="/hoc-tap-nghi-quyet/dot/:id" element={<ChiTietDotHocPage />} /></Routes></MemoryRouter></QueryClientProvider>) }
 
 describe('Resolution learning campaign page', () => {
-  beforeEach(() => { mocks.permissions = ['HOC_TAP_NGHI_QUYET_DOT_XEM']; for (const mock of [mocks.list, mocks.years, mocks.units, mocks.detail, mocks.sessions, mocks.statistics, mocks.sessionTypeCatalog, mocks.upload, mocks.download, mocks.remove, mocks.activate]) mock.mockReset(); mocks.list.mockImplementation(async () => response); mocks.years.mockResolvedValue({ duLieu: [], phanTrang: { trang: 1, gioiHan: 10, tongSo: 0 } }); mocks.units.mockResolvedValue([]) })
+  beforeEach(() => { mocks.permissions = ['HOC_TAP_NGHI_QUYET_DOT_XEM']; for (const mock of [mocks.list, mocks.cacNamHoc, mocks.units, mocks.detail, mocks.cacBuoiHoc, mocks.statistics, mocks.danhMucHinhThucBuoi, mocks.upload, mocks.download, mocks.remove, mocks.activate]) mock.mockReset(); mocks.list.mockImplementation(async () => response); mocks.cacNamHoc.mockResolvedValue({ duLieu: [], phanTrang: { trang: 1, gioiHan: 10, tongSo: 0 } }); mocks.units.mockResolvedValue([]) })
   afterEach(() => cleanup())
 
   it('shows the server-backed list and moves between server pages', async () => {
     renderPage()
     expect(await screen.findByRole('button', { name: 'Học tập nghị quyết năm 2026' })).toBeInTheDocument()
     expect(screen.queryByText('ND-1234')).not.toBeInTheDocument()
-    expect(screen.getByText('Năm học 2026–2027')).toBeInTheDocument()
+    expect(screen.getAllByRole('columnheader')).toHaveLength(9)
     expect(screen.getAllByText('Sắp diễn ra').length).toBeGreaterThan(0)
     expect(screen.getByText('Đang xem 1–10 trong 21 đợt học')).toBeInTheDocument()
-    fireEvent.click(screen.getByRole('button', { name: 'Sau' }))
+    fireEvent.click(screen.getByRole('link', { name: 'Go to next page' }))
     await waitFor(() => expect(mocks.list).toHaveBeenCalledWith(expect.objectContaining({ trang: 2, gioiHan: 10, sapXep: 'ngayTao' })))
+  })
+
+  it.each([[0,0,0], [2,1,50], [2,2,100]])('renders session progress %s/%s as %s percent', async (soBuoi, hoanThanh, percent) => {
+    mocks.list.mockResolvedValue({ ...response, duLieu: [{ ...campaign, tongHop: { soBuoi, hoanThanh, coMat: 3, duKien: 4 } }], tongHop: { soBuoi, theoTrangThai: { SAP_DIEN_RA: 1 }, phamVi: 'TRONG_SCOPE' } })
+    renderPage()
+    expect(await screen.findByText('3/4')).toBeInTheDocument()
+    expect(screen.getByText(String(percent)+'%')).toBeInTheDocument()
+    expect(screen.getByRole('progressbar')).toHaveAttribute('aria-valuenow', String(percent))
   })
 
   it('debounces the keyword and sends it as the Backend search filter', async () => {
@@ -58,7 +66,7 @@ describe('Resolution learning campaign page', () => {
     await userEvent.setup().click(await screen.findByRole('button', { name: 'Tạo đợt học' }))
     expect(screen.getByRole('button', { name: 'Lưu bản nháp' })).toBeDisabled()
     expect(screen.getByRole('button', { name: 'Xác nhận tạo đợt' })).toBeDisabled()
-    expect(screen.getByText(/Xác nhận tạo sẽ kích hoạt đợt theo lịch và cần quyền kích hoạt trên toàn bộ phạm vi/)).toBeInTheDocument()
+    expect(screen.queryByText(/Xác nhận tạo sẽ kích hoạt đợt theo lịch và cần quyền kích hoạt trên toàn bộ phạm vi/)).not.toBeInTheDocument()
   })
 
   it('lets a create-only assignment save a draft without exposing confirmed creation', async () => {
@@ -72,15 +80,15 @@ describe('Resolution learning campaign page', () => {
   it('loads the detail summary and file list, with mutations gated by the active Permissions', async () => {
     mocks.permissions = ['HOC_TAP_NGHI_QUYET_DOT_XEM', 'HOC_TAP_NGHI_QUYET_BUOI_XEM', 'CAU_HINH_DANH_MUC_XEM', 'HOC_TAP_TEP_TAI_LEN', 'HOC_TAP_TEP_TAI_XUONG', 'HOC_TAP_TEP_XOA']
     mocks.detail.mockResolvedValue({ ...campaign, tepDinhKem: [{ ma: 'file-id', tenTepGoc: 'tai-lieu.pdf', kieuNoiDung: 'application/pdf', kichThuoc: 2048, ngayTao: '2026-10-01T00:00:00.000Z' }] })
-    mocks.sessions.mockResolvedValue({ duLieu: [{ ma: 'session-id', maBuoi: 'BH-01', ten: 'Buổi khai mạc', hinhThuc: 'TRUC_TIEP', batDauLuc: '2026-11-01T08:00:00.000Z', ketThucLuc: '2026-11-01T09:00:00.000Z', trangThai: 'DA_LEN_LICH' }], phanTrang: { trang: 1, gioiHan: 100, tongSo: 1 } })
-    mocks.sessionTypeCatalog.mockResolvedValue({ giaTri: [{ maGiaTri: 'TRUC_TIEP', tenHienThi: 'Trực tiếp', trangThai: 'DANG_HOAT_DONG' }] })
+    mocks.cacBuoiHoc.mockResolvedValue({ duLieu: [{ ma: 'session-id', maBuoi: 'BH-01', ten: 'Buổi khai mạc', hinhThuc: 'TRUC_TIEP', batDauLuc: '2026-11-01T08:00:00.000Z', ketThucLuc: '2026-11-01T09:00:00.000Z', trangThai: 'DA_LEN_LICH' }], phanTrang: { trang: 1, gioiHan: 100, tongSo: 1 } })
+    mocks.danhMucHinhThucBuoi.mockResolvedValue({ giaTri: [{ maGiaTri: 'TRUC_TIEP', tenHienThi: 'Trực tiếp', trangThai: 'DANG_HOAT_DONG' }] })
     mocks.upload.mockResolvedValue({ tenTepGoc: 'upload.pdf' })
     mocks.download.mockResolvedValue(new Blob(['test']))
     mocks.remove.mockResolvedValue({ daXoa: true })
     renderDetail()
     expect(await screen.findByRole('heading', { name: 'Học tập nghị quyết năm 2026' })).toBeInTheDocument()
-    expect(screen.getByText('Bắt đầu đợt học').className).toContain('text-primary')
-    expect(screen.getByText('Kết thúc đợt học').className).not.toContain('text-primary')
+    expect(screen.getByText('Bắt đầu đợt học').className).toContain('text-info')
+    expect(screen.getByText('Kết thúc đợt học').className).not.toContain('text-info')
     await userEvent.setup().click(screen.getByRole('tab', { name: 'Buổi học' }))
     expect(await screen.findByText('Buổi khai mạc')).toBeInTheDocument()
     expect(await screen.findByText('Trực tiếp')).toBeInTheDocument()

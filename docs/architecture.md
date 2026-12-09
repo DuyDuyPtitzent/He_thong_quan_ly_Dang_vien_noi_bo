@@ -4,6 +4,8 @@ Quy hoạch nhóm Sidebar, vị trí module và quy tắc bổ sung chức năng
 
 Cây source thực tế nằm tại [`architecture/source-tree.md`](architecture/source-tree.md); inventory route Backend được sinh tại [`architecture/api-contract-inventory.md`](architecture/api-contract-inventory.md) bằng `npm run api:inventory`. Chạy local Quality Gate theo [`architecture/quality-gate.md`](architecture/quality-gate.md) qua `scripts/quality-check.ps1`. Inventory HTTP hiện chưa thay thế review response, Permission service-side và Scope từng route.
 
+Trạng thái kết thúc refactor V1.0, bằng chứng và các giới hạn được chủ dự án chấp nhận xem [bộ bàn giao](architecture/v1-final-report.md). Luật phân quyền bắt buộc và AC-02/03 hoãn theo quyết định xem [authorization-rules.md](architecture/authorization-rules.md); không nghiệm thu vô điều kiện toàn bộ policy.
+
 ## Trạng thái và mục tiêu
 
 ### Hiện có

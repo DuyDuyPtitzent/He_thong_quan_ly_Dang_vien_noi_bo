@@ -5,17 +5,17 @@ import { PhanQuyenService } from '../../phan-quyen'
 import type { TaiKhoanDaXacThuc } from '../../xac-thuc'
 import type { MucDoThamGiaQueryDto, ThongKeDotQueryDto, ThongKeHocTapQueryDto } from './thong-ke.dto'
 
-const permission = 'HOC_TAP_NGHI_QUYET_THONG_KE_XEM'
+const quyen = 'HOC_TAP_NGHI_QUYET_THONG_KE_XEM'
 type Filter = ThongKeHocTapQueryDto & { maDot?: string; maBuoiId?: string }
 type Access = { coQuyen: boolean; toanHeThong: boolean; maDonVi: string[] }
 type Aggregate = { khoa: string | null; ten?: string | null; tongLuot: number; coMat: number; vangCoPhep: number; vangKhongPhep: number; chuaDiemDanh: number; soNguoiDuyNhat: number; soBuoi: number }
 
 @Injectable()
 export class ThongKeHocTapNghiQuyetService {
-  constructor(@Inject(DichVuPrisma) private readonly prisma: DichVuPrisma, @Inject(PhanQuyenService) private readonly permissions: PhanQuyenService) {}
+  constructor(@Inject(DichVuPrisma) private readonly prisma: DichVuPrisma, @Inject(PhanQuyenService) private readonly phanQuyen: PhanQuyenService) {}
 
   private async access(actor: TaiKhoanDaXacThuc): Promise<Access> {
-    const value = await this.permissions.layDonViTrongPhamVi(actor.maTaiKhoan, permission, actor.maPhien)
+    const value = await this.phanQuyen.layDonViTrongPhamVi(actor.maTaiKhoan, quyen, actor.maPhien)
     if (!value.coQuyen) throw new ForbiddenException({ maLoi: 'KHONG_CO_QUYEN_THONG_KE', thongBao: 'Bạn chưa được cấp quyền xem thống kê trong Assignment đang hoạt động.' })
     if (!value.toanHeThong && !value.maDonVi.length) throw new ForbiddenException({ maLoi: 'SCOPE_KHONG_HO_TRO_THONG_KE', thongBao: 'Scope hiện tại không được phép xem thống kê tổ chức.' })
     return value
@@ -73,12 +73,12 @@ export class ThongKeHocTapNghiQuyetService {
     if (!dot) throw new NotFoundException({ maLoi: 'KHONG_TIM_THAY_DOT', thongBao: 'Không tìm thấy đợt học.' })
     if (!access.toanHeThong && !dot.phamVi.some(unit => access.maDonVi.includes(unit.maDonVi))) throw new ForbiddenException({ maLoi: 'DOT_NGOAI_PHAM_VI', thongBao: 'Đợt học không có đơn vị thuộc Scope của Assignment đang hoạt động.' })
     const filters = { ...query, maDot: id }
-    const [aggregates, sessions] = await Promise.all([
+    const [aggregates, cacBuoiHoc] = await Promise.all([
       this.aggregate(access, filters),
       this.prisma.buoiHocNghiQuyet.count({ where: { maDot: id, trangThai: { not: 'DA_HUY' }, ...(query.tuLuc ? { ketThucLuc: { gte: new Date(query.tuLuc) } } : {}), ...(query.denLuc ? { batDauLuc: { lte: new Date(query.denLuc) } } : {}), phamVi: { some: { maDonVi: query.maChiBo ?? (access.toanHeThong ? undefined : { in: access.maDonVi }) } }, ...(query.maChiBo ? { danhSachThamGia: { some: { trangThai: 'TRONG_DANH_SACH', maChiBoSnapshot: query.maChiBo } } } : {}) } }),
     ])
     const totals = aggregates[0] ?? this.emptyAggregate()
-    return { dot: { ma: dot.ma, maDot: dot.maDot, ten: dot.ten, maNamHoc: dot.maNamHoc, tenNamHoc: dot.namHoc.tenNamHoc, trangThai: dot.trangThai, ngayBatDau: dot.ngayBatDau, ngayKetThuc: dot.ngayKetThuc }, tongSoBuoi: sessions, soDangVienDuyNhat: totals.soNguoiDuyNhat, tongLuot: totals.tongLuot, coMat: totals.coMat, vangCoPhep: totals.vangCoPhep, vangKhongPhep: totals.vangKhongPhep, chuaDiemDanh: totals.chuaDiemDanh, tyLeThamGia: this.rate(totals.coMat, totals.tongLuot), trangThaiDuLieu: this.state(totals.tongLuot) }
+    return { dot: { ma: dot.ma, maDot: dot.maDot, ten: dot.ten, maNamHoc: dot.maNamHoc, tenNamHoc: dot.namHoc.tenNamHoc, trangThai: dot.trangThai, ngayBatDau: dot.ngayBatDau, ngayKetThuc: dot.ngayKetThuc }, tongSoBuoi: cacBuoiHoc, soDangVienDuyNhat: totals.soNguoiDuyNhat, tongLuot: totals.tongLuot, coMat: totals.coMat, vangCoPhep: totals.vangCoPhep, vangKhongPhep: totals.vangKhongPhep, chuaDiemDanh: totals.chuaDiemDanh, tyLeThamGia: this.rate(totals.coMat, totals.tongLuot), trangThaiDuLieu: this.state(totals.tongLuot) }
   }
 
   async theoBuoi(actor: TaiKhoanDaXacThuc, id: string) {
@@ -101,8 +101,8 @@ export class ThongKeHocTapNghiQuyetService {
     const grouped = await this.aggregate(access, query, 'DOT')
     const visibleUnits = access.toanHeThong ? undefined : (query.maChiBo ? [query.maChiBo] : access.maDonVi)
     const dots = await this.prisma.dotHocNghiQuyet.findMany({ where: { ...(query.maDot ? { ma: query.maDot } : {}), ...(query.maNamHoc ? { maNamHoc: query.maNamHoc } : {}), ...(visibleUnits ? { phamVi: { some: { maDonVi: { in: visibleUnits } } } } : {}), ...(query.tuLuc ? { ngayKetThuc: { gte: new Date(query.tuLuc) } } : {}), ...(query.denLuc ? { ngayBatDau: { lte: new Date(query.denLuc) } } : {}) }, select: { ma: true, maDot: true, ten: true, maNamHoc: true, ngayBatDau: true, namHoc: { select: { tenNamHoc: true } } }, orderBy: { ngayBatDau: 'asc' } })
-    const byCampaign = new Map(grouped.map(row => [row.khoa, row]))
-    return { duLieu: dots.map(dot => { const totals = byCampaign.get(dot.ma) ?? this.emptyAggregate(); return { maDot: dot.ma, maDotNghiQuyet: dot.maDot, tenDot: dot.ten, maNamHoc: dot.maNamHoc, tenNamHoc: dot.namHoc.tenNamHoc, ngayBatDau: dot.ngayBatDau, tongLuotDuKien: totals.tongLuot, tongLuotCoMat: totals.coMat, tyLeThamGia: this.rate(totals.coMat, totals.tongLuot), trangThaiDuLieu: this.state(totals.tongLuot) } }) }
+    const theoDotHoc = new Map(grouped.map(row => [row.khoa, row]))
+    return { duLieu: dots.map(dot => { const totals = theoDotHoc.get(dot.ma) ?? this.emptyAggregate(); return { maDot: dot.ma, maDotNghiQuyet: dot.maDot, tenDot: dot.ten, maNamHoc: dot.maNamHoc, tenNamHoc: dot.namHoc.tenNamHoc, ngayBatDau: dot.ngayBatDau, tongLuotDuKien: totals.tongLuot, tongLuotCoMat: totals.coMat, tyLeThamGia: this.rate(totals.coMat, totals.tongLuot), trangThaiDuLieu: this.state(totals.tongLuot) } }) }
   }
 
   async mucDoThamGia(actor: TaiKhoanDaXacThuc, query: MucDoThamGiaQueryDto) {

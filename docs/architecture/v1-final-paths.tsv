@@ -1,0 +1,12 @@
+before	after
+frontend/src/features/nam-hoc/nam-hoc.api.ts	frontend/src/features/nam-hoc/api/nam-hoc.api.ts
+frontend/src/features/nam-hoc/NamHocPage.tsx	frontend/src/features/nam-hoc/pages/NamHocPage.tsx
+frontend/src/features/to-chuc/to-chuc.api.ts	frontend/src/features/to-chuc/api/to-chuc.api.ts
+frontend/src/features/to-chuc/ToChucPage.tsx	frontend/src/features/to-chuc/pages/ToChucPage.tsx
+frontend/src/features/xac-thuc/DangNhapPage.tsx	frontend/src/features/xac-thuc/pages/DangNhapPage.tsx
+frontend/src/features/xac-thuc/DoiMatKhauPage.tsx	frontend/src/features/xac-thuc/pages/DoiMatKhauPage.tsx
+frontend/src/features/xac-thuc/DoiMatKhauDialog.tsx	frontend/src/features/xac-thuc/components/DoiMatKhauDialog.tsx
+frontend/src/features/bang-dieu-khien/BangDieuKhienPage.tsx	frontend/src/features/bang-dieu-khien/pages/BangDieuKhienPage.tsx
+frontend/src/features/cai-dat/CaiDatPage.tsx	frontend/src/features/cai-dat/pages/CaiDatPage.tsx
+frontend/src/features/phat-trien/ThuVienThanhPhanPage.tsx	frontend/src/features/phat-trien/pages/ThuVienThanhPhanPage.tsx
+frontend/src/features/phat-trien/MucThuVienNgayGio.tsx	frontend/src/features/phat-trien/components/MucThuVienNgayGio.tsx

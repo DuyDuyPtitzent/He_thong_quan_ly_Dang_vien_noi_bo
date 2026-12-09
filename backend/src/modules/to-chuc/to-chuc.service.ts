@@ -8,7 +8,7 @@ import { PhanQuyenService } from '../phan-quyen'
 import type { TaiKhoanDaXacThuc } from '../xac-thuc'
 import { CapNhatTrangThaiDonViDto, DoiQuanHeChaDto, DoiTenDonViDto, DanhSachDonViDto, SuaDonViDto, TaoDonViDto, trangThaiDonViHopLe } from './to-chuc.dto'
 
-const permissions = {
+const cacQuyen = {
   read: 'TO_CHUC_XEM', create: 'TO_CHUC_TAO', edit: 'TO_CHUC_SUA_THONG_TIN',
   editType: 'TO_CHUC_SUA_LOAI', changeParent: 'TO_CHUC_DOI_DON_VI_CHA',
   history: 'TO_CHUC_XEM_LICH_SU', delete: 'TO_CHUC_XOA', changeStatus: 'TO_CHUC_DOI_TRANG_THAI',
@@ -23,7 +23,7 @@ export class ToChucService {
   ) {}
 
   async danhSach(taiKhoan: TaiKhoanDaXacThuc, query: DanhSachDonViDto) {
-    const allowed = await this.phanQuyen.layDonViTrongPhamVi(taiKhoan.maTaiKhoan, permissions.read, taiKhoan.maPhien)
+    const allowed = await this.phanQuyen.layDonViTrongPhamVi(taiKhoan.maTaiKhoan, cacQuyen.read, taiKhoan.maPhien)
     if (!allowed.coQuyen) throw new ForbiddenException({ maLoi: 'KHONG_DU_QUYEN', thongBao: 'Không có quyền xem tổ chức.' })
     const where: Prisma.DonViToChucWhereInput = {
       ...(query.loaiDonVi ? { loaiDonVi: query.loaiDonVi } : {}),
@@ -51,7 +51,7 @@ export class ToChucService {
   }
 
   async cay(taiKhoan: TaiKhoanDaXacThuc, thoiDiem = new Date()) {
-    const allowed = await this.phanQuyen.layDonViTrongPhamVi(taiKhoan.maTaiKhoan, permissions.read, taiKhoan.maPhien)
+    const allowed = await this.phanQuyen.layDonViTrongPhamVi(taiKhoan.maTaiKhoan, cacQuyen.read, taiKhoan.maPhien)
     if (!allowed.coQuyen) throw new ForbiddenException({ maLoi: 'KHONG_DU_QUYEN', thongBao: 'Không có quyền xem tổ chức.' })
     const donVi = await this.prisma.donViToChuc.findMany({
       where: allowed.toanHeThong ? {} : { ma: { in: allowed.maDonVi } },
@@ -113,12 +113,12 @@ export class ToChucService {
   async tao(taiKhoan: TaiKhoanDaXacThuc, dto: TaoDonViDto, auditContext?: { lyDo?: string; maTuongQuan?: string }) {
     const status = dto.trangThai ?? 'DANG_HOAT_DONG'
     if (dto.loaiDonVi === 'DANG_UY') {
-      await this.phanQuyen.kiemTra(taiKhoan.maTaiKhoan, permissions.create, {}, taiKhoan.maPhien)
+      await this.phanQuyen.kiemTra(taiKhoan.maTaiKhoan, cacQuyen.create, {}, taiKhoan.maPhien)
       if (dto.maDonViCha || !dto.maDinhDanh?.trim()) {
         throw this.xungDot('Đảng ủy gốc phải có mã đơn vị và không có đơn vị cha.')
       }
-    } else if (dto.maDonViCha) await this.phanQuyen.kiemTra(taiKhoan.maTaiKhoan, permissions.create, { maDonVi: dto.maDonViCha }, taiKhoan.maPhien)
-    else await this.phanQuyen.kiemTra(taiKhoan.maTaiKhoan, permissions.create, {}, taiKhoan.maPhien)
+    } else if (dto.maDonViCha) await this.phanQuyen.kiemTra(taiKhoan.maTaiKhoan, cacQuyen.create, { maDonVi: dto.maDonViCha }, taiKhoan.maPhien)
+    else await this.phanQuyen.kiemTra(taiKhoan.maTaiKhoan, cacQuyen.create, {}, taiKhoan.maPhien)
     this.kiemTraThoiDiem(dto.ngayHieuLucTu)
     await this.kiemTraTrangThaiDonVi(status)
     const parent = dto.maDonViCha
@@ -163,7 +163,7 @@ export class ToChucService {
   }
 
   async sua(taiKhoan: TaiKhoanDaXacThuc, maDonVi: string, dto: SuaDonViDto) {
-    if (dto.loaiDonVi) await this.phanQuyen.kiemTra(taiKhoan.maTaiKhoan, permissions.editType, { maDonVi }, taiKhoan.maPhien)
+    if (dto.loaiDonVi) await this.phanQuyen.kiemTra(taiKhoan.maTaiKhoan, cacQuyen.editType, { maDonVi }, taiKhoan.maPhien)
     try {
       return await this.prisma.$transaction(async (tx) => {
         const before = await tx.donViToChuc.findUnique({ where: { ma: maDonVi } })
@@ -185,9 +185,9 @@ export class ToChucService {
     return this.prisma.$transaction(async (tx) => {
       const before = await tx.donViToChuc.findUnique({ where: { ma: maDonVi } })
       if (!before) throw new NotFoundException({ maLoi: 'KHONG_TIM_THAY_DON_VI', thongBao: 'Không tìm thấy đơn vị.' })
-      if (before.trangThai === dto.trangThai) return before
       const restoring = before.trangThai === 'NGUNG_HOAT_DONG' && dto.trangThai === 'DANG_HOAT_DONG'
-      await this.phanQuyen.kiemTra(taiKhoan.maTaiKhoan, restoring ? permissions.restore : permissions.changeStatus, { maDonVi }, taiKhoan.maPhien)
+      await this.phanQuyen.kiemTra(taiKhoan.maTaiKhoan, restoring ? cacQuyen.restore : cacQuyen.changeStatus, { maDonVi }, taiKhoan.maPhien)
+      if (before.trangThai === dto.trangThai) return before
       const after = await tx.donViToChuc.update({ where: { ma: maDonVi }, data: { trangThai: dto.trangThai } })
       await this.audit(tx, taiKhoan.maTaiKhoan, maDonVi, restoring ? 'TO_CHUC_KHOI_PHUC' : 'TO_CHUC_DOI_TRANG_THAI',
         { trangThai: before.trangThai }, { trangThai: after.trangThai })
@@ -197,7 +197,7 @@ export class ToChucService {
 
   async doiTen(taiKhoan: TaiKhoanDaXacThuc, maDonVi: string, dto: DoiTenDonViDto) {
     this.kiemTraThoiDiem(dto.ngayHieuLucTu)
-    await this.phanQuyen.kiemTra(taiKhoan.maTaiKhoan, permissions.edit, { maDonVi }, taiKhoan.maPhien)
+    await this.phanQuyen.kiemTra(taiKhoan.maTaiKhoan, cacQuyen.edit, { maDonVi }, taiKhoan.maPhien)
     return this.prisma.$transaction(async (tx) => {
       const current = await tx.lichSuTenDonVi.findFirst({ where: { maDonVi, ngayHieuLucDen: null } })
       if (!current) throw new NotFoundException({ maLoi: 'KHONG_TIM_THAY_TEN_HIEN_HANH', thongBao: 'Không tìm thấy tên hiện hành.' })
@@ -212,8 +212,8 @@ export class ToChucService {
 
   async doiQuanHeCha(taiKhoan: TaiKhoanDaXacThuc, maDonVi: string, dto: DoiQuanHeChaDto) {
     this.kiemTraThoiDiem(dto.ngayHieuLucTu)
-    await this.phanQuyen.kiemTra(taiKhoan.maTaiKhoan, permissions.changeParent, { maDonVi }, taiKhoan.maPhien)
-    if (dto.maDonViCha) await this.phanQuyen.kiemTra(taiKhoan.maTaiKhoan, permissions.changeParent, { maDonVi: dto.maDonViCha }, taiKhoan.maPhien)
+    await this.phanQuyen.kiemTra(taiKhoan.maTaiKhoan, cacQuyen.changeParent, { maDonVi }, taiKhoan.maPhien)
+    if (dto.maDonViCha) await this.phanQuyen.kiemTra(taiKhoan.maTaiKhoan, cacQuyen.changeParent, { maDonVi: dto.maDonViCha }, taiKhoan.maPhien)
     const target = await this.prisma.donViToChuc.findUnique({ where: { ma: maDonVi } })
     if (!target) throw new NotFoundException({ maLoi: 'KHONG_TIM_THAY_DON_VI', thongBao: 'Không tìm thấy đơn vị.' })
     const parent = dto.maDonViCha ? await this.prisma.donViToChuc.findUnique({ where: { ma: dto.maDonViCha } }) : null
@@ -234,13 +234,13 @@ export class ToChucService {
   }
 
   async xoa(taiKhoan: TaiKhoanDaXacThuc, maDonVi: string) {
-    await this.phanQuyen.kiemTra(taiKhoan.maTaiKhoan, permissions.delete, { maDonVi }, taiKhoan.maPhien)
+    await this.phanQuyen.kiemTra(taiKhoan.maTaiKhoan, cacQuyen.delete, { maDonVi }, taiKhoan.maPhien)
     try {
       return await this.prisma.$transaction(async (tx) => {
         const unit = await tx.donViToChuc.findUnique({ where: { ma: maDonVi } })
         if (!unit) throw new NotFoundException({ maLoi: 'KHONG_TIM_THAY_DON_VI', thongBao: 'Không tìm thấy đơn vị.' })
         if (unit.loaiDonVi === 'DANG_UY') throw this.xungDot('Không thể xóa nút Đảng ủy gốc bằng thao tác quản trị thông thường.')
-        const [names, parentRelations, childRelations, memberships, terms, officerAssignments, roleRoots, selectedScopes] = await Promise.all([
+        const [names, parentRelations, childRelations, cacSinhHoat, terms, cacPhanCongChucVu, cacGocVaiTro, selectedScopes] = await Promise.all([
           tx.lichSuTenDonVi.findMany({ where: { maDonVi }, select: { ma: true, nguonBanGhi: true } }),
           tx.lichSuQuanHeDonVi.findMany({ where: { maDonViCha: maDonVi }, select: { ma: true } }),
           tx.lichSuQuanHeDonVi.findMany({ where: { maDonViCon: maDonVi }, select: { ma: true, nguonBanGhi: true } }),
@@ -250,16 +250,16 @@ export class ToChucService {
           tx.phanCongVaiTro.count({ where: { maDonViGoc: maDonVi } }),
           tx.phamViDonVi.count({ where: { maDonVi } }),
         ])
-        const hasBusinessReferences = memberships + terms + officerAssignments + roleRoots + selectedScopes > 0
+        const hasBusinessReferences = cacSinhHoat + terms + cacPhanCongChucVu + cacGocVaiTro + selectedScopes > 0
         const hasNonInitialHistory = names.some((row) => row.nguonBanGhi !== 'KHOI_TAO')
           || childRelations.some((row) => row.nguonBanGhi !== 'KHOI_TAO')
         if (parentRelations.length || hasBusinessReferences || hasNonInitialHistory) {
           const reasons = [
             parentRelations.length ? 'có đơn vị con hoặc lịch sử quan hệ làm đơn vị cha' : '',
-            memberships ? 'có lịch sử sinh hoạt Đảng viên' : '',
+            cacSinhHoat ? 'có lịch sử sinh hoạt Đảng viên' : '',
             terms ? 'có nhiệm kỳ' : '',
-            officerAssignments ? 'có phân công chức vụ' : '',
-            roleRoots + selectedScopes ? 'có Assignment hoặc phạm vi đơn vị' : '',
+            cacPhanCongChucVu ? 'có phân công chức vụ' : '',
+            cacGocVaiTro + selectedScopes ? 'có Assignment hoặc phạm vi đơn vị' : '',
             hasNonInitialHistory ? 'có lịch sử tên/quan hệ cần bảo toàn' : '',
           ].filter(Boolean)
           throw this.xungDot(`Không thể xóa đơn vị vì ${reasons.join('; ')}.`)

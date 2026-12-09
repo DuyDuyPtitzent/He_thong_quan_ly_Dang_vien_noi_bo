@@ -1,0 +1,145 @@
+{
+  "date": "2026-12-09",
+  "baseline": "f2ecc65759baf89335013d7280f80abe9b60ba6a",
+  "head": "7d5d9f517c17ea8a91417d712aafc7d92e4adf2b",
+  "frontendPaths": {
+    "count": 31,
+    "equal": true,
+    "paths": [
+      "*",
+      "/",
+      "/dang-nhap",
+      "/diem-danh",
+      "/diem-danh/cong-khai",
+      "/doi-mat-khau",
+      "cap-nhat-ho-so",
+      "dev/component-library",
+      "ho-so-cua-toi",
+      "ho-so-cua-toi/cap-nhat",
+      "ho-so-dang-vien",
+      "ho-so-dang-vien/:profileId",
+      "hoc-tap-nghi-quyet/buoi",
+      "hoc-tap-nghi-quyet/buoi/:id",
+      "hoc-tap-nghi-quyet/dot",
+      "hoc-tap-nghi-quyet/dot/:id",
+      "hoc-tap-nghi-quyet/thong-ke",
+      "nam-hoc",
+      "nhat-ky-he-thong",
+      "phan-quyen-tai-khoan",
+      "quan-tri-phan-quyen/ma-tran",
+      "quan-tri-phan-quyen/phan-cong",
+      "quan-tri-phan-quyen/quyen",
+      "quan-tri-phan-quyen/vai-tro",
+      "quan-tri-phan-quyen/vai-tro/:maVaiTro",
+      "settings",
+      "settings/appearance",
+      "settings/profile",
+      "settings/security/change-password",
+      "tai-khoan",
+      "to-chuc"
+    ]
+  },
+  "backendRoutes": {
+    "count": 164,
+    "equal": true
+  },
+  "permissionCodes": {
+    "count": 115,
+    "equal": true
+  },
+  "prismaDiff": [],
+  "naming": {
+    "originalReviewed": 803,
+    "renamed": 797,
+    "retained": 6,
+    "additionalAdapterAndAliasDecisions": 54,
+    "routerSymbols": 6,
+    "currentDeclarations": 11150
+  },
+  "runtimeSnapshot": {
+    "file": "v1-runtime-snapshot.tsv",
+    "files": 427,
+    "sha256": "833d85261e6fb1d9c80c97bb6e3e68f4b34f0599aed0f52e23fa0a8c4be6cd96",
+    "scope": "Application source, tests, scripts; excludes generated client and the documentary snapshot builder itself. DTO check script added after gate start was run separately; no gate-start file changed."
+  },
+  "qualityGate": {
+    "command": "pwsh -NoProfile -File scripts/quality-check.ps1",
+    "session": 22689,
+    "exitCode": 0,
+    "checksPassed": 9,
+    "checksTotal": 9,
+    "frontend": {
+      "files": 30,
+      "passed": 158
+    },
+    "backend": {
+      "files": 50,
+      "passed": 379,
+      "skipped": 0,
+      "limits": "Whole suite mixes unit/controller doubles and real PostgreSQL/HTTP integration."
+    },
+    "playwright": {
+      "passed": 3,
+      "authentication": "Real login/Assignment against isolated PostgreSQL"
+    },
+    "disposableDatabase": "kiem_thu_c3426771ff724282a0d8bbb9bea222c4",
+    "migrationsApplied": 30,
+    "lint": {
+      "errors": 0,
+      "warnings": 19
+    },
+    "frontendMainChunkKB": 652.64,
+    "log": "v1-quality-gate-closure.log",
+    "logSha256": "3b0b8b7c6c2268f8f6544cfd14f993c924892f19f4d2cb8b3533872cf3a91917",
+    "exitEvidence": "v1-quality-gate-closure.exit.txt",
+    "runtimeChangedSinceGateStart": []
+  },
+  "dtoContractCheck": {
+    "baseline": "f2ecc65",
+    "baselineDtoFiles": 17,
+    "currentDtoFiles": 17,
+    "classes": 83,
+    "fieldNamesOptionalityValidationDecoratorsDefaultsEqual": true,
+    "verifiedInternalAliases": [
+      [
+        "editableProfileFields",
+        "cacTruongHoSoDuocSua"
+      ],
+      [
+        "sanitizeRejectionHtml",
+        "lamSachHtmlLyDoTuChoi"
+      ]
+    ],
+    "allowlistInitializerEqual": true,
+    "sanitizerModuleEqualAfterIdentifierNormalization": true,
+    "limits": "Static DTO property/decorator/default comparison, normalizing only the two explicit internal aliases after checking their definitions. Does not compare all response schemas or HTTP exception snapshots."
+  },
+  "historicalStructuralProof": {
+    "componentBodies": 11,
+    "authorizationAdapterBodies": 13,
+    "checkpointOnly": true,
+    "note": "Pre-closure extraction proof; hashes are not current bodies after semantic symbol renames."
+  },
+  "acceptance": {
+    "closedOverallRefactor": true,
+    "fullyPassed": 11,
+    "ownerAcceptedLimits": 5,
+    "conditionsFulfilled": 2,
+    "deferredCriterion": 11,
+    "ac01": "CLOSED_APPROVED_FIX",
+    "ac02": "DEFERRED_POLICY_NOT_ACCEPTED",
+    "ac03": "DEFERRED_POLICY_NOT_ACCEPTED",
+    "unconditionalAuthorizationAcceptance": false
+  },
+  "worktree": {
+    "startedDirty": true,
+    "startManifest": "v1-closure-start-manifest.json",
+    "initialExistingFiles": 743,
+    "initialFilesMissing": [],
+    "commitOrPushPerformed": false,
+    "concurrentUiChangesPreserved": true,
+    "diffCheck": "git -c core.safecrlf=false diff --check: exit0",
+    "reviewStatusFile": "v1-closure-working-tree-status.txt"
+  },
+  "documentCheck": "v1-closure-document-check.json"
+}

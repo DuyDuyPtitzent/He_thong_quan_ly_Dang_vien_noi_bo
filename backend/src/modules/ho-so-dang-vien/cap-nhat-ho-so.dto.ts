@@ -1,8 +1,8 @@
 import { Transform, Type } from 'class-transformer'
 import { ArrayMaxSize, ArrayMinSize, IsArray, IsDateString, IsIn, IsInt, IsNotEmpty, IsObject, IsOptional, IsString, IsUUID, Max, MaxLength, Min } from 'class-validator'
-import { sanitizeRejectionHtml } from './lam-sach-van-ban-giau-dinh-dang'
+import { lamSachHtmlLyDoTuChoi } from './lam-sach-van-ban-giau-dinh-dang'
 
-export const editableProfileFields = [
+export const cacTruongHoSoDuocSua = [
   'hoVaTen', 'khoaDangVien', 'thongTinCaNhan.ngaySinh', 'thongTinCaNhan.gioiTinh', 'thongTinCaNhan.soCccd',
   'thongTinCaNhan.ngayCapCccd', 'thongTinCaNhan.noiCapCccd', 'thongTinCaNhan.quocTich',
   'thongTinCaNhan.danToc', 'thongTinCaNhan.tonGiao', 'thongTinCaNhan.soDienThoai',
@@ -17,7 +17,7 @@ export class TaoDotCapNhatDto {
   @IsOptional() @IsUUID('4') maDonVi?: string
   @IsDateString() ngayBatDau!: string
   @IsDateString() ngayKetThuc!: string
-  @IsArray() @ArrayMinSize(1) @ArrayMaxSize(editableProfileFields.length) @IsIn(editableProfileFields, { each: true }) cacTruongDuocPhep!: string[]
+  @IsArray() @ArrayMinSize(1) @ArrayMaxSize(cacTruongHoSoDuocSua.length) @IsIn(cacTruongHoSoDuocSua, { each: true }) cacTruongDuocPhep!: string[]
 }
 
 export class SuaDotCapNhatDto {
@@ -26,7 +26,7 @@ export class SuaDotCapNhatDto {
   @IsOptional() @IsUUID('4') maDonVi?: string | null
   @IsOptional() @IsDateString() ngayBatDau?: string
   @IsOptional() @IsDateString() ngayKetThuc?: string
-  @IsOptional() @IsArray() @ArrayMinSize(1) @ArrayMaxSize(editableProfileFields.length) @IsIn(editableProfileFields, { each: true }) cacTruongDuocPhep?: string[]
+  @IsOptional() @IsArray() @ArrayMinSize(1) @ArrayMaxSize(cacTruongHoSoDuocSua.length) @IsIn(cacTruongHoSoDuocSua, { each: true }) cacTruongDuocPhep?: string[]
 }
 
 export class DanhSachDotCapNhatDto { @IsOptional() @IsUUID('4') maDonVi?: string }
@@ -52,5 +52,5 @@ export class GuiYeuCauCapNhatDto {
 }
 
 export class TuChoiYeuCauDto {
-  @Transform(({ value }) => typeof value === 'string' ? sanitizeRejectionHtml(value) : value) @IsString() @IsNotEmpty() @MaxLength(1000) lyDo!: string
+  @Transform(({ value }) => typeof value === 'string' ? lamSachHtmlLyDoTuChoi(value) : value) @IsString() @IsNotEmpty() @MaxLength(1000) lyDo!: string
 }

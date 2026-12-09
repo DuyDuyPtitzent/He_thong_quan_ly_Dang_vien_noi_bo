@@ -3,10 +3,10 @@ import userEvent from '@testing-library/user-event'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { NhapTaiKhoanDialog } from '../src/features/tai-khoan/nhap-du-lieu/components/NhapTaiKhoanDialog'
 import { BangDongNhapTaiKhoan } from '../src/features/tai-khoan/nhap-du-lieu/components/BangDongNhapTaiKhoan'
-import type { DongNhapTaiKhoan } from '../src/features/tai-khoan/api/tai-khoan.api'
+import type { DongNhapTaiKhoan } from '../src/features/tai-khoan/nhap-du-lieu/types/nhap-tai-khoan.types'
 
 const api = vi.hoisted(() => ({ importTemplate: vi.fn(), validateImport: vi.fn(), confirmImport: vi.fn(), importErrorReport: vi.fn() }))
-vi.mock('../src/features/tai-khoan/api/tai-khoan.api', () => ({ taiKhoanApi: api }))
+vi.mock('../src/features/tai-khoan/nhap-du-lieu/api/nhap-tai-khoan.api', () => ({ nhapTaiKhoanApi: api }))
 vi.mock('../src/core/api/client', () => ({ normalizeApiError: (cause: unknown) => ({ message: cause instanceof Error ? cause.message : 'Lỗi', correlationId: null }) }))
 vi.mock('sonner', () => ({ toast: { success: vi.fn(), error: vi.fn(), warning: vi.fn() } }))
 
@@ -21,7 +21,7 @@ describe('NhapTaiKhoanDialog', () => {
       { dong: 2, tenDangNhap: 'account01', email: null, trangThai: 'DANG_HOAT_DONG', lienKetHoSo: true, hopLe: true, daTonTai: true, trangThaiTonTai: 'DA_TON_TAI', trangThaiKiemTra: 'HOP_LE', loi: [] },
       { dong: 3, tenDangNhap: 'account02', email: null, trangThai: 'DANG_HOAT_DONG', lienKetHoSo: false, hopLe: true, daTonTai: true, trangThaiTonTai: 'DA_TON_TAI', trangThaiKiemTra: 'HOP_LE', loi: [] },
     ] })
-    render(<NhapTaiKhoanDialog open onOpenChange={onOpenChange} canLinkProfiles onImported={onImported} onFilter={onFilter} />)
+    render(<NhapTaiKhoanDialog open onOpenChange={onOpenChange} coTheLienKetHoSo onImported={onImported} onFilter={onFilter} />)
     const dialog = screen.getByRole('dialog')
     const file = new File(['xlsx'], 'accounts.xlsx', { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' })
     await user.upload(within(dialog).getByLabelText(/Chọn tệp Excel để tải lên/), file)
@@ -53,7 +53,7 @@ describe('NhapTaiKhoanDialog', () => {
         { dong: 4, tenDangNhap: 'valid-three', email: null, trangThai: 'DANG_HOAT_DONG', lienKetHoSo: false, hopLe: true, daTonTai: false, trangThaiTonTai: 'CHUA_TON_TAI', trangThaiKiemTra: 'HOP_LE', loi: [] },
       ],
     })
-    render(<NhapTaiKhoanDialog open onOpenChange={vi.fn()} canLinkProfiles onImported={vi.fn()} onFilter={vi.fn()} />)
+    render(<NhapTaiKhoanDialog open onOpenChange={vi.fn()} coTheLienKetHoSo onImported={vi.fn()} onFilter={vi.fn()} />)
     const dialog = screen.getByRole('dialog')
     const file = new File(['xlsx'], 'accounts.xlsx', { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' })
     await user.upload(within(dialog).getByLabelText('Tệp Excel cần nhập'), file)

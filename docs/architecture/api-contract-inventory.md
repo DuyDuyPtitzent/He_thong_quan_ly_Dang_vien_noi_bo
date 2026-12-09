@@ -1,5 +1,7 @@
 # Inventory contract HTTP Backend (sinh từ controller)
 
+Đối chiếu thực thi **164/164** tại [sổ review theo method/path](v1-api-review-index.md). Các ô chưa đối chiếu là placeholder generator cấu trúc, không phải trạng thái source review hiện tại. Đọc cùng typed traces, DTO decorators và review guard/service/query/Scope/effect/transaction; không suy thành HTTP coverage toàn bộ. AC-01 xem v1-access-control-findings.md.
+
 > Tạo bằng `npm run api:inventory`. Đây là structural inventory, không phải phê duyệt hoàn tất contract. Route, method, path parameters, decorators, guard metadata, DTO parameter type và HTTP default/`@HttpCode` được lấy từ controller. Request/response schema, Permission được kiểm tra bên trong service, Scope, status theo exception, serializer và OpenAPI cần review từng luồng. Ô chưa xác minh được ghi rõ; không suy diễn từ decorator.
 
 - Route root hiện hành trong `src/main.ts`: `/api/v1`.

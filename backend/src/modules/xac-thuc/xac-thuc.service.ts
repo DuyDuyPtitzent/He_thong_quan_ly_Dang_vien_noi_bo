@@ -121,7 +121,7 @@ export class XacThucService {
     if (!taiKhoan || taiKhoan.trangThai !== trangThaiTaiKhoanHoatDong) return null
 
     const now = new Date()
-    const assignments = await this.prisma.phanCongVaiTro.findMany({
+    const cacPhanCong = await this.prisma.phanCongVaiTro.findMany({
       where: {
         maTaiKhoan: taiKhoan.ma,
         ngayHieuLucTu: { lte: now },
@@ -137,21 +137,21 @@ export class XacThucService {
         phamViDonViChiDinh: { select: { donVi: { select: { maDinhDanh: true, tenDonVi: { where: { ngayHieuLucTu: { lte: now }, OR: [{ ngayHieuLucDen: null }, { ngayHieuLucDen: { gt: now } }] }, take: 1, select: { ten: true } } } } } },
       },
     })
-    let activeAssignmentId = phien.maPhanCongVaiTroDangHoatDong
-    if (activeAssignmentId && !assignments.some(({ ma }) => ma === activeAssignmentId)) {
+    let maPhanCongDangHoatDong = phien.maPhanCongVaiTroDangHoatDong
+    if (maPhanCongDangHoatDong && !cacPhanCong.some(({ ma }) => ma === maPhanCongDangHoatDong)) {
       await this.prisma.phienDangNhap.update({ where: { ma: phien.ma }, data: { maPhanCongVaiTroDangHoatDong: null } })
-      activeAssignmentId = null
+      maPhanCongDangHoatDong = null
     }
-    if (!activeAssignmentId && assignments.length === 1 && assignments[0]) {
-      activeAssignmentId = assignments[0].ma
-      await this.prisma.phienDangNhap.update({ where: { ma: phien.ma }, data: { maPhanCongVaiTroDangHoatDong: activeAssignmentId } })
+    if (!maPhanCongDangHoatDong && cacPhanCong.length === 1 && cacPhanCong[0]) {
+      maPhanCongDangHoatDong = cacPhanCong[0].ma
+      await this.prisma.phienDangNhap.update({ where: { ma: phien.ma }, data: { maPhanCongVaiTroDangHoatDong: maPhanCongDangHoatDong } })
     }
 
     return {
       maPhien: phien.ma,
       hetHanLuc: phien.hetHanLuc,
-      maPhanCongVaiTroDangHoatDong: activeAssignmentId,
-      phanCongHopLe: assignments.map(({ ma, loaiPhamVi, vaiTro, maDonViGoc, donViGoc, phamViDonViChiDinh }) => ({
+      maPhanCongVaiTroDangHoatDong: maPhanCongDangHoatDong,
+      phanCongHopLe: cacPhanCong.map(({ ma, loaiPhamVi, vaiTro, maDonViGoc, donViGoc, phamViDonViChiDinh }) => ({
         maPhanCong: ma,
         maVaiTro: vaiTro.maDinhDanh,
         tenVaiTro: vaiTro.ten,
@@ -160,7 +160,7 @@ export class XacThucService {
         tenDonViGoc: donViGoc?.tenDonVi[0]?.ten ?? donViGoc?.maDinhDanh ?? null,
         donViChiDinh: phamViDonViChiDinh.map(({ donVi }) => donVi.tenDonVi[0]?.ten ?? donVi.maDinhDanh),
       })),
-      quyenDangHoatDong: assignments.find(({ ma }) => ma === activeAssignmentId)?.vaiTro.quyen.map(({ quyen }) => quyen.maDinhDanh) ?? [],
+      quyenDangHoatDong: cacPhanCong.find(({ ma }) => ma === maPhanCongDangHoatDong)?.vaiTro.quyen.map(({ quyen }) => quyen.maDinhDanh) ?? [],
       taiKhoan: {
         maTaiKhoan: taiKhoan.ma,
         tenDangNhap: taiKhoan.tenDangNhap,
@@ -172,7 +172,7 @@ export class XacThucService {
 
   async chonPhanCongDangHoatDong(maTaiKhoan: string, maPhien: string, maPhanCong: string) {
     const now = new Date()
-    const assignment = await this.prisma.phanCongVaiTro.findFirst({
+    const phanCong = await this.prisma.phanCongVaiTro.findFirst({
       where: {
         ma: maPhanCong, maTaiKhoan,
         ngayHieuLucTu: { lte: now },
@@ -182,13 +182,13 @@ export class XacThucService {
       },
       select: { ma: true },
     })
-    if (!assignment) throw new ForbiddenException({ maLoi: 'PHAN_CONG_KHONG_HOP_LE', thongBao: 'Phân công không còn hiệu lực hoặc không thuộc tài khoản này.' })
+    if (!phanCong) throw new ForbiddenException({ maLoi: 'PHAN_CONG_KHONG_HOP_LE', thongBao: 'Phân công không còn hiệu lực hoặc không thuộc tài khoản này.' })
     const updated = await this.prisma.phienDangNhap.updateMany({
       where: { ma: maPhien, maTaiKhoan, thuHoiLuc: null, hetHanLuc: { gt: now } },
-      data: { maPhanCongVaiTroDangHoatDong: assignment.ma },
+      data: { maPhanCongVaiTroDangHoatDong: phanCong.ma },
     })
     if (!updated.count) throw new UnauthorizedException({ maLoi: 'PHIEN_KHONG_HOP_LE', thongBao: 'Phiên đăng nhập không còn hiệu lực.' })
-    return { maPhanCongVaiTroDangHoatDong: assignment.ma }
+    return { maPhanCongVaiTroDangHoatDong: phanCong.ma }
   }
 
   async dangXuat(tokenPhien: string | undefined, thongTin: ThongTinYeuCau) {
@@ -265,12 +265,12 @@ export class XacThucService {
   }
 
   async thongTinTaiKhoanCuaToi(maTaiKhoan: string) {
-    const account = await this.prisma.taiKhoanNguoiDung.findUnique({
+    const taiKhoan = await this.prisma.taiKhoanNguoiDung.findUnique({
       where: { ma: maTaiKhoan },
       select: { ma: true, tenDangNhap: true, email: true, trangThai: true, doiMatKhauLanDau: true },
     })
-    if (!account) throw new NotFoundException({ maLoi: 'KHONG_TIM_THAY_TAI_KHOAN', thongBao: 'Không tìm thấy tài khoản.' })
-    return account
+    if (!taiKhoan) throw new NotFoundException({ maLoi: 'KHONG_TIM_THAY_TAI_KHOAN', thongBao: 'Không tìm thấy tài khoản.' })
+    return taiKhoan
   }
 
   async capNhatThongTinTaiKhoanCuaToi(maTaiKhoan: string, dto: CapNhatThongTinTaiKhoanCuaToiDto, thongTin: ThongTinYeuCau) {

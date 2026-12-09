@@ -1,15 +1,15 @@
 import { ConflictException } from '@nestjs/common'
 import type { Prisma } from '../../infrastructure/database/generated/prisma/client'
-import { permissionCatalog, type MaPermission } from './danh-muc-quyen'
+import { danhMucQuyen, type MaQuyen } from './danh-muc-quyen'
 
-export const systemAdministratorRoleCode = 'QUAN_TRI_VIEN_TOAN_HE_THONG'
-export const systemAdministratorRoleDescription = 'Được cấp toàn bộ Permission trong danh mục hệ thống; thao tác vẫn ghi nhật ký và tuân thủ ràng buộc an toàn.'
+export const maVaiTroQuanTriHeThong = 'QUAN_TRI_VIEN_TOAN_HE_THONG'
+export const moTaVaiTroQuanTriHeThong = 'Được cấp toàn bộ Permission trong danh mục hệ thống; thao tác vẫn ghi nhật ký và tuân thủ ràng buộc an toàn.'
 
 /** Permission codes assigned by controlled bootstrap/synchronization. */
 /** Delete-log access is never auto-granted; an authorized matrix edit is required. */
-export const systemAdministratorManuallyManagedPermissionCodes: readonly MaPermission[] = ['NHAT_KY_XOA']
-export const systemAdministratorPermissionCodes: readonly MaPermission[] = permissionCatalog.filter(
-  (code) => !systemAdministratorManuallyManagedPermissionCodes.includes(code),
+export const cacMaQuyenQuanTriHeThongQuanLyThuCong: readonly MaQuyen[] = ['NHAT_KY_XOA']
+export const cacMaQuyenQuanTriHeThong: readonly MaQuyen[] = danhMucQuyen.filter(
+  (code) => !cacMaQuyenQuanTriHeThongQuanLyThuCong.includes(code),
 )
 
 export async function demQuanTriVienToanHeThongHopLe(
@@ -17,7 +17,7 @@ export async function demQuanTriVienToanHeThongHopLe(
   now = new Date(),
   excluding?: { maTaiKhoan?: string; maPhanCong?: string },
 ) {
-  const assignments = await tx.phanCongVaiTro.findMany({
+  const cacPhanCong = await tx.phanCongVaiTro.findMany({
     where: {
       ...(excluding?.maTaiKhoan ? { maTaiKhoan: { not: excluding.maTaiKhoan } } : {}),
       ...(excluding?.maPhanCong ? { ma: { not: excluding.maPhanCong } } : {}),
@@ -26,11 +26,11 @@ export async function demQuanTriVienToanHeThongHopLe(
       OR: [{ ngayHieuLucDen: null }, { ngayHieuLucDen: { gt: now } }],
       thuHoiLuc: null,
       taiKhoan: { trangThai: 'DANG_HOAT_DONG' },
-      vaiTro: { maDinhDanh: systemAdministratorRoleCode, laVaiTroHeThong: true, trangThai: 'DANG_HOAT_DONG' },
+      vaiTro: { maDinhDanh: maVaiTroQuanTriHeThong, laVaiTroHeThong: true, trangThai: 'DANG_HOAT_DONG' },
     },
     select: { maTaiKhoan: true },
   })
-  return new Set(assignments.map(({ maTaiKhoan }) => maTaiKhoan)).size
+  return new Set(cacPhanCong.map(({ maTaiKhoan }) => maTaiKhoan)).size
 }
 
 export async function khoaKiemTraQuanTriVienCuoi(tx: Prisma.TransactionClient) {

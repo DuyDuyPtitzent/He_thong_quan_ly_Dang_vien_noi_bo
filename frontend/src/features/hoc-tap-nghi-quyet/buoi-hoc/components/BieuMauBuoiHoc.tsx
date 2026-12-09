@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { BookOpen, CalendarDays, Check, ChevronsUpDown, Settings2, UsersRound, X } from 'lucide-react'
 import { useQuery } from '@tanstack/react-query'
 import { useAuth } from '@/core/auth/auth-context.ts'
@@ -17,7 +17,7 @@ import { OrganizationUnitMultiPicker, type OrganizationUnitChoice } from '@/shar
 import { buoiHocApi, type LuaChonTaiKhoan, type ChiTietBuoiHoc } from '../api/buoi-hoc.api.ts'
 import type { DanhMucNghiepVu } from '../../dot-hoc/api/dot-hoc.api.ts'
 import type { DotHoc } from '../../dot-hoc/types/dot-hoc.ts'
-import { isValidPlannedAttendanceWindow, isValidSessionSchedule, responsibleAssignmentTask, toIsoDateTime, toLocalDateTime } from '../services/bieu-mau-buoi-hoc.ts'
+import { gioiHanPhut, kiemTraBuoiTrongDot, kiemTraCuaSoDiemDanhDuKien, nhiemVuPhuTrachDiemDanh, toIsoDateTime, toLocalDateTime } from '../services/bieu-mau-buoi-hoc.ts'
 
 type Values = {
   ten: string
@@ -29,7 +29,7 @@ type Values = {
   moTheoKeHoachLuc: string
   dongTheoKeHoachLuc: string
   phamViDonVi: string[]
-  responsibleAccountIds: string[]
+  cacMaTaiKhoanPhuTrach: string[]
   choPhepTrucTuyen: boolean
   choPhepQr: boolean
   choPhepBieuMau: boolean
@@ -38,34 +38,36 @@ type Values = {
   yeuCauPheDuyet: boolean
 }
 
-export type BieuMauBuoiHocSubmission = Record<string, unknown> & { responsibleAccountIds: string[] }
+export type BieuMauBuoiHocSubmission = Record<string, unknown> & { cacMaTaiKhoanPhuTrach: string[] }
 
-const initial = (session?: ChiTietBuoiHoc, campaign?: DotHoc): Values => ({
-  ten: session?.ten ?? '',
-  hinhThuc: session?.hinhThuc ?? '',
-  noiDung: session?.noiDung ?? '',
-  diaDiem: session?.diaDiem ?? '',
-  batDauLuc: toLocalDateTime(session?.batDauLuc),
-  ketThucLuc: toLocalDateTime(session?.ketThucLuc),
-  moTheoKeHoachLuc: toLocalDateTime(String(session?.cauHinhDiemDanh?.moTheoKeHoachLuc ?? session?.batDauLuc ?? '')),
-  dongTheoKeHoachLuc: toLocalDateTime(String(session?.cauHinhDiemDanh?.dongTheoKeHoachLuc ?? session?.ketThucLuc ?? '')),
-  phamViDonVi: session?.phamVi.map(item => item.maDonVi) ?? campaign?.phamVi.map(item => item.maDonVi) ?? [],
-  responsibleAccountIds: session?.maNguoiPhuTrach ? [session.maNguoiPhuTrach] : [],
-  choPhepTrucTuyen: Boolean(session?.cauHinhDiemDanh?.choPhepTrucTuyen ?? true),
-  choPhepQr: Boolean(session?.cauHinhDiemDanh?.choPhepQr ?? true),
-  choPhepBieuMau: Boolean(session?.cauHinhDiemDanh?.choPhepBieuMau ?? true),
-  choPhepKhongDangNhap: Boolean(session?.cauHinhDiemDanh?.choPhepKhongDangNhap ?? true),
-  chuKyQrGiay: Number(session?.cauHinhDiemDanh?.chuKyQrGiay ?? 15),
-  yeuCauPheDuyet: Boolean(session?.yeuCauPheDuyet ?? false),
+const initial = (buoiHoc?: ChiTietBuoiHoc, dotHoc?: DotHoc): Values => ({
+  ten: buoiHoc?.ten ?? '',
+  hinhThuc: buoiHoc?.hinhThuc ?? '',
+  noiDung: buoiHoc?.noiDung ?? '',
+  diaDiem: buoiHoc?.diaDiem ?? '',
+  batDauLuc: toLocalDateTime(buoiHoc?.batDauLuc),
+  ketThucLuc: toLocalDateTime(buoiHoc?.ketThucLuc),
+  moTheoKeHoachLuc: toLocalDateTime(String(buoiHoc?.cauHinhDiemDanh?.moTheoKeHoachLuc ?? buoiHoc?.batDauLuc ?? '')),
+  dongTheoKeHoachLuc: toLocalDateTime(String(buoiHoc?.cauHinhDiemDanh?.dongTheoKeHoachLuc ?? buoiHoc?.ketThucLuc ?? '')),
+  phamViDonVi: buoiHoc?.phamVi.map(item => item.maDonVi) ?? dotHoc?.phamVi.map(item => item.maDonVi) ?? [],
+  cacMaTaiKhoanPhuTrach: buoiHoc?.maNguoiPhuTrach ? [buoiHoc.maNguoiPhuTrach] : [],
+  choPhepTrucTuyen: Boolean(buoiHoc?.cauHinhDiemDanh?.choPhepTrucTuyen ?? true),
+  choPhepQr: Boolean(buoiHoc?.cauHinhDiemDanh?.choPhepQr ?? true),
+  choPhepBieuMau: Boolean(buoiHoc?.cauHinhDiemDanh?.choPhepBieuMau ?? true),
+  choPhepKhongDangNhap: Boolean(buoiHoc?.cauHinhDiemDanh?.choPhepKhongDangNhap ?? true),
+  chuKyQrGiay: Number(buoiHoc?.cauHinhDiemDanh?.chuKyQrGiay ?? 15),
+  yeuCauPheDuyet: Boolean(buoiHoc?.yeuCauPheDuyet ?? false),
 })
 
 type BieuMauBuoiHocProps = {
   open: boolean
   onOpenChange: (value: boolean) => void
-  session?: ChiTietBuoiHoc
-  campaign?: DotHoc
-  campaigns?: DotHoc[]
-  campaignId?: string
+  buoiHoc?: ChiTietBuoiHoc
+  dotHoc?: DotHoc
+  onLoadMoreDotHoc?: () => void
+  loadingDotHoc?: boolean
+  cacDotHoc?: DotHoc[]
+  maDotHoc?: string
   onDotHocIdChange?: (id: string) => void
   units?: OrganizationUnitChoice[]
   catalog: DanhMucNghiepVu['giaTri']
@@ -77,122 +79,166 @@ type BieuMauBuoiHocProps = {
 }
 
 export function BieuMauBuoiHoc({
-  open, onOpenChange, session, campaign, campaigns, campaignId, onDotHocIdChange, units = [], catalog,
+  open, onOpenChange, buoiHoc, dotHoc, cacDotHoc, onLoadMoreDotHoc, loadingDotHoc, maDotHoc, onDotHocIdChange, units = [], catalog,
   catalogLoading = false, catalogError = false, onRetryCatalog, saving, onSubmit,
 }: BieuMauBuoiHocProps) {
-  const campaignOptions = campaigns ?? (campaign ? [campaign] : [])
-  const selectedDotHocId = campaignId ?? campaign?.ma ?? session?.maDot ?? ''
-  const selectedDotHoc = campaignOptions.find(item => item.ma === selectedDotHocId) ?? campaign
-  const [form, setForm] = useState<Values>(() => initial(session, selectedDotHoc))
-  const [accountSearch, setAccountSearch] = useState('')
+  const cacLuaChonDotHoc = cacDotHoc ?? (dotHoc ? [dotHoc] : [])
+  const selectedDotHocId = maDotHoc ?? dotHoc?.ma ?? buoiHoc?.maDot ?? ''
+  const selectedDotHoc = cacLuaChonDotHoc.find(item => item.ma === selectedDotHocId) ?? dotHoc
+  const [form, setForm] = useState<Values>(() => initial(buoiHoc, selectedDotHoc))
+  const daDoiLichBuoi = useRef(false)
+  const daDoiLichDiemDanh = useRef(false)
+  const [thongBaoThoiGian, datThongBaoThoiGian] = useState('')
+  const dotTruoc = useRef(selectedDotHocId)
+  const phienKhoiTao = useRef<{open:boolean;ma?:string}>({open:false})
+  const [tuKhoaTaiKhoan, datTuKhoaTaiKhoan] = useState('')
   const [responsiblePickerOpen, setResponsiblePickerOpen] = useState(false)
   const [responsibleTouched, setResponsibleTouched] = useState(false)
-  const [accountLabels, setAccountLabels] = useState<Record<string, string>>({})
+  const [nhanTaiKhoan, datNhanTaiKhoan] = useState<Record<string, string>>({})
   const { taiKhoan } = useAuth()
-  const permissions = taiKhoan?.quyenDangHoatDong ?? []
-  const canSearchAccounts = permissions.includes('TAI_KHOAN_XEM')
-  const canManageAssignments = permissions.includes('HOC_TAP_NGHI_QUYET_PHAN_CONG_QUAN_LY')
-  const assignmentQuery = useQuery({
-    queryKey: ['resolution-learning', 'session-assignments', taiKhoan?.maPhanCongVaiTroDangHoatDong, session?.ma],
-    queryFn: () => buoiHocApi.assignments(session!.ma),
-    enabled: open && Boolean(session?.ma) && canManageAssignments,
+  const cacQuyen = taiKhoan?.quyenDangHoatDong ?? []
+  const coTheTimTaiKhoan = cacQuyen.includes('TAI_KHOAN_XEM')
+  const coTheQuanLyPhanCong = cacQuyen.includes('HOC_TAP_NGHI_QUYET_PHAN_CONG_QUAN_LY')
+  const truyVanPhanCong = useQuery({
+    queryKey: ['resolution-learning', 'session-assignments', taiKhoan?.maPhanCongVaiTroDangHoatDong, buoiHoc?.ma],
+    queryFn: () => buoiHocApi.cacPhanCong(buoiHoc!.ma),
+    enabled: open && Boolean(buoiHoc?.ma) && coTheQuanLyPhanCong,
   })
-  const accountOptions = useQuery({
-    queryKey: ['resolution-learning', 'bieu-mau-buoi-hoc-account-picker', taiKhoan?.maPhanCongVaiTroDangHoatDong, accountSearch],
-    queryFn: () => buoiHocApi.searchAccounts(accountSearch.trim()),
-    enabled: open && canSearchAccounts && accountSearch.trim().length >= 2,
+  const cacLuaChonTaiKhoan = useQuery({
+    queryKey: ['resolution-learning', 'bieu-mau-buoi-hoc-account-picker', taiKhoan?.maPhanCongVaiTroDangHoatDong, tuKhoaTaiKhoan],
+    queryFn: () => buoiHocApi.timTaiKhoan(tuKhoaTaiKhoan.trim()),
+    enabled: open && coTheTimTaiKhoan && tuKhoaTaiKhoan.trim().length >= 2,
   })
-  const activeCatalog = useMemo(() => catalog.filter(item => item.trangThai === 'DANG_SU_DUNG'), [catalog])
+  const activeCatalog = useMemo(() => catalog.filter(item => item.trangThai === 'DANG_HOAT_DONG'), [catalog])
 
   useEffect(() => {
-    if (!open) return
-    setForm(initial(session, selectedDotHoc))
-    setAccountSearch('')
+    const previous=phienKhoiTao.current
+    phienKhoiTao.current={open,ma:buoiHoc?.ma}
+    if (!open || (previous.open && previous.ma===buoiHoc?.ma)) return
+    setForm(initial(buoiHoc, selectedDotHoc))
+    daDoiLichBuoi.current=false
+    daDoiLichDiemDanh.current=false
+    dotTruoc.current=selectedDotHocId
+    datThongBaoThoiGian('')
+    datTuKhoaTaiKhoan('')
     setResponsibleTouched(false)
-    setAccountLabels(session?.maNguoiPhuTrach ? { [session.maNguoiPhuTrach]: session.nguoiPhuTrach?.tenDangNhap ?? 'Người phụ trách hiện tại' } : {})
-  }, [session, selectedDotHoc, open])
+    datNhanTaiKhoan(buoiHoc?.maNguoiPhuTrach ? { [buoiHoc.maNguoiPhuTrach]: buoiHoc.nguoiPhuTrach?.tenDangNhap ?? 'Người phụ trách hiện tại' } : {})
+  }, [buoiHoc, selectedDotHoc, selectedDotHocId, open])
 
   useEffect(() => {
-    if (!open || !session?.ma || responsibleTouched || !assignmentQuery.data) return
-    const active = assignmentQuery.data.filter(row => row.nhiemVu === responsibleAssignmentTask && row.dangHieuLuc)
-    const ids = [...new Set([...(session.maNguoiPhuTrach ? [session.maNguoiPhuTrach] : []), ...active.map(row => row.maTaiKhoan)])]
-    setForm(current => ({ ...current, responsibleAccountIds: ids }))
-    setAccountLabels(current => ({
+    if (!open || !buoiHoc?.ma || responsibleTouched || !truyVanPhanCong.data) return
+    const active = truyVanPhanCong.data.filter(row => row.nhiemVu === nhiemVuPhuTrachDiemDanh && row.dangHieuLuc)
+    const ids = [...new Set([...(buoiHoc.maNguoiPhuTrach ? [buoiHoc.maNguoiPhuTrach] : []), ...active.map(row => row.maTaiKhoan)])]
+    setForm(current => ({ ...current, cacMaTaiKhoanPhuTrach: ids }))
+    datNhanTaiKhoan(current => ({
       ...current,
       ...Object.fromEntries(active.map(row => [row.maTaiKhoan, row.hoVaTen ?? row.tenDangNhap ?? 'Cán bộ phụ trách'])),
     }))
-  }, [open, session?.ma, session?.maNguoiPhuTrach, responsibleTouched, assignmentQuery.data])
+  }, [open, buoiHoc?.ma, buoiHoc?.maNguoiPhuTrach, responsibleTouched, truyVanPhanCong.data])
 
   useEffect(() => {
-    if (!accountOptions.data) return
-    setAccountLabels(current => ({
+    if (!cacLuaChonTaiKhoan.data) return
+    datNhanTaiKhoan(current => ({
       ...current,
-      ...Object.fromEntries(accountOptions.data.map(account => [account.maTaiKhoan, account.hoVaTen ?? account.tenDangNhap])),
+      ...Object.fromEntries(cacLuaChonTaiKhoan.data.map(taiKhoan => [taiKhoan.maTaiKhoan, taiKhoan.hoVaTen ?? taiKhoan.tenDangNhap])),
     }))
-  }, [accountOptions.data])
+  }, [cacLuaChonTaiKhoan.data])
 
+  const dotCha = selectedDotHoc ?? buoiHoc?.dotHoc
+  const minBuoi = gioiHanPhut(dotCha?.ngayBatDau,'min')
+  const maxBuoi = gioiHanPhut(dotCha?.ngayKetThuc,'max')
+  const coGioiHanDot = Boolean(minBuoi && maxBuoi)
+  useEffect(()=>{
+    if(!open || dotTruoc.current===selectedDotHocId) return
+    dotTruoc.current=selectedDotHocId
+    setForm(current=>{
+      const next={...current,phamViDonVi:selectedDotHoc?.phamVi.map(item=>item.maDonVi)??[]}
+      if(!kiemTraBuoiTrongDot(current.batDauLuc,current.ketThucLuc,dotCha?.ngayBatDau,dotCha?.ngayKetThuc)) {
+        if(current.batDauLuc||current.ketThucLuc) datThongBaoThoiGian('Thời gian đã chọn không còn hợp lệ. Vui lòng chọn lại.')
+        return {...next,batDauLuc:'',ketThucLuc:'',moTheoKeHoachLuc:'',dongTheoKeHoachLuc:''}
+      }
+      return next
+    })
+  },[selectedDotHocId,selectedDotHoc,dotCha?.ngayBatDau,dotCha?.ngayKetThuc,open])
+  const doiLichBuoi=(range?:{from?:string;to?:string})=>{
+    daDoiLichBuoi.current=true
+    const start=range?.from??'',end=range?.to??''
+    setForm(current=>{
+      if(!kiemTraCuaSoDiemDanhDuKien(start,end,current.moTheoKeHoachLuc,current.dongTheoKeHoachLuc)) {
+        daDoiLichDiemDanh.current=true
+        if(current.moTheoKeHoachLuc||current.dongTheoKeHoachLuc)datThongBaoThoiGian('Lịch điểm danh không còn phù hợp. Vui lòng chọn lại.')
+        return {...current,batDauLuc:start,ketThucLuc:end,moTheoKeHoachLuc:'',dongTheoKeHoachLuc:''}
+      }
+      return {...current,batDauLuc:start,ketThucLuc:end}
+    })
+  }
   const edit = (patch: Partial<Values>) => setForm(current => ({ ...current, ...patch }))
   const scopes = selectedDotHoc?.phamVi.map(item => item.maDonVi) ?? form.phamViDonVi
   const scopedUnitOptions = units.filter(unit => scopes.includes(unit.value))
-  const sessionRangeValid = isValidSessionSchedule(form.batDauLuc, form.ketThucLuc)
-  const attendanceRangeValid = isValidPlannedAttendanceWindow(form.batDauLuc, form.ketThucLuc, form.moTheoKeHoachLuc, form.dongTheoKeHoachLuc)
+  const batDauThuc = buoiHoc && !daDoiLichBuoi.current ? buoiHoc.batDauLuc : form.batDauLuc
+  const ketThucThuc = buoiHoc && !daDoiLichBuoi.current ? buoiHoc.ketThucLuc : form.ketThucLuc
+  const moThuc = buoiHoc && !daDoiLichDiemDanh.current ? String(buoiHoc.cauHinhDiemDanh?.moTheoKeHoachLuc??'') : form.moTheoKeHoachLuc
+  const dongThuc = buoiHoc && !daDoiLichDiemDanh.current ? String(buoiHoc.cauHinhDiemDanh?.dongTheoKeHoachLuc??'') : form.dongTheoKeHoachLuc
+  const khoangBuoiHocHopLe = kiemTraBuoiTrongDot(batDauThuc, ketThucThuc,dotCha?.ngayBatDau,dotCha?.ngayKetThuc)
+  const khoangDiemDanhHopLe = kiemTraCuaSoDiemDanhDuKien(batDauThuc, ketThucThuc, moThuc, dongThuc)
   const valid = Boolean(
     selectedDotHocId && form.ten.trim() && form.hinhThuc && form.phamViDonVi.length
-    && sessionRangeValid && attendanceRangeValid && activeCatalog.some(item => item.maGiaTri === form.hinhThuc),
+    && khoangBuoiHocHopLe && khoangDiemDanhHopLe && activeCatalog.some(item => item.maGiaTri === form.hinhThuc),
   )
-  const selectedIds = form.responsibleAccountIds
-  const canSelectMultiple = canManageAssignments
+  const selectedIds = form.cacMaTaiKhoanPhuTrach
+  const canSelectMultiple = coTheQuanLyPhanCong
   const submit = () => {
-    const { responsibleAccountIds, ...values } = form
+    const { cacMaTaiKhoanPhuTrach, ...values } = form
     onSubmit({
       ...values,
-      responsibleAccountIds,
+      cacMaTaiKhoanPhuTrach,
       ten: form.ten.trim(),
       noiDung: form.noiDung.trim() || undefined,
       diaDiem: form.diaDiem.trim() || undefined,
-      batDauLuc: toIsoDateTime(form.batDauLuc),
-      ketThucLuc: toIsoDateTime(form.ketThucLuc),
-      moTheoKeHoachLuc: toIsoDateTime(form.moTheoKeHoachLuc),
-      dongTheoKeHoachLuc: toIsoDateTime(form.dongTheoKeHoachLuc),
-      ...(session ? {} : { phamViDonVi: form.phamViDonVi }),
-      maNguoiPhuTrach: responsibleAccountIds[0] ?? null,
+      batDauLuc: buoiHoc && !daDoiLichBuoi.current ? buoiHoc.batDauLuc : toIsoDateTime(form.batDauLuc),
+      ketThucLuc: buoiHoc && !daDoiLichBuoi.current ? buoiHoc.ketThucLuc : toIsoDateTime(form.ketThucLuc),
+      moTheoKeHoachLuc: buoiHoc && !daDoiLichDiemDanh.current ? moThuc : toIsoDateTime(form.moTheoKeHoachLuc),
+      dongTheoKeHoachLuc: buoiHoc && !daDoiLichDiemDanh.current ? dongThuc : toIsoDateTime(form.dongTheoKeHoachLuc),
+      ...(buoiHoc ? {} : { phamViDonVi: form.phamViDonVi }),
+      maNguoiPhuTrach: cacMaTaiKhoanPhuTrach[0] ?? null,
     })
   }
 
-  const toggleResponsible = (account: LuaChonTaiKhoan) => {
+  const toggleResponsible = (taiKhoan: LuaChonTaiKhoan) => {
     setResponsibleTouched(true)
-    setAccountLabels(current => ({ ...current, [account.maTaiKhoan]: account.hoVaTen ?? account.tenDangNhap }))
+    datNhanTaiKhoan(current => ({ ...current, [taiKhoan.maTaiKhoan]: taiKhoan.hoVaTen ?? taiKhoan.tenDangNhap }))
     setForm(current => {
-      const selected = new Set(current.responsibleAccountIds)
-      if (selected.has(account.maTaiKhoan)) selected.delete(account.maTaiKhoan)
-      else if (canSelectMultiple || selected.size === 0) selected.add(account.maTaiKhoan)
+      const selected = new Set(current.cacMaTaiKhoanPhuTrach)
+      if (selected.has(taiKhoan.maTaiKhoan)) selected.delete(taiKhoan.maTaiKhoan)
+      else if (canSelectMultiple || selected.size === 0) selected.add(taiKhoan.maTaiKhoan)
       else return current
-      return { ...current, responsibleAccountIds: [...selected] }
+      return { ...current, cacMaTaiKhoanPhuTrach: [...selected] }
     })
   }
 
   const validationMessage = !selectedDotHocId ? 'Chọn đợt học.'
+    : !coGioiHanDot ? 'Không tải được thời gian đợt học.'
     : !form.ten.trim() ? 'Nhập tên buổi học.'
       : !form.hinhThuc || !activeCatalog.some(item => item.maGiaTri === form.hinhThuc) ? 'Chọn hình thức đang hoạt động trong danh mục.'
         : !form.phamViDonVi.length ? 'Chọn ít nhất một đơn vị áp dụng.'
-          : !sessionRangeValid ? 'Thời điểm bắt đầu buổi học phải trước thời điểm kết thúc.'
-            : !attendanceRangeValid ? 'Lịch điểm danh phải nằm trong thời gian buổi học và thời điểm mở phải trước thời điểm đóng.' : ''
+          : !khoangBuoiHocHopLe ? 'Thời gian buổi học phải nằm trong thời gian đợt học và bắt đầu trước khi kết thúc.'
+            : !khoangDiemDanhHopLe ? 'Lịch điểm danh phải nằm trong thời gian buổi học và thời điểm mở phải trước thời điểm đóng.' : ''
 
   return <StandardSheet
     open={open}
     onOpenChange={onOpenChange}
-    title={session ? 'Chỉnh sửa buổi học' : 'Tạo buổi học'}
-    description={session ? 'Cập nhật thông tin buổi học.' : 'Thêm buổi học mới cho đợt đã chọn.'}
+    title={buoiHoc ? 'Chỉnh sửa buổi học' : 'Tạo buổi học'}
+    description={buoiHoc ? 'Cập nhật thông tin buổi học đang chọn.' : 'Thêm buổi học mới cho đợt đã chọn.'}
     size="wide"
-    footer={<><Button variant="outline" onClick={() => onOpenChange(false)} disabled={saving}>Hủy</Button><Button onClick={submit} disabled={!valid || saving}>{saving ? 'Đang lưu…' : session ? 'Lưu thay đổi' : 'Tạo buổi học'}</Button></>}
+    footer={<><Button variant="outline" onClick={() => onOpenChange(false)} disabled={saving}>Hủy</Button><Button onClick={submit} disabled={!valid || saving}>{saving ? 'Đang lưu…' : buoiHoc ? 'Lưu thay đổi' : 'Tạo buổi học'}</Button></>}
   >
     <div className="grid gap-4 sm:grid-cols-2">
       <section className="space-y-3 rounded-xl border bg-card p-4 sm:col-span-2">
-        <h3 className="flex items-center gap-2 text-sm font-semibold"><BookOpen className="size-4 text-primary" aria-hidden="true" />Thông tin buổi học</h3>
+        <h3 className="flex items-center gap-2 text-sm font-semibold"><BookOpen className="size-4 text-primary" aria-hidden="true" />Thông tin buổi học đang chọn</h3>
         <div className="grid gap-3 sm:grid-cols-2">
-          <div className="space-y-2 sm:col-span-2"><Label>Đợt học <span className="text-destructive">*</span></Label><Select value={selectedDotHocId} onValueChange={onDotHocIdChange} disabled={Boolean(session) || !campaigns}><SelectTrigger aria-label="Đợt học"><SelectValue placeholder="Chọn đợt học" /></SelectTrigger><SelectContent position="popper" className="z-[60]">{campaignOptions.map(item => <SelectItem key={item.ma} value={item.ma}>{item.ten} · {item.namHoc?.tenNamHoc ?? 'Năm học chưa xác định'}</SelectItem>)}{session && selectedDotHocId && !campaignOptions.some(item => item.ma === selectedDotHocId) && <SelectItem value={selectedDotHocId}>{session.dotHoc?.ten ?? 'Đợt học hiện tại'}</SelectItem>}</SelectContent></Select>{!session && campaignOptions.length === 0 && <p className="text-xs text-destructive">Không có đợt học trong phạm vi hiện tại để tạo buổi.</p>}</div>
+          <div className="space-y-2 sm:col-span-2"><Label>Đợt học <span className="text-destructive">*</span></Label><Select searchable loading={loadingDotHoc} onLoadMore={onLoadMoreDotHoc} value={selectedDotHocId} onValueChange={onDotHocIdChange} disabled={Boolean(buoiHoc) || !cacDotHoc}><SelectTrigger aria-label="Đợt học"><SelectValue placeholder="Chọn đợt học" /></SelectTrigger><SelectContent position="popper" className="z-[60]">{cacLuaChonDotHoc.map(item => <SelectItem key={item.ma} value={item.ma}>{item.ten} · {item.namHoc?.tenNamHoc ?? 'Năm học chưa xác định'}</SelectItem>)}{buoiHoc && selectedDotHocId && !cacLuaChonDotHoc.some(item => item.ma === selectedDotHocId) && <SelectItem value={selectedDotHocId}>{buoiHoc.dotHoc?.ten ?? 'Đợt học hiện tại'}</SelectItem>}</SelectContent></Select>{!buoiHoc && cacLuaChonDotHoc.length === 0 && <p className="text-xs text-destructive">Không có đợt học trong phạm vi hiện tại để tạo buổi.</p>}</div>
           <div className="space-y-2"><Label htmlFor="session-name">Tên buổi học <span className="text-destructive">*</span></Label><Input id="session-name" maxLength={200} value={form.ten} onChange={event => edit({ ten: event.target.value })} placeholder="Nhập tên buổi học" /></div>
-          <div className="space-y-2"><Label htmlFor="session-type">Hình thức <span className="text-destructive">*</span></Label><Select value={form.hinhThuc} onValueChange={hinhThuc => edit({ hinhThuc })} disabled={catalogLoading || catalogError || activeCatalog.length === 0}><SelectTrigger id="session-type" aria-label="Hình thức"><SelectValue placeholder={catalogLoading ? 'Đang tải danh mục…' : 'Chọn hình thức tổ chức'} /></SelectTrigger><SelectContent position="popper" className="z-[60]">{activeCatalog.map(item => <SelectItem key={item.maGiaTri} value={item.maGiaTri}>{item.tenHienThi}</SelectItem>)}</SelectContent></Select>{catalogError ? <div className="flex items-center gap-2 text-xs text-destructive"><span>Không tải được danh mục hình thức.</span>{onRetryCatalog && <Button type="button" variant="ghost" size="sm" onClick={onRetryCatalog}>Thử lại</Button>}</div> : !catalogLoading && activeCatalog.length === 0 ? <p className="text-xs text-muted-foreground">Danh mục hiện không có hình thức đang hoạt động.</p> : null}</div>
+          <div className="space-y-2"><Label htmlFor="session-type">Hình thức <span className="text-destructive">*</span></Label><Select value={form.hinhThuc} onValueChange={hinhThuc => edit({ hinhThuc })} disabled={catalogLoading || catalogError || activeCatalog.length === 0}><SelectTrigger id="session-type" aria-label="Hình thức"><SelectValue placeholder={catalogLoading ? 'Đang tải danh mục…' : 'Chọn hình thức tổ chức'} /></SelectTrigger><SelectContent position="popper" className="z-[60]">{activeCatalog.map(item => <SelectItem key={item.maGiaTri} value={item.maGiaTri}>{item.tenHienThi}</SelectItem>)}{buoiHoc?.hinhThuc && !activeCatalog.some(item => item.maGiaTri === buoiHoc.hinhThuc) && <SelectItem value={buoiHoc.hinhThuc} disabled>{buoiHoc.giaTriHinhThuc?.tenHienThi ?? buoiHoc.hinhThuc} (Không còn hoạt động)</SelectItem>}</SelectContent></Select>{catalogError ? <div className="flex items-center gap-2 text-xs text-destructive"><span>Không tải được danh mục hình thức.</span>{onRetryCatalog && <Button type="button" variant="ghost" size="sm" onClick={onRetryCatalog}>Thử lại</Button>}</div> : !catalogLoading && activeCatalog.length === 0 ? <p className="text-xs text-muted-foreground">Danh mục hiện không có hình thức đang hoạt động.</p> : null}</div>
           <div className="space-y-2 sm:col-span-2"><Label htmlFor="session-place">Địa điểm</Label><Input id="session-place" maxLength={500} value={form.diaDiem} onChange={event => edit({ diaDiem: event.target.value })} placeholder="Nhập địa điểm tổ chức (nếu có)" /></div>
           <div className="space-y-2 sm:col-span-2"><div className="flex items-center justify-between"><Label htmlFor="session-content">Nội dung</Label><span className="text-xs text-muted-foreground">{form.noiDung.length}/2000</span></div><Textarea id="session-content" maxLength={2000} value={form.noiDung} onChange={event => edit({ noiDung: event.target.value })} placeholder="Nhập nội dung buổi học (nếu có)" rows={3} /></div>
         </div>
@@ -200,15 +246,16 @@ export function BieuMauBuoiHoc({
 
       <section className="space-y-3 rounded-xl border bg-card p-4">
         <h3 className="flex items-center gap-2 text-sm font-semibold"><CalendarDays className="size-4 text-primary" aria-hidden="true" />Thời gian buổi học</h3>
-        <div className="space-y-2"><Label htmlFor="session-time-range">Bắt đầu và kết thúc <span className="text-destructive">*</span></Label><DateTimeRangePicker id="session-time-range" aria-label="Thời gian buổi học" value={{ from: form.batDauLuc || undefined, to: form.ketThucLuc || undefined }} onChange={range => edit({ batDauLuc: range?.from ?? '', ketThucLuc: range?.to ?? '' })} placeholder="Chọn ngày, giờ bắt đầu và kết thúc" clearable={false} className="w-full" /></div>
-        {form.batDauLuc && form.ketThucLuc && !sessionRangeValid && <p role="alert" className="text-xs text-destructive">Thời điểm bắt đầu phải trước thời điểm kết thúc.</p>}
+        {!selectedDotHocId && <p className="text-sm text-muted-foreground">Vui lòng chọn đợt học trước.</p>}{thongBaoThoiGian && <p role="status" className="text-sm text-warning">{thongBaoThoiGian}</p>}
+        <div className="space-y-2"><Label htmlFor="session-time-range">Bắt đầu và kết thúc <span className="text-destructive">*</span></Label><DateTimeRangePicker id="session-time-range" aria-label="Thời gian buổi học" value={{ from: form.batDauLuc || undefined, to: form.ketThucLuc || undefined }} onChange={doiLichBuoi} disabled={!coGioiHanDot} minDateTime={minBuoi} maxDateTime={maxBuoi} placeholder="Chọn ngày, giờ bắt đầu và kết thúc" clearable={false} className="w-full" /></div>
+        {form.batDauLuc && form.ketThucLuc && !khoangBuoiHocHopLe && <p role="alert" className="text-xs text-destructive">Thời gian buổi học phải nằm trong thời gian đợt học và bắt đầu trước khi kết thúc.</p>}
       </section>
 
       <section className="space-y-3 rounded-xl border bg-card p-4">
         <h3 className="flex items-center gap-2 text-sm font-semibold"><CalendarDays className="size-4 text-primary" aria-hidden="true" />Lịch điểm danh (theo kế hoạch)</h3>
-        <div className="space-y-2"><Label htmlFor="planned-attendance-range">Mở và đóng điểm danh <span className="text-destructive">*</span></Label><DateTimeRangePicker id="planned-attendance-range" aria-label="Lịch điểm danh theo kế hoạch" value={{ from: form.moTheoKeHoachLuc || undefined, to: form.dongTheoKeHoachLuc || undefined }} onChange={range => edit({ moTheoKeHoachLuc: range?.from ?? '', dongTheoKeHoachLuc: range?.to ?? '' })} minDateTime={form.batDauLuc || undefined} maxDateTime={form.ketThucLuc || undefined} placeholder="Chọn ngày, giờ mở và đóng" clearable={false} className="w-full" /></div>
+        <div className="space-y-2"><Label htmlFor="planned-attendance-range">Mở và đóng điểm danh <span className="text-destructive">*</span></Label><DateTimeRangePicker id="planned-attendance-range" aria-label="Lịch điểm danh theo kế hoạch" value={{ from: form.moTheoKeHoachLuc || undefined, to: form.dongTheoKeHoachLuc || undefined }} onChange={range => { daDoiLichDiemDanh.current=true; edit({ moTheoKeHoachLuc: range?.from ?? '', dongTheoKeHoachLuc: range?.to ?? '' }) }} disabled={!coGioiHanDot || !khoangBuoiHocHopLe} minDateTime={gioiHanPhut(batDauThuc,'min')} maxDateTime={gioiHanPhut(ketThucThuc,'max')} placeholder="Chọn ngày, giờ mở và đóng" clearable={false} className="w-full" /></div>
         <p className="text-xs text-muted-foreground">Lịch kế hoạch phải nằm trong thời gian buổi học. Lịch này không tự mở hoặc đóng điểm danh thực tế.</p>
-        {form.moTheoKeHoachLuc && form.dongTheoKeHoachLuc && !attendanceRangeValid && <p role="alert" className="text-xs text-destructive">Điểm danh phải mở trước khi đóng và cả hai thời điểm nằm trong thời gian buổi học.</p>}
+        {form.moTheoKeHoachLuc && form.dongTheoKeHoachLuc && !khoangDiemDanhHopLe && <p role="alert" className="text-xs text-destructive">Điểm danh phải mở trước khi đóng và cả hai thời điểm nằm trong thời gian buổi học.</p>}
       </section>
 
       <section className="space-y-3 rounded-xl border bg-card p-4">
@@ -220,22 +267,22 @@ export function BieuMauBuoiHoc({
 
       <section className="space-y-3 rounded-xl border bg-card p-4">
         <h3 className="flex items-center gap-2 text-sm font-semibold"><UsersRound className="size-4 text-primary" aria-hidden="true" />Phụ trách buổi học</h3>
-        {canSearchAccounts ? <div className="space-y-2">
+        {coTheTimTaiKhoan ? <div className="space-y-2">
           <Label>Người phụ trách</Label>
           <Popover open={responsiblePickerOpen} onOpenChange={setResponsiblePickerOpen}>
             <PopoverTrigger asChild><Button type="button" variant="outline" role="combobox" aria-label="Người phụ trách" aria-expanded={responsiblePickerOpen} className="w-full justify-between text-left font-normal"><span className="truncate">{selectedIds.length ? `Đã chọn ${selectedIds.length} cán bộ` : 'Tìm và chọn cán bộ phụ trách'}</span><ChevronsUpDown className="ml-2 size-4 shrink-0 opacity-50" aria-hidden="true" /></Button></PopoverTrigger>
-            <PopoverContent align="start" className="z-[60] w-[max(var(--radix-popover-trigger-width),24rem)] max-w-[calc(100vw-2rem)] overflow-hidden p-0"><Command shouldFilter={false}><CommandInput aria-label="Tìm người phụ trách" placeholder="Nhập họ tên hoặc tên đăng nhập" value={accountSearch} onValueChange={setAccountSearch} /><CommandList className="max-h-72 overscroll-contain"><CommandEmpty>{accountOptions.isFetching ? 'Đang tìm tài khoản…' : accountSearch.trim().length < 2 ? 'Nhập ít nhất 2 ký tự để tìm tài khoản.' : 'Không tìm thấy tài khoản phù hợp.'}</CommandEmpty>{accountSearch.trim().length >= 2 && <CommandGroup heading="Tài khoản trong Scope được cấp">{(accountOptions.data ?? []).map(account => {
-              const isSelected = selectedIds.includes(account.maTaiKhoan)
+            <PopoverContent align="start" className="z-[60] w-[max(var(--radix-popover-trigger-width),24rem)] max-w-[calc(100vw-2rem)] overflow-hidden p-0"><Command shouldFilter={false}><CommandInput aria-label="Tìm người phụ trách" placeholder="Nhập họ tên hoặc tên đăng nhập" value={tuKhoaTaiKhoan} onValueChange={datTuKhoaTaiKhoan} /><CommandList className="max-h-72 overscroll-contain"><CommandEmpty>{cacLuaChonTaiKhoan.isFetching ? 'Đang tìm tài khoản…' : tuKhoaTaiKhoan.trim().length < 2 ? 'Nhập ít nhất 2 ký tự để tìm tài khoản.' : 'Không tìm thấy tài khoản phù hợp.'}</CommandEmpty>{tuKhoaTaiKhoan.trim().length >= 2 && <CommandGroup heading="Tài khoản trong Scope được cấp">{(cacLuaChonTaiKhoan.data ?? []).map(taiKhoan => {
+              const isSelected = selectedIds.includes(taiKhoan.maTaiKhoan)
               const isAtLimit = !canSelectMultiple && selectedIds.length > 0 && !isSelected
-              return <CommandItem key={account.maTaiKhoan} value={`${account.hoVaTen ?? ''} ${account.tenDangNhap} ${account.maTaiKhoan}`} disabled={isAtLimit} onSelect={() => toggleResponsible(account)}><Check className={`size-4 ${isSelected ? 'opacity-100' : 'opacity-0'}`} aria-hidden="true" /><span className="truncate">{account.hoVaTen ?? account.tenDangNhap} · {account.tenDangNhap}</span></CommandItem>
+              return <CommandItem key={taiKhoan.maTaiKhoan} value={`${taiKhoan.hoVaTen ?? ''} ${taiKhoan.tenDangNhap} ${taiKhoan.maTaiKhoan}`} disabled={isAtLimit} onSelect={() => toggleResponsible(taiKhoan)}><Check className={`size-4 ${isSelected ? 'opacity-100' : 'opacity-0'}`} aria-hidden="true" /><span className="truncate">{taiKhoan.hoVaTen ?? taiKhoan.tenDangNhap} · {taiKhoan.tenDangNhap}</span></CommandItem>
             })}</CommandGroup>}</CommandList></Command></PopoverContent>
           </Popover>
-          {accountOptions.isError && <p role="alert" className="text-sm text-destructive">Không tải được danh sách tài khoản trong Scope được cấp.</p>}
-          {accountSearch.trim().length < 2 && <p className="text-xs text-muted-foreground">Nhập ít nhất 2 ký tự để tìm tài khoản đang hoạt động.</p>}
-          {canManageAssignments ? <p className="text-xs text-muted-foreground">Các cán bộ đã chọn được lưu bằng phân công nhiệm vụ quản lý điểm danh; quyền hệ thống của họ không thay đổi.</p> : <p className="text-xs text-muted-foreground">Assignment hiện tại không có quyền quản lý phân công; chỉ lưu được một người phụ trách chính. Muốn chọn nhiều người, cần quyền quản lý phân công trong Scope buổi học.</p>}
-          {session && canManageAssignments && assignmentQuery.isError && <p role="alert" className="text-sm text-destructive">Không tải được phân công hiện tại. Hãy thử tải lại trước khi chỉnh sửa.</p>}
+          {cacLuaChonTaiKhoan.isError && <p role="alert" className="text-sm text-destructive">Không tải được danh sách tài khoản trong Scope được cấp.</p>}
+          {tuKhoaTaiKhoan.trim().length < 2 && <p className="text-xs text-muted-foreground">Nhập ít nhất 2 ký tự để tìm tài khoản đang hoạt động.</p>}
+          {coTheQuanLyPhanCong ? <p className="text-xs text-muted-foreground">Các cán bộ đã chọn được lưu bằng phân công nhiệm vụ quản lý điểm danh; quyền hệ thống của họ không thay đổi.</p> : <p className="text-xs text-muted-foreground">Assignment hiện tại không có quyền quản lý phân công; chỉ lưu được một người phụ trách chính. Muốn chọn nhiều người, cần quyền quản lý phân công trong Scope buổi học.</p>}
+          {buoiHoc && coTheQuanLyPhanCong && truyVanPhanCong.isError && <p role="alert" className="text-sm text-destructive">Không tải được phân công hiện tại. Hãy thử tải lại trước khi chỉnh sửa.</p>}
         </div> : <p className="text-sm text-muted-foreground">Cần quyền xem tài khoản trong Scope được cấp để tìm người phụ trách.</p>}
-        {selectedIds.length > 0 && <div aria-label="Danh sách cán bộ phụ trách đã chọn" className="flex flex-wrap gap-2">{selectedIds.map(id => <Badge key={id} variant="secondary" className="gap-1 py-1">{accountLabels[id] ?? (id === session?.maNguoiPhuTrach ? session.nguoiPhuTrach?.tenDangNhap : undefined) ?? 'Cán bộ phụ trách'}<button type="button" aria-label={`Bỏ ${accountLabels[id] ?? 'cán bộ'} khỏi danh sách phụ trách`} className="rounded-full outline-none hover:text-destructive focus-visible:ring-2 focus-visible:ring-ring" onClick={() => { setResponsibleTouched(true); edit({ responsibleAccountIds: selectedIds.filter(value => value !== id) }) }}><X className="size-3" /></button></Badge>)}</div>}
+        {selectedIds.length > 0 && <div aria-label="Danh sách cán bộ phụ trách đã chọn" className="flex flex-wrap gap-2">{selectedIds.map(id => <Badge key={id} variant="secondary" className="gap-1 py-1">{nhanTaiKhoan[id] ?? (id === buoiHoc?.maNguoiPhuTrach ? buoiHoc.nguoiPhuTrach?.tenDangNhap : undefined) ?? 'Cán bộ phụ trách'}<button type="button" aria-label={`Bỏ ${nhanTaiKhoan[id] ?? 'cán bộ'} khỏi danh sách phụ trách`} className="rounded-full outline-none hover:text-destructive focus-visible:ring-2 focus-visible:ring-ring" onClick={() => { setResponsibleTouched(true); edit({ cacMaTaiKhoanPhuTrach: selectedIds.filter(value => value !== id) }) }}><X className="size-3" /></button></Badge>)}</div>}
       </section>
 
       <section className="space-y-3 rounded-xl border bg-card p-4">

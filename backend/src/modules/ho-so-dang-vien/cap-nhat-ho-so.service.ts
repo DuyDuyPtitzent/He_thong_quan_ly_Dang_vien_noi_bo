@@ -1,3 +1,4 @@
+import { chuanHoaThayDoiHoSo, cacTruongDiaChiCapNhat } from './chuan-hoa-yeu-cau-cap-nhat'
 import { BadRequestException, ConflictException, ForbiddenException, Inject, Injectable, NotFoundException } from '@nestjs/common'
 import { ConfigService } from '@nestjs/config'
 import { randomUUID } from 'node:crypto'
@@ -7,10 +8,10 @@ import { Prisma } from '../../infrastructure/database/generated/prisma/client'
 import { DichVuPrisma } from '../../infrastructure/database/prisma.service'
 import type { TaiKhoanDaXacThuc } from '../xac-thuc'
 import { PhanQuyenService } from '../phan-quyen'
-import { editableProfileFields, type DanhSachYeuCauCapNhatDto, type GuiYeuCauCapNhatDto, type SuaDotCapNhatDto, type TaoDotCapNhatDto, type TuChoiYeuCauDto } from './cap-nhat-ho-so.dto'
-import { sanitizeRejectionHtml } from './lam-sach-van-ban-giau-dinh-dang'
+import { cacTruongHoSoDuocSua, type DanhSachYeuCauCapNhatDto, type GuiYeuCauCapNhatDto, type SuaDotCapNhatDto, type TaoDotCapNhatDto, type TuChoiYeuCauDto } from './cap-nhat-ho-so.dto'
+import { lamSachHtmlLyDoTuChoi } from './lam-sach-van-ban-giau-dinh-dang'
 
-const permission = {
+const quyen = {
   open: 'HO_SO_CA_NHAN_MO_DOT_CAP_NHAT', submit: 'HO_SO_CA_NHAN_TU_CAP_NHAT',
   list: 'HO_SO_CA_NHAN_XEM_YEU_CAU_CAP_NHAT', decide: 'HO_SO_CA_NHAN_DUYET_CAP_NHAT',
 } as const
@@ -22,7 +23,7 @@ const personalFieldMap = {
   'thongTinCaNhan.soDienThoai': 'soDienThoai', 'thongTinCaNhan.soDienThoaiBoNguoiNuoiDuong': 'soDienThoaiBoNguoiNuoiDuong',
   'thongTinCaNhan.soDienThoaiMeNguoiNuoiDuong': 'soDienThoaiMeNguoiNuoiDuong', 'thongTinCaNhan.emailLienHe': 'emailLienHe',
 } as const
-const addressKeys = ['phanLoaiNoiSinh', 'quocGia', 'tinhThanhPho', 'quanHuyen', 'xaPhuong', 'diaChiChiTiet'] as const
+
 type Upload = { buffer: Buffer; mimetype: string; size: number }
 type Snapshot = Record<string, unknown>
 
@@ -39,7 +40,7 @@ export class YeuCauCapNhatHoSoService {
   }
 
   async danhSachDonViMoDot(actor: TaiKhoanDaXacThuc) {
-    const access = await this.phanQuyen.layDonViTrongPhamVi(actor.maTaiKhoan, permission.open, actor.maPhien)
+    const access = await this.phanQuyen.layDonViTrongPhamVi(actor.maTaiKhoan, quyen.open, actor.maPhien)
     if (!access.coQuyen) throw this.forbidden()
     const donVi = await this.prisma.donViToChuc.findMany({
       where: { loaiDonVi: 'CHI_BO', trangThai: 'DANG_HOAT_DONG', ...(access.toanHeThong ? {} : { ma: { in: access.maDonVi } }) },
@@ -52,7 +53,7 @@ export class YeuCauCapNhatHoSoService {
   }
 
   async danhSachDot(actor: TaiKhoanDaXacThuc) {
-    const access = await this.phanQuyen.layDonViTrongPhamVi(actor.maTaiKhoan, permission.open, actor.maPhien)
+    const access = await this.phanQuyen.layDonViTrongPhamVi(actor.maTaiKhoan, quyen.open, actor.maPhien)
     if (!access.coQuyen) throw this.forbidden()
     return this.prisma.dotCapNhatHoSo.findMany({
       where: access.toanHeThong ? {} : { maDonVi: { in: access.maDonVi } },
@@ -80,12 +81,12 @@ export class YeuCauCapNhatHoSoService {
   async taoDot(actor: TaiKhoanDaXacThuc, dto: TaoDotCapNhatDto, ip: string | null) {
     const start = new Date(dto.ngayBatDau), end = new Date(dto.ngayKetThuc)
     if (!Number.isFinite(start.getTime()) || !Number.isFinite(end.getTime()) || end <= start) throw this.badRequest('Thời điểm kết thúc phải sau thời điểm bắt đầu.')
-    if (new Set(dto.cacTruongDuocPhep).size !== dto.cacTruongDuocPhep.length || dto.cacTruongDuocPhep.some((field) => !editableProfileFields.includes(field as never))) throw this.badRequest('Danh sách trường được phép không hợp lệ.')
+    if (new Set(dto.cacTruongDuocPhep).size !== dto.cacTruongDuocPhep.length || dto.cacTruongDuocPhep.some((field) => !cacTruongHoSoDuocSua.includes(field as never))) throw this.badRequest('Danh sách trường được phép không hợp lệ.')
     if (dto.maDonVi) {
-      await this.phanQuyen.kiemTra(actor.maTaiKhoan, permission.open, { maDonVi: dto.maDonVi }, actor.maPhien)
+      await this.phanQuyen.kiemTra(actor.maTaiKhoan, quyen.open, { maDonVi: dto.maDonVi }, actor.maPhien)
       const unit = await this.prisma.donViToChuc.findUnique({ where: { ma: dto.maDonVi }, select: { ma: true, loaiDonVi: true, trangThai: true } })
       if (!unit || unit.loaiDonVi !== 'CHI_BO' || unit.trangThai !== 'DANG_HOAT_DONG') throw this.badRequest('Đợt cập nhật chỉ được mở cho Chi bộ đang hoạt động.')
-    } else await this.phanQuyen.kiemTra(actor.maTaiKhoan, permission.open, {}, actor.maPhien)
+    } else await this.phanQuyen.kiemTra(actor.maTaiKhoan, quyen.open, {}, actor.maPhien)
     const id = randomUUID()
     try {
       return await this.prisma.$transaction(async (tx) => {
@@ -103,11 +104,11 @@ export class YeuCauCapNhatHoSoService {
     const start = new Date(dto.ngayBatDau), end = new Date(dto.ngayKetThuc), instant = new Date()
     if (!Number.isFinite(start.getTime()) || !Number.isFinite(end.getTime()) || end <= start) throw this.badRequest('Thời điểm kết thúc phải sau thời điểm bắt đầu.')
     if (end <= instant) throw this.badRequest('Thời gian đợt đã kết thúc. Hãy chọn thời hạn trong tương lai để kích hoạt.')
-    if (new Set(dto.cacTruongDuocPhep).size !== dto.cacTruongDuocPhep.length || dto.cacTruongDuocPhep.some((field) => !editableProfileFields.includes(field as never))) throw this.badRequest('Danh sách trường được phép không hợp lệ.')
+    if (new Set(dto.cacTruongDuocPhep).size !== dto.cacTruongDuocPhep.length || dto.cacTruongDuocPhep.some((field) => !cacTruongHoSoDuocSua.includes(field as never))) throw this.badRequest('Danh sách trường được phép không hợp lệ.')
     if (dto.maDonVi) {
-      await this.phanQuyen.kiemTra(actor.maTaiKhoan, permission.open, { maDonVi: dto.maDonVi }, actor.maPhien)
+      await this.phanQuyen.kiemTra(actor.maTaiKhoan, quyen.open, { maDonVi: dto.maDonVi }, actor.maPhien)
       await this.kiemTraDonViApDung(dto.maDonVi)
-    } else await this.phanQuyen.kiemTra(actor.maTaiKhoan, permission.open, {}, actor.maPhien)
+    } else await this.phanQuyen.kiemTra(actor.maTaiKhoan, quyen.open, {}, actor.maPhien)
     const id = randomUUID()
     try {
       return await this.prisma.$transaction(async (tx) => {
@@ -132,13 +133,13 @@ export class YeuCauCapNhatHoSoService {
     const dot = await this.prisma.dotCapNhatHoSo.findUnique({ where: { ma: id } })
     if (!dot) throw new NotFoundException({ maLoi: 'KHONG_TIM_THAY_DOT_CAP_NHAT', thongBao: 'Không tìm thấy đợt cập nhật.' })
     const [listAccess, decisionAccess] = await Promise.all([
-      this.phanQuyen.layDonViTrongPhamVi(actor.maTaiKhoan, permission.list, actor.maPhien),
-      this.phanQuyen.layDonViTrongPhamVi(actor.maTaiKhoan, permission.decide, actor.maPhien),
+      this.phanQuyen.layDonViTrongPhamVi(actor.maTaiKhoan, quyen.list, actor.maPhien),
+      this.phanQuyen.layDonViTrongPhamVi(actor.maTaiKhoan, quyen.decide, actor.maPhien),
     ])
     const hasGlobalAccess = listAccess.toanHeThong || decisionAccess.toanHeThong
     const allowedUnits = [...new Set([...listAccess.maDonVi, ...decisionAccess.maDonVi])]
-    const canAccessCampaign = dot.maDonVi === null ? hasGlobalAccess || allowedUnits.length > 0 : hasGlobalAccess || allowedUnits.includes(dot.maDonVi)
-    if ((!listAccess.coQuyen && !decisionAccess.coQuyen) || !canAccessCampaign) throw this.forbidden()
+    const coTheTruyCapDot = dot.maDonVi === null ? hasGlobalAccess || allowedUnits.length > 0 : hasGlobalAccess || allowedUnits.includes(dot.maDonVi)
+    if ((!listAccess.coQuyen && !decisionAccess.coQuyen) || !coTheTruyCapDot) throw this.forbidden()
     const where = {
       maDotCapNhat: id,
       trangThai: { in: ['CHO_DUYET', 'DA_DUYET', 'DA_TU_CHOI'] },
@@ -155,8 +156,8 @@ export class YeuCauCapNhatHoSoService {
   async suaDot(actor: TaiKhoanDaXacThuc, id: string, dto: SuaDotCapNhatDto, ip: string | null) {
     const initial = await this.layDotQuanLy(actor, id)
     if (dto.maDonVi !== undefined && dto.maDonVi !== initial.maDonVi) {
-      if (dto.maDonVi) await this.phanQuyen.kiemTra(actor.maTaiKhoan, permission.open, { maDonVi: dto.maDonVi }, actor.maPhien)
-      else await this.phanQuyen.kiemTra(actor.maTaiKhoan, permission.open, {}, actor.maPhien)
+      if (dto.maDonVi) await this.phanQuyen.kiemTra(actor.maTaiKhoan, quyen.open, { maDonVi: dto.maDonVi }, actor.maPhien)
+      else await this.phanQuyen.kiemTra(actor.maTaiKhoan, quyen.open, {}, actor.maPhien)
     }
     const nextUnit = dto.maDonVi === undefined ? initial.maDonVi : dto.maDonVi
     if (nextUnit) await this.kiemTraDonViApDung(nextUnit)
@@ -164,20 +165,20 @@ export class YeuCauCapNhatHoSoService {
     const end = dto.ngayKetThuc === undefined ? initial.ngayKetThuc : new Date(dto.ngayKetThuc)
     if (!Number.isFinite(start.getTime()) || !Number.isFinite(end.getTime()) || end <= start) throw this.badRequest('Thời điểm kết thúc phải sau thời điểm bắt đầu.')
     const fields = dto.cacTruongDuocPhep ?? initial.cacTruongDuocPhep
-    if (new Set(fields).size !== fields.length || fields.some((field) => !editableProfileFields.includes(field as never))) throw this.badRequest('Danh sách trường được phép không hợp lệ.')
+    if (new Set(fields).size !== fields.length || fields.some((field) => !cacTruongHoSoDuocSua.includes(field as never))) throw this.badRequest('Danh sách trường được phép không hợp lệ.')
     const safeUpdate = async (tx: Prisma.TransactionClient) => {
       await tx.$queryRaw`SELECT "ma_dot_cap_nhat" FROM "dot_cap_nhat_ho_so" WHERE "ma_dot_cap_nhat" = ${id}::uuid FOR UPDATE`
       const current = await tx.dotCapNhatHoSo.findUnique({ where: { ma: id } })
       if (!current) throw new NotFoundException({ maLoi: 'KHONG_TIM_THAY_DOT_CAP_NHAT', thongBao: 'Không tìm thấy đợt cập nhật.' })
       await this.kiemTraTrangThaiSua(current, dto)
-      if (current.maDonVi) await this.phanQuyen.kiemTra(actor.maTaiKhoan, permission.open, { maDonVi: current.maDonVi }, actor.maPhien)
-      else await this.phanQuyen.kiemTra(actor.maTaiKhoan, permission.open, {}, actor.maPhien)
+      if (current.maDonVi) await this.phanQuyen.kiemTra(actor.maTaiKhoan, quyen.open, { maDonVi: current.maDonVi }, actor.maPhien)
+      else await this.phanQuyen.kiemTra(actor.maTaiKhoan, quyen.open, {}, actor.maPhien)
       const hasRequests = await tx.yeuCauCapNhatHoSo.count({ where: { maDotCapNhat: id } }) > 0
       if (current.trangThaiQuanLy === 'DA_KICH_HOAT' && current.ngayBatDau > new Date() && hasRequests) throw new ConflictException({ maLoi: 'DOT_DA_PHAT_SINH_YEU_CAU', thongBao: 'Không thể chỉnh sửa đợt sắp diễn ra vì đã có yêu cầu cập nhật được gửi.' })
       if (dto.maDonVi !== undefined && dto.maDonVi !== current.maDonVi) {
         if (hasRequests) throw new ConflictException({ maLoi: 'DOT_DA_PHAT_SINH_YEU_CAU', thongBao: 'Không thể đổi phạm vi vì đợt đã có yêu cầu cập nhật.' })
-        if (dto.maDonVi) await this.phanQuyen.kiemTra(actor.maTaiKhoan, permission.open, { maDonVi: dto.maDonVi }, actor.maPhien)
-        else await this.phanQuyen.kiemTra(actor.maTaiKhoan, permission.open, {}, actor.maPhien)
+        if (dto.maDonVi) await this.phanQuyen.kiemTra(actor.maTaiKhoan, quyen.open, { maDonVi: dto.maDonVi }, actor.maPhien)
+        else await this.phanQuyen.kiemTra(actor.maTaiKhoan, quyen.open, {}, actor.maPhien)
       }
       const scopeAfterEdit = dto.maDonVi === undefined ? current.maDonVi : dto.maDonVi
       if ((dto.ngayBatDau !== undefined || dto.ngayKetThuc !== undefined || dto.maDonVi !== undefined) && current.trangThaiQuanLy === 'DA_KICH_HOAT' && current.ngayBatDau > new Date()) await this.kiemTraKhongChongLan(tx, scopeAfterEdit, start, end, id)
@@ -197,8 +198,8 @@ export class YeuCauCapNhatHoSoService {
 
   async kichHoatDot(actor: TaiKhoanDaXacThuc, id: string, ip: string | null) {
     const initial = await this.layDotQuanLy(actor, id)
-    if (initial.maDonVi) await this.phanQuyen.kiemTra(actor.maTaiKhoan, permission.open, { maDonVi: initial.maDonVi }, actor.maPhien)
-    else await this.phanQuyen.kiemTra(actor.maTaiKhoan, permission.open, {}, actor.maPhien)
+    if (initial.maDonVi) await this.phanQuyen.kiemTra(actor.maTaiKhoan, quyen.open, { maDonVi: initial.maDonVi }, actor.maPhien)
+    else await this.phanQuyen.kiemTra(actor.maTaiKhoan, quyen.open, {}, actor.maPhien)
     if (initial.maDonVi) await this.kiemTraDonViApDung(initial.maDonVi)
     try {
       return await this.prisma.$transaction(async (tx) => {
@@ -210,8 +211,8 @@ export class YeuCauCapNhatHoSoService {
         const instant = new Date()
         if (!current.ten.trim() || !current.cacTruongDuocPhep.length || current.ngayKetThuc <= current.ngayBatDau) throw this.badRequest('Đợt chưa đủ thông tin hợp lệ để kích hoạt.')
         if (current.ngayKetThuc <= instant) throw this.badRequest('Thời gian đợt đã kết thúc. Hãy chỉnh sửa thời hạn trước khi kích hoạt.')
-        if (current.maDonVi) await this.phanQuyen.kiemTra(actor.maTaiKhoan, permission.open, { maDonVi: current.maDonVi }, actor.maPhien)
-        else await this.phanQuyen.kiemTra(actor.maTaiKhoan, permission.open, {}, actor.maPhien)
+        if (current.maDonVi) await this.phanQuyen.kiemTra(actor.maTaiKhoan, quyen.open, { maDonVi: current.maDonVi }, actor.maPhien)
+        else await this.phanQuyen.kiemTra(actor.maTaiKhoan, quyen.open, {}, actor.maPhien)
         await this.kiemTraKhongChongLan(tx, current.maDonVi, current.ngayBatDau, current.ngayKetThuc, id)
         const row = await tx.dotCapNhatHoSo.update({ where: { ma: id }, data: { trangThaiQuanLy: 'DA_KICH_HOAT', maNguoiKichHoat: actor.maTaiKhoan, thoiDiemKichHoat: instant } })
         await this.audit(tx, actor, id, 'HO_SO_CA_NHAN_KICH_HOAT_DOT', { trangThaiQuanLy: current.trangThaiQuanLy }, { trangThaiQuanLy: row.trangThaiQuanLy, thoiDiemKichHoat: instant }, ip, 'DOT_CAP_NHAT_HO_SO')
@@ -222,8 +223,8 @@ export class YeuCauCapNhatHoSoService {
 
   async ketThucDot(actor: TaiKhoanDaXacThuc, id: string, ip: string | null) {
     const initial = await this.layDotQuanLy(actor, id)
-    if (initial.maDonVi) await this.phanQuyen.kiemTra(actor.maTaiKhoan, permission.open, { maDonVi: initial.maDonVi }, actor.maPhien)
-    else await this.phanQuyen.kiemTra(actor.maTaiKhoan, permission.open, {}, actor.maPhien)
+    if (initial.maDonVi) await this.phanQuyen.kiemTra(actor.maTaiKhoan, quyen.open, { maDonVi: initial.maDonVi }, actor.maPhien)
+    else await this.phanQuyen.kiemTra(actor.maTaiKhoan, quyen.open, {}, actor.maPhien)
     try {
       return await this.prisma.$transaction(async (tx) => {
         await tx.$queryRaw`SELECT "ma_dot_cap_nhat" FROM "dot_cap_nhat_ho_so" WHERE "ma_dot_cap_nhat" = ${id}::uuid FOR UPDATE`
@@ -240,8 +241,8 @@ export class YeuCauCapNhatHoSoService {
 
   async xoaDot(actor: TaiKhoanDaXacThuc, id: string, ip: string | null) {
     const initial = await this.layDotQuanLy(actor, id)
-    if (initial.maDonVi) await this.phanQuyen.kiemTra(actor.maTaiKhoan, permission.open, { maDonVi: initial.maDonVi }, actor.maPhien)
-    else await this.phanQuyen.kiemTra(actor.maTaiKhoan, permission.open, {}, actor.maPhien)
+    if (initial.maDonVi) await this.phanQuyen.kiemTra(actor.maTaiKhoan, quyen.open, { maDonVi: initial.maDonVi }, actor.maPhien)
+    else await this.phanQuyen.kiemTra(actor.maTaiKhoan, quyen.open, {}, actor.maPhien)
     try {
       return await this.prisma.$transaction(async (tx) => {
         await tx.$queryRaw`SELECT "ma_dot_cap_nhat" FROM "dot_cap_nhat_ho_so" WHERE "ma_dot_cap_nhat" = ${id}::uuid FOR UPDATE`
@@ -258,10 +259,10 @@ export class YeuCauCapNhatHoSoService {
     } catch (error) { this.mapError(error) }
   }
 
-  private async layDotQuanLy(actor: TaiKhoanDaXacThuc, id: string, requiredPermission: string = permission.open) {
+  private async layDotQuanLy(actor: TaiKhoanDaXacThuc, id: string, quyenCanCo: string = quyen.open) {
     const dot = await this.prisma.dotCapNhatHoSo.findUnique({ where: { ma: id } })
     if (!dot) throw new NotFoundException({ maLoi: 'KHONG_TIM_THAY_DOT_CAP_NHAT', thongBao: 'Không tìm thấy đợt cập nhật.' })
-    await this.phanQuyen.kiemTra(actor.maTaiKhoan, requiredPermission, dot.maDonVi ? { maDonVi: dot.maDonVi } : {}, actor.maPhien)
+    await this.phanQuyen.kiemTra(actor.maTaiKhoan, quyenCanCo, dot.maDonVi ? { maDonVi: dot.maDonVi } : {}, actor.maPhien)
     return dot
   }
 
@@ -296,35 +297,35 @@ export class YeuCauCapNhatHoSoService {
   }
 
   async dotHienHanhCuaToi(actor: TaiKhoanDaXacThuc) {
-    const profile = await this.hoSoCuaTaiKhoan(actor)
-    if (!profile) return { hoSoLienKet: false, dotCapNhat: null }
-    await this.phanQuyen.kiemTra(actor.maTaiKhoan, permission.submit, { maHoSo: profile.ma }, actor.maPhien)
-    const branch = await this.chiBoHienTai(profile.ma)
-    if (!branch) return { hoSoLienKet: true, dotCapNhat: null }
+    const hoSo = await this.hoSoCuaTaiKhoan(actor)
+    if (!hoSo) return { hoSoLienKet: false, dotCapNhat: null }
+    await this.phanQuyen.kiemTra(actor.maTaiKhoan, quyen.submit, { maHoSo: hoSo.ma }, actor.maPhien)
+    const chiBo = await this.chiBoHienTai(hoSo.ma)
+    if (!chiBo) return { hoSoLienKet: true, dotCapNhat: null }
     const now = new Date()
-    const rows = await this.prisma.dotCapNhatHoSo.findMany({ where: { trangThaiQuanLy: 'DA_KICH_HOAT', OR: [{ maDonVi: branch }, { maDonVi: null }] }, orderBy: { ngayBatDau: 'desc' } })
-    const row = rows.find((item) => item.maDonVi === branch && item.ngayBatDau <= now && item.ngayKetThuc > now)
+    const rows = await this.prisma.dotCapNhatHoSo.findMany({ where: { trangThaiQuanLy: 'DA_KICH_HOAT', OR: [{ maDonVi: chiBo }, { maDonVi: null }] }, orderBy: { ngayBatDau: 'desc' } })
+    const row = rows.find((item) => item.maDonVi === chiBo && item.ngayBatDau <= now && item.ngayKetThuc > now)
       ?? rows.find((item) => item.maDonVi === null && item.ngayBatDau <= now && item.ngayKetThuc > now)
-      ?? rows.find((item) => item.maDonVi === branch && item.ngayBatDau > now)
+      ?? rows.find((item) => item.maDonVi === chiBo && item.ngayBatDau > now)
       ?? rows.find((item) => item.maDonVi === null && item.ngayBatDau > now)
-      ?? rows.find((item) => item.maDonVi === branch)
+      ?? rows.find((item) => item.maDonVi === chiBo)
       ?? rows.find((item) => item.maDonVi === null)
     if (!row) return { hoSoLienKet: true, dotCapNhat: null }
     return { hoSoLienKet: true, dotCapNhat: { ma: row.ma, ten: row.ten, ngayBatDau: row.ngayBatDau, ngayKetThuc: row.ngayKetThuc, cacTruongDuocPhep: row.cacTruongDuocPhep, trangThai: this.trangThaiHienTai(row) } }
   }
 
   async guiYeuCau(actor: TaiKhoanDaXacThuc, dto: GuiYeuCauCapNhatDto, file: Upload | undefined, ip: string | null) {
-    const profile = await this.hoSoCuaTaiKhoan(actor)
-    if (!profile) throw new NotFoundException({ maLoi: 'CHUA_LIEN_KET_HO_SO', thongBao: 'Tài khoản chưa được liên kết với hồ sơ Đảng viên.' })
-    await this.phanQuyen.kiemTra(actor.maTaiKhoan, permission.submit, { maHoSo: profile.ma }, actor.maPhien)
-    const branch = await this.chiBoHienTai(profile.ma)
-    if (!branch) throw this.badRequest('Hồ sơ chưa có Chi bộ sinh hoạt hiện tại hợp lệ.')
+    const hoSo = await this.hoSoCuaTaiKhoan(actor)
+    if (!hoSo) throw new NotFoundException({ maLoi: 'CHUA_LIEN_KET_HO_SO', thongBao: 'Tài khoản chưa được liên kết với hồ sơ Đảng viên.' })
+    await this.phanQuyen.kiemTra(actor.maTaiKhoan, quyen.submit, { maHoSo: hoSo.ma }, actor.maPhien)
+    const chiBo = await this.chiBoHienTai(hoSo.ma)
+    if (!chiBo) throw this.badRequest('Hồ sơ chưa có Chi bộ sinh hoạt hiện tại hợp lệ.')
     const now = new Date()
-    const dot = await this.prisma.dotCapNhatHoSo.findFirst({ where: { trangThaiQuanLy: 'DA_KICH_HOAT', ngayBatDau: { lte: now }, ngayKetThuc: { gt: now }, OR: [{ maDonVi: branch }, { maDonVi: null }] }, orderBy: { maDonVi: 'desc' } })
+    const dot = await this.prisma.dotCapNhatHoSo.findFirst({ where: { trangThaiQuanLy: 'DA_KICH_HOAT', ngayBatDau: { lte: now }, ngayKetThuc: { gt: now }, OR: [{ maDonVi: chiBo }, { maDonVi: null }] }, orderBy: { maDonVi: 'desc' } })
     if (!dot) throw new ConflictException({ maLoi: 'KHONG_TRONG_DOT_CAP_NHAT', thongBao: 'Hiện không có đợt cập nhật hồ sơ đang mở cho Chi bộ của bạn.' })
     if (file) this.validateImage(file)
     if (file && !dot.cacTruongDuocPhep.includes('anhDaiDien')) throw this.badRequest('Đợt cập nhật này chưa mở quyền đề nghị đổi ảnh đại diện.')
-    const normalized = this.chuanHoaThayDoi(dto.thayDoi ?? {}, dot.cacTruongDuocPhep)
+    const normalized = chuanHoaThayDoiHoSo(dto.thayDoi ?? {}, dot.cacTruongDuocPhep)
     if (Object.keys(normalized).length === 0 && !file) throw this.badRequest('Hãy nhập ít nhất một thay đổi hoặc chọn ảnh đại diện mới.')
     const id = randomUUID()
     const photoKey = file ? await this.luuAnhTam(id, file) : null
@@ -334,35 +335,35 @@ export class YeuCauCapNhatHoSoService {
         const currentDot = await tx.dotCapNhatHoSo.findUnique({ where: { ma: dot.ma } })
         const instant = new Date()
         if (!currentDot || currentDot.trangThaiQuanLy !== 'DA_KICH_HOAT' || currentDot.ngayBatDau > instant || currentDot.ngayKetThuc <= instant) throw new ConflictException({ maLoi: 'KHONG_TRONG_DOT_CAP_NHAT', thongBao: 'Đợt cập nhật vừa kết thúc hoặc không còn tiếp nhận yêu cầu.' })
-        const freshChanges = this.chuanHoaThayDoi(dto.thayDoi ?? {}, currentDot.cacTruongDuocPhep)
+        const freshChanges = chuanHoaThayDoiHoSo(dto.thayDoi ?? {}, currentDot.cacTruongDuocPhep)
         if (Object.keys(freshChanges).length === 0 && !file) throw this.badRequest('Hãy nhập ít nhất một thay đổi hoặc chọn ảnh đại diện mới.')
-        await tx.$queryRaw`SELECT "ma_ho_so" FROM "ho_so_dang_vien" WHERE "ma_ho_so" = ${profile.ma}::uuid FOR UPDATE`
-        const pending = await tx.yeuCauCapNhatHoSo.findFirst({ where: { maHoSo: profile.ma, trangThai: 'CHO_DUYET' }, select: { ma: true } })
+        await tx.$queryRaw`SELECT "ma_ho_so" FROM "ho_so_dang_vien" WHERE "ma_ho_so" = ${hoSo.ma}::uuid FOR UPDATE`
+        const pending = await tx.yeuCauCapNhatHoSo.findFirst({ where: { maHoSo: hoSo.ma, trangThai: 'CHO_DUYET' }, select: { ma: true } })
         if (pending) throw new ConflictException({ maLoi: 'DA_CO_YEU_CAU_CHO_DUYET', thongBao: 'Bạn đang có một yêu cầu cập nhật chờ xử lý.' })
-        const fresh = await this.laySnapshot(tx, profile.ma, Object.keys(freshChanges))
+        const fresh = await this.laySnapshot(tx, hoSo.ma, Object.keys(freshChanges))
         const request = await tx.yeuCauCapNhatHoSo.create({ data: {
-          ma: id, maHoSo: profile.ma, maDotCapNhat: dot.ma, maDonViDuyet: branch,
+          ma: id, maHoSo: hoSo.ma, maDotCapNhat: dot.ma, maDonViDuyet: chiBo,
           maNguoiGui: actor.maTaiKhoan, trangThai: 'CHO_DUYET', giaTriTruoc: fresh as Prisma.InputJsonValue,
           giaTriDeNghi: freshChanges as Prisma.InputJsonValue, anhDaiDienTamKhoa: photoKey,
         } })
-        await this.audit(tx, actor, id, 'HO_SO_CA_NHAN_GUI_YEU_CAU', undefined, { maHoSo: profile.ma, truongThayDoi: Object.keys(freshChanges), coAnhDaiDien: Boolean(photoKey) }, ip)
+        await this.audit(tx, actor, id, 'HO_SO_CA_NHAN_GUI_YEU_CAU', undefined, { maHoSo: hoSo.ma, truongThayDoi: Object.keys(freshChanges), coAnhDaiDien: Boolean(photoKey) }, ip)
         return { ma: request.ma, trangThai: request.trangThai, ngayTao: request.ngayTao }
       }, { isolationLevel: Prisma.TransactionIsolationLevel.Serializable })
     } catch (error) { if (photoKey) await this.xoaAnh(photoKey); this.mapError(error) }
   }
 
   async yeuCauCuaToi(actor: TaiKhoanDaXacThuc) {
-    const profile = await this.hoSoCuaTaiKhoan(actor)
-    if (!profile) return []
-    await this.phanQuyen.kiemTra(actor.maTaiKhoan, permission.submit, { maHoSo: profile.ma }, actor.maPhien)
-    const rows = await this.prisma.yeuCauCapNhatHoSo.findMany({ where: { maHoSo: profile.ma, maNguoiGui: actor.maTaiKhoan }, orderBy: { ngayTao: 'desc' }, take: 50, include: { donViDuyet: { select: { maDinhDanh: true, tenDonVi: { where: { ngayHieuLucDen: null }, take: 1, select: { ten: true } } } } } })
-    return rows.map(({ donViDuyet, anhDaiDienTamKhoa, ...row }) => ({ ...row, lyDoXuLy: row.lyDoXuLy ? sanitizeRejectionHtml(row.lyDoXuLy) : null, coAnhDaiDienDuocDeNghi: Boolean(anhDaiDienTamKhoa), tenChiBo: donViDuyet.tenDonVi[0]?.ten ?? donViDuyet.maDinhDanh }))
+    const hoSo = await this.hoSoCuaTaiKhoan(actor)
+    if (!hoSo) return []
+    await this.phanQuyen.kiemTra(actor.maTaiKhoan, quyen.submit, { maHoSo: hoSo.ma }, actor.maPhien)
+    const rows = await this.prisma.yeuCauCapNhatHoSo.findMany({ where: { maHoSo: hoSo.ma, maNguoiGui: actor.maTaiKhoan }, orderBy: { ngayTao: 'desc' }, take: 50, include: { donViDuyet: { select: { maDinhDanh: true, tenDonVi: { where: { ngayHieuLucDen: null }, take: 1, select: { ten: true } } } } } })
+    return rows.map(({ donViDuyet, anhDaiDienTamKhoa, ...row }) => ({ ...row, lyDoXuLy: row.lyDoXuLy ? lamSachHtmlLyDoTuChoi(row.lyDoXuLy) : null, coAnhDaiDienDuocDeNghi: Boolean(anhDaiDienTamKhoa), tenChiBo: donViDuyet.tenDonVi[0]?.ten ?? donViDuyet.maDinhDanh }))
   }
 
   async danhSachYeuCau(actor: TaiKhoanDaXacThuc, query: DanhSachYeuCauCapNhatDto) {
     const [listAccess, decisionAccess] = await Promise.all([
-      this.phanQuyen.layDonViTrongPhamVi(actor.maTaiKhoan, permission.list, actor.maPhien),
-      this.phanQuyen.layDonViTrongPhamVi(actor.maTaiKhoan, permission.decide, actor.maPhien),
+      this.phanQuyen.layDonViTrongPhamVi(actor.maTaiKhoan, quyen.list, actor.maPhien),
+      this.phanQuyen.layDonViTrongPhamVi(actor.maTaiKhoan, quyen.decide, actor.maPhien),
     ])
     if (!listAccess.coQuyen && !decisionAccess.coQuyen) throw this.forbidden()
     const allUnits = listAccess.toanHeThong || decisionAccess.toanHeThong
@@ -392,7 +393,7 @@ export class YeuCauCapNhatHoSoService {
     if (!Number.isInteger(page) || page < 1 || !Number.isInteger(pageSize) || pageSize < 1 || pageSize > 100) {
       throw this.badRequest('Thông tin phân trang không hợp lệ.')
     }
-    const [items, total, statusGroups, unitGroups, campaignGroups] = await this.prisma.$transaction(async (tx) => Promise.all([
+    const [items, total, statusGroups, unitGroups, cacNhomDotCapNhat] = await this.prisma.$transaction(async (tx) => Promise.all([
       tx.yeuCauCapNhatHoSo.findMany({
         where: statusWhere, orderBy: [{ ngayTao: 'desc' }, { ma: 'desc' }], skip: (page - 1) * pageSize, take: pageSize,
         include: { hoSo: { select: { maHoSoNoiBo: true, hoVaTen: true } }, dotCapNhat: { select: { ten: true } }, nguoiGui: { select: { tenDangNhap: true } }, nguoiXuLy: { select: { tenDangNhap: true } }, donViDuyet: { select: { maDinhDanh: true, tenDonVi: { where: { ngayHieuLucDen: null }, take: 1, select: { ten: true } } } } },
@@ -402,9 +403,9 @@ export class YeuCauCapNhatHoSoService {
       tx.yeuCauCapNhatHoSo.groupBy({ by: ['maDonViDuyet'], where: scopeWhere }),
       tx.yeuCauCapNhatHoSo.groupBy({ by: ['maDotCapNhat'], where: scopeWhere }),
     ]), { isolationLevel: Prisma.TransactionIsolationLevel.RepeatableRead })
-    const [units, campaigns] = await Promise.all([
+    const [units, cacDotHoc] = await Promise.all([
       unitGroups.length ? this.prisma.donViToChuc.findMany({ where: { ma: { in: unitGroups.map((group) => group.maDonViDuyet) } }, select: { ma: true, maDinhDanh: true, tenDonVi: { where: { ngayHieuLucDen: null }, take: 1, select: { ten: true } } }, orderBy: { maDinhDanh: 'asc' } }) : [],
-      campaignGroups.length ? this.prisma.dotCapNhatHoSo.findMany({ where: { ma: { in: campaignGroups.map((group) => group.maDotCapNhat) } }, select: { ma: true, ten: true }, orderBy: { ngayBatDau: 'desc' } }) : [],
+      cacNhomDotCapNhat.length ? this.prisma.dotCapNhatHoSo.findMany({ where: { ma: { in: cacNhomDotCapNhat.map((group) => group.maDotCapNhat) } }, select: { ma: true, ten: true }, orderBy: { ngayBatDau: 'desc' } }) : [],
     ])
     const rows = await Promise.all(items.map(async ({ anhDaiDienTamKhoa, dotCapNhat, nguoiXuLy, ...row }) => {
       const [coQuyenXemCaNhan, coQuyenXemDiaChi] = await Promise.all([
@@ -422,7 +423,7 @@ export class YeuCauCapNhatHoSoService {
         ...row,
         giaTriTruoc: redact(row.giaTriTruoc),
         giaTriDeNghi: redact(row.giaTriDeNghi),
-        lyDoXuLy: row.lyDoXuLy ? sanitizeRejectionHtml(row.lyDoXuLy) : null,
+        lyDoXuLy: row.lyDoXuLy ? lamSachHtmlLyDoTuChoi(row.lyDoXuLy) : null,
         coAnhDaiDienDuocDeNghi: Boolean(anhDaiDienTamKhoa), tenChiBo: row.donViDuyet.tenDonVi[0]?.ten ?? row.donViDuyet.maDinhDanh,
         tenDotCapNhat: dotCapNhat.ten, tenNguoiXuLy: nguoiXuLy?.tenDangNhap ?? null,
         hoSo: row.hoSo, nguoiGui: row.nguoiGui.tenDangNhap, donViDuyet: undefined,
@@ -439,15 +440,15 @@ export class YeuCauCapNhatHoSoService {
       },
       boLoc: {
         donVi: units.map((unit) => ({ ma: unit.ma, ten: unit.tenDonVi[0]?.ten ?? unit.maDinhDanh ?? 'Đơn vị chưa có tên' })),
-        dotCapNhat: campaigns.map((campaign) => ({ ma: campaign.ma, ten: campaign.ten })),
+        dotCapNhat: cacDotHoc.map((dotHoc) => ({ ma: dotHoc.ma, ten: dotHoc.ten })),
       },
     }
   }
 
-  private async coQuyenXemYeuCau(actor: TaiKhoanDaXacThuc, permissionCodes: string[], maHoSo: string) {
-    for (const permissionCode of permissionCodes) {
+  private async coQuyenXemYeuCau(actor: TaiKhoanDaXacThuc, cacMaQuyen: string[], maHoSo: string) {
+    for (const maQuyen of cacMaQuyen) {
       try {
-        await this.phanQuyen.kiemTra(actor.maTaiKhoan, permissionCode, { maHoSo }, actor.maPhien)
+        await this.phanQuyen.kiemTra(actor.maTaiKhoan, maQuyen, { maHoSo }, actor.maPhien)
         return true
       } catch (error) {
         if (!(error instanceof ForbiddenException)) throw error
@@ -458,7 +459,7 @@ export class YeuCauCapNhatHoSoService {
 
   async duyet(actor: TaiKhoanDaXacThuc, id: string, ip: string | null) {
     const request = await this.layYeuCauTrongPhamVi(actor, id)
-    await this.phanQuyen.kiemTra(actor.maTaiKhoan, permission.decide, { maDonVi: request.maDonViDuyet }, actor.maPhien)
+    await this.phanQuyen.kiemTra(actor.maTaiKhoan, quyen.decide, { maDonVi: request.maDonViDuyet }, actor.maPhien)
     const finalPhoto = request.anhDaiDienTamKhoa ? `chinh-thuc/${request.ma}${extname(request.anhDaiDienTamKhoa)}` : null
     if (finalPhoto && request.anhDaiDienTamKhoa) await this.saoChepAnh(request.anhDaiDienTamKhoa, finalPhoto)
     try {
@@ -466,7 +467,7 @@ export class YeuCauCapNhatHoSoService {
         await tx.$queryRaw`SELECT "ma_yeu_cau" FROM "yeu_cau_cap_nhat_ho_so" WHERE "ma_yeu_cau" = ${id}::uuid FOR UPDATE`
         const current = await tx.yeuCauCapNhatHoSo.findUnique({ where: { ma: id } })
         if (!current || current.trangThai !== 'CHO_DUYET') throw new ConflictException({ maLoi: 'YEU_CAU_DA_DUOC_XU_LY', thongBao: 'Yêu cầu này đã được xử lý.' })
-        await this.phanQuyen.kiemTra(actor.maTaiKhoan, permission.decide, { maDonVi: current.maDonViDuyet }, actor.maPhien)
+        await this.phanQuyen.kiemTra(actor.maTaiKhoan, quyen.decide, { maDonVi: current.maDonViDuyet }, actor.maPhien)
         await this.apDungThayDoi(tx, current.maHoSo, current.giaTriTruoc as Snapshot, current.giaTriDeNghi as Snapshot)
         const beforePhoto = await tx.hoSoDangVien.findUnique({ where: { ma: current.maHoSo }, select: { anhDaiDienKhoa: true } })
         if (finalPhoto) await tx.hoSoDangVien.update({ where: { ma: current.maHoSo }, data: { anhDaiDienKhoa: finalPhoto } })
@@ -482,16 +483,16 @@ export class YeuCauCapNhatHoSoService {
   }
 
   async tuChoi(actor: TaiKhoanDaXacThuc, id: string, dto: TuChoiYeuCauDto, ip: string | null) {
-    const lyDo = sanitizeRejectionHtml(dto.lyDo)
+    const lyDo = lamSachHtmlLyDoTuChoi(dto.lyDo)
     if (!lyDo || lyDo.length > 1000) throw this.badRequest('Lý do từ chối phải có nội dung và không vượt quá 1.000 ký tự sau khi làm sạch.')
     const request = await this.layYeuCauTrongPhamVi(actor, id)
     if (request.maNguoiGui === actor.maTaiKhoan) throw this.forbidden('Người gửi không được tự xử lý yêu cầu của mình.')
-    await this.phanQuyen.kiemTra(actor.maTaiKhoan, permission.decide, { maDonVi: request.maDonViDuyet }, actor.maPhien)
+    await this.phanQuyen.kiemTra(actor.maTaiKhoan, quyen.decide, { maDonVi: request.maDonViDuyet }, actor.maPhien)
     const updated = await this.prisma.$transaction(async (tx) => {
       await tx.$queryRaw`SELECT "ma_yeu_cau" FROM "yeu_cau_cap_nhat_ho_so" WHERE "ma_yeu_cau" = ${id}::uuid FOR UPDATE`
       const current = await tx.yeuCauCapNhatHoSo.findUnique({ where: { ma: id } })
       if (!current || current.trangThai !== 'CHO_DUYET') throw new ConflictException({ maLoi: 'YEU_CAU_DA_DUOC_XU_LY', thongBao: 'Yêu cầu này đã được xử lý.' })
-      await this.phanQuyen.kiemTra(actor.maTaiKhoan, permission.decide, { maDonVi: current.maDonViDuyet }, actor.maPhien)
+      await this.phanQuyen.kiemTra(actor.maTaiKhoan, quyen.decide, { maDonVi: current.maDonViDuyet }, actor.maPhien)
       const row = await tx.yeuCauCapNhatHoSo.update({ where: { ma: id }, data: { trangThai: 'DA_TU_CHOI', maNguoiXuLy: actor.maTaiKhoan, thoiDiemXuLy: new Date(), lyDoXuLy: lyDo } })
       await this.audit(tx, actor, id, 'HO_SO_CA_NHAN_TU_CHOI_YEU_CAU', { trangThai: current.trangThai }, { trangThai: row.trangThai, lyDo }, ip)
       return row
@@ -501,12 +502,12 @@ export class YeuCauCapNhatHoSoService {
   }
 
   async huyCuaToi(actor: TaiKhoanDaXacThuc, id: string, ip: string | null) {
-    const profile = await this.hoSoCuaTaiKhoan(actor)
-    if (!profile) throw new NotFoundException({ maLoi: 'KHONG_TIM_THAY_YEU_CAU', thongBao: 'Không tìm thấy yêu cầu cập nhật.' })
-    await this.phanQuyen.kiemTra(actor.maTaiKhoan, permission.submit, { maHoSo: profile.ma }, actor.maPhien)
+    const hoSo = await this.hoSoCuaTaiKhoan(actor)
+    if (!hoSo) throw new NotFoundException({ maLoi: 'KHONG_TIM_THAY_YEU_CAU', thongBao: 'Không tìm thấy yêu cầu cập nhật.' })
+    await this.phanQuyen.kiemTra(actor.maTaiKhoan, quyen.submit, { maHoSo: hoSo.ma }, actor.maPhien)
     const updated = await this.prisma.$transaction(async (tx) => {
       await tx.$queryRaw`SELECT "ma_yeu_cau" FROM "yeu_cau_cap_nhat_ho_so" WHERE "ma_yeu_cau" = ${id}::uuid FOR UPDATE`
-      const current = await tx.yeuCauCapNhatHoSo.findFirst({ where: { ma: id, maHoSo: profile.ma, maNguoiGui: actor.maTaiKhoan } })
+      const current = await tx.yeuCauCapNhatHoSo.findFirst({ where: { ma: id, maHoSo: hoSo.ma, maNguoiGui: actor.maTaiKhoan } })
       if (!current || current.trangThai !== 'CHO_DUYET') throw new ConflictException({ maLoi: 'YEU_CAU_KHONG_THE_HUY', thongBao: 'Chỉ có thể hủy yêu cầu đang chờ phê duyệt của bạn.' })
       const row = await tx.yeuCauCapNhatHoSo.update({ where: { ma: id }, data: { trangThai: 'DA_HUY', thoiDiemXuLy: new Date() } })
       await this.audit(tx, actor, id, 'HO_SO_CA_NHAN_HUY_YEU_CAU', { trangThai: current.trangThai }, { trangThai: row.trangThai }, ip)
@@ -517,10 +518,10 @@ export class YeuCauCapNhatHoSoService {
   }
 
   async anhDaiDienCuaToi(actor: TaiKhoanDaXacThuc) {
-    const profile = await this.hoSoCuaTaiKhoan(actor)
-    if (!profile) throw new NotFoundException({ maLoi: 'KHONG_TIM_THAY_ANH', thongBao: 'Không tìm thấy ảnh đại diện.' })
-    await this.phanQuyen.kiemTra(actor.maTaiKhoan, 'HO_SO_DANG_VIEN_XEM_TONG_QUAN', { maHoSo: profile.ma }, actor.maPhien)
-    const key = await this.prisma.hoSoDangVien.findUnique({ where: { ma: profile.ma }, select: { anhDaiDienKhoa: true } }).then((row) => row?.anhDaiDienKhoa)
+    const hoSo = await this.hoSoCuaTaiKhoan(actor)
+    if (!hoSo) throw new NotFoundException({ maLoi: 'KHONG_TIM_THAY_ANH', thongBao: 'Không tìm thấy ảnh đại diện.' })
+    await this.phanQuyen.kiemTra(actor.maTaiKhoan, 'HO_SO_DANG_VIEN_XEM_TONG_QUAN', { maHoSo: hoSo.ma }, actor.maPhien)
+    const key = await this.prisma.hoSoDangVien.findUnique({ where: { ma: hoSo.ma }, select: { anhDaiDienKhoa: true } }).then((row) => row?.anhDaiDienKhoa)
     if (!key) throw new NotFoundException({ maLoi: 'KHONG_TIM_THAY_ANH', thongBao: 'Hồ sơ chưa có ảnh đại diện.' })
     return this.docAnh(key)
   }
@@ -552,48 +553,18 @@ export class YeuCauCapNhatHoSoService {
     return current.maChiBo
   }
 
-  private chuanHoaThayDoi(input: Record<string, unknown>, allowed: string[]): Snapshot {
-    const output: Snapshot = {}
-    for (const [field, raw] of Object.entries(input)) {
-      if (!editableProfileFields.includes(field as never) || !allowed.includes(field)) throw this.badRequest(`Trường ${field} không được mở trong đợt cập nhật này.`)
-      if (field.startsWith('diaChi.')) {
-        const type = field.slice('diaChi.'.length)
-        if (!['NOI_SINH', 'QUE_QUAN', 'THUONG_TRU', 'NOI_O_HIEN_NAY'].includes(type) || !raw || typeof raw !== 'object' || Array.isArray(raw)) throw this.badRequest('Thông tin địa chỉ không hợp lệ.')
-        const address = raw as Record<string, unknown>
-        if (Object.keys(address).some((key) => !addressKeys.includes(key as never))) throw this.badRequest('Địa chỉ có trường không được phép cập nhật.')
-        for (const [key, value] of Object.entries(address)) if (value !== null && (typeof value !== 'string' || value.length > 500)) throw this.badRequest('Giá trị địa chỉ không hợp lệ.')
-        if (type !== 'NOI_SINH' && 'phanLoaiNoiSinh' in address) throw this.badRequest('Phân loại nơi sinh chỉ dùng cho địa chỉ nơi sinh.')
-        output[field] = Object.fromEntries(Object.entries(address).map(([key, value]) => [key, typeof value === 'string' ? value.trim() || null : value]))
-        continue
-      }
-      if (typeof raw !== 'string' && raw !== null) throw this.badRequest(`Giá trị ${field} không hợp lệ.`)
-      const value = typeof raw === 'string' ? raw.trim() : null
-      if (field === 'hoVaTen' && !value) throw this.badRequest('Họ và tên không được để trống.')
-      if (field === 'khoaDangVien' && value && value.length > 50) throw this.badRequest('Khóa Đảng viên không được vượt quá 50 ký tự.')
-      if (value && field.endsWith('.soCccd') && !/^\d{12}$/.test(value)) throw this.badRequest('Số CCCD phải gồm đúng 12 chữ số.')
-      if (value && field.endsWith('.emailLienHe') && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) throw this.badRequest('Thư điện tử không đúng định dạng.')
-      if (value && /\.soDienThoai(?:BoNguoiNuoiDuong|MeNguoiNuoiDuong)?$/.test(field) && !/^\+?[0-9 ().-]{7,30}$/.test(value)) throw this.badRequest('Số điện thoại chỉ được gồm số và các ký tự + ( ) . -; độ dài từ 7 đến 30 ký tự.')
-      if (value && field.endsWith('.ngaySinh') || value && field.endsWith('.ngayCapCccd')) {
-        const parsed = /^\d{4}-\d{2}-\d{2}$/.test(value!) ? new Date(`${value}T00:00:00.000Z`) : null
-        if (!parsed || Number.isNaN(parsed.getTime()) || parsed.toISOString().slice(0, 10) !== value) throw this.badRequest('Ngày tháng không đúng định dạng.')
-      }
-      const max = field === 'hoVaTen' ? 200 : /\.soDienThoai(?:BoNguoiNuoiDuong|MeNguoiNuoiDuong)?$/.test(field) ? 30 : field.endsWith('.noiCapCccd') ? 250 : 100
-      if (value && value.length > max) throw this.badRequest(`Giá trị ${field} vượt quá giới hạn.`)
-      output[field] = value
-    }
-    return output
-  }
+
 
   private async laySnapshot(tx: Prisma.TransactionClient, maHoSo: string, fields: string[]): Promise<Snapshot> {
-    const profile = await tx.hoSoDangVien.findUnique({ where: { ma: maHoSo }, include: { thongTinCaNhan: true, diaChi: true } })
-    if (!profile) throw new NotFoundException({ maLoi: 'KHONG_TIM_THAY_HO_SO', thongBao: 'Không tìm thấy hồ sơ Đảng viên.' })
-    const personal = profile.thongTinCaNhan
+    const hoSo = await tx.hoSoDangVien.findUnique({ where: { ma: maHoSo }, include: { thongTinCaNhan: true, diaChi: true } })
+    if (!hoSo) throw new NotFoundException({ maLoi: 'KHONG_TIM_THAY_HO_SO', thongBao: 'Không tìm thấy hồ sơ Đảng viên.' })
+    const personal = hoSo.thongTinCaNhan
     return Object.fromEntries(fields.map((field) => {
-      if (field === 'hoVaTen' || field === 'khoaDangVien') return [field, profile[field]]
+      if (field === 'hoVaTen' || field === 'khoaDangVien') return [field, hoSo[field]]
       if (field.startsWith('thongTinCaNhan.')) return [field, personal?.[personalFieldMap[field as keyof typeof personalFieldMap] as keyof NonNullable<typeof personal>] ?? null]
       const type = field.slice('diaChi.'.length)
-      const row = profile.diaChi.find((address) => address.loaiDiaChi === type)
-      return [field, row ? Object.fromEntries(addressKeys.map((key) => [key, row[key] ?? null])) : null]
+      const row = hoSo.diaChi.find((address) => address.loaiDiaChi === type)
+      return [field, row ? Object.fromEntries(cacTruongDiaChiCapNhat.map((key) => [key, row[key] ?? null])) : null]
     }))
   }
 
@@ -601,12 +572,12 @@ export class YeuCauCapNhatHoSoService {
     const now = new Date()
     const current = await this.laySnapshot(tx, maHoSo, Object.keys(proposed))
     for (const [key, value] of Object.entries(before)) if (JSON.stringify(current[key] ?? null) !== JSON.stringify(value ?? null)) throw new ConflictException({ maLoi: 'HO_SO_DA_THAY_DOI', thongBao: 'Hồ sơ đã được cập nhật trong thời gian yêu cầu chờ duyệt. Hãy gửi yêu cầu mới.' })
-    const profileData: Prisma.HoSoDangVienUpdateInput = {}
+    const duLieuHoSo: Prisma.HoSoDangVienUpdateInput = {}
     const personalData: Prisma.ThongTinCaNhanDangVienUncheckedCreateInput = { maHoSo }
     const addressData = new Map<string, Record<string, string | null>>()
     for (const [field, value] of Object.entries(proposed)) {
-      if (field === 'hoVaTen') profileData.hoVaTen = value as string
-      else if (field === 'khoaDangVien') profileData.khoaDangVien = value as string | null
+      if (field === 'hoVaTen') duLieuHoSo.hoVaTen = value as string
+      else if (field === 'khoaDangVien') duLieuHoSo.khoaDangVien = value as string | null
       else if (field.startsWith('thongTinCaNhan.')) {
         const key = personalFieldMap[field as keyof typeof personalFieldMap]
         ;(personalData as Record<string, unknown>)[key] = key === 'ngaySinh' || key === 'ngayCapCccd' ? (value ? new Date(`${String(value).slice(0, 10)}T00:00:00.000Z`) : null) : value
@@ -620,14 +591,14 @@ export class YeuCauCapNhatHoSoService {
       const updateData: Prisma.DiaChiDangVienUncheckedUpdateInput = { ...values, phanLoaiNoiSinh }
       await tx.diaChiDangVien.upsert({ where: { maHoSo_loaiDiaChi: { maHoSo, loaiDiaChi } }, create: createData, update: updateData })
     }
-    if (Object.keys(profileData).length) await tx.hoSoDangVien.update({ where: { ma: maHoSo }, data: profileData })
+    if (Object.keys(duLieuHoSo).length) await tx.hoSoDangVien.update({ where: { ma: maHoSo }, data: duLieuHoSo })
     await tx.hoSoDangVien.update({ where: { ma: maHoSo }, data: { ngayCapNhat: now } })
   }
 
   private async layYeuCauTrongPhamVi(actor: TaiKhoanDaXacThuc, id: string) {
     const request = await this.prisma.yeuCauCapNhatHoSo.findUnique({ where: { ma: id } })
     if (!request) throw new NotFoundException({ maLoi: 'KHONG_TIM_THAY_YEU_CAU', thongBao: 'Không tìm thấy yêu cầu cập nhật.' })
-    await this.phanQuyen.kiemTra(actor.maTaiKhoan, permission.decide, { maDonVi: request.maDonViDuyet }, actor.maPhien)
+    await this.phanQuyen.kiemTra(actor.maTaiKhoan, quyen.decide, { maDonVi: request.maDonViDuyet }, actor.maPhien)
     return request
   }
 

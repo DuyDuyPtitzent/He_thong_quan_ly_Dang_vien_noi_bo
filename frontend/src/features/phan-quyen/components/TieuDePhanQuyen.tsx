@@ -5,7 +5,7 @@ import { Tabs, TabsList, TabsTrigger } from '@/shared/components/ui/tabs'
 
 const root = '/quan-tri-phan-quyen'
 
-export function TieuDePhanQuyen({ selectedRole }: { selectedRole?: string }) {
+export function TieuDePhanQuyen({ vaiTroDaChon }: { vaiTroDaChon?: string }) {
   const location = useLocation()
   const navigate = useNavigate()
   const value = location.pathname.endsWith('/quyen')
@@ -13,8 +13,8 @@ export function TieuDePhanQuyen({ selectedRole }: { selectedRole?: string }) {
     : location.pathname.endsWith('/ma-tran') || /^\/quan-tri-phan-quyen\/vai-tro\/[^/]+$/.test(location.pathname)
         ? 'matrix'
         : 'roles'
-  const title = value === 'matrix' && selectedRole ? `Ma trận quyền: ${selectedRole}` : 'Cấu hình phân quyền'
-  const description = value === 'matrix' && selectedRole
+  const title = value === 'matrix' && vaiTroDaChon ? `Ma trận quyền: ${vaiTroDaChon}` : 'Cấu hình phân quyền'
+  const description = value === 'matrix' && vaiTroDaChon
     ? 'Chọn những quyền mà vai trò này được phép thực hiện.'
     : 'Quản lý vai trò, quyền được giao và phạm vi áp dụng trong hệ thống.'
 
@@ -42,7 +42,7 @@ export function TieuDePhanQuyen({ selectedRole }: { selectedRole?: string }) {
     }}>
       <TabsList variant="line" className="h-auto w-full flex-wrap justify-start gap-2 border-b px-0">
         <TabsTrigger value="roles" className="flex-none gap-2 px-4 py-3"><UsersRound />Quản lý vai trò</TabsTrigger>
-        <TabsTrigger value="matrix" disabled={!selectedRole} className="flex-none gap-2 px-4 py-3"><ShieldCheck />{selectedRole ? `Ma trận: ${selectedRole}` : 'Ma trận'}</TabsTrigger>
+        <TabsTrigger value="matrix" disabled={!vaiTroDaChon} className="flex-none gap-2 px-4 py-3"><ShieldCheck />{vaiTroDaChon ? `Ma trận: ${vaiTroDaChon}` : 'Ma trận'}</TabsTrigger>
         <TabsTrigger value="permissions" className="flex-none gap-2 px-4 py-3"><KeyRound />Danh mục quyền</TabsTrigger>
       </TabsList>
     </Tabs>

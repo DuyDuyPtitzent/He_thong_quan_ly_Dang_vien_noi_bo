@@ -5,19 +5,19 @@ import { PhanQuyenService } from '../../phan-quyen'
 import type { TaiKhoanDaXacThuc } from '../../xac-thuc'
 import type { LichHocCaNhanQueryDto, LichSuThamGiaCaNhanQueryDto } from './hoc-tap-ca-nhan.dto'
 
-const permission = 'HOC_TAP_NGHI_QUYET_CA_NHAN_XEM'
+const quyen = 'HOC_TAP_NGHI_QUYET_CA_NHAN_XEM'
 const maLoiKhongThuocPhamVi = { maLoi: 'BUOI_KHONG_THUOC_PHAM_VI_CA_NHAN', thongBao: 'Không tìm thấy buổi học trong lịch cá nhân của bạn.' }
 
 @Injectable()
 export class HocTapCaNhanService {
-  constructor(@Inject(DichVuPrisma) private readonly prisma: DichVuPrisma, @Inject(PhanQuyenService) private readonly permissions: PhanQuyenService) {}
+  constructor(@Inject(DichVuPrisma) private readonly prisma: DichVuPrisma, @Inject(PhanQuyenService) private readonly phanQuyen: PhanQuyenService) {}
 
-  private async profile(actor: TaiKhoanDaXacThuc) {
-    await this.permissions.kiemTraQuyenCaNhan(actor.maTaiKhoan, permission, actor.maPhien)
-    const profiles = await this.prisma.hoSoDangVien.findMany({ where: { maTaiKhoan: actor.maTaiKhoan }, select: { ma: true }, take: 2 })
-    const profile = profiles[0]
-    if (profiles.length !== 1 || !profile) throw new ForbiddenException({ maLoi: profiles.length ? 'LIEN_KET_HO_SO_KHONG_HOP_LE' : 'TAI_KHOAN_CHUA_LIEN_KET_HO_SO', thongBao: profiles.length ? 'Liên kết hồ sơ của tài khoản không hợp lệ; vui lòng liên hệ quản trị viên.' : 'Tài khoản chưa được liên kết hồ sơ Đảng viên.' })
-    return profile.ma
+  private async hoSo(actor: TaiKhoanDaXacThuc) {
+    await this.phanQuyen.kiemTraQuyenCaNhan(actor.maTaiKhoan, quyen, actor.maPhien)
+    const cacHoSo = await this.prisma.hoSoDangVien.findMany({ where: { maTaiKhoan: actor.maTaiKhoan }, select: { ma: true }, take: 2 })
+    const hoSo = cacHoSo[0]
+    if (cacHoSo.length !== 1 || !hoSo) throw new ForbiddenException({ maLoi: cacHoSo.length ? 'LIEN_KET_HO_SO_KHONG_HOP_LE' : 'TAI_KHOAN_CHUA_LIEN_KET_HO_SO', thongBao: cacHoSo.length ? 'Liên kết hồ sơ của tài khoản không hợp lệ; vui lòng liên hệ quản trị viên.' : 'Tài khoản chưa được liên kết hồ sơ Đảng viên.' })
+    return hoSo.ma
   }
   private validateQuery(query: { tuLuc?: string; denLuc?: string }) {
     for (const value of [query.tuLuc, query.denLuc]) if (value && !/(Z|[+-]\d{2}:\d{2})$/i.test(value)) throw new BadRequestException({ maLoi: 'THIEU_MUI_GIO', thongBao: 'Bộ lọc thời gian phải dùng ISO-8601 kèm múi giờ.' })
@@ -37,7 +37,7 @@ export class HocTapCaNhanService {
 
   async lich(actor: TaiKhoanDaXacThuc, query: LichHocCaNhanQueryDto) {
     this.validateQuery(query)
-    const maHoSo = await this.profile(actor)
+    const maHoSo = await this.hoSo(actor)
     const now = new Date()
     const statusWhere: Prisma.BuoiHocNghiQuyetWhereInput = query.phanLoai === 'SAP_DIEN_RA' ? { trangThai: 'DA_LEN_LICH', batDauLuc: { gt: now } }
       : query.phanLoai === 'DANG_DIEN_RA' ? { trangThai: 'DANG_DIEN_RA' }
@@ -48,7 +48,7 @@ export class HocTapCaNhanService {
   }
 
   async chiTiet(actor: TaiKhoanDaXacThuc, buoiId: string) {
-    const maHoSo = await this.profile(actor)
+    const maHoSo = await this.hoSo(actor)
     const row = await this.prisma.buoiHocNghiQuyet.findFirst({
       where: { ma: buoiId, AND: [
         { danhSachThamGia: { some: { maHoSo } } },
@@ -66,7 +66,7 @@ export class HocTapCaNhanService {
 
   async lichSu(actor: TaiKhoanDaXacThuc, query: LichSuThamGiaCaNhanQueryDto) {
     this.validateQuery(query)
-    const maHoSo = await this.profile(actor)
+    const maHoSo = await this.hoSo(actor)
     const where: Prisma.BuoiHocNghiQuyetWhereInput = { ...this.filterWhere(query), ...this.dateWhere(query), AND: [{ danhSachThamGia: { some: { maHoSo } } }, { OR: [{ danhSachThamGia: { some: { maHoSo, trangThai: 'TRONG_DANH_SACH' as const } } }, { ketQuaDiemDanh: { some: { maHoSo } } }, { lichSuDiemDanh: { some: { maHoSo } } }] }] }
     const [rows, total] = await this.prisma.$transaction([
       this.prisma.buoiHocNghiQuyet.findMany({

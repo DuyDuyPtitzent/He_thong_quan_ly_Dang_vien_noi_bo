@@ -1,0 +1,234 @@
+- generic [ref=f1e2]:
+  - generic [ref=f1e9]:
+    - generic [ref=f1e12]:
+      - generic [ref=f1e13]: Hệ thống Quản lý Công tác Đảng Nội bộ
+      - generic [ref=f1e17]:
+        - generic [ref=f1e18]:
+          - generic [ref=f1e19]: Tổng quan
+          - list [ref=f1e21]:
+            - listitem [ref=f1e22]:
+              - link "Tổng quan" [ref=f1e23] [cursor=pointer]:
+                - /url: /
+        - generic [ref=f1e30]:
+          - generic [ref=f1e31]: Quản lý Đảng viên
+          - list [ref=f1e33]:
+            - listitem [ref=f1e34]:
+              - link "Hồ sơ Đảng viên" [ref=f1e35] [cursor=pointer]:
+                - /url: /ho-so-dang-vien
+            - listitem [ref=f1e40]:
+              - link "Hồ sơ của tôi" [ref=f1e41] [cursor=pointer]:
+                - /url: /ho-so-cua-toi
+            - listitem [ref=f1e46]:
+              - link "Cập nhật hồ sơ" [ref=f1e47] [cursor=pointer]:
+                - /url: /cap-nhat-ho-so
+        - generic [ref=f1e51]:
+          - generic [ref=f1e52]: Học tập nghị quyết
+          - list [ref=f1e54]:
+            - listitem [ref=f1e55]:
+              - button "Học tập nghị quyết" [expanded] [ref=f1e56]
+              - list [ref=f1e65]:
+                - listitem [ref=f1e66]:
+                  - link "Quản lý đợt học" [ref=f1e67] [cursor=pointer]:
+                    - /url: /hoc-tap-nghi-quyet/dot
+                - listitem [ref=f1e68]:
+                  - link "Quản lý buổi học" [ref=f1e69] [cursor=pointer]:
+                    - /url: /hoc-tap-nghi-quyet/buoi
+                - listitem [ref=f1e70]:
+                  - link "Thống kê và báo cáo" [ref=f1e71] [cursor=pointer]:
+                    - /url: /hoc-tap-nghi-quyet/thong-ke
+        - generic [ref=f1e72]:
+          - generic [ref=f1e73]: Học tập của tôi
+          - list [ref=f1e75]:
+            - listitem [ref=f1e76]:
+              - button "Học tập của tôi" [ref=f1e77]
+        - generic [ref=f1e85]:
+          - generic [ref=f1e86]: Tổ chức và danh mục
+          - list [ref=f1e88]:
+            - listitem [ref=f1e89]:
+              - link "Cơ cấu tổ chức" [ref=f1e90] [cursor=pointer]:
+                - /url: /to-chuc
+            - listitem [ref=f1e96]:
+              - link "Quản lý năm học" [ref=f1e97] [cursor=pointer]:
+                - /url: /nam-hoc
+        - generic [ref=f1e101]:
+          - generic [ref=f1e102]: Quản trị hệ thống
+          - list [ref=f1e104]:
+            - listitem [ref=f1e105]:
+              - link "Quản lý tài khoản" [ref=f1e106] [cursor=pointer]:
+                - /url: /tai-khoan
+            - listitem [ref=f1e112]:
+              - link "Phân quyền tài khoản" [ref=f1e113] [cursor=pointer]:
+                - /url: /phan-quyen-tai-khoan
+            - listitem [ref=f1e120]:
+              - link "Ma trận phân quyền" [ref=f1e121] [cursor=pointer]:
+                - /url: /quan-tri-phan-quyen/vai-tro
+            - listitem [ref=f1e126]:
+              - button "Cài đặt hệ thống" [ref=f1e127]
+        - generic [ref=f1e135]:
+          - generic [ref=f1e136]: Thống kê và báo cáo
+          - list [ref=f1e138]:
+            - listitem [ref=f1e139]:
+              - button "Báo cáo, thống kê (Đang phát triển)" [disabled]
+      - generic [ref=f1e140]:
+        - 'button "Vai trò đang dùng: Chánh văn phòng Đảng ủy. Đảng ủy Học viện Công nghệ Bưu chính Viễn thông và đơn vị trực thuộc" [ref=f1e141]':
+          - generic [ref=f1e145]:
+            - generic [ref=f1e146]: Chánh văn phòng Đảng ủy
+            - generic [ref=f1e147]: Đảng ủy Học viện Công nghệ Bưu chính Viễn thông và đơn vị trực thuộc
+        - button "Toggle Sidebar" [ref=f1e150]
+      - button "Thu gọn menu" [ref=f1e152]
+    - main [ref=f1e153]:
+      - generic [ref=f1e154]:
+        - generic [ref=f1e155]:
+          - button "Mở menu" [ref=f1e156]:
+            - generic [ref=f1e157]: Toggle Sidebar
+          - 'generic "Phạm vi quản lý: Đảng ủy Học viện Công nghệ Bưu chính Viễn thông" [ref=f1e158]': Đảng ủy Học viện Công nghệ Bưu chính Viễn thông
+        - generic [ref=f1e159]:
+          - button "Thông báo" [ref=f1e160]
+          - button "Chuyển sang giao diện tối" [ref=f1e161]
+          - button "Mở menu tài khoản" [ref=f1e162]:
+            - generic [ref=f1e163]: "N"
+            - generic [ref=f1e165]:
+              - generic [ref=f1e166]: NGUYỄN NGỌC DUY
+              - generic [ref=f1e167]: Chánh văn phòng Đảng ủy
+      - main [ref=f1e168]:
+        - generic [ref=f1e369]:
+          - navigation "breadcrumb" [ref=f1e370]:
+            - list [ref=f1e371]:
+              - listitem [ref=f1e372]:
+                - link "Tổng quan" [ref=f1e373] [cursor=pointer]:
+                  - /url: /
+              - listitem [aria-hidden] [ref=f1e374]
+              - listitem [ref=f1e377]:
+                - link "Học tập nghị quyết" [ref=f1e378] [cursor=pointer]:
+                  - /url: /hoc-tap-nghi-quyet/dot
+              - listitem [aria-hidden] [ref=f1e379]
+              - listitem [ref=f1e382]:
+                - link "Quản lý đợt học" [ref=f1e383] [cursor=pointer]:
+                  - /url: /hoc-tap-nghi-quyet/dot
+              - listitem [aria-hidden] [ref=f1e384]
+              - listitem [ref=f1e387]:
+                - link "Chi tiết đợt học" [disabled] [ref=f1e388]
+          - generic [ref=f1e389]:
+            - heading "Đợt học tập Nghị quyết Hội nghị Trung ương 3 khóa XIV (Tháng 7 – 8/2026)" [level=1] [ref=f1e397]
+            - generic [ref=f1e399]:
+              - link "Quay lại danh sách" [ref=f1e400] [cursor=pointer]:
+                - /url: /hoc-tap-nghi-quyet/dot
+              - button "Làm mới" [ref=f1e401]
+          - generic [ref=f1e402]:
+            - generic [ref=f1e403]:
+              - region "Tổng quan đợt học" [ref=f1e404]:
+                - generic [ref=f1e407]:
+                  - paragraph [ref=f1e408]: Tiến độ buổi học
+                  - paragraph [ref=f1e409]: 0/0
+                - generic [ref=f1e416]:
+                  - paragraph [ref=f1e417]: Tỷ lệ tham gia
+                  - paragraph [ref=f1e418]: Chưa có dữ liệu
+                - generic [ref=f1e426]:
+                  - paragraph [ref=f1e427]: Đơn vị tổ chức
+                  - paragraph [ref=f1e428]: Đảng ủy Học viện Công nghệ Bưu chính Viễn thông
+              - generic [ref=f1e433]:
+                - tablist "Nội dung đợt học" [ref=f1e435]:
+                  - tab "Tổng quan" [selected] [ref=f1e436]
+                  - tab "Buổi học" [ref=f1e437]
+                  - tab "Tệp đính kèm" [ref=f1e438]
+                  - tab "Thống kê" [ref=f1e439]
+                - tabpanel "Tổng quan" [ref=f1e440]:
+                  - generic [ref=f1e441]:
+                    - generic [ref=f1e442]:
+                      - generic [ref=f1e443]: Thông tin đợt học
+                      - generic [ref=f1e451]:
+                        - generic [ref=f1e452]:
+                          - term [ref=f1e453]: Tên đợt học
+                          - definition [ref=f1e454]: Đợt học tập Nghị quyết Hội nghị Trung ương 3 khóa XIV (Tháng 7 – 8/2026)
+                        - generic [ref=f1e455]:
+                          - term [ref=f1e456]: Mã đợt
+                          - definition [ref=f1e457]: ND-7C12D251
+                        - generic [ref=f1e458]:
+                          - term [ref=f1e459]: Năm học
+                          - definition [ref=f1e460]: Năm học 2026-2027
+                        - generic [ref=f1e461]:
+                          - term [ref=f1e462]: Đơn vị tổ chức
+                          - definition [ref=f1e463]: Đảng ủy Học viện Công nghệ Bưu chính Viễn thông
+                        - generic [ref=f1e464]:
+                          - term [ref=f1e465]: Ngày bắt đầu
+                          - definition [ref=f1e466]: 26/11/2026
+                        - generic [ref=f1e467]:
+                          - term [ref=f1e468]: Ngày kết thúc
+                          - definition [ref=f1e469]: 2/12/2026
+                        - generic [ref=f1e470]:
+                          - term [ref=f1e471]: Người phụ trách
+                          - definition [ref=f1e472]: Chưa phân công
+                        - generic [ref=f1e473]:
+                          - term [ref=f1e474]: Phạm vi áp dụng
+                          - definition [ref=f1e475]: Đảng ủy Học viện Công nghệ Bưu chính Viễn thông
+                        - generic [ref=f1e477]:
+                          - term [ref=f1e478]: Mô tả
+                          - definition [ref=f1e479]: Quán triệt các định hướng chiến lược về đổi mới mô hình phát triển kinh tế, hoàn thiện thể chế đất đai, phát triển kinh tế biển, đảm bảo an ninh quốc gia và vận hành hiệu quả mô hình chính quyền địa phương 2 cấp. Các cấp ủy tổ chức học tập trực tuyến kết nối toàn quốc, sau đó thảo luận và xây dựng chương trình hành động tại từng cơ quan, đơn vị.
+                        - generic [ref=f1e480]:
+                          - term [ref=f1e481]: Tạo lúc
+                          - definition [ref=f1e482]: 01:26 26/11/26
+                        - generic [ref=f1e483]:
+                          - term [ref=f1e484]: Cập nhật lúc
+                          - definition [ref=f1e485]: 16:24 8/12/26
+                    - generic [ref=f1e487]:
+                      - generic [ref=f1e488]: Tiến độ triển khai
+                      - progressbar "Tỷ lệ buổi học đã hoàn thành" [ref=f1e494]
+                      - generic [ref=f1e496]: 0/0 buổi (0%)
+                      - generic [ref=f1e497]:
+                        - generic [ref=f1e498]: "Bản nháp: 0"
+                        - generic [ref=f1e499]: "Sắp diễn ra: 0"
+                        - generic [ref=f1e500]: "Đang diễn ra: 0"
+                        - generic [ref=f1e501]: "Đã kết thúc: 0"
+                        - generic [ref=f1e502]: "Đã hủy: 0"
+                    - generic [ref=f1e503]:
+                      - generic [ref=f1e504]: Buổi học trong đợt
+                      - generic [ref=f1e511]:
+                        - paragraph [ref=f1e515]: Chưa có buổi học
+                        - paragraph [ref=f1e516]: Các buổi thuộc đợt này sẽ hiển thị tại đây sau khi được tạo.
+            - complementary "Thông tin nhanh" [ref=f1e517]:
+              - generic [ref=f1e518]:
+                - generic [ref=f1e519]: Tổng quan nhanh
+                - generic [ref=f1e526]:
+                  - generic [ref=f1e527]:
+                    - generic [ref=f1e528]: Trạng thái
+                    - generic [ref=f1e529]: Đã kết thúc
+                  - generic [ref=f1e530]:
+                    - generic [ref=f1e531]: Năm học
+                    - generic [ref=f1e532]: Năm học 2026-2027
+                  - generic [ref=f1e533]:
+                    - generic [ref=f1e534]: Thời lượng
+                    - generic [ref=f1e535]: 7 ngày
+                  - generic [ref=f1e536]:
+                    - generic [ref=f1e537]: Số buổi học
+                    - generic [ref=f1e538]: 0 buổi
+                  - generic [ref=f1e539]:
+                    - generic [ref=f1e540]: Tổng lượt dự kiến
+                    - generic [ref=f1e541]: 0 lượt
+                  - generic [ref=f1e542]:
+                    - generic [ref=f1e543]: Tiến độ hoàn thành
+                    - generic [ref=f1e544]: 0% (0/0)
+                  - progressbar "Tiến độ hoàn thành đợt học" [ref=f1e545]
+              - generic [ref=f1e547]:
+                - generic [ref=f1e548]: Mốc thời gian
+                - list [ref=f1e556]:
+                  - listitem [ref=f1e557]:
+                    - generic [ref=f1e561]:
+                      - paragraph [ref=f1e562]: Tạo đợt học
+                      - paragraph [ref=f1e563]: 01:26 26/11/26
+                  - listitem [ref=f1e564]:
+                    - generic [ref=f1e568]:
+                      - paragraph [ref=f1e569]: Bắt đầu đợt học
+                      - paragraph [ref=f1e570]: 00:00 26/11/26
+                  - listitem [ref=f1e571]:
+                    - generic [ref=f1e575]:
+                      - paragraph [ref=f1e576]: Kết thúc đợt học
+                      - paragraph [ref=f1e577]: 00:00 2/12/26
+              - generic [ref=f1e578]:
+                - generic [ref=f1e579]: Việc cần xử lý
+                - paragraph [ref=f1e586]: Không có mục cần lưu ý từ dữ liệu đợt và lịch buổi hiện tải.
+              - generic [ref=f1e587]:
+                - generic [ref=f1e588]:
+                  - generic [ref=f1e589]: Tệp đính kèm (0)
+                  - button "Xem tất cả" [ref=f1e594]
+                - paragraph [ref=f1e596]: Chưa có tệp đính kèm.
+  - region "Notifications alt+T"
